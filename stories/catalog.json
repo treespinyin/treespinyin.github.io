@@ -89,6 +89,23 @@
       "status": "published"
     },
     {
+      "id": "nuwa-mends-the-sky",
+      "titleEn": "Nüwa Mends the Sky",
+      "titleZh": "女媧補天",
+      "subtitleEn": "Witness compassionate Mother Goddess Nüwa smelt five-colored stones to heal the heavens and protect humanity.",
+      "category": "myths",
+      "categoryLabel": "Chinese Myths",
+      "ageRange": "Ages 4–12",
+      "pageCount": 9,
+      "coverUrl": "images/cover.webp",
+      "dataUrl": "./books/nuwa-mends-the-sky/book.json",
+      "mediaBaseUrl": "https://media.treespinyin.com/books/nuwa-mends-the-sky/",
+      "r2MediaBaseUrl": "https://media.treespinyin.com/books/nuwa-mends-the-sky/",
+      "freePages": 3,
+      "isPro": true,
+      "status": "published"
+    },
+    {
       "id": "quiet-night-thought",
       "titleEn": "Quiet Night Thought (Li Bai)",
       "titleZh": "靜夜思",

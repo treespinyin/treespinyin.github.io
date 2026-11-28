@@ -1,0 +1,3796 @@
+{
+  "series": "Trees Pinyin Series",
+  "titleEn": "Nüwa Mends the Sky",
+  "id": "nuwa-mends-the-sky",
+  "pages": [
+    {
+      "id": "cover",
+      "type": "cover",
+      "pageLabel": "Cover",
+      "chapterEn": "Nüwa Mends the Sky",
+      "imagePath": "images/cover.webp",
+      "cards": [
+        {
+          "id": "cover-c1",
+          "english": "Nüwa Mends the Sky",
+          "twFullText": "女媧補天",
+          "tokens": [
+            {
+              "id": "cov-0",
+              "pyNum": "nv3",
+              "trees": "nee(oo)3",
+              "pinyin": "Nǚ",
+              "hanzi": "女",
+              "speakTw": "女"
+            },
+            {
+              "id": "cov-1",
+              "pyNum": "wa1",
+              "trees": "wah",
+              "pinyin": "wā",
+              "hanzi": "娲",
+              "speakTw": "媧"
+            },
+            {
+              "id": "cov-2",
+              "pyNum": "bu3",
+              "trees": "boo3",
+              "pinyin": "bǔ",
+              "hanzi": "补",
+              "speakTw": "補"
+            },
+            {
+              "id": "cov-3",
+              "pyNum": "tian1",
+              "trees": "teean",
+              "pinyin": "tiān",
+              "hanzi": "天",
+              "speakTw": "天"
+            }
+          ],
+          "audioEn": "audio/pro/cover-c1-en.mp3",
+          "audioTw": "audio/pro/cover-c1-tw.mp3"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "cover-nuwa",
+          "label": "Goddess Nüwa",
+          "x": 69,
+          "y": 56,
+          "voiceRole": "nuwa_tw",
+          "speaker": "Goddess Nüwa",
+          "dialogue": {
+            "id": "dlg-cov-nuwa",
+            "english": "I am Nüwa! Let us protect heaven and earth together!",
+            "twFullText": "我是女媧，一起守護天地吧！",
+            "tokens": [
+              {
+                "id": "dcov-0",
+                "pyNum": "wo3",
+                "trees": "wer3",
+                "pinyin": "Wǒ",
+                "hanzi": "我",
+                "speakTw": "我"
+              },
+              {
+                "id": "dcov-1",
+                "pyNum": "shi4",
+                "trees": "(r)s4",
+                "pinyin": "shì",
+                "hanzi": "是",
+                "speakTw": "是"
+              },
+              {
+                "id": "dcov-2",
+                "pyNum": "nv3",
+                "trees": "nee(oo)3",
+                "pinyin": "Nǚ",
+                "hanzi": "女",
+                "speakTw": "女"
+              },
+              {
+                "id": "dcov-3",
+                "pyNum": "wa1",
+                "trees": "wah",
+                "pinyin": "wā",
+                "hanzi": "娲",
+                "speakTw": "媧"
+              },
+              {
+                "id": "dcov-4",
+                "trees": ",",
+                "pinyin": ",",
+                "hanzi": "，",
+                "speakTw": "",
+                "punct": true
+              },
+              {
+                "id": "dcov-5",
+                "pyNum": "yi4",
+                "trees": "yee4",
+                "pinyin": "yì",
+                "hanzi": "一",
+                "speakTw": "一"
+              },
+              {
+                "id": "dcov-6",
+                "pyNum": "qi3",
+                "trees": "tsee3",
+                "pinyin": "qǐ",
+                "hanzi": "起",
+                "speakTw": "起"
+              },
+              {
+                "id": "dcov-7",
+                "pyNum": "shou3",
+                "trees": "(r)soh3",
+                "pinyin": "shǒu",
+                "hanzi": "守",
+                "speakTw": "守"
+              },
+              {
+                "id": "dcov-8",
+                "pyNum": "hu4",
+                "trees": "hoo4",
+                "pinyin": "hù",
+                "hanzi": "护",
+                "speakTw": "護"
+              },
+              {
+                "id": "dcov-9",
+                "pyNum": "tian1",
+                "trees": "teean",
+                "pinyin": "tiān",
+                "hanzi": "天",
+                "speakTw": "天"
+              },
+              {
+                "id": "dcov-10",
+                "pyNum": "di4",
+                "trees": "dee4",
+                "pinyin": "dì",
+                "hanzi": "地",
+                "speakTw": "地"
+              },
+              {
+                "id": "dcov-11",
+                "pyNum": "ba5",
+                "trees": "bah",
+                "pinyin": "ba",
+                "hanzi": "吧",
+                "speakTw": "吧"
+              },
+              {
+                "id": "dcov-12",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-cov-nuwa-en.mp3",
+            "audioTw": "audio/pro/dlg-cov-nuwa-tw.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "page1",
+      "type": "spread",
+      "pageLabel": "Page 1",
+      "chapterEn": "The Sky Pillar Breaks",
+      "imagePath": "images/page1.webp",
+      "cards": [
+        {
+          "id": "p1-c1",
+          "english": "Long ago, the great sky pillar broke.",
+          "twFullText": "遠古時，撐天巨柱斷了。",
+          "tokens": [
+            {
+              "id": "p1c1-0",
+              "pyNum": "yuan3",
+              "trees": "yee(oo)an3",
+              "pinyin": "Yuǎn",
+              "hanzi": "远",
+              "speakTw": "遠"
+            },
+            {
+              "id": "p1c1-1",
+              "pyNum": "gu3",
+              "trees": "goo3",
+              "pinyin": "gǔ",
+              "hanzi": "古",
+              "speakTw": "古"
+            },
+            {
+              "id": "p1c1-2",
+              "pyNum": "shi2",
+              "trees": "(r)s2",
+              "pinyin": "shí",
+              "hanzi": "时",
+              "speakTw": "時"
+            },
+            {
+              "id": "p1c1-3",
+              "trees": ",",
+              "pinyin": ",",
+              "hanzi": "，",
+              "speakTw": "",
+              "punct": true
+            },
+            {
+              "id": "p1c1-4",
+              "pyNum": "cheng1",
+              "trees": "(r)tser-ng",
+              "pinyin": "chēng",
+              "hanzi": "撑",
+              "speakTw": "撐"
+            },
+            {
+              "id": "p1c1-5",
+              "pyNum": "tian1",
+              "trees": "teean",
+              "pinyin": "tiān",
+              "hanzi": "天",
+              "speakTw": "天"
+            },
+            {
+              "id": "p1c1-6",
+              "pyNum": "ju4",
+              "trees": "jee(oo)4",
+              "pinyin": "jù",
+              "hanzi": "巨",
+              "speakTw": "巨"
+            },
+            {
+              "id": "p1c1-7",
+              "pyNum": "zhu4",
+              "trees": "(r)dsoo4",
+              "pinyin": "zhù",
+              "hanzi": "柱",
+              "speakTw": "柱"
+            },
+            {
+              "id": "p1c1-8",
+              "pyNum": "duan4",
+              "trees": "dooan4",
+              "pinyin": "duàn",
+              "hanzi": "断",
+              "speakTw": "斷"
+            },
+            {
+              "id": "p1c1-9",
+              "pyNum": "le5",
+              "trees": "Ler",
+              "pinyin": "le",
+              "hanzi": "了",
+              "speakTw": "了"
+            },
+            {
+              "id": "p1c1-10",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p1-c1-en.mp3",
+          "audioTw": "audio/pro/p1-c1-tw.mp3"
+        },
+        {
+          "id": "p1-c2",
+          "english": "A giant dark crack tore across the sky.",
+          "twFullText": "蒼穹裂開一道巨大黑縫。",
+          "tokens": [
+            {
+              "id": "p1c2-0",
+              "pyNum": "cang1",
+              "trees": "tsang",
+              "pinyin": "Cāng",
+              "hanzi": "苍",
+              "speakTw": "蒼"
+            },
+            {
+              "id": "p1c2-1",
+              "pyNum": "qiong2",
+              "trees": "tseer-oong2",
+              "pinyin": "qióng",
+              "hanzi": "穹",
+              "speakTw": "穹"
+            },
+            {
+              "id": "p1c2-2",
+              "pyNum": "lie4",
+              "trees": "Leer4",
+              "pinyin": "liè",
+              "hanzi": "裂",
+              "speakTw": "裂"
+            },
+            {
+              "id": "p1c2-3",
+              "pyNum": "kai1",
+              "trees": "kie",
+              "pinyin": "kāi",
+              "hanzi": "开",
+              "speakTw": "開"
+            },
+            {
+              "id": "p1c2-4",
+              "pyNum": "yi2",
+              "trees": "yee2",
+              "pinyin": "yí",
+              "hanzi": "一",
+              "speakTw": "一"
+            },
+            {
+              "id": "p1c2-5",
+              "pyNum": "dao4",
+              "trees": "daw4",
+              "pinyin": "dào",
+              "hanzi": "道",
+              "speakTw": "道"
+            },
+            {
+              "id": "p1c2-6",
+              "pyNum": "ju4",
+              "trees": "jee(oo)4",
+              "pinyin": "jù",
+              "hanzi": "巨",
+              "speakTw": "巨"
+            },
+            {
+              "id": "p1c2-7",
+              "pyNum": "da4",
+              "trees": "dah4",
+              "pinyin": "dà",
+              "hanzi": "大",
+              "speakTw": "大"
+            },
+            {
+              "id": "p1c2-8",
+              "pyNum": "hei1",
+              "trees": "hay",
+              "pinyin": "hēi",
+              "hanzi": "黑",
+              "speakTw": "黑"
+            },
+            {
+              "id": "p1c2-9",
+              "pyNum": "feng4",
+              "trees": "fer-ng4",
+              "pinyin": "fèng",
+              "hanzi": "缝",
+              "speakTw": "縫"
+            },
+            {
+              "id": "p1c2-10",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p1-c2-en.mp3",
+          "audioTw": "audio/pro/p1-c2-tw.mp3"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h1-gonggong",
+          "label": "Gong Gong",
+          "x": 25,
+          "y": 64,
+          "voiceRole": "gonggong_tw",
+          "speaker": "Gong Gong",
+          "dialogue": {
+            "id": "dlg-p1-gonggong",
+            "english": "Oh no! Mount Buzhou is crumbling down!",
+            "twFullText": "糟了！不周山正在崩塌！",
+            "tokens": [
+              {
+                "id": "dp1g-0",
+                "pyNum": "zao1",
+                "trees": "dsaw",
+                "pinyin": "Zāo",
+                "hanzi": "糟",
+                "speakTw": "糟"
+              },
+              {
+                "id": "dp1g-1",
+                "pyNum": "le5",
+                "trees": "Ler",
+                "pinyin": "le",
+                "hanzi": "了",
+                "speakTw": "了"
+              },
+              {
+                "id": "dp1g-2",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              },
+              {
+                "id": "dp1g-3",
+                "pyNum": "bu4",
+                "trees": "boo4",
+                "pinyin": "Bù",
+                "hanzi": "不",
+                "speakTw": "不"
+              },
+              {
+                "id": "dp1g-4",
+                "pyNum": "zhou1",
+                "trees": "(r)dsoh",
+                "pinyin": "zhōu",
+                "hanzi": "周",
+                "speakTw": "周"
+              },
+              {
+                "id": "dp1g-5",
+                "pyNum": "shan1",
+                "trees": "(r)san",
+                "pinyin": "shān",
+                "hanzi": "山",
+                "speakTw": "山"
+              },
+              {
+                "id": "dp1g-6",
+                "pyNum": "zheng4",
+                "trees": "(r)dser-ng4",
+                "pinyin": "zhèng",
+                "hanzi": "正",
+                "speakTw": "正"
+              },
+              {
+                "id": "dp1g-7",
+                "pyNum": "zai4",
+                "trees": "dsie4",
+                "pinyin": "zài",
+                "hanzi": "在",
+                "speakTw": "在"
+              },
+              {
+                "id": "dp1g-8",
+                "pyNum": "beng1",
+                "trees": "ber-ng",
+                "pinyin": "bēng",
+                "hanzi": "崩",
+                "speakTw": "崩"
+              },
+              {
+                "id": "dp1g-9",
+                "pyNum": "ta1",
+                "trees": "tah",
+                "pinyin": "tā",
+                "hanzi": "塌",
+                "speakTw": "塌"
+              },
+              {
+                "id": "dp1g-10",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p1-gonggong-en.mp3",
+            "audioTw": "audio/pro/dlg-p1-gonggong-tw.mp3"
+          }
+        },
+        {
+          "id": "h1-sky",
+          "label": "Torn Sky",
+          "x": 74,
+          "y": 28,
+          "voiceRole": "nature_tw",
+          "speaker": "Torn Sky",
+          "dialogue": {
+            "id": "dlg-p1-sky",
+            "english": "The sky tilts, and raging floods pour down!",
+            "twFullText": "天空傾斜，洪水奔湧而出！",
+            "tokens": [
+              {
+                "id": "dp1s-0",
+                "pyNum": "tian1",
+                "trees": "teean",
+                "pinyin": "Tiān",
+                "hanzi": "天",
+                "speakTw": "天"
+              },
+              {
+                "id": "dp1s-1",
+                "pyNum": "kong1",
+                "trees": "ker-oong",
+                "pinyin": "kōng",
+                "hanzi": "空",
+                "speakTw": "空"
+              },
+              {
+                "id": "dp1s-2",
+                "pyNum": "qing1",
+                "trees": "tsing",
+                "pinyin": "qīng",
+                "hanzi": "倾",
+                "speakTw": "傾"
+              },
+              {
+                "id": "dp1s-3",
+                "pyNum": "xie2",
+                "trees": "seer2",
+                "pinyin": "xié",
+                "hanzi": "斜",
+                "speakTw": "斜"
+              },
+              {
+                "id": "dp1s-4",
+                "trees": ",",
+                "pinyin": ",",
+                "hanzi": "，",
+                "speakTw": "",
+                "punct": true
+              },
+              {
+                "id": "dp1s-5",
+                "pyNum": "hong2",
+                "trees": "her-oong2",
+                "pinyin": "hóng",
+                "hanzi": "洪",
+                "speakTw": "洪"
+              },
+              {
+                "id": "dp1s-6",
+                "pyNum": "shui3",
+                "trees": "(r)sooay3",
+                "pinyin": "shuǐ",
+                "hanzi": "水",
+                "speakTw": "水"
+              },
+              {
+                "id": "dp1s-7",
+                "pyNum": "ben1",
+                "trees": "ber-n",
+                "pinyin": "bēn",
+                "hanzi": "奔",
+                "speakTw": "奔"
+              },
+              {
+                "id": "dp1s-8",
+                "pyNum": "yong3",
+                "trees": "yer-oong3",
+                "pinyin": "yǒng",
+                "hanzi": "涌",
+                "speakTw": "湧"
+              },
+              {
+                "id": "dp1s-9",
+                "pyNum": "er2",
+                "trees": "(uh)-er2",
+                "pinyin": "ér",
+                "hanzi": "而",
+                "speakTw": "而"
+              },
+              {
+                "id": "dp1s-10",
+                "pyNum": "chu1",
+                "trees": "(r)tsoo",
+                "pinyin": "chū",
+                "hanzi": "出",
+                "speakTw": "出"
+              },
+              {
+                "id": "dp1s-11",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p1-sky-en.mp3",
+            "audioTw": "audio/pro/dlg-p1-sky-tw.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "page2",
+      "type": "spread",
+      "pageLabel": "Page 2",
+      "chapterEn": "Wildfires and Floods on Earth",
+      "imagePath": "images/page2.webp",
+      "cards": [
+        {
+          "id": "p2-c1",
+          "english": "Wildfires raged and floods drowned the earth.",
+          "twFullText": "山火熊熊，洪水淹沒大地。",
+          "tokens": [
+            {
+              "id": "p2c1-0",
+              "pyNum": "shan1",
+              "trees": "(r)san",
+              "pinyin": "Shān",
+              "hanzi": "山",
+              "speakTw": "山"
+            },
+            {
+              "id": "p2c1-1",
+              "pyNum": "huo3",
+              "trees": "hooer3",
+              "pinyin": "huǒ",
+              "hanzi": "火",
+              "speakTw": "火"
+            },
+            {
+              "id": "p2c1-2",
+              "pyNum": "xiong2",
+              "trees": "seer-oong2",
+              "pinyin": "xióng",
+              "hanzi": "熊",
+              "speakTw": "熊"
+            },
+            {
+              "id": "p2c1-3",
+              "pyNum": "xiong2",
+              "trees": "seer-oong2",
+              "pinyin": "xióng",
+              "hanzi": "熊",
+              "speakTw": "熊"
+            },
+            {
+              "id": "p2c1-4",
+              "trees": ",",
+              "pinyin": ",",
+              "hanzi": "，",
+              "speakTw": "",
+              "punct": true
+            },
+            {
+              "id": "p2c1-5",
+              "pyNum": "hong2",
+              "trees": "her-oong2",
+              "pinyin": "hóng",
+              "hanzi": "洪",
+              "speakTw": "洪"
+            },
+            {
+              "id": "p2c1-6",
+              "pyNum": "shui3",
+              "trees": "(r)sooay3",
+              "pinyin": "shuǐ",
+              "hanzi": "水",
+              "speakTw": "水"
+            },
+            {
+              "id": "p2c1-7",
+              "pyNum": "yan1",
+              "trees": "yan",
+              "pinyin": "yān",
+              "hanzi": "淹",
+              "speakTw": "淹"
+            },
+            {
+              "id": "p2c1-8",
+              "pyNum": "mo4",
+              "trees": "mooer4",
+              "pinyin": "mò",
+              "hanzi": "没",
+              "speakTw": "沒"
+            },
+            {
+              "id": "p2c1-9",
+              "pyNum": "da4",
+              "trees": "dah4",
+              "pinyin": "dà",
+              "hanzi": "大",
+              "speakTw": "大"
+            },
+            {
+              "id": "p2c1-10",
+              "pyNum": "di4",
+              "trees": "dee4",
+              "pinyin": "dì",
+              "hanzi": "地",
+              "speakTw": "地"
+            },
+            {
+              "id": "p2c1-11",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p2-c1-en.mp3",
+          "audioTw": "audio/pro/p2-c1-tw.mp3"
+        },
+        {
+          "id": "p2-c2",
+          "english": "Nüwa wept for the suffering people below.",
+          "twFullText": "女媧心疼哭泣的人間兒女。",
+          "tokens": [
+            {
+              "id": "p2c2-0",
+              "pyNum": "nv3",
+              "trees": "nee(oo)3",
+              "pinyin": "Nǚ",
+              "hanzi": "女",
+              "speakTw": "女"
+            },
+            {
+              "id": "p2c2-1",
+              "pyNum": "wa1",
+              "trees": "wah",
+              "pinyin": "wā",
+              "hanzi": "娲",
+              "speakTw": "媧"
+            },
+            {
+              "id": "p2c2-2",
+              "pyNum": "xin1",
+              "trees": "seen",
+              "pinyin": "xīn",
+              "hanzi": "心",
+              "speakTw": "心"
+            },
+            {
+              "id": "p2c2-3",
+              "pyNum": "teng2",
+              "trees": "ter-ng2",
+              "pinyin": "téng",
+              "hanzi": "疼",
+              "speakTw": "疼"
+            },
+            {
+              "id": "p2c2-4",
+              "pyNum": "ku1",
+              "trees": "koo",
+              "pinyin": "kū",
+              "hanzi": "哭",
+              "speakTw": "哭"
+            },
+            {
+              "id": "p2c2-5",
+              "pyNum": "qi4",
+              "trees": "tsee4",
+              "pinyin": "qì",
+              "hanzi": "泣",
+              "speakTw": "泣"
+            },
+            {
+              "id": "p2c2-6",
+              "pyNum": "de5",
+              "trees": "der",
+              "pinyin": "de",
+              "hanzi": "的",
+              "speakTw": "的"
+            },
+            {
+              "id": "p2c2-7",
+              "pyNum": "ren2",
+              "trees": "(r)ther-n2",
+              "pinyin": "rén",
+              "hanzi": "人",
+              "speakTw": "人"
+            },
+            {
+              "id": "p2c2-8",
+              "pyNum": "jian1",
+              "trees": "jeean",
+              "pinyin": "jiān",
+              "hanzi": "间",
+              "speakTw": "間"
+            },
+            {
+              "id": "p2c2-9",
+              "pyNum": "er2",
+              "trees": "(uh)-er2",
+              "pinyin": "ér",
+              "hanzi": "儿",
+              "speakTw": "兒"
+            },
+            {
+              "id": "p2c2-10",
+              "pyNum": "nv3",
+              "trees": "nee(oo)3",
+              "pinyin": "nǚ",
+              "hanzi": "女",
+              "speakTw": "女"
+            },
+            {
+              "id": "p2c2-11",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p2-c2-en.mp3",
+          "audioTw": "audio/pro/p2-c2-tw.mp3"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h2-child",
+          "label": "Village Girl",
+          "x": 26,
+          "y": 72,
+          "voiceRole": "child_tw",
+          "speaker": "Village Girl",
+          "dialogue": {
+            "id": "dlg-p2-child",
+            "english": "Goddess Nüwa, please save us!",
+            "twFullText": "女媧娘娘，快救救我們吧！",
+            "tokens": [
+              {
+                "id": "dp2c-0",
+                "pyNum": "nv3",
+                "trees": "nee(oo)3",
+                "pinyin": "Nǚ",
+                "hanzi": "女",
+                "speakTw": "女"
+              },
+              {
+                "id": "dp2c-1",
+                "pyNum": "wa1",
+                "trees": "wah",
+                "pinyin": "wā",
+                "hanzi": "娲",
+                "speakTw": "媧"
+              },
+              {
+                "id": "dp2c-2",
+                "pyNum": "niang2",
+                "trees": "neeang2",
+                "pinyin": "niáng",
+                "hanzi": "娘",
+                "speakTw": "娘"
+              },
+              {
+                "id": "dp2c-3",
+                "pyNum": "niang5",
+                "trees": "neeang",
+                "pinyin": "niang",
+                "hanzi": "娘",
+                "speakTw": "娘"
+              },
+              {
+                "id": "dp2c-4",
+                "trees": ",",
+                "pinyin": ",",
+                "hanzi": "，",
+                "speakTw": "",
+                "punct": true
+              },
+              {
+                "id": "dp2c-5",
+                "pyNum": "kuai4",
+                "trees": "kooie4",
+                "pinyin": "kuài",
+                "hanzi": "快",
+                "speakTw": "快"
+              },
+              {
+                "id": "dp2c-6",
+                "pyNum": "jiu4",
+                "trees": "jeeoh4",
+                "pinyin": "jiù",
+                "hanzi": "救",
+                "speakTw": "救"
+              },
+              {
+                "id": "dp2c-7",
+                "pyNum": "jiu4",
+                "trees": "jeeoh4",
+                "pinyin": "jiù",
+                "hanzi": "救",
+                "speakTw": "救"
+              },
+              {
+                "id": "dp2c-8",
+                "pyNum": "wo3",
+                "trees": "wer3",
+                "pinyin": "wǒ",
+                "hanzi": "我",
+                "speakTw": "我"
+              },
+              {
+                "id": "dp2c-9",
+                "pyNum": "men5",
+                "trees": "mer-n",
+                "pinyin": "men",
+                "hanzi": "们",
+                "speakTw": "們"
+              },
+              {
+                "id": "dp2c-10",
+                "pyNum": "ba5",
+                "trees": "bah",
+                "pinyin": "ba",
+                "hanzi": "吧",
+                "speakTw": "吧"
+              },
+              {
+                "id": "dp2c-11",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p2-child-en.mp3",
+            "audioTw": "audio/pro/dlg-p2-child-tw.mp3"
+          }
+        },
+        {
+          "id": "h2-nuwa",
+          "label": "Goddess Nüwa",
+          "x": 76,
+          "y": 52,
+          "voiceRole": "nuwa_tw",
+          "speaker": "Goddess Nüwa",
+          "dialogue": {
+            "id": "dlg-p2-nuwa",
+            "english": "Do not fear, children! I will mend the sky!",
+            "twFullText": "孩子們別怕！我一定補好蒼天！",
+            "tokens": [
+              {
+                "id": "dp2n-0",
+                "pyNum": "hai2",
+                "trees": "hie2",
+                "pinyin": "Hái",
+                "hanzi": "孩",
+                "speakTw": "孩"
+              },
+              {
+                "id": "dp2n-1",
+                "pyNum": "zi5",
+                "trees": "ds",
+                "pinyin": "zi",
+                "hanzi": "子",
+                "speakTw": "子"
+              },
+              {
+                "id": "dp2n-2",
+                "pyNum": "men5",
+                "trees": "mer-n",
+                "pinyin": "men",
+                "hanzi": "们",
+                "speakTw": "們"
+              },
+              {
+                "id": "dp2n-3",
+                "pyNum": "bie2",
+                "trees": "beer2",
+                "pinyin": "bié",
+                "hanzi": "别",
+                "speakTw": "別"
+              },
+              {
+                "id": "dp2n-4",
+                "pyNum": "pa4",
+                "trees": "pah4",
+                "pinyin": "pà",
+                "hanzi": "怕",
+                "speakTw": "怕"
+              },
+              {
+                "id": "dp2n-5",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              },
+              {
+                "id": "dp2n-6",
+                "pyNum": "wo3",
+                "trees": "wer3",
+                "pinyin": "Wǒ",
+                "hanzi": "我",
+                "speakTw": "我"
+              },
+              {
+                "id": "dp2n-7",
+                "pyNum": "yi2",
+                "trees": "yee2",
+                "pinyin": "yí",
+                "hanzi": "一",
+                "speakTw": "一"
+              },
+              {
+                "id": "dp2n-8",
+                "pyNum": "ding4",
+                "trees": "ding4",
+                "pinyin": "dìng",
+                "hanzi": "定",
+                "speakTw": "定"
+              },
+              {
+                "id": "dp2n-9",
+                "pyNum": "bu3",
+                "trees": "boo3",
+                "pinyin": "bǔ",
+                "hanzi": "补",
+                "speakTw": "補"
+              },
+              {
+                "id": "dp2n-10",
+                "pyNum": "hao3",
+                "trees": "haw3",
+                "pinyin": "hǎo",
+                "hanzi": "好",
+                "speakTw": "好"
+              },
+              {
+                "id": "dp2n-11",
+                "pyNum": "cang1",
+                "trees": "tsang",
+                "pinyin": "cāng",
+                "hanzi": "苍",
+                "speakTw": "蒼"
+              },
+              {
+                "id": "dp2n-12",
+                "pyNum": "tian1",
+                "trees": "teean",
+                "pinyin": "tiān",
+                "hanzi": "天",
+                "speakTw": "天"
+              },
+              {
+                "id": "dp2n-13",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p2-nuwa-en.mp3",
+            "audioTw": "audio/pro/dlg-p2-nuwa-tw.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "page3",
+      "type": "spread",
+      "pageLabel": "Page 3",
+      "chapterEn": "Gathering Five-Colored Stones",
+      "imagePath": "images/page3.webp",
+      "cards": [
+        {
+          "id": "p3-c1",
+          "english": "Nüwa crossed mountains to search for magic stones.",
+          "twFullText": "女媧翻山越嶺尋找神石。",
+          "tokens": [
+            {
+              "id": "p3c1-0",
+              "pyNum": "nv3",
+              "trees": "nee(oo)3",
+              "pinyin": "Nǚ",
+              "hanzi": "女",
+              "speakTw": "女"
+            },
+            {
+              "id": "p3c1-1",
+              "pyNum": "wa1",
+              "trees": "wah",
+              "pinyin": "wā",
+              "hanzi": "娲",
+              "speakTw": "媧"
+            },
+            {
+              "id": "p3c1-2",
+              "pyNum": "fan1",
+              "trees": "fan",
+              "pinyin": "fān",
+              "hanzi": "翻",
+              "speakTw": "翻"
+            },
+            {
+              "id": "p3c1-3",
+              "pyNum": "shan1",
+              "trees": "(r)san",
+              "pinyin": "shān",
+              "hanzi": "山",
+              "speakTw": "山"
+            },
+            {
+              "id": "p3c1-4",
+              "pyNum": "yue4",
+              "trees": "yee(oo)er4",
+              "pinyin": "yuè",
+              "hanzi": "越",
+              "speakTw": "越"
+            },
+            {
+              "id": "p3c1-5",
+              "pyNum": "ling3",
+              "trees": "Ling3",
+              "pinyin": "lǐng",
+              "hanzi": "岭",
+              "speakTw": "嶺"
+            },
+            {
+              "id": "p3c1-6",
+              "pyNum": "xun2",
+              "trees": "see(oo)n2",
+              "pinyin": "xún",
+              "hanzi": "寻",
+              "speakTw": "尋"
+            },
+            {
+              "id": "p3c1-7",
+              "pyNum": "zhao3",
+              "trees": "(r)dsaw3",
+              "pinyin": "zhǎo",
+              "hanzi": "找",
+              "speakTw": "找"
+            },
+            {
+              "id": "p3c1-8",
+              "pyNum": "shen2",
+              "trees": "(r)ser-n2",
+              "pinyin": "shén",
+              "hanzi": "神",
+              "speakTw": "神"
+            },
+            {
+              "id": "p3c1-9",
+              "pyNum": "shi2",
+              "trees": "(r)s2",
+              "pinyin": "shí",
+              "hanzi": "石",
+              "speakTw": "石"
+            },
+            {
+              "id": "p3c1-10",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p3-c1-en.mp3",
+          "audioTw": "audio/pro/p3-c1-tw.mp3"
+        },
+        {
+          "id": "p3-c2",
+          "english": "She gathered stones in five radiant colors.",
+          "twFullText": "她採來紅黃藍白黑五色石。",
+          "tokens": [
+            {
+              "id": "p3c2-0",
+              "pyNum": "ta1",
+              "trees": "tah",
+              "pinyin": "Tā",
+              "hanzi": "她",
+              "speakTw": "她"
+            },
+            {
+              "id": "p3c2-1",
+              "pyNum": "cai3",
+              "trees": "tsie3",
+              "pinyin": "cǎi",
+              "hanzi": "采",
+              "speakTw": "採"
+            },
+            {
+              "id": "p3c2-2",
+              "pyNum": "lai2",
+              "trees": "Lie2",
+              "pinyin": "lái",
+              "hanzi": "来",
+              "speakTw": "來"
+            },
+            {
+              "id": "p3c2-3",
+              "pyNum": "hong2",
+              "trees": "her-oong2",
+              "pinyin": "hóng",
+              "hanzi": "红",
+              "speakTw": "紅"
+            },
+            {
+              "id": "p3c2-4",
+              "pyNum": "huang2",
+              "trees": "hooang2",
+              "pinyin": "huáng",
+              "hanzi": "黄",
+              "speakTw": "黃"
+            },
+            {
+              "id": "p3c2-5",
+              "pyNum": "lan2",
+              "trees": "Lan2",
+              "pinyin": "lán",
+              "hanzi": "蓝",
+              "speakTw": "藍"
+            },
+            {
+              "id": "p3c2-6",
+              "pyNum": "bai2",
+              "trees": "bie2",
+              "pinyin": "bái",
+              "hanzi": "白",
+              "speakTw": "白"
+            },
+            {
+              "id": "p3c2-7",
+              "pyNum": "hei1",
+              "trees": "hay",
+              "pinyin": "hēi",
+              "hanzi": "黑",
+              "speakTw": "黑"
+            },
+            {
+              "id": "p3c2-8",
+              "pyNum": "wu3",
+              "trees": "woo3",
+              "pinyin": "wǔ",
+              "hanzi": "五",
+              "speakTw": "五"
+            },
+            {
+              "id": "p3c2-9",
+              "pyNum": "se4",
+              "trees": "ser4",
+              "pinyin": "sè",
+              "hanzi": "色",
+              "speakTw": "色"
+            },
+            {
+              "id": "p3c2-10",
+              "pyNum": "shi2",
+              "trees": "(r)s2",
+              "pinyin": "shí",
+              "hanzi": "石",
+              "speakTw": "石"
+            },
+            {
+              "id": "p3c2-11",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p3-c2-en.mp3",
+          "audioTw": "audio/pro/p3-c2-tw.mp3"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h3-nuwa",
+          "label": "Goddess Nüwa",
+          "x": 28,
+          "y": 56,
+          "voiceRole": "nuwa_tw",
+          "speaker": "Goddess Nüwa",
+          "dialogue": {
+            "id": "dlg-p3-nuwa",
+            "english": "These five-colored stones shine so brightly!",
+            "twFullText": "五色神石閃閃發亮，真神奇！",
+            "tokens": [
+              {
+                "id": "dp3n-0",
+                "pyNum": "wu3",
+                "trees": "woo3",
+                "pinyin": "Wǔ",
+                "hanzi": "五",
+                "speakTw": "五"
+              },
+              {
+                "id": "dp3n-1",
+                "pyNum": "se4",
+                "trees": "ser4",
+                "pinyin": "sè",
+                "hanzi": "色",
+                "speakTw": "色"
+              },
+              {
+                "id": "dp3n-2",
+                "pyNum": "shen2",
+                "trees": "(r)ser-n2",
+                "pinyin": "shén",
+                "hanzi": "神",
+                "speakTw": "神"
+              },
+              {
+                "id": "dp3n-3",
+                "pyNum": "shi2",
+                "trees": "(r)s2",
+                "pinyin": "shí",
+                "hanzi": "石",
+                "speakTw": "石"
+              },
+              {
+                "id": "dp3n-4",
+                "pyNum": "shan3",
+                "trees": "(r)san3",
+                "pinyin": "shǎn",
+                "hanzi": "闪",
+                "speakTw": "閃"
+              },
+              {
+                "id": "dp3n-5",
+                "pyNum": "shan3",
+                "trees": "(r)san3",
+                "pinyin": "shǎn",
+                "hanzi": "闪",
+                "speakTw": "閃"
+              },
+              {
+                "id": "dp3n-6",
+                "pyNum": "fa1",
+                "trees": "fah",
+                "pinyin": "fā",
+                "hanzi": "发",
+                "speakTw": "發"
+              },
+              {
+                "id": "dp3n-7",
+                "pyNum": "liang4",
+                "trees": "Leeang4",
+                "pinyin": "liàng",
+                "hanzi": "亮",
+                "speakTw": "亮"
+              },
+              {
+                "id": "dp3n-8",
+                "trees": ",",
+                "pinyin": ",",
+                "hanzi": "，",
+                "speakTw": "",
+                "punct": true
+              },
+              {
+                "id": "dp3n-9",
+                "pyNum": "zhen1",
+                "trees": "(r)dser-n",
+                "pinyin": "zhēn",
+                "hanzi": "真",
+                "speakTw": "真"
+              },
+              {
+                "id": "dp3n-10",
+                "pyNum": "shen2",
+                "trees": "(r)ser-n2",
+                "pinyin": "shén",
+                "hanzi": "神",
+                "speakTw": "神"
+              },
+              {
+                "id": "dp3n-11",
+                "pyNum": "qi2",
+                "trees": "tsee2",
+                "pinyin": "qí",
+                "hanzi": "奇",
+                "speakTw": "奇"
+              },
+              {
+                "id": "dp3n-12",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p3-nuwa-en.mp3",
+            "audioTw": "audio/pro/dlg-p3-nuwa-tw.mp3"
+          }
+        },
+        {
+          "id": "h3-stones",
+          "label": "Five-Colored Stones",
+          "x": 72,
+          "y": 74,
+          "voiceRole": "sparkle_tw",
+          "speaker": "Five-Colored Stones",
+          "dialogue": {
+            "id": "dlg-p3-stones",
+            "english": "We hold the five pure lights of the rainbow!",
+            "twFullText": "我們蘊藏著彩虹的五色光芒！",
+            "tokens": [
+              {
+                "id": "dp3s-0",
+                "pyNum": "wo3",
+                "trees": "wer3",
+                "pinyin": "Wǒ",
+                "hanzi": "我",
+                "speakTw": "我"
+              },
+              {
+                "id": "dp3s-1",
+                "pyNum": "men5",
+                "trees": "mer-n",
+                "pinyin": "men",
+                "hanzi": "们",
+                "speakTw": "們"
+              },
+              {
+                "id": "dp3s-2",
+                "pyNum": "yun4",
+                "trees": "yee(oo)n4",
+                "pinyin": "yùn",
+                "hanzi": "蕴",
+                "speakTw": "蘊"
+              },
+              {
+                "id": "dp3s-3",
+                "pyNum": "cang2",
+                "trees": "tsang2",
+                "pinyin": "cáng",
+                "hanzi": "藏",
+                "speakTw": "藏"
+              },
+              {
+                "id": "dp3s-4",
+                "pyNum": "zhe5",
+                "trees": "(r)dser",
+                "pinyin": "zhe",
+                "hanzi": "着",
+                "speakTw": "著"
+              },
+              {
+                "id": "dp3s-5",
+                "pyNum": "cai3",
+                "trees": "tsie3",
+                "pinyin": "cǎi",
+                "hanzi": "彩",
+                "speakTw": "彩"
+              },
+              {
+                "id": "dp3s-6",
+                "pyNum": "hong2",
+                "trees": "her-oong2",
+                "pinyin": "hóng",
+                "hanzi": "虹",
+                "speakTw": "虹"
+              },
+              {
+                "id": "dp3s-7",
+                "pyNum": "de5",
+                "trees": "der",
+                "pinyin": "de",
+                "hanzi": "的",
+                "speakTw": "的"
+              },
+              {
+                "id": "dp3s-8",
+                "pyNum": "wu3",
+                "trees": "woo3",
+                "pinyin": "wǔ",
+                "hanzi": "五",
+                "speakTw": "五"
+              },
+              {
+                "id": "dp3s-9",
+                "pyNum": "se4",
+                "trees": "ser4",
+                "pinyin": "sè",
+                "hanzi": "色",
+                "speakTw": "色"
+              },
+              {
+                "id": "dp3s-10",
+                "pyNum": "guang1",
+                "trees": "gooang",
+                "pinyin": "guāng",
+                "hanzi": "光",
+                "speakTw": "光"
+              },
+              {
+                "id": "dp3s-11",
+                "pyNum": "mang2",
+                "trees": "mang2",
+                "pinyin": "máng",
+                "hanzi": "芒",
+                "speakTw": "芒"
+              },
+              {
+                "id": "dp3s-12",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p3-stones-en.mp3",
+            "audioTw": "audio/pro/dlg-p3-stones-tw.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "page4",
+      "type": "spread",
+      "pageLabel": "Page 4",
+      "chapterEn": "Smelting the Stones in Sacred Fire",
+      "imagePath": "images/page4.webp",
+      "cards": [
+        {
+          "id": "p4-c1",
+          "english": "She lit a sacred fire to melt the stones.",
+          "twFullText": "她燃起神火，架鍋煉神石。",
+          "tokens": [
+            {
+              "id": "p4c1-0",
+              "pyNum": "ta1",
+              "trees": "tah",
+              "pinyin": "Tā",
+              "hanzi": "她",
+              "speakTw": "她"
+            },
+            {
+              "id": "p4c1-1",
+              "pyNum": "ran2",
+              "trees": "(r)than2",
+              "pinyin": "rán",
+              "hanzi": "燃",
+              "speakTw": "燃"
+            },
+            {
+              "id": "p4c1-2",
+              "pyNum": "qi3",
+              "trees": "tsee3",
+              "pinyin": "qǐ",
+              "hanzi": "起",
+              "speakTw": "起"
+            },
+            {
+              "id": "p4c1-3",
+              "pyNum": "shen2",
+              "trees": "(r)ser-n2",
+              "pinyin": "shén",
+              "hanzi": "神",
+              "speakTw": "神"
+            },
+            {
+              "id": "p4c1-4",
+              "pyNum": "huo3",
+              "trees": "hooer3",
+              "pinyin": "huǒ",
+              "hanzi": "火",
+              "speakTw": "火"
+            },
+            {
+              "id": "p4c1-5",
+              "trees": ",",
+              "pinyin": ",",
+              "hanzi": "，",
+              "speakTw": "",
+              "punct": true
+            },
+            {
+              "id": "p4c1-6",
+              "pyNum": "jia4",
+              "trees": "jeeah4",
+              "pinyin": "jià",
+              "hanzi": "架",
+              "speakTw": "架"
+            },
+            {
+              "id": "p4c1-7",
+              "pyNum": "guo1",
+              "trees": "gooer",
+              "pinyin": "guō",
+              "hanzi": "锅",
+              "speakTw": "鍋"
+            },
+            {
+              "id": "p4c1-8",
+              "pyNum": "lian4",
+              "trees": "Leean4",
+              "pinyin": "liàn",
+              "hanzi": "炼",
+              "speakTw": "煉"
+            },
+            {
+              "id": "p4c1-9",
+              "pyNum": "shen2",
+              "trees": "(r)ser-n2",
+              "pinyin": "shén",
+              "hanzi": "神",
+              "speakTw": "神"
+            },
+            {
+              "id": "p4c1-10",
+              "pyNum": "shi2",
+              "trees": "(r)s2",
+              "pinyin": "shí",
+              "hanzi": "石",
+              "speakTw": "石"
+            },
+            {
+              "id": "p4c1-11",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p4-c1-en.mp3",
+          "audioTw": "audio/pro/p4-c1-tw.mp3"
+        },
+        {
+          "id": "p4-c2",
+          "english": "For nine days and nights, they melted into rainbow nectar.",
+          "twFullText": "煉了九天九夜，化作彩漿。",
+          "tokens": [
+            {
+              "id": "p4c2-0",
+              "pyNum": "lian4",
+              "trees": "Leean4",
+              "pinyin": "Liàn",
+              "hanzi": "炼",
+              "speakTw": "煉"
+            },
+            {
+              "id": "p4c2-1",
+              "pyNum": "le5",
+              "trees": "Ler",
+              "pinyin": "le",
+              "hanzi": "了",
+              "speakTw": "了"
+            },
+            {
+              "id": "p4c2-2",
+              "pyNum": "jiu3",
+              "trees": "jeeoh3",
+              "pinyin": "jiǔ",
+              "hanzi": "九",
+              "speakTw": "九"
+            },
+            {
+              "id": "p4c2-3",
+              "pyNum": "tian1",
+              "trees": "teean",
+              "pinyin": "tiān",
+              "hanzi": "天",
+              "speakTw": "天"
+            },
+            {
+              "id": "p4c2-4",
+              "pyNum": "jiu3",
+              "trees": "jeeoh3",
+              "pinyin": "jiǔ",
+              "hanzi": "九",
+              "speakTw": "九"
+            },
+            {
+              "id": "p4c2-5",
+              "pyNum": "ye4",
+              "trees": "yer4",
+              "pinyin": "yè",
+              "hanzi": "夜",
+              "speakTw": "夜"
+            },
+            {
+              "id": "p4c2-6",
+              "trees": ",",
+              "pinyin": ",",
+              "hanzi": "，",
+              "speakTw": "",
+              "punct": true
+            },
+            {
+              "id": "p4c2-7",
+              "pyNum": "hua4",
+              "trees": "hooah4",
+              "pinyin": "huà",
+              "hanzi": "化",
+              "speakTw": "化"
+            },
+            {
+              "id": "p4c2-8",
+              "pyNum": "zuo4",
+              "trees": "dsooer4",
+              "pinyin": "zuò",
+              "hanzi": "作",
+              "speakTw": "作"
+            },
+            {
+              "id": "p4c2-9",
+              "pyNum": "cai3",
+              "trees": "tsie3",
+              "pinyin": "cǎi",
+              "hanzi": "彩",
+              "speakTw": "彩"
+            },
+            {
+              "id": "p4c2-10",
+              "pyNum": "jiang1",
+              "trees": "jeeang",
+              "pinyin": "jiāng",
+              "hanzi": "浆",
+              "speakTw": "漿"
+            },
+            {
+              "id": "p4c2-11",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p4-c2-en.mp3",
+          "audioTw": "audio/pro/p4-c2-tw.mp3"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h4-nuwa",
+          "label": "Goddess Nüwa",
+          "x": 74,
+          "y": 58,
+          "voiceRole": "nuwa_tw",
+          "speaker": "Goddess Nüwa",
+          "dialogue": {
+            "id": "dlg-p4-nuwa",
+            "english": "Melt together into warm five-colored jade!",
+            "twFullText": "快融合成溫暖的五彩玉漿吧！",
+            "tokens": [
+              {
+                "id": "dp4n-0",
+                "pyNum": "kuai4",
+                "trees": "kooie4",
+                "pinyin": "Kuài",
+                "hanzi": "快",
+                "speakTw": "快"
+              },
+              {
+                "id": "dp4n-1",
+                "pyNum": "rong2",
+                "trees": "(r)ther-oong2",
+                "pinyin": "róng",
+                "hanzi": "融",
+                "speakTw": "融"
+              },
+              {
+                "id": "dp4n-2",
+                "pyNum": "he2",
+                "trees": "her2",
+                "pinyin": "hé",
+                "hanzi": "合",
+                "speakTw": "合"
+              },
+              {
+                "id": "dp4n-3",
+                "pyNum": "cheng2",
+                "trees": "(r)tser-ng2",
+                "pinyin": "chéng",
+                "hanzi": "成",
+                "speakTw": "成"
+              },
+              {
+                "id": "dp4n-4",
+                "pyNum": "wen1",
+                "trees": "wer-n",
+                "pinyin": "wēn",
+                "hanzi": "温",
+                "speakTw": "溫"
+              },
+              {
+                "id": "dp4n-5",
+                "pyNum": "nuan3",
+                "trees": "nooan3",
+                "pinyin": "nuǎn",
+                "hanzi": "暖",
+                "speakTw": "暖"
+              },
+              {
+                "id": "dp4n-6",
+                "pyNum": "de5",
+                "trees": "der",
+                "pinyin": "de",
+                "hanzi": "的",
+                "speakTw": "的"
+              },
+              {
+                "id": "dp4n-7",
+                "pyNum": "wu3",
+                "trees": "woo3",
+                "pinyin": "wǔ",
+                "hanzi": "五",
+                "speakTw": "五"
+              },
+              {
+                "id": "dp4n-8",
+                "pyNum": "cai3",
+                "trees": "tsie3",
+                "pinyin": "cǎi",
+                "hanzi": "彩",
+                "speakTw": "彩"
+              },
+              {
+                "id": "dp4n-9",
+                "pyNum": "yu4",
+                "trees": "yee(oo)4",
+                "pinyin": "yù",
+                "hanzi": "玉",
+                "speakTw": "玉"
+              },
+              {
+                "id": "dp4n-10",
+                "pyNum": "jiang1",
+                "trees": "jeeang",
+                "pinyin": "jiāng",
+                "hanzi": "浆",
+                "speakTw": "漿"
+              },
+              {
+                "id": "dp4n-11",
+                "pyNum": "ba5",
+                "trees": "bah",
+                "pinyin": "ba",
+                "hanzi": "吧",
+                "speakTw": "吧"
+              },
+              {
+                "id": "dp4n-12",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p4-nuwa-en.mp3",
+            "audioTw": "audio/pro/dlg-p4-nuwa-tw.mp3"
+          }
+        },
+        {
+          "id": "h4-fire",
+          "label": "Sacred Fire",
+          "x": 31,
+          "y": 56,
+          "voiceRole": "nature_tw",
+          "speaker": "Sacred Fire",
+          "dialogue": {
+            "id": "dlg-p4-fire",
+            "english": "Golden flames light up the billowing clouds.",
+            "twFullText": "金色火光映紅了漫天雲霞。",
+            "tokens": [
+              {
+                "id": "dp4f-0",
+                "pyNum": "jin1",
+                "trees": "jeen",
+                "pinyin": "Jīn",
+                "hanzi": "金",
+                "speakTw": "金"
+              },
+              {
+                "id": "dp4f-1",
+                "pyNum": "se4",
+                "trees": "ser4",
+                "pinyin": "sè",
+                "hanzi": "色",
+                "speakTw": "色"
+              },
+              {
+                "id": "dp4f-2",
+                "pyNum": "huo3",
+                "trees": "hooer3",
+                "pinyin": "huǒ",
+                "hanzi": "火",
+                "speakTw": "火"
+              },
+              {
+                "id": "dp4f-3",
+                "pyNum": "guang1",
+                "trees": "gooang",
+                "pinyin": "guāng",
+                "hanzi": "光",
+                "speakTw": "光"
+              },
+              {
+                "id": "dp4f-4",
+                "pyNum": "ying4",
+                "trees": "ying4",
+                "pinyin": "yìng",
+                "hanzi": "映",
+                "speakTw": "映"
+              },
+              {
+                "id": "dp4f-5",
+                "pyNum": "hong2",
+                "trees": "her-oong2",
+                "pinyin": "hóng",
+                "hanzi": "红",
+                "speakTw": "紅"
+              },
+              {
+                "id": "dp4f-6",
+                "pyNum": "le5",
+                "trees": "Ler",
+                "pinyin": "le",
+                "hanzi": "了",
+                "speakTw": "了"
+              },
+              {
+                "id": "dp4f-7",
+                "pyNum": "man4",
+                "trees": "man4",
+                "pinyin": "màn",
+                "hanzi": "漫",
+                "speakTw": "漫"
+              },
+              {
+                "id": "dp4f-8",
+                "pyNum": "tian1",
+                "trees": "teean",
+                "pinyin": "tiān",
+                "hanzi": "天",
+                "speakTw": "天"
+              },
+              {
+                "id": "dp4f-9",
+                "pyNum": "yun2",
+                "trees": "yee(oo)n2",
+                "pinyin": "yún",
+                "hanzi": "云",
+                "speakTw": "雲"
+              },
+              {
+                "id": "dp4f-10",
+                "pyNum": "xia2",
+                "trees": "seeah2",
+                "pinyin": "xiá",
+                "hanzi": "霞",
+                "speakTw": "霞"
+              },
+              {
+                "id": "dp4f-11",
+                "trees": ".",
+                "pinyin": ".",
+                "hanzi": "。",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p4-fire-en.mp3",
+            "audioTw": "audio/pro/dlg-p4-fire-tw.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "page5",
+      "type": "spread",
+      "pageLabel": "Page 5",
+      "chapterEn": "Soaring Up to Mend the Sky",
+      "imagePath": "images/page5.webp",
+      "cards": [
+        {
+          "id": "p5-c1",
+          "english": "Nüwa lifted the glowing nectar and soared skyward.",
+          "twFullText": "女媧托起五彩玉漿飛上天空。",
+          "tokens": [
+            {
+              "id": "p5c1-0",
+              "pyNum": "nv3",
+              "trees": "nee(oo)3",
+              "pinyin": "Nǚ",
+              "hanzi": "女",
+              "speakTw": "女"
+            },
+            {
+              "id": "p5c1-1",
+              "pyNum": "wa1",
+              "trees": "wah",
+              "pinyin": "wā",
+              "hanzi": "娲",
+              "speakTw": "媧"
+            },
+            {
+              "id": "p5c1-2",
+              "pyNum": "tuo1",
+              "trees": "tooer",
+              "pinyin": "tuō",
+              "hanzi": "托",
+              "speakTw": "托"
+            },
+            {
+              "id": "p5c1-3",
+              "pyNum": "qi3",
+              "trees": "tsee3",
+              "pinyin": "qǐ",
+              "hanzi": "起",
+              "speakTw": "起"
+            },
+            {
+              "id": "p5c1-4",
+              "pyNum": "wu3",
+              "trees": "woo3",
+              "pinyin": "wǔ",
+              "hanzi": "五",
+              "speakTw": "五"
+            },
+            {
+              "id": "p5c1-5",
+              "pyNum": "cai3",
+              "trees": "tsie3",
+              "pinyin": "cǎi",
+              "hanzi": "彩",
+              "speakTw": "彩"
+            },
+            {
+              "id": "p5c1-6",
+              "pyNum": "yu4",
+              "trees": "yee(oo)4",
+              "pinyin": "yù",
+              "hanzi": "玉",
+              "speakTw": "玉"
+            },
+            {
+              "id": "p5c1-7",
+              "pyNum": "jiang1",
+              "trees": "jeeang",
+              "pinyin": "jiāng",
+              "hanzi": "浆",
+              "speakTw": "漿"
+            },
+            {
+              "id": "p5c1-8",
+              "pyNum": "fei1",
+              "trees": "fay",
+              "pinyin": "fēi",
+              "hanzi": "飞",
+              "speakTw": "飛"
+            },
+            {
+              "id": "p5c1-9",
+              "pyNum": "shang4",
+              "trees": "(r)sang4",
+              "pinyin": "shàng",
+              "hanzi": "上",
+              "speakTw": "上"
+            },
+            {
+              "id": "p5c1-10",
+              "pyNum": "tian1",
+              "trees": "teean",
+              "pinyin": "tiān",
+              "hanzi": "天",
+              "speakTw": "天"
+            },
+            {
+              "id": "p5c1-11",
+              "pyNum": "kong1",
+              "trees": "ker-oong",
+              "pinyin": "kōng",
+              "hanzi": "空",
+              "speakTw": "空"
+            },
+            {
+              "id": "p5c1-12",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p5-c1-en.mp3",
+          "audioTw": "audio/pro/p5-c1-tw.mp3"
+        },
+        {
+          "id": "p5-c2",
+          "english": "She carefully sealed the great crack in heaven.",
+          "twFullText": "她細心補好了蒼穹裂縫。",
+          "tokens": [
+            {
+              "id": "p5c2-0",
+              "pyNum": "ta1",
+              "trees": "tah",
+              "pinyin": "Tā",
+              "hanzi": "她",
+              "speakTw": "她"
+            },
+            {
+              "id": "p5c2-1",
+              "pyNum": "xi4",
+              "trees": "see4",
+              "pinyin": "xì",
+              "hanzi": "细",
+              "speakTw": "細"
+            },
+            {
+              "id": "p5c2-2",
+              "pyNum": "xin1",
+              "trees": "seen",
+              "pinyin": "xīn",
+              "hanzi": "心",
+              "speakTw": "心"
+            },
+            {
+              "id": "p5c2-3",
+              "pyNum": "bu3",
+              "trees": "boo3",
+              "pinyin": "bǔ",
+              "hanzi": "补",
+              "speakTw": "補"
+            },
+            {
+              "id": "p5c2-4",
+              "pyNum": "hao3",
+              "trees": "haw3",
+              "pinyin": "hǎo",
+              "hanzi": "好",
+              "speakTw": "好"
+            },
+            {
+              "id": "p5c2-5",
+              "pyNum": "le5",
+              "trees": "Ler",
+              "pinyin": "le",
+              "hanzi": "了",
+              "speakTw": "了"
+            },
+            {
+              "id": "p5c2-6",
+              "pyNum": "cang1",
+              "trees": "tsang",
+              "pinyin": "cāng",
+              "hanzi": "苍",
+              "speakTw": "蒼"
+            },
+            {
+              "id": "p5c2-7",
+              "pyNum": "qiong2",
+              "trees": "tseer-oong2",
+              "pinyin": "qióng",
+              "hanzi": "穹",
+              "speakTw": "穹"
+            },
+            {
+              "id": "p5c2-8",
+              "pyNum": "lie4",
+              "trees": "Leer4",
+              "pinyin": "liè",
+              "hanzi": "裂",
+              "speakTw": "裂"
+            },
+            {
+              "id": "p5c2-9",
+              "pyNum": "feng4",
+              "trees": "fer-ng4",
+              "pinyin": "fèng",
+              "hanzi": "缝",
+              "speakTw": "縫"
+            },
+            {
+              "id": "p5c2-10",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p5-c2-en.mp3",
+          "audioTw": "audio/pro/p5-c2-tw.mp3"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h5-nuwa",
+          "label": "Goddess Nüwa",
+          "x": 71,
+          "y": 56,
+          "voiceRole": "nuwa_tw",
+          "speaker": "Goddess Nüwa",
+          "dialogue": {
+            "id": "dlg-p5-nuwa",
+            "english": "Close up, sky, and shelter the earth below!",
+            "twFullText": "蒼天快合攏，庇護人間大地！",
+            "tokens": [
+              {
+                "id": "dp5n-0",
+                "pyNum": "cang1",
+                "trees": "tsang",
+                "pinyin": "Cāng",
+                "hanzi": "苍",
+                "speakTw": "蒼"
+              },
+              {
+                "id": "dp5n-1",
+                "pyNum": "tian1",
+                "trees": "teean",
+                "pinyin": "tiān",
+                "hanzi": "天",
+                "speakTw": "天"
+              },
+              {
+                "id": "dp5n-2",
+                "pyNum": "kuai4",
+                "trees": "kooie4",
+                "pinyin": "kuài",
+                "hanzi": "快",
+                "speakTw": "快"
+              },
+              {
+                "id": "dp5n-3",
+                "pyNum": "he2",
+                "trees": "her2",
+                "pinyin": "hé",
+                "hanzi": "合",
+                "speakTw": "合"
+              },
+              {
+                "id": "dp5n-4",
+                "pyNum": "long3",
+                "trees": "Ler-oong3",
+                "pinyin": "lǒng",
+                "hanzi": "拢",
+                "speakTw": "攏"
+              },
+              {
+                "id": "dp5n-5",
+                "trees": ",",
+                "pinyin": ",",
+                "hanzi": "，",
+                "speakTw": "",
+                "punct": true
+              },
+              {
+                "id": "dp5n-6",
+                "pyNum": "bi4",
+                "trees": "bee4",
+                "pinyin": "bì",
+                "hanzi": "庇",
+                "speakTw": "庇"
+              },
+              {
+                "id": "dp5n-7",
+                "pyNum": "hu4",
+                "trees": "hoo4",
+                "pinyin": "hù",
+                "hanzi": "护",
+                "speakTw": "護"
+              },
+              {
+                "id": "dp5n-8",
+                "pyNum": "ren2",
+                "trees": "(r)ther-n2",
+                "pinyin": "rén",
+                "hanzi": "人",
+                "speakTw": "人"
+              },
+              {
+                "id": "dp5n-9",
+                "pyNum": "jian1",
+                "trees": "jeean",
+                "pinyin": "jiān",
+                "hanzi": "间",
+                "speakTw": "間"
+              },
+              {
+                "id": "dp5n-10",
+                "pyNum": "da4",
+                "trees": "dah4",
+                "pinyin": "dà",
+                "hanzi": "大",
+                "speakTw": "大"
+              },
+              {
+                "id": "dp5n-11",
+                "pyNum": "di4",
+                "trees": "dee4",
+                "pinyin": "dì",
+                "hanzi": "地",
+                "speakTw": "地"
+              },
+              {
+                "id": "dp5n-12",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p5-nuwa-en.mp3",
+            "audioTw": "audio/pro/dlg-p5-nuwa-tw.mp3"
+          }
+        },
+        {
+          "id": "h5-sky",
+          "label": "Rainbow Sky",
+          "x": 34,
+          "y": 28,
+          "voiceRole": "sparkle_tw",
+          "speaker": "Rainbow Sky",
+          "dialogue": {
+            "id": "dlg-p5-sky",
+            "english": "Rainbow clouds bloom brightly across the sky!",
+            "twFullText": "五彩雲霞在天空絢麗綻放！",
+            "tokens": [
+              {
+                "id": "dp5s-0",
+                "pyNum": "wu3",
+                "trees": "woo3",
+                "pinyin": "Wǔ",
+                "hanzi": "五",
+                "speakTw": "五"
+              },
+              {
+                "id": "dp5s-1",
+                "pyNum": "cai3",
+                "trees": "tsie3",
+                "pinyin": "cǎi",
+                "hanzi": "彩",
+                "speakTw": "彩"
+              },
+              {
+                "id": "dp5s-2",
+                "pyNum": "yun2",
+                "trees": "yee(oo)n2",
+                "pinyin": "yún",
+                "hanzi": "云",
+                "speakTw": "雲"
+              },
+              {
+                "id": "dp5s-3",
+                "pyNum": "xia2",
+                "trees": "seeah2",
+                "pinyin": "xiá",
+                "hanzi": "霞",
+                "speakTw": "霞"
+              },
+              {
+                "id": "dp5s-4",
+                "pyNum": "zai4",
+                "trees": "dsie4",
+                "pinyin": "zài",
+                "hanzi": "在",
+                "speakTw": "在"
+              },
+              {
+                "id": "dp5s-5",
+                "pyNum": "tian1",
+                "trees": "teean",
+                "pinyin": "tiān",
+                "hanzi": "天",
+                "speakTw": "天"
+              },
+              {
+                "id": "dp5s-6",
+                "pyNum": "kong1",
+                "trees": "ker-oong",
+                "pinyin": "kōng",
+                "hanzi": "空",
+                "speakTw": "空"
+              },
+              {
+                "id": "dp5s-7",
+                "pyNum": "xuan4",
+                "trees": "see(oo)an4",
+                "pinyin": "xuàn",
+                "hanzi": "绚",
+                "speakTw": "絢"
+              },
+              {
+                "id": "dp5s-8",
+                "pyNum": "li4",
+                "trees": "Lee4",
+                "pinyin": "lì",
+                "hanzi": "丽",
+                "speakTw": "麗"
+              },
+              {
+                "id": "dp5s-9",
+                "pyNum": "zhan4",
+                "trees": "(r)dsan4",
+                "pinyin": "zhàn",
+                "hanzi": "绽",
+                "speakTw": "綻"
+              },
+              {
+                "id": "dp5s-10",
+                "pyNum": "fang4",
+                "trees": "fang4",
+                "pinyin": "fàng",
+                "hanzi": "放",
+                "speakTw": "放"
+              },
+              {
+                "id": "dp5s-11",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p5-sky-en.mp3",
+            "audioTw": "audio/pro/dlg-p5-sky-tw.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "page6",
+      "type": "spread",
+      "pageLabel": "Page 6",
+      "chapterEn": "Four Jade Pillars Hold Up Heaven",
+      "imagePath": "images/page6.webp",
+      "cards": [
+        {
+          "id": "p6-c1",
+          "english": "The Giant Sea Turtle came from the East Sea to help.",
+          "twFullText": "東海神鰲前來相助女媧。",
+          "tokens": [
+            {
+              "id": "p6c1-0",
+              "pyNum": "dong1",
+              "trees": "der-oong",
+              "pinyin": "Dōng",
+              "hanzi": "东",
+              "speakTw": "東"
+            },
+            {
+              "id": "p6c1-1",
+              "pyNum": "hai3",
+              "trees": "hie3",
+              "pinyin": "hǎi",
+              "hanzi": "海",
+              "speakTw": "海"
+            },
+            {
+              "id": "p6c1-2",
+              "pyNum": "shen2",
+              "trees": "(r)ser-n2",
+              "pinyin": "shén",
+              "hanzi": "神",
+              "speakTw": "神"
+            },
+            {
+              "id": "p6c1-3",
+              "pyNum": "ao2",
+              "trees": "aw2",
+              "pinyin": "áo",
+              "hanzi": "鳌",
+              "speakTw": "鰲"
+            },
+            {
+              "id": "p6c1-4",
+              "pyNum": "qian2",
+              "trees": "tseean2",
+              "pinyin": "qián",
+              "hanzi": "前",
+              "speakTw": "前"
+            },
+            {
+              "id": "p6c1-5",
+              "pyNum": "lai2",
+              "trees": "Lie2",
+              "pinyin": "lái",
+              "hanzi": "来",
+              "speakTw": "來"
+            },
+            {
+              "id": "p6c1-6",
+              "pyNum": "xiang1",
+              "trees": "seeang",
+              "pinyin": "xiāng",
+              "hanzi": "相",
+              "speakTw": "相"
+            },
+            {
+              "id": "p6c1-7",
+              "pyNum": "zhu4",
+              "trees": "(r)dsoo4",
+              "pinyin": "zhù",
+              "hanzi": "助",
+              "speakTw": "助"
+            },
+            {
+              "id": "p6c1-8",
+              "pyNum": "nv3",
+              "trees": "nee(oo)3",
+              "pinyin": "Nǚ",
+              "hanzi": "女",
+              "speakTw": "女"
+            },
+            {
+              "id": "p6c1-9",
+              "pyNum": "wa1",
+              "trees": "wah",
+              "pinyin": "wā",
+              "hanzi": "娲",
+              "speakTw": "媧"
+            },
+            {
+              "id": "p6c1-10",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p6-c1-en.mp3",
+          "audioTw": "audio/pro/p6-c1-tw.mp3"
+        },
+        {
+          "id": "p6-c2",
+          "english": "Four jade pillars held the sky steady again.",
+          "twFullText": "四根玉柱穩穩撐起四極。",
+          "tokens": [
+            {
+              "id": "p6c2-0",
+              "pyNum": "si4",
+              "trees": "s4",
+              "pinyin": "Sì",
+              "hanzi": "四",
+              "speakTw": "四"
+            },
+            {
+              "id": "p6c2-1",
+              "pyNum": "gen1",
+              "trees": "ger-n",
+              "pinyin": "gēn",
+              "hanzi": "根",
+              "speakTw": "根"
+            },
+            {
+              "id": "p6c2-2",
+              "pyNum": "yu4",
+              "trees": "yee(oo)4",
+              "pinyin": "yù",
+              "hanzi": "玉",
+              "speakTw": "玉"
+            },
+            {
+              "id": "p6c2-3",
+              "pyNum": "zhu4",
+              "trees": "(r)dsoo4",
+              "pinyin": "zhù",
+              "hanzi": "柱",
+              "speakTw": "柱"
+            },
+            {
+              "id": "p6c2-4",
+              "pyNum": "wen3",
+              "trees": "wer-n3",
+              "pinyin": "wěn",
+              "hanzi": "稳",
+              "speakTw": "穩"
+            },
+            {
+              "id": "p6c2-5",
+              "pyNum": "wen3",
+              "trees": "wer-n3",
+              "pinyin": "wěn",
+              "hanzi": "稳",
+              "speakTw": "穩"
+            },
+            {
+              "id": "p6c2-6",
+              "pyNum": "cheng1",
+              "trees": "(r)tser-ng",
+              "pinyin": "chēng",
+              "hanzi": "撑",
+              "speakTw": "撐"
+            },
+            {
+              "id": "p6c2-7",
+              "pyNum": "qi3",
+              "trees": "tsee3",
+              "pinyin": "qǐ",
+              "hanzi": "起",
+              "speakTw": "起"
+            },
+            {
+              "id": "p6c2-8",
+              "pyNum": "si4",
+              "trees": "s4",
+              "pinyin": "sì",
+              "hanzi": "四",
+              "speakTw": "四"
+            },
+            {
+              "id": "p6c2-9",
+              "pyNum": "ji2",
+              "trees": "jee2",
+              "pinyin": "jí",
+              "hanzi": "极",
+              "speakTw": "極"
+            },
+            {
+              "id": "p6c2-10",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p6-c2-en.mp3",
+          "audioTw": "audio/pro/p6-c2-tw.mp3"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h6-turtle",
+          "label": "Giant Sea Turtle",
+          "x": 28,
+          "y": 62,
+          "voiceRole": "turtle_tw",
+          "speaker": "Giant Sea Turtle",
+          "dialogue": {
+            "id": "dlg-p6-turtle",
+            "english": "Let my four jade pillars hold up the sky!",
+            "twFullText": "讓我化出四根玉柱撐穩蒼天！",
+            "tokens": [
+              {
+                "id": "dp6t-0",
+                "pyNum": "rang4",
+                "trees": "(r)thang4",
+                "pinyin": "Ràng",
+                "hanzi": "让",
+                "speakTw": "讓"
+              },
+              {
+                "id": "dp6t-1",
+                "pyNum": "wo3",
+                "trees": "wer3",
+                "pinyin": "wǒ",
+                "hanzi": "我",
+                "speakTw": "我"
+              },
+              {
+                "id": "dp6t-2",
+                "pyNum": "hua4",
+                "trees": "hooah4",
+                "pinyin": "huà",
+                "hanzi": "化",
+                "speakTw": "化"
+              },
+              {
+                "id": "dp6t-3",
+                "pyNum": "chu1",
+                "trees": "(r)tsoo",
+                "pinyin": "chū",
+                "hanzi": "出",
+                "speakTw": "出"
+              },
+              {
+                "id": "dp6t-4",
+                "pyNum": "si4",
+                "trees": "s4",
+                "pinyin": "sì",
+                "hanzi": "四",
+                "speakTw": "四"
+              },
+              {
+                "id": "dp6t-5",
+                "pyNum": "gen1",
+                "trees": "ger-n",
+                "pinyin": "gēn",
+                "hanzi": "根",
+                "speakTw": "根"
+              },
+              {
+                "id": "dp6t-6",
+                "pyNum": "yu4",
+                "trees": "yee(oo)4",
+                "pinyin": "yù",
+                "hanzi": "玉",
+                "speakTw": "玉"
+              },
+              {
+                "id": "dp6t-7",
+                "pyNum": "zhu4",
+                "trees": "(r)dsoo4",
+                "pinyin": "zhù",
+                "hanzi": "柱",
+                "speakTw": "柱"
+              },
+              {
+                "id": "dp6t-8",
+                "pyNum": "cheng1",
+                "trees": "(r)tser-ng",
+                "pinyin": "chēng",
+                "hanzi": "撑",
+                "speakTw": "撐"
+              },
+              {
+                "id": "dp6t-9",
+                "pyNum": "wen3",
+                "trees": "wer-n3",
+                "pinyin": "wěn",
+                "hanzi": "稳",
+                "speakTw": "穩"
+              },
+              {
+                "id": "dp6t-10",
+                "pyNum": "cang1",
+                "trees": "tsang",
+                "pinyin": "cāng",
+                "hanzi": "苍",
+                "speakTw": "蒼"
+              },
+              {
+                "id": "dp6t-11",
+                "pyNum": "tian1",
+                "trees": "teean",
+                "pinyin": "tiān",
+                "hanzi": "天",
+                "speakTw": "天"
+              },
+              {
+                "id": "dp6t-12",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p6-turtle-en.mp3",
+            "audioTw": "audio/pro/dlg-p6-turtle-tw.mp3"
+          }
+        },
+        {
+          "id": "h6-nuwa",
+          "label": "Goddess Nüwa",
+          "x": 73,
+          "y": 52,
+          "voiceRole": "nuwa_tw",
+          "speaker": "Goddess Nüwa",
+          "dialogue": {
+            "id": "dlg-p6-nuwa",
+            "english": "Thank you! Heaven and earth are steady at last!",
+            "twFullText": "謝謝你！天地終於穩固啦！",
+            "tokens": [
+              {
+                "id": "dp6n-0",
+                "pyNum": "xie4",
+                "trees": "seer4",
+                "pinyin": "Xiè",
+                "hanzi": "谢",
+                "speakTw": "謝"
+              },
+              {
+                "id": "dp6n-1",
+                "pyNum": "xie5",
+                "trees": "seer",
+                "pinyin": "xie",
+                "hanzi": "谢",
+                "speakTw": "謝"
+              },
+              {
+                "id": "dp6n-2",
+                "pyNum": "ni3",
+                "trees": "nee3",
+                "pinyin": "nǐ",
+                "hanzi": "你",
+                "speakTw": "你"
+              },
+              {
+                "id": "dp6n-3",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              },
+              {
+                "id": "dp6n-4",
+                "pyNum": "tian1",
+                "trees": "teean",
+                "pinyin": "Tiān",
+                "hanzi": "天",
+                "speakTw": "天"
+              },
+              {
+                "id": "dp6n-5",
+                "pyNum": "di4",
+                "trees": "dee4",
+                "pinyin": "dì",
+                "hanzi": "地",
+                "speakTw": "地"
+              },
+              {
+                "id": "dp6n-6",
+                "pyNum": "zhong1",
+                "trees": "(r)dser-oong",
+                "pinyin": "zhōng",
+                "hanzi": "终",
+                "speakTw": "終"
+              },
+              {
+                "id": "dp6n-7",
+                "pyNum": "yu2",
+                "trees": "yee(oo)2",
+                "pinyin": "yú",
+                "hanzi": "于",
+                "speakTw": "於"
+              },
+              {
+                "id": "dp6n-8",
+                "pyNum": "wen3",
+                "trees": "wer-n3",
+                "pinyin": "wěn",
+                "hanzi": "稳",
+                "speakTw": "穩"
+              },
+              {
+                "id": "dp6n-9",
+                "pyNum": "gu4",
+                "trees": "goo4",
+                "pinyin": "gù",
+                "hanzi": "固",
+                "speakTw": "固"
+              },
+              {
+                "id": "dp6n-10",
+                "pyNum": "la5",
+                "trees": "Lah",
+                "pinyin": "la",
+                "hanzi": "啦",
+                "speakTw": "啦"
+              },
+              {
+                "id": "dp6n-11",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p6-nuwa-en.mp3",
+            "audioTw": "audio/pro/dlg-p6-nuwa-tw.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "page7",
+      "type": "spread",
+      "pageLabel": "Page 7",
+      "chapterEn": "Reed Ashes Calm the Raging Floods",
+      "imagePath": "images/page7.webp",
+      "cards": [
+        {
+          "id": "p7-c1",
+          "english": "Nüwa gathered river reeds and burned them to warm ash.",
+          "twFullText": "女媧收集蘆葦燒成暖灰。",
+          "tokens": [
+            {
+              "id": "p7c1-0",
+              "pyNum": "nv3",
+              "trees": "nee(oo)3",
+              "pinyin": "Nǚ",
+              "hanzi": "女",
+              "speakTw": "女"
+            },
+            {
+              "id": "p7c1-1",
+              "pyNum": "wa1",
+              "trees": "wah",
+              "pinyin": "wā",
+              "hanzi": "娲",
+              "speakTw": "媧"
+            },
+            {
+              "id": "p7c1-2",
+              "pyNum": "shou1",
+              "trees": "(r)soh",
+              "pinyin": "shōu",
+              "hanzi": "收",
+              "speakTw": "收"
+            },
+            {
+              "id": "p7c1-3",
+              "pyNum": "ji2",
+              "trees": "jee2",
+              "pinyin": "jí",
+              "hanzi": "集",
+              "speakTw": "集"
+            },
+            {
+              "id": "p7c1-4",
+              "pyNum": "lu2",
+              "trees": "Loo2",
+              "pinyin": "lú",
+              "hanzi": "芦",
+              "speakTw": "蘆"
+            },
+            {
+              "id": "p7c1-5",
+              "pyNum": "wei3",
+              "trees": "way3",
+              "pinyin": "wěi",
+              "hanzi": "苇",
+              "speakTw": "葦"
+            },
+            {
+              "id": "p7c1-6",
+              "pyNum": "shao1",
+              "trees": "(r)saw",
+              "pinyin": "shāo",
+              "hanzi": "烧",
+              "speakTw": "燒"
+            },
+            {
+              "id": "p7c1-7",
+              "pyNum": "cheng2",
+              "trees": "(r)tser-ng2",
+              "pinyin": "chéng",
+              "hanzi": "成",
+              "speakTw": "成"
+            },
+            {
+              "id": "p7c1-8",
+              "pyNum": "nuan3",
+              "trees": "nooan3",
+              "pinyin": "nuǎn",
+              "hanzi": "暖",
+              "speakTw": "暖"
+            },
+            {
+              "id": "p7c1-9",
+              "pyNum": "hui1",
+              "trees": "hooay",
+              "pinyin": "huī",
+              "hanzi": "灰",
+              "speakTw": "灰"
+            },
+            {
+              "id": "p7c1-10",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p7-c1-en.mp3",
+          "audioTw": "audio/pro/p7-c1-tw.mp3"
+        },
+        {
+          "id": "p7-c2",
+          "english": "She piled the reed ash to stop the raging floods.",
+          "twFullText": "積起蘆灰，攔住了滔天洪水。",
+          "tokens": [
+            {
+              "id": "p7c2-0",
+              "pyNum": "ji1",
+              "trees": "jee",
+              "pinyin": "Jī",
+              "hanzi": "积",
+              "speakTw": "積"
+            },
+            {
+              "id": "p7c2-1",
+              "pyNum": "qi3",
+              "trees": "tsee3",
+              "pinyin": "qǐ",
+              "hanzi": "起",
+              "speakTw": "起"
+            },
+            {
+              "id": "p7c2-2",
+              "pyNum": "lu2",
+              "trees": "Loo2",
+              "pinyin": "lú",
+              "hanzi": "芦",
+              "speakTw": "蘆"
+            },
+            {
+              "id": "p7c2-3",
+              "pyNum": "hui1",
+              "trees": "hooay",
+              "pinyin": "huī",
+              "hanzi": "灰",
+              "speakTw": "灰"
+            },
+            {
+              "id": "p7c2-4",
+              "trees": ",",
+              "pinyin": ",",
+              "hanzi": "，",
+              "speakTw": "",
+              "punct": true
+            },
+            {
+              "id": "p7c2-5",
+              "pyNum": "lan2",
+              "trees": "Lan2",
+              "pinyin": "lán",
+              "hanzi": "拦",
+              "speakTw": "攔"
+            },
+            {
+              "id": "p7c2-6",
+              "pyNum": "zhu4",
+              "trees": "(r)dsoo4",
+              "pinyin": "zhù",
+              "hanzi": "住",
+              "speakTw": "住"
+            },
+            {
+              "id": "p7c2-7",
+              "pyNum": "le5",
+              "trees": "Ler",
+              "pinyin": "le",
+              "hanzi": "了",
+              "speakTw": "了"
+            },
+            {
+              "id": "p7c2-8",
+              "pyNum": "tao1",
+              "trees": "taw",
+              "pinyin": "tāo",
+              "hanzi": "滔",
+              "speakTw": "滔"
+            },
+            {
+              "id": "p7c2-9",
+              "pyNum": "tian1",
+              "trees": "teean",
+              "pinyin": "tiān",
+              "hanzi": "天",
+              "speakTw": "天"
+            },
+            {
+              "id": "p7c2-10",
+              "pyNum": "hong2",
+              "trees": "her-oong2",
+              "pinyin": "hóng",
+              "hanzi": "洪",
+              "speakTw": "洪"
+            },
+            {
+              "id": "p7c2-11",
+              "pyNum": "shui3",
+              "trees": "(r)sooay3",
+              "pinyin": "shuǐ",
+              "hanzi": "水",
+              "speakTw": "水"
+            },
+            {
+              "id": "p7c2-12",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p7-c2-en.mp3",
+          "audioTw": "audio/pro/p7-c2-tw.mp3"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h7-nuwa",
+          "label": "Goddess Nüwa",
+          "x": 23,
+          "y": 52,
+          "voiceRole": "nuwa_tw",
+          "speaker": "Goddess Nüwa",
+          "dialogue": {
+            "id": "dlg-p7-nuwa",
+            "english": "Recede, wild floods, and become clear streams.",
+            "twFullText": "洪水退去吧，化作清澈溪流。",
+            "tokens": [
+              {
+                "id": "dp7n-0",
+                "pyNum": "hong2",
+                "trees": "her-oong2",
+                "pinyin": "Hóng",
+                "hanzi": "洪",
+                "speakTw": "洪"
+              },
+              {
+                "id": "dp7n-1",
+                "pyNum": "shui3",
+                "trees": "(r)sooay3",
+                "pinyin": "shuǐ",
+                "hanzi": "水",
+                "speakTw": "水"
+              },
+              {
+                "id": "dp7n-2",
+                "pyNum": "tui4",
+                "trees": "tooay4",
+                "pinyin": "tuì",
+                "hanzi": "退",
+                "speakTw": "退"
+              },
+              {
+                "id": "dp7n-3",
+                "pyNum": "qu4",
+                "trees": "tsee(oo)4",
+                "pinyin": "qù",
+                "hanzi": "去",
+                "speakTw": "去"
+              },
+              {
+                "id": "dp7n-4",
+                "pyNum": "ba5",
+                "trees": "bah",
+                "pinyin": "ba",
+                "hanzi": "吧",
+                "speakTw": "吧"
+              },
+              {
+                "id": "dp7n-5",
+                "trees": ",",
+                "pinyin": ",",
+                "hanzi": "，",
+                "speakTw": "",
+                "punct": true
+              },
+              {
+                "id": "dp7n-6",
+                "pyNum": "hua4",
+                "trees": "hooah4",
+                "pinyin": "huà",
+                "hanzi": "化",
+                "speakTw": "化"
+              },
+              {
+                "id": "dp7n-7",
+                "pyNum": "zuo4",
+                "trees": "dsooer4",
+                "pinyin": "zuò",
+                "hanzi": "作",
+                "speakTw": "作"
+              },
+              {
+                "id": "dp7n-8",
+                "pyNum": "qing1",
+                "trees": "tsing",
+                "pinyin": "qīng",
+                "hanzi": "清",
+                "speakTw": "清"
+              },
+              {
+                "id": "dp7n-9",
+                "pyNum": "che4",
+                "trees": "(r)tser4",
+                "pinyin": "chè",
+                "hanzi": "澈",
+                "speakTw": "澈"
+              },
+              {
+                "id": "dp7n-10",
+                "pyNum": "xi1",
+                "trees": "see",
+                "pinyin": "xī",
+                "hanzi": "溪",
+                "speakTw": "溪"
+              },
+              {
+                "id": "dp7n-11",
+                "pyNum": "liu2",
+                "trees": "Leeoh2",
+                "pinyin": "liú",
+                "hanzi": "流",
+                "speakTw": "流"
+              },
+              {
+                "id": "dp7n-12",
+                "trees": ".",
+                "pinyin": ".",
+                "hanzi": "。",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p7-nuwa-en.mp3",
+            "audioTw": "audio/pro/dlg-p7-nuwa-tw.mp3"
+          }
+        },
+        {
+          "id": "h7-river",
+          "label": "Calm River",
+          "x": 74,
+          "y": 56,
+          "voiceRole": "nature_tw",
+          "speaker": "Calm River",
+          "dialogue": {
+            "id": "dlg-p7-river",
+            "english": "The floods recede, revealing emerald green valleys.",
+            "twFullText": "洪水漸退，露出翠綠山谷。",
+            "tokens": [
+              {
+                "id": "dp7r-0",
+                "pyNum": "hong2",
+                "trees": "her-oong2",
+                "pinyin": "Hóng",
+                "hanzi": "洪",
+                "speakTw": "洪"
+              },
+              {
+                "id": "dp7r-1",
+                "pyNum": "shui3",
+                "trees": "(r)sooay3",
+                "pinyin": "shuǐ",
+                "hanzi": "水",
+                "speakTw": "水"
+              },
+              {
+                "id": "dp7r-2",
+                "pyNum": "jian4",
+                "trees": "jeean4",
+                "pinyin": "jiàn",
+                "hanzi": "渐",
+                "speakTw": "漸"
+              },
+              {
+                "id": "dp7r-3",
+                "pyNum": "tui4",
+                "trees": "tooay4",
+                "pinyin": "tuì",
+                "hanzi": "退",
+                "speakTw": "退"
+              },
+              {
+                "id": "dp7r-4",
+                "trees": ",",
+                "pinyin": ",",
+                "hanzi": "，",
+                "speakTw": "",
+                "punct": true
+              },
+              {
+                "id": "dp7r-5",
+                "pyNum": "lu4",
+                "trees": "Loo4",
+                "pinyin": "lù",
+                "hanzi": "露",
+                "speakTw": "露"
+              },
+              {
+                "id": "dp7r-6",
+                "pyNum": "chu1",
+                "trees": "(r)tsoo",
+                "pinyin": "chū",
+                "hanzi": "出",
+                "speakTw": "出"
+              },
+              {
+                "id": "dp7r-7",
+                "pyNum": "cui4",
+                "trees": "tsooay4",
+                "pinyin": "cuì",
+                "hanzi": "翠",
+                "speakTw": "翠"
+              },
+              {
+                "id": "dp7r-8",
+                "pyNum": "lv4",
+                "trees": "Lee(oo)4",
+                "pinyin": "lǜ",
+                "hanzi": "绿",
+                "speakTw": "綠"
+              },
+              {
+                "id": "dp7r-9",
+                "pyNum": "shan1",
+                "trees": "(r)san",
+                "pinyin": "shān",
+                "hanzi": "山",
+                "speakTw": "山"
+              },
+              {
+                "id": "dp7r-10",
+                "pyNum": "gu3",
+                "trees": "goo3",
+                "pinyin": "gǔ",
+                "hanzi": "谷",
+                "speakTw": "谷"
+              },
+              {
+                "id": "dp7r-11",
+                "trees": ".",
+                "pinyin": ".",
+                "hanzi": "。",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p7-river-en.mp3",
+            "audioTw": "audio/pro/dlg-p7-river-tw.mp3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "page8",
+      "type": "spread",
+      "pageLabel": "Page 8",
+      "chapterEn": "Peace Returns Beneath a Rainbow Sky",
+      "imagePath": "images/page8.webp",
+      "cards": [
+        {
+          "id": "p8-c1",
+          "english": "Sunlight returned, and flowers bloomed across the land.",
+          "twFullText": "陽光重現，大地開滿鮮花。",
+          "tokens": [
+            {
+              "id": "p8c1-0",
+              "pyNum": "yang2",
+              "trees": "yang2",
+              "pinyin": "Yáng",
+              "hanzi": "阳",
+              "speakTw": "陽"
+            },
+            {
+              "id": "p8c1-1",
+              "pyNum": "guang1",
+              "trees": "gooang",
+              "pinyin": "guāng",
+              "hanzi": "光",
+              "speakTw": "光"
+            },
+            {
+              "id": "p8c1-2",
+              "pyNum": "chong2",
+              "trees": "(r)tser-oong2",
+              "pinyin": "chóng",
+              "hanzi": "重",
+              "speakTw": "重"
+            },
+            {
+              "id": "p8c1-3",
+              "pyNum": "xian4",
+              "trees": "seean4",
+              "pinyin": "xiàn",
+              "hanzi": "现",
+              "speakTw": "現"
+            },
+            {
+              "id": "p8c1-4",
+              "trees": ",",
+              "pinyin": ",",
+              "hanzi": "，",
+              "speakTw": "",
+              "punct": true
+            },
+            {
+              "id": "p8c1-5",
+              "pyNum": "da4",
+              "trees": "dah4",
+              "pinyin": "dà",
+              "hanzi": "大",
+              "speakTw": "大"
+            },
+            {
+              "id": "p8c1-6",
+              "pyNum": "di4",
+              "trees": "dee4",
+              "pinyin": "dì",
+              "hanzi": "地",
+              "speakTw": "地"
+            },
+            {
+              "id": "p8c1-7",
+              "pyNum": "kai1",
+              "trees": "kie",
+              "pinyin": "kāi",
+              "hanzi": "开",
+              "speakTw": "開"
+            },
+            {
+              "id": "p8c1-8",
+              "pyNum": "man3",
+              "trees": "man3",
+              "pinyin": "mǎn",
+              "hanzi": "满",
+              "speakTw": "滿"
+            },
+            {
+              "id": "p8c1-9",
+              "pyNum": "xian1",
+              "trees": "seean",
+              "pinyin": "xiān",
+              "hanzi": "鲜",
+              "speakTw": "鮮"
+            },
+            {
+              "id": "p8c1-10",
+              "pyNum": "hua1",
+              "trees": "hooah",
+              "pinyin": "huā",
+              "hanzi": "花",
+              "speakTw": "花"
+            },
+            {
+              "id": "p8c1-11",
+              "trees": ".",
+              "pinyin": ".",
+              "hanzi": "。",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p8-c1-en.mp3",
+          "audioTw": "audio/pro/p8-c1-tw.mp3"
+        },
+        {
+          "id": "p8-c2",
+          "english": "Beneath the rainbow, people thanked Goddess Nüwa!",
+          "twFullText": "人們在彩虹下感謝女媧娘娘！",
+          "tokens": [
+            {
+              "id": "p8c2-0",
+              "pyNum": "ren2",
+              "trees": "(r)ther-n2",
+              "pinyin": "Rén",
+              "hanzi": "人",
+              "speakTw": "人"
+            },
+            {
+              "id": "p8c2-1",
+              "pyNum": "men5",
+              "trees": "mer-n",
+              "pinyin": "men",
+              "hanzi": "们",
+              "speakTw": "們"
+            },
+            {
+              "id": "p8c2-2",
+              "pyNum": "zai4",
+              "trees": "dsie4",
+              "pinyin": "zài",
+              "hanzi": "在",
+              "speakTw": "在"
+            },
+            {
+              "id": "p8c2-3",
+              "pyNum": "cai3",
+              "trees": "tsie3",
+              "pinyin": "cǎi",
+              "hanzi": "彩",
+              "speakTw": "彩"
+            },
+            {
+              "id": "p8c2-4",
+              "pyNum": "hong2",
+              "trees": "her-oong2",
+              "pinyin": "hóng",
+              "hanzi": "虹",
+              "speakTw": "虹"
+            },
+            {
+              "id": "p8c2-5",
+              "pyNum": "xia4",
+              "trees": "seeah4",
+              "pinyin": "xià",
+              "hanzi": "下",
+              "speakTw": "下"
+            },
+            {
+              "id": "p8c2-6",
+              "pyNum": "gan3",
+              "trees": "gan3",
+              "pinyin": "gǎn",
+              "hanzi": "感",
+              "speakTw": "感"
+            },
+            {
+              "id": "p8c2-7",
+              "pyNum": "xie4",
+              "trees": "seer4",
+              "pinyin": "xiè",
+              "hanzi": "谢",
+              "speakTw": "謝"
+            },
+            {
+              "id": "p8c2-8",
+              "pyNum": "nv3",
+              "trees": "nee(oo)3",
+              "pinyin": "Nǚ",
+              "hanzi": "女",
+              "speakTw": "女"
+            },
+            {
+              "id": "p8c2-9",
+              "pyNum": "wa1",
+              "trees": "wah",
+              "pinyin": "wā",
+              "hanzi": "娲",
+              "speakTw": "媧"
+            },
+            {
+              "id": "p8c2-10",
+              "pyNum": "niang2",
+              "trees": "neeang2",
+              "pinyin": "niáng",
+              "hanzi": "娘",
+              "speakTw": "娘"
+            },
+            {
+              "id": "p8c2-11",
+              "pyNum": "niang5",
+              "trees": "neeang",
+              "pinyin": "niang",
+              "hanzi": "娘",
+              "speakTw": "娘"
+            },
+            {
+              "id": "p8c2-12",
+              "trees": "!",
+              "pinyin": "!",
+              "hanzi": "！",
+              "speakTw": "",
+              "punct": true
+            }
+          ],
+          "audioEn": "audio/pro/p8-c2-en.mp3",
+          "audioTw": "audio/pro/p8-c2-tw.mp3"
+        }
+      ],
+      "hotspots": [
+        {
+          "id": "h8-child",
+          "label": "Village Girl",
+          "x": 34,
+          "y": 68,
+          "voiceRole": "child_tw",
+          "speaker": "Village Girl",
+          "dialogue": {
+            "id": "dlg-p8-child",
+            "english": "Look! Five-colored clouds float in the sky!",
+            "twFullText": "快看！天空飄著五彩祥雲！",
+            "tokens": [
+              {
+                "id": "dp8c-0",
+                "pyNum": "kuai4",
+                "trees": "kooie4",
+                "pinyin": "Kuài",
+                "hanzi": "快",
+                "speakTw": "快"
+              },
+              {
+                "id": "dp8c-1",
+                "pyNum": "kan4",
+                "trees": "kan4",
+                "pinyin": "kàn",
+                "hanzi": "看",
+                "speakTw": "看"
+              },
+              {
+                "id": "dp8c-2",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              },
+              {
+                "id": "dp8c-3",
+                "pyNum": "tian1",
+                "trees": "teean",
+                "pinyin": "Tiān",
+                "hanzi": "天",
+                "speakTw": "天"
+              },
+              {
+                "id": "dp8c-4",
+                "pyNum": "kong1",
+                "trees": "ker-oong",
+                "pinyin": "kōng",
+                "hanzi": "空",
+                "speakTw": "空"
+              },
+              {
+                "id": "dp8c-5",
+                "pyNum": "piao1",
+                "trees": "peeaw",
+                "pinyin": "piāo",
+                "hanzi": "飘",
+                "speakTw": "飄"
+              },
+              {
+                "id": "dp8c-6",
+                "pyNum": "zhe5",
+                "trees": "(r)dser",
+                "pinyin": "zhe",
+                "hanzi": "着",
+                "speakTw": "著"
+              },
+              {
+                "id": "dp8c-7",
+                "pyNum": "wu3",
+                "trees": "woo3",
+                "pinyin": "wǔ",
+                "hanzi": "五",
+                "speakTw": "五"
+              },
+              {
+                "id": "dp8c-8",
+                "pyNum": "cai3",
+                "trees": "tsie3",
+                "pinyin": "cǎi",
+                "hanzi": "彩",
+                "speakTw": "彩"
+              },
+              {
+                "id": "dp8c-9",
+                "pyNum": "xiang2",
+                "trees": "seeang2",
+                "pinyin": "xiáng",
+                "hanzi": "祥",
+                "speakTw": "祥"
+              },
+              {
+                "id": "dp8c-10",
+                "pyNum": "yun2",
+                "trees": "yee(oo)n2",
+                "pinyin": "yún",
+                "hanzi": "云",
+                "speakTw": "雲"
+              },
+              {
+                "id": "dp8c-11",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p8-child-en.mp3",
+            "audioTw": "audio/pro/dlg-p8-child-tw.mp3"
+          }
+        },
+        {
+          "id": "h8-nuwa",
+          "label": "Goddess Nüwa",
+          "x": 78,
+          "y": 42,
+          "voiceRole": "nuwa_tw",
+          "speaker": "Goddess Nüwa",
+          "dialogue": {
+            "id": "dlg-p8-nuwa",
+            "english": "May everyone live in peace beneath this bright sky!",
+            "twFullText": "願蒼生在明媚天空下永遠平安！",
+            "tokens": [
+              {
+                "id": "dp8n-0",
+                "pyNum": "yuan4",
+                "trees": "yee(oo)an4",
+                "pinyin": "Yuàn",
+                "hanzi": "愿",
+                "speakTw": "願"
+              },
+              {
+                "id": "dp8n-1",
+                "pyNum": "cang1",
+                "trees": "tsang",
+                "pinyin": "cāng",
+                "hanzi": "苍",
+                "speakTw": "蒼"
+              },
+              {
+                "id": "dp8n-2",
+                "pyNum": "sheng1",
+                "trees": "(r)ser-ng",
+                "pinyin": "shēng",
+                "hanzi": "生",
+                "speakTw": "生"
+              },
+              {
+                "id": "dp8n-3",
+                "pyNum": "zai4",
+                "trees": "dsie4",
+                "pinyin": "zài",
+                "hanzi": "在",
+                "speakTw": "在"
+              },
+              {
+                "id": "dp8n-4",
+                "pyNum": "ming2",
+                "trees": "ming2",
+                "pinyin": "míng",
+                "hanzi": "明",
+                "speakTw": "明"
+              },
+              {
+                "id": "dp8n-5",
+                "pyNum": "mei4",
+                "trees": "may4",
+                "pinyin": "mèi",
+                "hanzi": "媚",
+                "speakTw": "媚"
+              },
+              {
+                "id": "dp8n-6",
+                "pyNum": "tian1",
+                "trees": "teean",
+                "pinyin": "tiān",
+                "hanzi": "天",
+                "speakTw": "天"
+              },
+              {
+                "id": "dp8n-7",
+                "pyNum": "kong1",
+                "trees": "ker-oong",
+                "pinyin": "kōng",
+                "hanzi": "空",
+                "speakTw": "空"
+              },
+              {
+                "id": "dp8n-8",
+                "pyNum": "xia4",
+                "trees": "seeah4",
+                "pinyin": "xià",
+                "hanzi": "下",
+                "speakTw": "下"
+              },
+              {
+                "id": "dp8n-9",
+                "pyNum": "yong3",
+                "trees": "yer-oong3",
+                "pinyin": "yǒng",
+                "hanzi": "永",
+                "speakTw": "永"
+              },
+              {
+                "id": "dp8n-10",
+                "pyNum": "yuan3",
+                "trees": "yee(oo)an3",
+                "pinyin": "yuǎn",
+                "hanzi": "远",
+                "speakTw": "遠"
+              },
+              {
+                "id": "dp8n-11",
+                "pyNum": "ping2",
+                "trees": "ping2",
+                "pinyin": "píng",
+                "hanzi": "平",
+                "speakTw": "平"
+              },
+              {
+                "id": "dp8n-12",
+                "pyNum": "an1",
+                "trees": "an",
+                "pinyin": "ān",
+                "hanzi": "安",
+                "speakTw": "安"
+              },
+              {
+                "id": "dp8n-13",
+                "trees": "!",
+                "pinyin": "!",
+                "hanzi": "！",
+                "speakTw": "",
+                "punct": true
+              }
+            ],
+            "audioEn": "audio/pro/dlg-p8-nuwa-en.mp3",
+            "audioTw": "audio/pro/dlg-p8-nuwa-tw.mp3"
+          }
+        }
+      ]
+    }
+  ]
+}
