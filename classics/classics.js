@@ -1,0 +1,954 @@
+/**
+ * Trees Pinyin™ — Chinese Classics Reader
+ * Supports multi-book Cloudflare R2 classics following:
+ *   https://media.treespinyin.com/classics/{book_slug}/meta.json
+ *   https://media.treespinyin.com/classics/{book_slug}/chapters/XX.json
+ * Reuses official ../js/studio-pinyin.js (appendSingleCharCol, 3-in-1 editor, script switch)
+ * and ../js/fun-hub.js (TreesFunHub.showCharBar).
+ */
+(function () {
+  'use strict';
+
+  const DEFAULT_CDN_BASE = 'https://media.treespinyin.com/classics';
+  const DEFAULT_BOOK_SLUG = 'dao-de-jing';
+  const STORAGE_EN_MODE = 'tp_classics_en_mode_v1';
+  const STORAGE_PROGRESS = 'tp_classics_progress_v1';
+  const STORAGE_FONT_SIZE = 'tp_classics_font_size_v1';
+
+  const UI_STRINGS = {
+    en: {
+      navTranslator: '✨ AI & File Translator',
+      navStories: '📚 Storybooks',
+      navClassics: '📜 Classics',
+      langBtn: '中文',
+      tocLabel: 'All Chapters',
+      prevLabel: 'Prev',
+      nextLabel: 'Next',
+      playChapter: 'Read Chapter',
+      stopChapter: 'Stop',
+      hint: '🔊 Tap 🔊 for HD sentence audio · Tap character to speak · ✍️ Right-click to edit polyphone',
+      bigBtn: '🔄 Big Screen',
+      printBtn: '🖨️ Print / PDF',
+      exitBig: '✕ Exit Fullscreen',
+      chkEn: 'English',
+      chkPy: 'Standard Pinyin (ā á ǎ à)',
+      chkTrad: 'Traditional Chinese',
+      chkSimp: 'Simplified Chinese',
+      enModern: 'Modern EN',
+      enClassic: 'Classic (Legge)',
+      enDual: 'Dual EN',
+      fontLabel: 'Font:',
+      prevChapterFull: '← Previous Chapter',
+      nextChapterFull: 'Next Chapter →',
+      tocTitle: '📖 Table of Contents',
+      tocSearchPlaceholder: 'Filter chapters by number, Chinese, or English...',
+      loadingBook: 'Loading classic book...',
+      loadingChapter: 'Loading chapter...',
+      playSentenceTitle: 'Play HD sentence audio',
+      stopSentenceTitle: 'Stop audio',
+      tagModern: 'Modern',
+      tagClassic: 'Legge',
+      chapterOf: (cur, total) => `Chapter ${cur} / ${total}`,
+      errorLoad: 'Unable to load this classic from Cloudflare R2. Please check your connection and try again.',
+      retry: '↻ Retry'
+    },
+    zh: {
+      navTranslator: '✨ AI 翻譯與注音',
+      navStories: '📚 雙語繪本館',
+      navClassics: '📜 中華經典',
+      langBtn: 'EN',
+      tocLabel: '全書目錄',
+      prevLabel: '上一章',
+      nextLabel: '下一章',
+      playChapter: '整章朗讀',
+      stopChapter: '停止朗讀',
+      hint: '🔊 點句首 🔊 聽逐句高清朗讀 · 點單字發音 · ✍️ 右鍵或長按修改多音字',
+      bigBtn: '🔄 全螢幕大字',
+      printBtn: '🖨️ 列印 / PDF',
+      exitBig: '✕ 退出全螢幕',
+      chkEn: '英文翻譯',
+      chkPy: '漢語拼音 (ā á ǎ à)',
+      chkTrad: '繁體中文',
+      chkSimp: '簡體中文',
+      enModern: '現代英譯',
+      enClassic: '經典英譯 (Legge)',
+      enDual: '雙英譯',
+      fontLabel: '字號：',
+      prevChapterFull: '← 上一章',
+      nextChapterFull: '下一章 →',
+      tocTitle: '📖 全書章節目錄',
+      tocSearchPlaceholder: '搜尋章節編號、中文或英文標題...',
+      loadingBook: '正在載入經典目錄...',
+      loadingChapter: '正在載入本章正文...',
+      playSentenceTitle: '播放本句高清朗讀',
+      stopSentenceTitle: '停止播放',
+      tagModern: '現代譯',
+      tagClassic: 'Legge',
+      chapterOf: (cur, total) => `第 ${cur} / ${total} 章`,
+      errorLoad: '無法從 Cloudflare R2 載入經典資料，請檢查網路連線後重試。',
+      retry: '↻ 重新載入'
+    }
+  };
+
+  const state = {
+    catalog: {
+      cdnBaseUrl: DEFAULT_CDN_BASE,
+      defaultBook: DEFAULT_BOOK_SLUG,
+      books: []
+    },
+    bookSlug: DEFAULT_BOOK_SLUG,
+    chapterNum: 1,
+    meta: null,
+    chapterData: null,
+    metaCache: new Map(),
+    chapterCache: new Map(),
+    enMode: loadEnMode(),
+    // Audio playback state
+    audio: new Audio(),
+    activeSentenceId: null,
+    isChapterReading: false,
+    chapterQueueIdx: -1
+  };
+
+  state.audio.preload = 'none';
+
+  function loadEnMode() {
+    try {
+      const v = localStorage.getItem(STORAGE_EN_MODE);
+      if (v === 'modern' || v === 'classic' || v === 'dual') return v;
+    } catch (e) {}
+    return 'modern';
+  }
+
+  function saveEnMode(mode) {
+    state.enMode = mode;
+    try { localStorage.setItem(STORAGE_EN_MODE, mode); } catch (e) {}
+  }
+
+  function loadSavedChapter(slug) {
+    try {
+      const map = JSON.parse(localStorage.getItem(STORAGE_PROGRESS) || '{}') || {};
+      const ch = parseInt(map[slug], 10);
+      return Number.isFinite(ch) && ch >= 1 ? ch : 1;
+    } catch (e) {
+      return 1;
+    }
+  }
+
+  function saveChapterProgress(slug, chNum) {
+    try {
+      const map = JSON.parse(localStorage.getItem(STORAGE_PROGRESS) || '{}') || {};
+      map[slug] = chNum;
+      localStorage.setItem(STORAGE_PROGRESS, JSON.stringify(map));
+    } catch (e) {}
+  }
+
+  function getBookBaseUrl(slug) {
+    const base = (state.catalog.cdnBaseUrl || DEFAULT_CDN_BASE).replace(/\/+$/, '');
+    return `${base}/${encodeURIComponent(slug)}`;
+  }
+
+  function t(key) {
+    const pack = UI_STRINGS[currentLang] || UI_STRINGS.en;
+    return pack[key];
+  }
+
+  function pickScript(trad, simp) {
+    return currentScriptMode === 'simp' ? (simp || trad || '') : (trad || simp || '');
+  }
+
+  // ==================== Audio Controller ====================
+  function clearPlayingHighlights() {
+    document.querySelectorAll('.sentence-block.is-playing').forEach(el => el.classList.remove('is-playing'));
+    document.querySelectorAll('.sentence-audio-btn.is-playing').forEach(btn => {
+      btn.classList.remove('is-playing');
+      btn.textContent = '🔊';
+      btn.title = t('playSentenceTitle');
+    });
+  }
+
+  function updatePlayChapterButton() {
+    const btn = document.getElementById('btnPlayChapter');
+    const lbl = document.getElementById('uiPlayChapterLabel');
+    if (!btn || !lbl) return;
+    if (state.isChapterReading) {
+      btn.classList.add('is-playing');
+      btn.firstChild.textContent = '⏹ ';
+      lbl.textContent = t('stopChapter');
+    } else {
+      btn.classList.remove('is-playing');
+      btn.firstChild.textContent = '▶ ';
+      lbl.textContent = t('playChapter');
+    }
+  }
+
+  function stopAudio() {
+    try {
+      state.audio.pause();
+      state.audio.currentTime = 0;
+    } catch (e) {}
+    state.activeSentenceId = null;
+    state.isChapterReading = false;
+    state.chapterQueueIdx = -1;
+    clearPlayingHighlights();
+    updatePlayChapterButton();
+  }
+
+  window.ClassicsAudio = { stop: stopAudio };
+
+  function playSentenceByIndex(idx, continueChapter) {
+    const sentences = state.chapterData?.sentences || [];
+    const sent = sentences[idx];
+    if (!sent || !sent.audio_url) {
+      stopAudio();
+      return;
+    }
+
+    if (typeof window.speechSynthesis !== 'undefined') {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    clearPlayingHighlights();
+    state.activeSentenceId = sent.id;
+    state.isChapterReading = Boolean(continueChapter);
+    state.chapterQueueIdx = continueChapter ? idx : -1;
+    updatePlayChapterButton();
+
+    const blockEl = document.querySelector(`.sentence-block[data-sentence-id="${CSS.escape(sent.id)}"]`);
+    if (blockEl) {
+      blockEl.classList.add('is-playing');
+      const btn = blockEl.querySelector('.sentence-audio-btn');
+      if (btn) {
+        btn.classList.add('is-playing');
+        btn.textContent = '⏹';
+        btn.title = t('stopSentenceTitle');
+      }
+      if (continueChapter) {
+        blockEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    const speedEl = document.getElementById('audioSpeedSelect');
+    const rate = speedEl ? parseFloat(speedEl.value) || 1.0 : 1.0;
+
+    state.audio.src = sent.audio_url;
+    state.audio.playbackRate = rate;
+    state.audio.play().catch(() => {
+      stopAudio();
+    });
+  }
+
+  state.audio.addEventListener('ended', () => {
+    if (state.isChapterReading && state.chapterData?.sentences) {
+      const nextIdx = state.chapterQueueIdx + 1;
+      if (nextIdx < state.chapterData.sentences.length) {
+        playSentenceByIndex(nextIdx, true);
+        return;
+      }
+    }
+    stopAudio();
+  });
+
+  state.audio.addEventListener('error', () => {
+    stopAudio();
+  });
+
+  // ==================== Token Rendering (Native appendSingleCharCol) ====================
+  function renderTokensIntoRow(tokens, matrixRow) {
+    matrixRow.innerHTML = '';
+    if (!Array.isArray(tokens)) return;
+
+    for (const tok of tokens) {
+      if (!tok) continue;
+      if (tok.punct) {
+        const chTrad = tok.t || tok.s || '';
+        const chSimp = tok.s || tok.t || '';
+        appendSingleCharCol(matrixRow, chTrad, '', '', '');
+        const col = matrixRow.lastElementChild;
+        if (col) {
+          col.classList.add('tp-punct-col');
+          col.removeAttribute('title');
+          const hSpan = col.querySelector('.tp-cell-hz');
+          if (hSpan) {
+            hSpan.dataset.trad = chTrad;
+            hSpan.dataset.simp = chSimp;
+            hSpan.textContent = pickScript(chTrad, chSimp) || '\u00A0';
+          }
+        }
+      } else {
+        const chTrad = tok.t || tok.s || '';
+        const chSimp = tok.s || tok.t || '';
+        appendSingleCharCol(matrixRow, chTrad, tok.tp || '', tok.py || '', tok.pynum || '');
+        const col = matrixRow.lastElementChild;
+        if (col) {
+          const hSpan = col.querySelector('.tp-cell-hz');
+          if (hSpan) {
+            hSpan.dataset.trad = chTrad;
+            hSpan.dataset.simp = chSimp;
+            hSpan.textContent = pickScript(chTrad, chSimp);
+          }
+        }
+      }
+    }
+  }
+
+  function renderHeaderTokenBlock(containerEl, enText, tokens) {
+    containerEl.innerHTML = '';
+    if (enText) {
+      const enDiv = document.createElement('div');
+      enDiv.className = 'header-en-label';
+      enDiv.textContent = enText;
+      containerEl.appendChild(enDiv);
+    }
+    if (Array.isArray(tokens) && tokens.length > 0) {
+      const row = document.createElement('div');
+      row.className = 'tp-matrix-row';
+      renderTokensIntoRow(tokens, row);
+      containerEl.appendChild(row);
+    }
+  }
+
+  function buildEnglishHtml(enEl, sent) {
+    enEl.innerHTML = '';
+    const modern = (sent.en_modern || '').trim();
+    const classic = (sent.en_classic || '').trim();
+
+    if (state.enMode === 'dual') {
+      if (modern) {
+        const rowM = document.createElement('div');
+        rowM.className = 'en-variant';
+        rowM.innerHTML = `<span class="en-tag en-tag-modern">${t('tagModern')}</span><span></span>`;
+        rowM.lastElementChild.textContent = modern;
+        enEl.appendChild(rowM);
+      }
+      if (classic) {
+        const rowC = document.createElement('div');
+        rowC.className = 'en-variant en-classic-text';
+        rowC.innerHTML = `<span class="en-tag en-tag-classic">${t('tagClassic')}</span><span></span>`;
+        rowC.lastElementChild.textContent = classic;
+        enEl.appendChild(rowC);
+      }
+    } else if (state.enMode === 'classic') {
+      const rowC = document.createElement('div');
+      rowC.className = 'en-variant en-classic-text';
+      rowC.textContent = classic || modern;
+      enEl.appendChild(rowC);
+    } else {
+      const rowM = document.createElement('div');
+      rowM.className = 'en-variant';
+      rowM.textContent = modern || classic;
+      enEl.appendChild(rowM);
+    }
+  }
+
+  function refreshAllSentenceEnglish() {
+    if (!state.chapterData?.sentences) return;
+    const sentMap = new Map(state.chapterData.sentences.map(s => [s.id, s]));
+    document.querySelectorAll('#sentencesContainer .sentence-block').forEach(block => {
+      const sent = sentMap.get(block.dataset.sentenceId);
+      const enEl = block.querySelector('.tp-line-en');
+      if (sent && enEl) {
+        buildEnglishHtml(enEl, sent);
+      }
+    });
+  }
+
+  function getLengthClass(tokens) {
+    if (!Array.isArray(tokens)) return '';
+    let weight = 0;
+    for (const tok of tokens) {
+      weight += tok && tok.punct ? 0.45 : 1;
+    }
+    if (weight >= 22) return 'len-xlong';
+    if (weight >= 17) return 'len-long';
+    if (weight >= 13) return 'len-medium';
+    return '';
+  }
+
+  // ==================== Render Book & Chapter ====================
+  function renderBookHeader() {
+    const headerBox = document.getElementById('bookHeaderBox');
+    if (!headerBox || !state.meta) return;
+    headerBox.innerHTML = '';
+
+    const titleBlock = document.createElement('div');
+    titleBlock.className = 'header-token-block is-book-title';
+    renderHeaderTokenBlock(titleBlock, state.meta.title_en, state.meta.title_tokens);
+    headerBox.appendChild(titleBlock);
+
+    if (state.meta.source_en || (state.meta.source_tokens && state.meta.source_tokens.length)) {
+      const sourceBlock = document.createElement('div');
+      sourceBlock.className = 'header-token-block is-book-source';
+      renderHeaderTokenBlock(sourceBlock, state.meta.source_en, state.meta.source_tokens);
+      headerBox.appendChild(sourceBlock);
+    }
+
+    const noteEl = document.getElementById('editionNote');
+    if (noteEl) {
+      noteEl.textContent = state.meta.edition_note || '';
+    }
+  }
+
+  function renderChapterContent() {
+    const chBox = document.getElementById('chapterTitleBox');
+    const listEl = document.getElementById('sentencesContainer');
+    const data = state.chapterData;
+    if (!data || !listEl) return;
+
+    if (chBox) {
+      chBox.classList.remove('hidden');
+      renderHeaderTokenBlock(chBox, data.title_en, data.title_tokens);
+    }
+
+    listEl.innerHTML = '';
+    const sentences = Array.isArray(data.sentences) ? data.sentences : [];
+
+    sentences.forEach((sent, idx) => {
+      const block = document.createElement('div');
+      block.className = 'sentence-block';
+      const lenCls = getLengthClass(sent.tokens);
+      if (lenCls) block.classList.add(lenCls);
+      block.dataset.sentenceId = sent.id || `sent-${idx}`;
+      block.dataset.zh = pickScript(sent.zh_trad, sent.zh_simp);
+      block.dataset.zhTrad = sent.zh_trad || '';
+      block.dataset.zhSimp = sent.zh_simp || '';
+
+      // 1. English line
+      const enDiv = document.createElement('div');
+      enDiv.className = 'tp-line-en';
+      buildEnglishHtml(enDiv, sent);
+      block.appendChild(enDiv);
+
+      // 2. Main row: sentence-start audio button + 3-row token matrix
+      const mainRow = document.createElement('div');
+      mainRow.className = 'sentence-main-row';
+
+      if (sent.audio_url) {
+        const audioBtn = document.createElement('button');
+        audioBtn.type = 'button';
+        audioBtn.className = 'sentence-audio-btn no-print';
+        audioBtn.textContent = '🔊';
+        audioBtn.title = t('playSentenceTitle');
+        audioBtn.setAttribute('aria-label', t('playSentenceTitle'));
+        audioBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (state.activeSentenceId === sent.id && !state.audio.paused) {
+            stopAudio();
+          } else {
+            playSentenceByIndex(idx, false);
+          }
+        });
+        mainRow.appendChild(audioBtn);
+      }
+
+      const matrixRow = document.createElement('div');
+      matrixRow.className = 'tp-matrix-row';
+      renderTokensIntoRow(sent.tokens, matrixRow);
+      mainRow.appendChild(matrixRow);
+
+      block.appendChild(mainRow);
+      listEl.appendChild(block);
+    });
+
+    updateChapterControls();
+    updateDocumentTitle();
+  }
+
+  function updateDocumentTitle() {
+    if (!state.meta) return;
+    const bookTitle = pickScript(state.meta.title_trad, state.meta.title_simp);
+    const chMeta = getChapterMeta(state.chapterNum);
+    const chTitle = chMeta ? pickScript(chMeta.title_trad, chMeta.title_simp) : '';
+    document.title = `Trees Pinyin™ — ${bookTitle}${chTitle ? ' · ' + chTitle : ''}`;
+  }
+
+  function getChapterMeta(chNum) {
+    const list = state.meta?.chapters || [];
+    return list.find(c => Number(c.chapter) === Number(chNum)) || null;
+  }
+
+  function renderBookSelect() {
+    const sel = document.getElementById('bookSelect');
+    if (!sel) return;
+    sel.innerHTML = '';
+
+    const books = state.catalog.books || [];
+    let hasCurrent = false;
+    books.forEach(b => {
+      if (b.slug === state.bookSlug) hasCurrent = true;
+      const opt = document.createElement('option');
+      opt.value = b.slug;
+      const zhName = pickScript(b.title_trad, b.title_simp);
+      opt.textContent = `${zhName} · ${b.title_en || b.slug}`;
+      sel.appendChild(opt);
+    });
+
+    // Support direct ?book=<slug> deep link even before added to catalog.json
+    if (!hasCurrent && state.meta) {
+      const opt = document.createElement('option');
+      opt.value = state.bookSlug;
+      const zhName = pickScript(state.meta.title_trad, state.meta.title_simp);
+      opt.textContent = `${zhName} · ${state.meta.title_en || state.bookSlug}`;
+      sel.appendChild(opt);
+    }
+
+    sel.value = state.bookSlug;
+  }
+
+  function renderChapterSelect() {
+    const sel = document.getElementById('chapterSelect');
+    if (!sel || !state.meta) return;
+    sel.innerHTML = '';
+
+    (state.meta.chapters || []).forEach(ch => {
+      const opt = document.createElement('option');
+      opt.value = String(ch.chapter);
+      const zhTitle = pickScript(ch.title_trad, ch.title_simp);
+      opt.textContent = `${zhTitle}${ch.title_en ? ' — ' + ch.title_en.replace(/^Chapter\s+\d+\s*[·\-:]\s*/i, '') : ''}`;
+      sel.appendChild(opt);
+    });
+    sel.value = String(state.chapterNum);
+  }
+
+  function renderTocGrid(filterText = '') {
+    const grid = document.getElementById('tocGrid');
+    if (!grid || !state.meta) return;
+    const q = filterText.trim().toLowerCase();
+    grid.innerHTML = '';
+
+    (state.meta.chapters || []).forEach(ch => {
+      const zhTitle = pickScript(ch.title_trad, ch.title_simp);
+      const enTitle = ch.title_en || '';
+      if (q) {
+        const hay = `${ch.chapter} ${ch.title_trad || ''} ${ch.title_simp || ''} ${enTitle}`.toLowerCase();
+        if (!hay.includes(q)) return;
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toc-item' + (Number(ch.chapter) === Number(state.chapterNum) ? ' active' : '');
+      btn.innerHTML = `<span class="toc-item-zh"></span><span class="toc-item-en"></span>`;
+      btn.querySelector('.toc-item-zh').textContent = zhTitle;
+      btn.querySelector('.toc-item-en').textContent = enTitle;
+      btn.addEventListener('click', () => {
+        closeTocModal();
+        loadChapter(ch.chapter, true);
+      });
+      grid.appendChild(btn);
+    });
+  }
+
+  function updateChapterControls() {
+    const chapters = state.meta?.chapters || [];
+    const total = chapters.length;
+    const idx = chapters.findIndex(c => Number(c.chapter) === Number(state.chapterNum));
+    const hasPrev = idx > 0;
+    const hasNext = idx >= 0 && idx < total - 1;
+
+    const sel = document.getElementById('chapterSelect');
+    if (sel) sel.value = String(state.chapterNum);
+
+    const prevBtns = [document.getElementById('btnPrevChapter'), document.getElementById('btnBottomPrev')];
+    const nextBtns = [document.getElementById('btnNextChapter'), document.getElementById('btnBottomNext')];
+    prevBtns.forEach(b => { if (b) b.disabled = !hasPrev; });
+    nextBtns.forEach(b => { if (b) b.disabled = !hasNext; });
+
+    const pagerCenter = document.getElementById('pagerCenter');
+    if (pagerCenter && total > 0) {
+      pagerCenter.textContent = t('chapterOf')(state.chapterNum, total);
+    }
+  }
+
+  function syncUrlState() {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('book', state.bookSlug);
+      url.searchParams.set('ch', String(state.chapterNum));
+      window.history.replaceState(null, '', url.toString());
+    } catch (e) {}
+  }
+
+  // ==================== Data Fetching (Cloudflare R2) ====================
+  async function fetchJson(url) {
+    const res = await fetch(url, { mode: 'cors' });
+    if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+    return res.json();
+  }
+
+  function showStatus(msg, isError, retryFn) {
+    const listEl = document.getElementById('sentencesContainer');
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    const box = document.createElement('div');
+    box.className = 'status-box' + (isError ? ' is-error' : '');
+    const p = document.createElement('div');
+    p.textContent = msg;
+    box.appendChild(p);
+    if (isError && typeof retryFn === 'function') {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-soft-sm';
+      btn.textContent = t('retry');
+      btn.addEventListener('click', retryFn);
+      box.appendChild(btn);
+    }
+    listEl.appendChild(box);
+  }
+
+  async function loadCatalog() {
+    try {
+      const data = await fetchJson('./catalog.json');
+      if (data && Array.isArray(data.books)) {
+        state.catalog = {
+          cdnBaseUrl: data.cdnBaseUrl || DEFAULT_CDN_BASE,
+          defaultBook: data.defaultBook || DEFAULT_BOOK_SLUG,
+          books: data.books
+        };
+      }
+    } catch (e) {
+      // Fallback when opened locally without catalog fetch
+      state.catalog.books = [{
+        slug: DEFAULT_BOOK_SLUG,
+        title_trad: '道德經',
+        title_simp: '道德经',
+        title_en: 'Tao Te Ching'
+      }];
+    }
+  }
+
+  async function loadBook(bookSlug, requestedChapter) {
+    stopAudio();
+    state.bookSlug = bookSlug || state.catalog.defaultBook || DEFAULT_BOOK_SLUG;
+    showStatus(t('loadingBook'), false);
+
+    try {
+      let meta = state.metaCache.get(state.bookSlug);
+      if (!meta) {
+        const metaUrl = `${getBookBaseUrl(state.bookSlug)}/meta.json`;
+        meta = await fetchJson(metaUrl);
+        state.metaCache.set(state.bookSlug, meta);
+      }
+      state.meta = meta;
+
+      const chapters = meta.chapters || [];
+      let targetCh = parseInt(requestedChapter, 10);
+      if (!Number.isFinite(targetCh) || !chapters.some(c => Number(c.chapter) === targetCh)) {
+        const saved = loadSavedChapter(state.bookSlug);
+        targetCh = chapters.some(c => Number(c.chapter) === saved)
+          ? saved
+          : (chapters[0] ? Number(chapters[0].chapter) : 1);
+      }
+
+      renderBookSelect();
+      renderBookHeader();
+      renderChapterSelect();
+      await loadChapter(targetCh, false);
+    } catch (err) {
+      console.error('[Classics] Failed to load book meta:', err);
+      showStatus(t('errorLoad'), true, () => loadBook(state.bookSlug, requestedChapter));
+    }
+  }
+
+  async function loadChapter(chNum, shouldScrollTop) {
+    stopAudio();
+    const num = Number(chNum);
+    state.chapterNum = num;
+    saveChapterProgress(state.bookSlug, num);
+    syncUrlState();
+    updateChapterControls();
+
+    const chMeta = getChapterMeta(num);
+    const relPath = (chMeta && chMeta.json_path)
+      ? chMeta.json_path.replace(/^\/+/, '')
+      : `chapters/${String(num).padStart(2, '0')}.json`;
+    const cacheKey = `${state.bookSlug}:${relPath}`;
+
+    if (!state.chapterCache.has(cacheKey)) {
+      showStatus(t('loadingChapter'), false);
+    }
+
+    try {
+      let data = state.chapterCache.get(cacheKey);
+      if (!data) {
+        const url = `${getBookBaseUrl(state.bookSlug)}/${relPath}`;
+        data = await fetchJson(url);
+        state.chapterCache.set(cacheKey, data);
+      }
+      state.chapterData = data;
+      renderChapterContent();
+      if (shouldScrollTop) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } catch (err) {
+      console.error('[Classics] Failed to load chapter:', err);
+      showStatus(t('errorLoad'), true, () => loadChapter(num, shouldScrollTop));
+    }
+  }
+
+  // ==================== Native Component Hooks (Script Switch & 3-in-1 Editor) ====================
+  function syncProofreadScriptTokens() {
+    document.querySelectorAll('.tp-cell-hz[data-trad][data-simp]').forEach(el => {
+      el.textContent = currentScriptMode === 'simp' ? el.dataset.simp : el.dataset.trad;
+    });
+    document.querySelectorAll('#sentencesContainer .sentence-block').forEach(block => {
+      block.dataset.zh = pickScript(block.dataset.zhTrad, block.dataset.zhSimp);
+    });
+    renderBookSelect();
+    renderChapterSelect();
+    updateDocumentTitle();
+    const tocModal = document.getElementById('tocModal');
+    if (tocModal && tocModal.classList.contains('open')) {
+      const searchIn = document.getElementById('tocSearchInput');
+      renderTocGrid(searchIn ? searchIn.value : '');
+    }
+  }
+
+  // Wrap native switchScriptMode from ../js/studio-pinyin.js so exact proofread tok.t / tok.s are preserved
+  const nativeSwitchScriptMode = window.switchScriptMode;
+  window.switchScriptMode = function (mode) {
+    if (typeof nativeSwitchScriptMode === 'function') {
+      nativeSwitchScriptMode(mode);
+    }
+    syncProofreadScriptTokens();
+  };
+
+  // Wrap native saveThreeInOneEdit so user-edited characters keep their edited form across script switches
+  const nativeSaveThreeInOneEdit = window.saveThreeInOneEdit;
+  window.saveThreeInOneEdit = function () {
+    const editedCol = activeEditCol;
+    if (typeof nativeSaveThreeInOneEdit === 'function') {
+      nativeSaveThreeInOneEdit();
+    }
+    if (editedCol) {
+      const zhEl = editedCol.querySelector('.tp-cell-hz');
+      if (zhEl && zhEl.dataset.raw) {
+        delete zhEl.dataset.trad;
+        delete zhEl.dataset.simp;
+      }
+    }
+  };
+
+  // ==================== UI Language & Controls ====================
+  function applyUiLanguage() {
+    const setText = (id, text) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    };
+    setText('uiNavTranslator', t('navTranslator'));
+    setText('uiNavStories', t('navStories'));
+    setText('uiNavClassics', t('navClassics'));
+    setText('uiLangBtn', t('langBtn'));
+    setText('uiTocLabel', t('tocLabel'));
+    setText('uiPrevLabel', t('prevLabel'));
+    setText('uiNextLabel', t('nextLabel'));
+    setText('uiHint', t('hint'));
+    setText('uiBigBtn', t('bigBtn'));
+    setText('uiPrintBtn', t('printBtn'));
+    setText('uiExitBig', t('exitBig'));
+    setText('uiChkEn', t('chkEn'));
+    setText('uiChkPy', t('chkPy'));
+    setText('uiChkTrad', t('chkTrad'));
+    setText('uiChkSimp', t('chkSimp'));
+    setText('btnEnModern', t('enModern'));
+    setText('btnEnClassic', t('enClassic'));
+    setText('btnEnDual', t('enDual'));
+    setText('uiFontLabel', t('fontLabel'));
+    setText('btnBottomPrev', t('prevChapterFull'));
+    setText('btnBottomNext', t('nextChapterFull'));
+    setText('tocModalTitle', t('tocTitle'));
+
+    const tocSearch = document.getElementById('tocSearchInput');
+    if (tocSearch) tocSearch.placeholder = t('tocSearchPlaceholder');
+
+    updatePlayChapterButton();
+    updateChapterControls();
+    refreshAllSentenceEnglish();
+  }
+
+  function applyEnModeButtons() {
+    document.querySelectorAll('.en-mode-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.enMode === state.enMode);
+    });
+  }
+
+  function applyFontSize(px) {
+    const clamped = Math.max(14, Math.min(30, Number(px) || 18));
+    const sheet = document.getElementById('printableSheet');
+    const range = document.getElementById('fontSizeRange');
+    const valEl = document.getElementById('fontSizeVal');
+    if (sheet) {
+      sheet.style.setProperty('--tp-base-size', `${clamped}px`);
+      sheet.style.setProperty('--tp-font-size', `${clamped}px`);
+    }
+    if (range) range.value = String(clamped);
+    if (valEl) valEl.textContent = `${clamped}px`;
+    try { localStorage.setItem(STORAGE_FONT_SIZE, String(clamped)); } catch (e) {}
+  }
+
+  function openTocModal() {
+    const modal = document.getElementById('tocModal');
+    const search = document.getElementById('tocSearchInput');
+    if (search) search.value = '';
+    renderTocGrid('');
+    if (modal) modal.classList.add('open');
+    if (search) setTimeout(() => search.focus(), 40);
+  }
+
+  function closeTocModal() {
+    const modal = document.getElementById('tocModal');
+    if (modal) modal.classList.remove('open');
+  }
+
+  function stepChapter(delta) {
+    const chapters = state.meta?.chapters || [];
+    const idx = chapters.findIndex(c => Number(c.chapter) === Number(state.chapterNum));
+    const next = chapters[idx + delta];
+    if (next) loadChapter(next.chapter, true);
+  }
+
+  function bindEvents() {
+    // Book & Chapter navigation
+    document.getElementById('bookSelect')?.addEventListener('change', (e) => {
+      loadBook(e.target.value, null);
+    });
+    document.getElementById('chapterSelect')?.addEventListener('change', (e) => {
+      loadChapter(e.target.value, true);
+    });
+    document.getElementById('btnPrevChapter')?.addEventListener('click', () => stepChapter(-1));
+    document.getElementById('btnNextChapter')?.addEventListener('click', () => stepChapter(1));
+    document.getElementById('btnBottomPrev')?.addEventListener('click', () => stepChapter(-1));
+    document.getElementById('btnBottomNext')?.addEventListener('click', () => stepChapter(1));
+
+    // TOC modal
+    document.getElementById('btnOpenToc')?.addEventListener('click', openTocModal);
+    document.getElementById('btnCloseToc')?.addEventListener('click', closeTocModal);
+    document.getElementById('tocModal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'tocModal') closeTocModal();
+    });
+    document.getElementById('tocSearchInput')?.addEventListener('input', (e) => {
+      renderTocGrid(e.target.value);
+    });
+
+    // Audio controls
+    document.getElementById('btnPlayChapter')?.addEventListener('click', () => {
+      if (state.isChapterReading) {
+        stopAudio();
+      } else {
+        playSentenceByIndex(0, true);
+      }
+    });
+    document.getElementById('audioSpeedSelect')?.addEventListener('change', (e) => {
+      const rate = parseFloat(e.target.value) || 1.0;
+      state.audio.playbackRate = rate;
+    });
+
+    // 4-row visibility checkboxes
+    const sheet = document.getElementById('printableSheet');
+    document.getElementById('chkRowEn')?.addEventListener('change', (e) => {
+      sheet?.classList.toggle('hide-en', !e.target.checked);
+    });
+    document.getElementById('chkRowTrees')?.addEventListener('change', (e) => {
+      sheet?.classList.toggle('hide-trees', !e.target.checked);
+    });
+    document.getElementById('chkRowPy')?.addEventListener('change', (e) => {
+      sheet?.classList.toggle('hide-py', !e.target.checked);
+    });
+
+    // Traditional / Simplified checkboxes (native switchScriptMode)
+    const chkTrad = document.getElementById('chkTrad');
+    const chkSimp = document.getElementById('chkSimp');
+    if (chkTrad && chkSimp) {
+      chkTrad.checked = currentScriptMode === 'trad';
+      chkSimp.checked = currentScriptMode === 'simp';
+      chkTrad.addEventListener('change', () => window.switchScriptMode('trad'));
+      chkSimp.addEventListener('change', () => window.switchScriptMode('simp'));
+    }
+
+    // English translation style toggle (Modern / Classic / Dual)
+    document.querySelectorAll('.en-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.enMode;
+        if (!mode) return;
+        saveEnMode(mode);
+        applyEnModeButtons();
+        refreshAllSentenceEnglish();
+      });
+    });
+
+    // Font size slider
+    document.getElementById('fontSizeRange')?.addEventListener('input', (e) => {
+      applyFontSize(e.target.value);
+    });
+
+    // Big Screen & Print
+    document.getElementById('uiBigBtn')?.addEventListener('click', () => {
+      document.body.classList.add('big-mode');
+    });
+    document.getElementById('uiExitBig')?.addEventListener('click', () => {
+      document.body.classList.remove('big-mode');
+    });
+    document.getElementById('uiPrintBtn')?.addEventListener('click', () => {
+      window.print();
+    });
+
+    // UI Language toggle
+    document.getElementById('uiLangBtn')?.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'zh' : 'en';
+      try { localStorage.setItem('tp_classics_ui_lang', currentLang); } catch (e) {}
+      applyUiLanguage();
+    });
+
+    // Native 3-in-1 Character & Polyphone Editor Modal bindings (matching studio-core.js)
+    const editModal = document.getElementById('editCharModal');
+    if (editModal) {
+      editModal.addEventListener('click', (e) => {
+        if (e.target === editModal) editModal.style.display = 'none';
+      });
+      document.getElementById('editZhInput')?.addEventListener('input', () => onEditZhOrNumChange('zh'));
+      document.getElementById('editStdInput')?.addEventListener('input', () => onEditZhOrNumChange('std'));
+      document.getElementById('btnSaveThreeInOneEdit')?.addEventListener('click', () => window.saveThreeInOneEdit());
+      document.getElementById('btnCancelThreeInOneEdit')?.addEventListener('click', () => {
+        editModal.style.display = 'none';
+      });
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeTocModal();
+        const em = document.getElementById('editCharModal');
+        if (em && em.style.display !== 'none') em.style.display = 'none';
+        if (document.body.classList.contains('big-mode')) document.body.classList.remove('big-mode');
+        return;
+      }
+      const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      if (e.key === 'ArrowLeft') stepChapter(-1);
+      else if (e.key === 'ArrowRight') stepChapter(1);
+    });
+  }
+
+  async function init() {
+    try {
+      const savedFont = localStorage.getItem(STORAGE_FONT_SIZE);
+      if (savedFont) applyFontSize(savedFont);
+    } catch (e) {}
+
+    applyEnModeButtons();
+    applyUiLanguage();
+    bindEvents();
+
+    await loadCatalog();
+
+    const params = new URLSearchParams(window.location.search);
+    const reqBook = params.get('book') || state.catalog.defaultBook || DEFAULT_BOOK_SLUG;
+    const reqCh = params.get('ch');
+    await loadBook(reqBook, reqCh);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

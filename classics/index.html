@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trees Pinyin™ — Chinese Classics · 道德經 (Tao Te Ching)</title>
+  <meta name="description" content="Read Chinese Classics with Trees Pinyin English phonics, Hanyu Pinyin, Traditional/Simplified Chinese toggle, dual English translations, and sentence-by-sentence HD audio.">
+  <meta name="theme-color" content="#1b5e20">
+  <link rel="icon" type="image/png" sizes="48x48" href="../icons/icon48.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="../icons/icon128.png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="./classics.css">
+</head>
+<body>
+
+  <button class="exit-big-btn" id="uiExitBig">✕ Exit Fullscreen</button>
+
+  <header class="topbar no-print">
+    <a class="brand" href="../index.html">
+      <img src="../icon.png" alt="Trees Pinyin Logo">
+      <div>
+        <div class="brand-title">Trees Pinyin™</div>
+      </div>
+    </a>
+    <nav class="nav-actions">
+      <a class="tab-btn" href="../index.html" id="uiNavTranslator">✨ AI &amp; File Translator</a>
+      <a class="tab-btn" href="../stories/index.html" id="uiNavStories">📚 Storybooks</a>
+      <a class="tab-btn active" href="./index.html" id="uiNavClassics">📜 Classics</a>
+      <button class="top-btn" id="uiLangBtn" type="button">中文</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Book & Chapter Navigation Bar -->
+    <section class="classics-nav-card no-print">
+      <div class="row-flex space-between">
+        <div class="row-flex" style="flex: 1 1 520px;">
+          <select id="bookSelect" class="select-box book-select" aria-label="Select Classic Book"></select>
+          <select id="chapterSelect" class="select-box chapter-select" aria-label="Select Chapter">
+            <option value="1">Loading chapters...</option>
+          </select>
+          <button id="btnOpenToc" class="btn-soft-sm" type="button">📖 <span id="uiTocLabel">All Chapters</span></button>
+        </div>
+
+        <div class="row-flex">
+          <button id="btnPrevChapter" class="btn-soft-sm" type="button" disabled>← <span id="uiPrevLabel">Prev</span></button>
+          <button id="btnNextChapter" class="btn-soft-sm" type="button" disabled><span id="uiNextLabel">Next</span> →</button>
+          <button id="btnPlayChapter" class="btn-green-sm" type="button">▶ <span id="uiPlayChapterLabel">Read Chapter</span></button>
+          <select id="audioSpeedSelect" class="select-box" aria-label="Audio Playback Speed" title="Playback Speed">
+            <option value="0.75">0.75×</option>
+            <option value="0.9">0.9×</option>
+            <option value="1" selected>1.0×</option>
+            <option value="1.15">1.15×</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official Trees Pinyin Display & Interaction Toolbar -->
+    <section class="toolbar-card no-print">
+      <div class="row-flex space-between">
+        <div class="chk-group">
+          <span id="uiHint" style="color:#1b5e20;">🔊 Tap 🔊 for HD sentence audio · Tap character to speak · ✍️ Right-click to edit polyphone</span>
+        </div>
+        <div class="row-flex">
+          <button class="btn-dark" id="uiBigBtn" type="button">🔄 Big Screen</button>
+          <button class="btn-dark" id="uiPrintBtn" type="button">🖨️ Print / PDF</button>
+        </div>
+      </div>
+
+      <div class="row-flex space-between" style="padding-top:6px; border-top:1px dashed #c8e6c9;">
+        <div class="chk-group">
+          <label><input type="checkbox" id="chkRowEn" checked> <span id="uiChkEn">English</span></label>
+          <label><input type="checkbox" id="chkRowTrees" checked> <b><i>Trees Pinyin</i></b></label>
+          <label><input type="checkbox" id="chkRowPy" checked> <span id="uiChkPy">Standard Pinyin (ā á ǎ à)</span></label>
+          <label><input type="checkbox" id="chkTrad" checked> <span id="uiChkTrad">Traditional Chinese</span></label>
+          <label><input type="checkbox" id="chkSimp"> <span id="uiChkSimp">Simplified Chinese</span></label>
+        </div>
+
+        <div class="row-flex" style="font-size:12px;">
+          <div class="en-mode-group" role="group" aria-label="English Translation Style">
+            <button type="button" class="en-mode-btn active" data-en-mode="modern" id="btnEnModern">Modern EN</button>
+            <button type="button" class="en-mode-btn" data-en-mode="classic" id="btnEnClassic">Classic (Legge)</button>
+            <button type="button" class="en-mode-btn" data-en-mode="dual" id="btnEnDual">Dual EN</button>
+          </div>
+          <label style="display:inline-flex; align-items:center; gap:5px; font-weight:600;">
+            <span id="uiFontLabel">Font:</span>
+            <input type="range" id="fontSizeRange" min="14" max="30" value="18" style="vertical-align:middle; width:74px;">
+            <span id="fontSizeVal">18px</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main 4-Row Sheet Paper -->
+    <article id="printableSheet" class="sheet-paper" style="--tp-base-size: 18px; --tp-font-size: 18px;">
+      <div id="bookHeaderBox" class="book-header-box"></div>
+      <div id="chapterTitleBox" class="header-token-block is-chapter-title hidden"></div>
+      <div id="sentencesContainer" class="annotation-list">
+        <div class="status-box">Loading classic text...</div>
+      </div>
+    </article>
+
+    <!-- Bottom Chapter Navigation -->
+    <nav class="chapter-pager no-print" id="bottomPager">
+      <button id="btnBottomPrev" class="btn-soft-sm" type="button" disabled>← Previous Chapter</button>
+      <span id="pagerCenter" class="pager-center"></span>
+      <button id="btnBottomNext" class="btn-soft-sm" type="button" disabled>Next Chapter →</button>
+    </nav>
+
+    <div id="editionNote" class="edition-note"></div>
+  </main>
+
+  <!-- Chapter Directory Modal -->
+  <div class="modal no-print" id="tocModal" role="dialog" aria-modal="true" aria-labelledby="tocModalTitle">
+    <div class="toc-modal-box">
+      <div class="toc-header">
+        <h3 id="tocModalTitle">📖 Table of Contents</h3>
+        <button id="btnCloseToc" class="top-btn" type="button">✕</button>
+      </div>
+      <input type="search" id="tocSearchInput" class="toc-search" placeholder="Filter chapters by number, Chinese, or English..." autocomplete="off">
+      <div id="tocGrid" class="toc-grid"></div>
+    </div>
+  </div>
+
+  <!-- Native 3-in-1 Character & Polyphone Editor Modal (100% aligned with studio-core.js / studio-pinyin.js) -->
+  <div id="editCharModal" class="no-print" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.55); z-index:200005; justify-content:center; align-items:center; padding:16px;">
+    <div id="editCharModalBox" style="background:#fff; width:100%; max-width:420px; border-radius:16px; padding:20px; display:flex; flex-direction:column; gap:12px; box-shadow:0 10px 30px rgba(0,0,0,0.2); color:#111; font-family:inherit;">
+      <h3 style="margin:0; color:#1b5e20; font-size:1rem;">✍️ Edit Character &amp; Pinyin</h3>
+      <div>
+        <label style="font-size:0.78rem; font-weight:700;">Character (漢字):</label>
+        <input type="text" id="editZhInput" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:1.05rem; font-weight:700; margin-top:3px; outline:none;">
+      </div>
+      <div>
+        <label style="font-size:0.78rem; font-weight:700;">Standard Pinyin (e.g. <code>hang2</code>):</label>
+        <input type="text" id="editStdInput" style="width:100%; padding:8px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.9rem; margin-top:3px; outline:none;">
+      </div>
+      <div>
+        <label style="font-size:0.78rem; font-weight:700;">Trees Pinyin:</label>
+        <input type="text" id="editTpInput" style="width:100%; padding:8px; border:1px solid #2e7d32; border-radius:8px; font-size:0.95rem; font-weight:700; color:#1b5e20; margin-top:3px; outline:none;">
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="btnSaveThreeInOneEdit" type="button" style="flex:1; padding:10px 14px; border:none; border-radius:10px; background:#1b5e20; color:#fff; font-size:0.92rem; font-weight:700; cursor:pointer;">Save</button>
+        <button id="btnCancelThreeInOneEdit" type="button" style="flex:1; padding:10px 14px; border:1px solid #c8e6c9; border-radius:10px; background:#e8f5e9; color:#1b5e20; font-size:0.92rem; font-weight:700; cursor:pointer;">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer no-print">
+    <span>© 2026 Trees Pinyin™ · Read Chinese Like English</span>
+    <span style="display:flex; gap:14px; flex-wrap:wrap;">
+      <a href="../index.html">✨ Translator</a>
+      <a href="../stories/index.html">📚 Storybooks</a>
+      <a href="https://chromewebstore.google.com/detail/jlbjllgeebmhkdcgmcnlkbcaiobpheae" target="_blank" rel="noopener noreferrer">🌐 Chrome Extension</a>
+      <a href="../privacy.html">🔒 Privacy Policy</a>
+    </span>
+  </footer>
+
+  <!-- 100% Reuse Official Trees Pinyin Native Modules (omits 317KB pinyin-pro.js since R2 tokens are pre-proofread) -->
+  <script src="../js/text-utils.js"></script>
+  <script src="../js/dict.js"></script>
+  <script src="../js/segmenter.js"></script>
+  <script src="../js/compiler.js"></script>
+  <script src="../js/fun-data.js"></script>
+  <script src="../js/fun-hub.js"></script>
+  <script src="./classics-bridge.js"></script>
+  <script src="../js/studio-pinyin.js"></script>
+  <script src="./classics.js"></script>
+</body>
+</html>

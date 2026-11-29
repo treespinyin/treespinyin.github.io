@@ -1,0 +1,21 @@
+{
+  "cdnBaseUrl": "https://media.treespinyin.com/classics",
+  "defaultBook": "dao-de-jing",
+  "books": [
+    {
+      "slug": "dao-de-jing",
+      "title_trad": "道德經",
+      "title_simp": "道德经",
+      "title_en": "Tao Te Ching",
+      "author_trad": "老子",
+      "author_simp": "老子",
+      "author_en": "Laozi",
+      "source_trad": "老子 · 王弼通行本",
+      "source_simp": "老子 · 王弼通行本",
+      "source_en": "Laozi · Wang Bi Standard Edition",
+      "chapters_count": 81,
+      "sentences_count": 627,
+      "status": "published"
+    }
+  ]
+}
