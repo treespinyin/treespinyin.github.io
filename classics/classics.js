@@ -254,42 +254,144 @@
   });
 
   // ==================== Token Rendering (Native appendSingleCharCol) ====================
-  function renderTokensIntoRow(tokens, matrixRow) {
-    matrixRow.innerHTML = '';
-    if (!Array.isArray(tokens)) return;
+  const CLAUSE_BREAK_RE = /^[，；：。！？,;:!?]$/;
 
-    for (const tok of tokens) {
-      if (!tok) continue;
-      if (tok.punct) {
-        const chTrad = tok.t || tok.s || '';
-        const chSimp = tok.s || tok.t || '';
-        appendSingleCharCol(matrixRow, chTrad, '', '', '');
-        const col = matrixRow.lastElementChild;
-        if (col) {
-          col.classList.add('tp-punct-col');
-          col.removeAttribute('title');
-          const hSpan = col.querySelector('.tp-cell-hz');
-          if (hSpan) {
-            hSpan.dataset.trad = chTrad;
-            hSpan.dataset.simp = chSimp;
-            hSpan.textContent = pickScript(chTrad, chSimp) || '\u00A0';
-          }
+  function appendTokenCol(targetRow, tok) {
+    if (!tok) return;
+    if (tok.punct) {
+      const chTrad = tok.t || tok.s || '';
+      const chSimp = tok.s || tok.t || '';
+      appendSingleCharCol(targetRow, chTrad, '', '', '');
+      const col = targetRow.lastElementChild;
+      if (col) {
+        col.classList.add('tp-punct-col');
+        col.removeAttribute('title');
+        const hSpan = col.querySelector('.tp-cell-hz');
+        if (hSpan) {
+          hSpan.dataset.trad = chTrad;
+          hSpan.dataset.simp = chSimp;
+          hSpan.textContent = pickScript(chTrad, chSimp) || '\u00A0';
         }
-      } else {
-        const chTrad = tok.t || tok.s || '';
-        const chSimp = tok.s || tok.t || '';
-        appendSingleCharCol(matrixRow, chTrad, tok.tp || '', tok.py || '', tok.pynum || '');
-        const col = matrixRow.lastElementChild;
-        if (col) {
-          const hSpan = col.querySelector('.tp-cell-hz');
-          if (hSpan) {
-            hSpan.dataset.trad = chTrad;
-            hSpan.dataset.simp = chSimp;
-            hSpan.textContent = pickScript(chTrad, chSimp);
-          }
+      }
+    } else {
+      const chTrad = tok.t || tok.s || '';
+      const chSimp = tok.s || tok.t || '';
+      appendSingleCharCol(targetRow, chTrad, tok.tp || '', tok.py || '', tok.pynum || '');
+      const col = targetRow.lastElementChild;
+      if (col) {
+        const hSpan = col.querySelector('.tp-cell-hz');
+        if (hSpan) {
+          hSpan.dataset.trad = chTrad;
+          hSpan.dataset.simp = chSimp;
+          hSpan.textContent = pickScript(chTrad, chSimp);
         }
       }
     }
+  }
+
+  function renderTokensIntoRow(tokens, matrixRow) {
+    matrixRow.innerHTML = '';
+    if (!Array.isArray(tokens) || tokens.length === 0) return;
+
+    // Split into poetic clauses at punctuation so narrow/long lines break cleanly by clause, never orphaning 1-2 chars
+    const clauses = [];
+    let current = [];
+    for (const tok of tokens) {
+      if (!tok) continue;
+      current.push(tok);
+      const ch = tok.t || tok.s || '';
+      if (tok.punct && CLAUSE_BREAK_RE.test(ch)) {
+        clauses.push(current);
+        current = [];
+      }
+    }
+    if (current.length > 0) clauses.push(current);
+
+    for (const clauseTokens of clauses) {
+      const group = document.createElement('div');
+      group.className = 'tp-clause-group';
+      for (const tok of clauseTokens) {
+        appendTokenCol(group, tok);
+      }
+      matrixRow.appendChild(group);
+    }
+  }
+
+  let fitRafId = null;
+  function scheduleMatrixFit() {
+    if (fitRafId !== null) cancelAnimationFrame(fitRafId);
+    fitRafId = requestAnimationFrame(() => {
+      fitRafId = null;
+      fitMatrixRowsToSingleLine();
+    });
+  }
+
+  function fitMatrixRowsToSingleLine() {
+    const sheet = document.getElementById('printableSheet');
+    if (!sheet) return;
+    const isDesktopLike = window.innerWidth >= 680;
+    const minSingleLinePx = 12.5;
+    const minClausePx = 12;
+
+    sheet.querySelectorAll('.tp-matrix-row').forEach(row => {
+      row.style.removeProperty('--tp-font-size');
+      row.classList.remove('single-line-fit', 'clause-stacked');
+      const groups = Array.from(row.querySelectorAll(':scope > .tp-clause-group'));
+      groups.forEach(g => {
+        g.style.removeProperty('--tp-font-size');
+        g.style.removeProperty('flex-wrap');
+      });
+
+      const parent = row.parentElement;
+      if (!parent) return;
+      const parentStyle = getComputedStyle(parent);
+      const padX = (parseFloat(parentStyle.paddingLeft) || 0) + (parseFloat(parentStyle.paddingRight) || 0);
+      const audioBtn = parent.querySelector(':scope > .sentence-audio-btn');
+      const audioReserve = audioBtn ? (audioBtn.offsetWidth + 14) : 0;
+      const availableWidth = Math.max(180, parent.clientWidth - padX - audioReserve - 8);
+
+      // Measure natural single-line width and resolved pixel font size (handles CSS calc() custom props)
+      row.classList.add('single-line-fit');
+      const naturalWidth = row.scrollWidth;
+      const sampleTrees = row.querySelector('.tp-cell-trees');
+      const sampleHz = row.querySelector('.tp-cell-hz');
+      const basePx = (sampleTrees && parseFloat(getComputedStyle(sampleTrees).fontSize))
+        || (sampleHz ? Math.max(14, parseFloat(getComputedStyle(sampleHz).fontSize) - 4) : 18)
+        || 18;
+
+      if (naturalWidth <= availableWidth) {
+        // Fits on 1 single line at full font size
+        return;
+      }
+
+      if (isDesktopLike) {
+        const fittedPx = basePx * (availableWidth / naturalWidth) * 0.985;
+        if (fittedPx >= minSingleLinePx) {
+          row.style.setProperty('--tp-font-size', `${fittedPx.toFixed(2)}px`);
+          return;
+        }
+      }
+
+      // Otherwise stack cleanly by poetic clause (line-by-line at punctuation)
+      row.classList.remove('single-line-fit');
+      if (groups.length > 1) {
+        row.classList.add('clause-stacked');
+      }
+
+      // Ensure each individual clause also stays on 1 clean line when possible
+      groups.forEach(g => {
+        g.style.flexWrap = 'nowrap';
+        const gWidth = g.scrollWidth;
+        if (gWidth > availableWidth) {
+          const gFitted = basePx * (availableWidth / gWidth) * 0.985;
+          if (gFitted >= minClausePx) {
+            g.style.setProperty('--tp-font-size', `${gFitted.toFixed(2)}px`);
+          } else {
+            g.style.flexWrap = 'wrap';
+          }
+        }
+      });
+    });
   }
 
   function renderHeaderTokenBlock(containerEl, enText, tokens) {
@@ -353,18 +455,6 @@
     });
   }
 
-  function getLengthClass(tokens) {
-    if (!Array.isArray(tokens)) return '';
-    let weight = 0;
-    for (const tok of tokens) {
-      weight += tok && tok.punct ? 0.45 : 1;
-    }
-    if (weight >= 22) return 'len-xlong';
-    if (weight >= 17) return 'len-long';
-    if (weight >= 13) return 'len-medium';
-    return '';
-  }
-
   // ==================== Render Book & Chapter ====================
   function renderBookHeader() {
     const headerBox = document.getElementById('bookHeaderBox');
@@ -387,6 +477,7 @@
     if (noteEl) {
       noteEl.textContent = state.meta.edition_note || '';
     }
+    scheduleMatrixFit();
   }
 
   function renderChapterContent() {
@@ -406,8 +497,6 @@
     sentences.forEach((sent, idx) => {
       const block = document.createElement('div');
       block.className = 'sentence-block';
-      const lenCls = getLengthClass(sent.tokens);
-      if (lenCls) block.classList.add(lenCls);
       block.dataset.sentenceId = sent.id || `sent-${idx}`;
       block.dataset.zh = pickScript(sent.zh_trad, sent.zh_simp);
       block.dataset.zhTrad = sent.zh_trad || '';
@@ -453,6 +542,7 @@
 
     updateChapterControls();
     updateDocumentTitle();
+    scheduleMatrixFit();
   }
 
   function updateDocumentTitle() {
@@ -783,6 +873,7 @@
     if (range) range.value = String(clamped);
     if (valEl) valEl.textContent = `${clamped}px`;
     try { localStorage.setItem(STORAGE_FONT_SIZE, String(clamped)); } catch (e) {}
+    scheduleMatrixFit();
   }
 
   function openTocModal() {
@@ -849,9 +940,11 @@
     });
     document.getElementById('chkRowTrees')?.addEventListener('change', (e) => {
       sheet?.classList.toggle('hide-trees', !e.target.checked);
+      scheduleMatrixFit();
     });
     document.getElementById('chkRowPy')?.addEventListener('change', (e) => {
       sheet?.classList.toggle('hide-py', !e.target.checked);
+      scheduleMatrixFit();
     });
 
     // Traditional / Simplified checkboxes (native switchScriptMode)
@@ -860,8 +953,14 @@
     if (chkTrad && chkSimp) {
       chkTrad.checked = currentScriptMode === 'trad';
       chkSimp.checked = currentScriptMode === 'simp';
-      chkTrad.addEventListener('change', () => window.switchScriptMode('trad'));
-      chkSimp.addEventListener('change', () => window.switchScriptMode('simp'));
+      chkTrad.addEventListener('change', () => {
+        window.switchScriptMode('trad');
+        scheduleMatrixFit();
+      });
+      chkSimp.addEventListener('change', () => {
+        window.switchScriptMode('simp');
+        scheduleMatrixFit();
+      });
     }
 
     // English translation style toggle (Modern / Classic / Dual)
@@ -883,13 +982,17 @@
     // Big Screen & Print
     document.getElementById('uiBigBtn')?.addEventListener('click', () => {
       document.body.classList.add('big-mode');
+      scheduleMatrixFit();
     });
     document.getElementById('uiExitBig')?.addEventListener('click', () => {
       document.body.classList.remove('big-mode');
+      scheduleMatrixFit();
     });
     document.getElementById('uiPrintBtn')?.addEventListener('click', () => {
       window.print();
     });
+
+    window.addEventListener('resize', scheduleMatrixFit);
 
     // UI Language toggle
     document.getElementById('uiLangBtn')?.addEventListener('click', () => {
@@ -918,7 +1021,10 @@
         closeTocModal();
         const em = document.getElementById('editCharModal');
         if (em && em.style.display !== 'none') em.style.display = 'none';
-        if (document.body.classList.contains('big-mode')) document.body.classList.remove('big-mode');
+        if (document.body.classList.contains('big-mode')) {
+          document.body.classList.remove('big-mode');
+          scheduleMatrixFit();
+        }
         return;
       }
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';

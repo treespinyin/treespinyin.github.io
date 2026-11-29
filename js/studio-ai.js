@@ -637,9 +637,13 @@ function splitClassicIntoPairs(zhRaw, enRaw) {
   if (zhLines.length > 1 && zhLines.length === enLines.length) {
     return zhLines.map((z, idx) => ({ zh: z, en: enLines[idx] }));
   }
-  // 古詩專屬每行一句拆分：若為五言/七言詩句，強制連同逗號一併斷行，並智慧對齊英文譯文
+  // 古詩專屬每行一句拆分：若為五言/七言詩句（含單聯 2 句對聯與整首古詩），強制連同逗號一併斷行，並智慧對齊英文譯文
   const zhClauses = zhClean.split(/(?<=[，。！？；])/).map(s => s.trim()).filter(Boolean);
-  if (zhClauses.length >= 4 && zhClauses.length <= 24 && isClassicalPoemLines(zhClauses)) {
+  const allPoemCouplet = zhClauses.length >= 2 && zhClauses.every(c => {
+    const n = c.replace(/[^\u4e00-\u9fa5]/g, '').length;
+    return n === 5 || n === 7;
+  });
+  if (zhClauses.length >= 2 && zhClauses.length <= 24 && (allPoemCouplet || isClassicalPoemLines(zhClauses))) {
     const enAligned = splitEnglishToMatchCount(enClean, zhClauses.length);
     return zhClauses.map((z, idx) => ({ zh: z, en: enAligned[idx] || '' }));
   }
@@ -1790,8 +1794,12 @@ async function runSmartAI(overrideInput, voiceAlts = [], fromVoice = false) {
       if (currentSeq !== activeRequestSeq) return;
       for (const p of resolvedPairs) {
         if (!p) continue;
-        appendSentenceProgressive(p.zh, p.en);
-        memLines.push(`${p.zh} ||| ${p.en}`);
+        const subPairs = splitClassicIntoPairs(p.zh, p.en);
+        const list = subPairs.length > 0 ? subPairs : [p];
+        for (const sp of list) {
+          appendSentenceProgressive(sp.zh, sp.en);
+          memLines.push(`${sp.zh} ||| ${sp.en}`);
+        }
       }
       if (replyBox) {
         replyBox.onclick = null;
