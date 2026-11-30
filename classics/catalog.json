@@ -16,6 +16,22 @@
       "chapters_count": 81,
       "sentences_count": 627,
       "status": "published"
+    },
+    {
+      "slug": "analects",
+      "title_trad": "論語",
+      "title_simp": "论语",
+      "title_en": "The Analects",
+      "author_trad": "孔子及其弟子",
+      "author_simp": "孔子及其弟子",
+      "author_en": "Confucius and His Disciples",
+      "source_trad": "孔子及其弟子 · 四書集注通行本",
+      "source_simp": "孔子及其弟子 · 四书集注通行本",
+      "source_en": "Confucius and His Disciples · Standard Edition",
+      "chapters_count": 20,
+      "passages_count": 501,
+      "sentences_count": 1588,
+      "status": "published"
     }
   ]
 }

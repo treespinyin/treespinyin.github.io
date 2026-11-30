@@ -255,6 +255,7 @@
 
   // ==================== Token Rendering (Native appendSingleCharCol) ====================
   const CLAUSE_BREAK_RE = /^[，；：。！？,;:!?]$/;
+  const CLOSING_PUNCT_RE = /^[」』”’）》】\])"']$/;
 
   function appendTokenCol(targetRow, tok) {
     if (!tok) return;
@@ -279,6 +280,9 @@
       appendSingleCharCol(targetRow, chTrad, tok.tp || '', tok.py || '', tok.pynum || '');
       const col = targetRow.lastElementChild;
       if (col) {
+        if (tok.polyphone_note) {
+          col.title = `${col.title ? col.title + ' · ' : ''}📌 ${tok.polyphone_note}`;
+        }
         const hSpan = col.querySelector('.tp-cell-hz');
         if (hSpan) {
           hSpan.dataset.trad = chTrad;
@@ -293,14 +297,19 @@
     matrixRow.innerHTML = '';
     if (!Array.isArray(tokens) || tokens.length === 0) return;
 
-    // Split into poetic clauses at punctuation so narrow/long lines break cleanly by clause, never orphaning 1-2 chars
+    // Split into poetic clauses at punctuation (keeping trailing closing quotes attached to the same clause)
     const clauses = [];
     let current = [];
-    for (const tok of tokens) {
+    for (let i = 0; i < tokens.length; i++) {
+      const tok = tokens[i];
       if (!tok) continue;
       current.push(tok);
       const ch = tok.t || tok.s || '';
       if (tok.punct && CLAUSE_BREAK_RE.test(ch)) {
+        while (i + 1 < tokens.length && tokens[i + 1] && tokens[i + 1].punct && CLOSING_PUNCT_RE.test(tokens[i + 1].t || tokens[i + 1].s || '')) {
+          i++;
+          current.push(tokens[i]);
+        }
         clauses.push(current);
         current = [];
       }
@@ -493,8 +502,20 @@
 
     listEl.innerHTML = '';
     const sentences = Array.isArray(data.sentences) ? data.sentences : [];
+    let lastPassageRef = null;
 
     sentences.forEach((sent, idx) => {
+      if (sent.ref && sent.ref !== lastPassageRef) {
+        lastPassageRef = sent.ref;
+        const refDiv = document.createElement('div');
+        refDiv.className = 'passage-ref-divider';
+        const badge = document.createElement('span');
+        badge.className = 'passage-ref-badge';
+        badge.textContent = `§ ${sent.ref}`;
+        refDiv.appendChild(badge);
+        listEl.appendChild(refDiv);
+      }
+
       const block = document.createElement('div');
       block.className = 'sentence-block';
       block.dataset.sentenceId = sent.id || `sent-${idx}`;
@@ -560,30 +581,58 @@
 
   function renderBookSelect() {
     const sel = document.getElementById('bookSelect');
-    if (!sel) return;
-    sel.innerHTML = '';
+    const pillsRow = document.getElementById('bookPillsRow');
+    if (sel) sel.innerHTML = '';
+    if (pillsRow) pillsRow.innerHTML = '';
 
-    const books = state.catalog.books || [];
-    let hasCurrent = false;
-    books.forEach(b => {
-      if (b.slug === state.bookSlug) hasCurrent = true;
-      const opt = document.createElement('option');
-      opt.value = b.slug;
-      const zhName = pickScript(b.title_trad, b.title_simp);
-      opt.textContent = `${zhName} · ${b.title_en || b.slug}`;
-      sel.appendChild(opt);
-    });
+    const books = (state.catalog.books || []).slice();
+    const hasCurrent = books.some(b => b.slug === state.bookSlug);
 
     // Support direct ?book=<slug> deep link even before added to catalog.json
     if (!hasCurrent && state.meta) {
-      const opt = document.createElement('option');
-      opt.value = state.bookSlug;
-      const zhName = pickScript(state.meta.title_trad, state.meta.title_simp);
-      opt.textContent = `${zhName} · ${state.meta.title_en || state.bookSlug}`;
-      sel.appendChild(opt);
+      books.push({
+        slug: state.bookSlug,
+        title_trad: state.meta.title_trad,
+        title_simp: state.meta.title_simp,
+        title_en: state.meta.title_en,
+        chapters_count: (state.meta.chapters || []).length
+      });
     }
 
-    sel.value = state.bookSlug;
+    books.forEach(b => {
+      const zhName = pickScript(b.title_trad, b.title_simp);
+      const label = `${zhName} · ${b.title_en || b.slug}`;
+      if (sel) {
+        const opt = document.createElement('option');
+        opt.value = b.slug;
+        opt.textContent = label;
+        sel.appendChild(opt);
+      }
+      if (pillsRow && books.length > 1) {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.role = 'tab';
+        pill.className = 'book-pill' + (b.slug === state.bookSlug ? ' active' : '');
+        pill.setAttribute('aria-selected', b.slug === state.bookSlug ? 'true' : 'false');
+        const mainSpan = document.createElement('span');
+        mainSpan.textContent = `📜 ${label}`;
+        pill.appendChild(mainSpan);
+        if (b.chapters_count) {
+          const metaSpan = document.createElement('span');
+          metaSpan.className = 'book-pill-meta';
+          metaSpan.textContent = `(${b.chapters_count})`;
+          pill.appendChild(metaSpan);
+        }
+        pill.addEventListener('click', () => {
+          if (b.slug !== state.bookSlug) {
+            loadBook(b.slug, null);
+          }
+        });
+        pillsRow.appendChild(pill);
+      }
+    });
+
+    if (sel) sel.value = state.bookSlug;
   }
 
   function renderChapterSelect() {
@@ -595,7 +644,8 @@
       const opt = document.createElement('option');
       opt.value = String(ch.chapter);
       const zhTitle = pickScript(ch.title_trad, ch.title_simp);
-      opt.textContent = `${zhTitle}${ch.title_en ? ' — ' + ch.title_en.replace(/^Chapter\s+\d+\s*[·\-:]\s*/i, '') : ''}`;
+      const cleanEn = ch.title_en ? ch.title_en.replace(/^(?:Chapter|Book)\s+\d+\s*[·\-:]\s*/i, '') : '';
+      opt.textContent = `${zhTitle}${cleanEn ? ' — ' + cleanEn : ''}`;
       sel.appendChild(opt);
     });
     sel.value = String(state.chapterNum);
@@ -660,7 +710,8 @@
 
   // ==================== Data Fetching (Cloudflare R2) ====================
   async function fetchJson(url) {
-    const res = await fetch(url, { mode: 'cors' });
+    // Use ETag conditional revalidation (no-cache) so updated R2 classics appear immediately while returning 304 when unchanged
+    const res = await fetch(url, { mode: 'cors', cache: 'no-cache' });
     if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
     return res.json();
   }
@@ -697,12 +748,22 @@
       }
     } catch (e) {
       // Fallback when opened locally without catalog fetch
-      state.catalog.books = [{
-        slug: DEFAULT_BOOK_SLUG,
-        title_trad: '道德經',
-        title_simp: '道德经',
-        title_en: 'Tao Te Ching'
-      }];
+      state.catalog.books = [
+        {
+          slug: DEFAULT_BOOK_SLUG,
+          title_trad: '道德經',
+          title_simp: '道德经',
+          title_en: 'Tao Te Ching',
+          chapters_count: 81
+        },
+        {
+          slug: 'analects',
+          title_trad: '論語',
+          title_simp: '论语',
+          title_en: 'The Analects',
+          chapters_count: 20
+        }
+      ];
     }
   }
 

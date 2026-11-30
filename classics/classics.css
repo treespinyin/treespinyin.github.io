@@ -129,6 +129,79 @@ body {
   gap: 10px;
 }
 
+.book-pills-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eef2f6;
+}
+
+.book-pills-row:empty {
+  display: none;
+}
+
+.book-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.14s ease;
+}
+
+.book-pill:hover {
+  border-color: var(--green-main);
+  background: #f1f8e9;
+  color: var(--green-dark);
+}
+
+.book-pill.active {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: #fff;
+}
+
+.book-pill-meta {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+.passage-ref-divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0 -6px 0;
+}
+
+.passage-ref-divider::before,
+.passage-ref-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5ece5;
+}
+
+.passage-ref-badge {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--green-dark);
+  background: #f1f8e9;
+  border: 1px solid #c8e6c9;
+  border-radius: 999px;
+  padding: 2px 10px;
+  letter-spacing: 0.03em;
+}
+
 .toolbar-card {
   background: #f8faf8;
   border: 1px solid #c8e6c9;
