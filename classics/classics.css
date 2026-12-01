@@ -202,6 +202,27 @@ body {
   letter-spacing: 0.03em;
 }
 
+.poem-jump-select {
+  min-width: 190px;
+  max-width: 280px;
+  border-color: #ffe082 !important;
+  background: #fffdf5 !important;
+  color: #5d4037 !important;
+}
+
+.sentence-block.is-poem-heading {
+  background: #f9fbf9;
+  border: 1px solid #dcebdc;
+  border-bottom: 1.5px solid #c8e6c9;
+  border-radius: 12px;
+  padding: 14px 14px 16px 14px;
+  margin-top: 4px;
+}
+
+.sentence-block.is-poem-heading .tp-line-en {
+  color: var(--green-dark) !important;
+}
+
 .toolbar-card {
   background: #f8faf8;
   border: 1px solid #c8e6c9;

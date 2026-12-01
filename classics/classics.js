@@ -342,65 +342,81 @@
     const minSingleLinePx = 12.5;
     const minClausePx = 12;
 
-    sheet.querySelectorAll('.tp-matrix-row').forEach(row => {
+    const rows = Array.from(sheet.querySelectorAll('.tp-matrix-row'));
+    if (rows.length === 0) return;
+
+    // Pass 1 (batched write): reset all rows and set single-line-fit for measurement (eliminates O(N) layout thrashing on 400+ sentence chapters)
+    const items = rows.map(row => {
       row.style.removeProperty('--tp-font-size');
-      row.classList.remove('single-line-fit', 'clause-stacked');
+      row.classList.remove('clause-stacked');
+      row.classList.add('single-line-fit');
       const groups = Array.from(row.querySelectorAll(':scope > .tp-clause-group'));
-      groups.forEach(g => {
+      for (const g of groups) {
         g.style.removeProperty('--tp-font-size');
         g.style.removeProperty('flex-wrap');
-      });
+      }
+      return { row, parent: row.parentElement, groups };
+    });
 
-      const parent = row.parentElement;
-      if (!parent) return;
+    // Pass 2 (batched read): 1 single browser layout reflow for the entire page
+    const sentenceBasePx = parseFloat(getComputedStyle(sheet).getPropertyValue('--tp-base-size')) || 18;
+    const measurements = items.map(item => {
+      const { row, parent } = item;
+      if (!parent) return null;
       const parentStyle = getComputedStyle(parent);
       const padX = (parseFloat(parentStyle.paddingLeft) || 0) + (parseFloat(parentStyle.paddingRight) || 0);
       const audioBtn = parent.querySelector(':scope > .sentence-audio-btn');
       const audioReserve = audioBtn ? (audioBtn.offsetWidth + 14) : 0;
       const availableWidth = Math.max(180, parent.clientWidth - padX - audioReserve - 8);
-
-      // Measure natural single-line width and resolved pixel font size (handles CSS calc() custom props)
-      row.classList.add('single-line-fit');
       const naturalWidth = row.scrollWidth;
-      const sampleTrees = row.querySelector('.tp-cell-trees');
-      const sampleHz = row.querySelector('.tp-cell-hz');
-      const basePx = (sampleTrees && parseFloat(getComputedStyle(sampleTrees).fontSize))
-        || (sampleHz ? Math.max(14, parseFloat(getComputedStyle(sampleHz).fontSize) - 4) : 18)
-        || 18;
-
-      if (naturalWidth <= availableWidth) {
-        // Fits on 1 single line at full font size
-        return;
+      let basePx = sentenceBasePx;
+      if (parent.classList.contains('header-token-block')) {
+        const sampleTrees = row.querySelector('.tp-cell-trees');
+        const sampleHz = row.querySelector('.tp-cell-hz');
+        basePx = (sampleTrees && parseFloat(getComputedStyle(sampleTrees).fontSize))
+          || (sampleHz ? Math.max(14, parseFloat(getComputedStyle(sampleHz).fontSize) - 4) : sentenceBasePx)
+          || sentenceBasePx;
       }
+      return { availableWidth, naturalWidth, basePx };
+    });
 
+    // Pass 3 (batched write): apply single-line scaling or stack clauses
+    const stackedItems = [];
+    items.forEach((item, i) => {
+      const m = measurements[i];
+      if (!m || m.naturalWidth <= m.availableWidth) return;
       if (isDesktopLike) {
-        const fittedPx = basePx * (availableWidth / naturalWidth) * 0.985;
+        const fittedPx = m.basePx * (m.availableWidth / m.naturalWidth) * 0.985;
         if (fittedPx >= minSingleLinePx) {
-          row.style.setProperty('--tp-font-size', `${fittedPx.toFixed(2)}px`);
+          item.row.style.setProperty('--tp-font-size', `${fittedPx.toFixed(2)}px`);
           return;
         }
       }
-
-      // Otherwise stack cleanly by poetic clause (line-by-line at punctuation)
-      row.classList.remove('single-line-fit');
-      if (groups.length > 1) {
-        row.classList.add('clause-stacked');
+      item.row.classList.remove('single-line-fit');
+      if (item.groups.length > 1) {
+        item.row.classList.add('clause-stacked');
       }
-
-      // Ensure each individual clause also stays on 1 clean line when possible
-      groups.forEach(g => {
-        g.style.flexWrap = 'nowrap';
-        const gWidth = g.scrollWidth;
-        if (gWidth > availableWidth) {
-          const gFitted = basePx * (availableWidth / gWidth) * 0.985;
-          if (gFitted >= minClausePx) {
-            g.style.setProperty('--tp-font-size', `${gFitted.toFixed(2)}px`);
-          } else {
-            g.style.flexWrap = 'wrap';
-          }
-        }
-      });
+      item.groups.forEach(g => { g.style.flexWrap = 'nowrap'; });
+      stackedItems.push({ item, m });
     });
+
+    // Pass 4 (only for the small number of stacked clauses): batched read then write
+    if (stackedItems.length > 0) {
+      const clauseWidths = stackedItems.map(({ item }) => item.groups.map(g => g.scrollWidth));
+      stackedItems.forEach(({ item, m }, idx) => {
+        item.groups.forEach((g, gi) => {
+          const gWidth = clauseWidths[idx][gi];
+          if (gWidth > m.availableWidth) {
+            const gFitted = m.basePx * (m.availableWidth / gWidth) * 0.985;
+            if (gFitted >= minClausePx) {
+              g.style.setProperty('--tp-font-size', `${gFitted.toFixed(2)}px`);
+            } else {
+              g.style.flexWrap = 'wrap';
+            }
+          }
+        });
+      });
+    }
   }
 
   function renderHeaderTokenBlock(containerEl, enText, tokens) {
@@ -419,6 +435,72 @@
     }
   }
 
+  function getClassicTranslatorTag() {
+    const note = String(state.meta?.edition_note || '');
+    if (/bynner|jade mountain/i.test(note)) return 'Bynner';
+    if (/legge/i.test(note)) return 'Legge';
+    return currentLang === 'zh' ? '經典譯' : 'Classic';
+  }
+
+  function updateClassicEnButtonLabel() {
+    const btn = document.getElementById('btnEnClassic');
+    if (!btn) return;
+    const tag = getClassicTranslatorTag();
+    if (currentLang === 'zh') {
+      btn.textContent = (tag === '經典譯') ? '經典英譯' : `經典英譯 (${tag})`;
+    } else {
+      btn.textContent = (tag === 'Classic') ? 'Classic EN' : `Classic (${tag})`;
+    }
+  }
+
+  function formatRefLabel(refStr) {
+    const s = String(refStr || '').trim();
+    if (!s) return '';
+    if (s.startsWith('#')) {
+      const n = s.slice(1);
+      return currentLang === 'zh' ? `第 ${n} 首` : `Poem #${n}`;
+    }
+    return `§ ${s}`;
+  }
+
+  function renderPoemJumpSelect() {
+    const sel = document.getElementById('poemJumpSelect');
+    if (!sel) return;
+    const sentences = state.chapterData?.sentences || [];
+    const poems = [];
+    let lastRef = null;
+    for (const sent of sentences) {
+      const ref = String(sent.ref || '').trim();
+      if (ref.startsWith('#') && ref !== lastRef) {
+        lastRef = ref;
+        poems.push({
+          ref,
+          id: sent.id,
+          label: pickScript(sent.zh_trad, sent.zh_simp) || ref
+        });
+      }
+    }
+    if (poems.length < 2) {
+      sel.classList.add('hidden');
+      sel.innerHTML = '';
+      return;
+    }
+    sel.classList.remove('hidden');
+    sel.innerHTML = '';
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = currentLang === 'zh'
+      ? `🎯 快速跳轉本卷詩作 (${poems.length} 首)...`
+      : `🎯 Jump to Poem (${poems.length} in book)...`;
+    sel.appendChild(placeholder);
+    poems.forEach(p => {
+      const opt = document.createElement('option');
+      opt.value = p.id;
+      opt.textContent = `${p.ref} ${p.label}`;
+      sel.appendChild(opt);
+    });
+  }
+
   function buildEnglishHtml(enEl, sent) {
     enEl.innerHTML = '';
     const modern = (sent.en_modern || '').trim();
@@ -435,7 +517,7 @@
       if (classic) {
         const rowC = document.createElement('div');
         rowC.className = 'en-variant en-classic-text';
-        rowC.innerHTML = `<span class="en-tag en-tag-classic">${t('tagClassic')}</span><span></span>`;
+        rowC.innerHTML = `<span class="en-tag en-tag-classic">${getClassicTranslatorTag()}</span><span></span>`;
         rowC.lastElementChild.textContent = classic;
         enEl.appendChild(rowC);
       }
@@ -486,6 +568,7 @@
     if (noteEl) {
       noteEl.textContent = state.meta.edition_note || '';
     }
+    updateClassicEnButtonLabel();
     scheduleMatrixFit();
   }
 
@@ -505,19 +588,24 @@
     let lastPassageRef = null;
 
     sentences.forEach((sent, idx) => {
-      if (sent.ref && sent.ref !== lastPassageRef) {
-        lastPassageRef = sent.ref;
+      const refStr = String(sent.ref || '').trim();
+      const isNewRef = Boolean(refStr && refStr !== lastPassageRef);
+      if (isNewRef) {
+        lastPassageRef = refStr;
         const refDiv = document.createElement('div');
         refDiv.className = 'passage-ref-divider';
         const badge = document.createElement('span');
         badge.className = 'passage-ref-badge';
-        badge.textContent = `§ ${sent.ref}`;
+        badge.dataset.rawRef = refStr;
+        badge.textContent = formatRefLabel(refStr);
         refDiv.appendChild(badge);
         listEl.appendChild(refDiv);
       }
 
+      const isPoemHeading = isNewRef && refStr.startsWith('#') && /·/.test(sent.zh_trad || sent.zh_simp || '');
+
       const block = document.createElement('div');
-      block.className = 'sentence-block';
+      block.className = 'sentence-block' + (isPoemHeading ? ' is-poem-heading' : '');
       block.dataset.sentenceId = sent.id || `sent-${idx}`;
       block.dataset.zh = pickScript(sent.zh_trad, sent.zh_simp);
       block.dataset.zhTrad = sent.zh_trad || '';
@@ -561,6 +649,7 @@
       listEl.appendChild(block);
     });
 
+    renderPoemJumpSelect();
     updateChapterControls();
     updateDocumentTitle();
     scheduleMatrixFit();
@@ -762,6 +851,13 @@
           title_simp: '论语',
           title_en: 'The Analects',
           chapters_count: 20
+        },
+        {
+          slug: 'tang-shi-300',
+          title_trad: '唐詩三百首',
+          title_simp: '唐诗三百首',
+          title_en: 'Three Hundred Tang Poems',
+          chapters_count: 8
         }
       ];
     }
@@ -769,6 +865,8 @@
 
   async function loadBook(bookSlug, requestedChapter) {
     stopAudio();
+    const poemSel = document.getElementById('poemJumpSelect');
+    if (poemSel) poemSel.classList.add('hidden');
     state.bookSlug = bookSlug || state.catalog.defaultBook || DEFAULT_BOOK_SLUG;
     showStatus(t('loadingBook'), false);
 
@@ -846,6 +944,7 @@
     });
     renderBookSelect();
     renderChapterSelect();
+    renderPoemJumpSelect();
     updateDocumentTitle();
     const tocModal = document.getElementById('tocModal');
     if (tocModal && tocModal.classList.contains('open')) {
@@ -901,7 +1000,7 @@
     setText('uiChkTrad', t('chkTrad'));
     setText('uiChkSimp', t('chkSimp'));
     setText('btnEnModern', t('enModern'));
-    setText('btnEnClassic', t('enClassic'));
+    updateClassicEnButtonLabel();
     setText('btnEnDual', t('enDual'));
     setText('uiFontLabel', t('fontLabel'));
     setText('btnBottomPrev', t('prevChapterFull'));
@@ -911,6 +1010,10 @@
     const tocSearch = document.getElementById('tocSearchInput');
     if (tocSearch) tocSearch.placeholder = t('tocSearchPlaceholder');
 
+    document.querySelectorAll('.passage-ref-badge[data-raw-ref]').forEach(badge => {
+      badge.textContent = formatRefLabel(badge.dataset.rawRef);
+    });
+    renderPoemJumpSelect();
     updatePlayChapterButton();
     updateChapterControls();
     refreshAllSentenceEnglish();
@@ -965,6 +1068,15 @@
     });
     document.getElementById('chapterSelect')?.addEventListener('change', (e) => {
       loadChapter(e.target.value, true);
+    });
+    document.getElementById('poemJumpSelect')?.addEventListener('change', (e) => {
+      const targetId = e.target.value;
+      if (!targetId) return;
+      const el = document.querySelector(`.sentence-block[data-sentence-id="${CSS.escape(targetId)}"]`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      e.target.value = '';
     });
     document.getElementById('btnPrevChapter')?.addEventListener('click', () => stepChapter(-1));
     document.getElementById('btnNextChapter')?.addEventListener('click', () => stepChapter(1));

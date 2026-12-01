@@ -32,6 +32,22 @@
       "passages_count": 501,
       "sentences_count": 1588,
       "status": "published"
+    },
+    {
+      "slug": "tang-shi-300",
+      "title_trad": "唐詩三百首",
+      "title_simp": "唐诗三百首",
+      "title_en": "Three Hundred Tang Poems",
+      "author_trad": "蘅塘退士（孫洙）編",
+      "author_simp": "蘅塘退士（孙洙）编",
+      "author_en": "Compiled by Sun Zhu (Hengtang Tuishi)",
+      "source_trad": "蘅塘退士（孫洙）編 · 八卷通行本",
+      "source_simp": "蘅塘退士（孙洙）编 · 八卷通行本",
+      "source_en": "Compiled by Sun Zhu (Hengtang Tuishi) · Eight-Volume Standard Edition",
+      "chapters_count": 8,
+      "poems_count": 320,
+      "sentences_count": 1929,
+      "status": "published"
     }
   ]
 }
