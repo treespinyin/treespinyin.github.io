@@ -170,11 +170,50 @@
     }
   ];
 
-  // 6 組「30 秒即時通關挑戰卡」(零伺服器成本，瀏覽器 Web Speech API 音節比對)
+  // 30 秒即時通關挑戰卡：分為「搞笑易錯 (funny)」與「經典名篇/實用 (classic)」兩大類
   const CHALLENGES_30S = [
+    // === 😂 Funny & Easy-to-Mix-Up ===
+    {
+      id: 'ch_dumplings',
+      category: 'funny',
+      badge: '🥟 Dumplings vs Sleep',
+      title: '30s Comedy Trap: Ordering Dumplings... or Asking to Sleep?!',
+      subtitle: 'Nail the tones so you order food instead of shocking the waiter!',
+      lines: [
+        { zh: '請問，水餃一盤多少錢？', en: 'Excuse me, how much for one plate of dumplings?' },
+        { zh: '不是睡覺，是水餃！', en: 'Not "go to sleep" — DUMPLINGS!' },
+        { zh: '對不起，我是想買水餃，不是賣！', en: 'Sorry, I want to BUY dumplings, not SELL them!' }
+      ]
+    },
+    {
+      id: 'ch_mom_horse',
+      category: 'funny',
+      badge: '🐴 Mom & Horse',
+      title: '30s Tone Boss: Mom Scolds the Horse',
+      subtitle: 'The ultimate Mandarin tone tongue-twister — say it smoothly in 30 seconds!',
+      lines: [
+        { zh: '媽媽騎馬，', en: 'Mom rides a horse,' },
+        { zh: '馬慢，媽媽罵馬。', en: 'the horse is slow, so Mom scolds the horse.' },
+        { zh: '四是四，十是十，十四是十四，四十是四十！', en: '4 is 4, 10 is 10, 14 is 14, 40 is 40!' }
+      ]
+    },
+    {
+      id: 'ch_panda_hair',
+      category: 'funny',
+      badge: '🐼 Panda vs Chest Hair',
+      title: '30s Zoo Disaster: Cute Panda or Chest Hair?!',
+      subtitle: 'Watch those tones before talking to your tour guide!',
+      lines: [
+        { zh: '我想去北京看熊貓，', en: 'I want to go to Beijing to see giant pandas,' },
+        { zh: '不是看胸毛！', en: 'NOT to look at chest hair!' },
+        { zh: '老闆，我要一杯湯，不要糖！', en: 'Boss, I want a cup of soup, not sugar!' }
+      ]
+    },
+    // === 📜 Classics & Essential ===
     {
       id: 'ch_libai',
-      badge: '🏆 Li Bai Poet Badge',
+      category: 'classic',
+      badge: '🏆 《靜夜思》Li Bai',
       title: '30s Li Bai Challenge: 《靜夜思》',
       subtitle: 'Read China\'s most famous poem in 30 seconds — native speakers will understand you!',
       lines: [
@@ -185,19 +224,9 @@
       ]
     },
     {
-      id: 'ch_boba',
-      badge: '🧋 Boba Master Badge',
-      title: '30s Restaurant Boss: Boba & Dumplings',
-      subtitle: 'Order milk tea, mildly spicy dumplings, and ask for the check like a local!',
-      lines: [
-        { zh: '請問，我要一杯奶茶。', en: 'Excuse me, I would like one cup of milk tea.' },
-        { zh: '還要一盤微辣的餃子。', en: 'And also a plate of mildly spicy dumplings.' },
-        { zh: '非常好吃，謝謝！買單！', en: 'So delicious, thank you! Check please!' }
-      ]
-    },
-    {
       id: 'ch_chunxiao',
-      badge: '🌸 Tang Poet Badge',
+      category: 'classic',
+      badge: '🌸 《春曉》Spring Dawn',
       title: '30s Tang Poem: 《春曉》Spring Dawn',
       subtitle: 'Master Meng Haoran\'s classic spring morning poem in one take!',
       lines: [
@@ -209,7 +238,8 @@
     },
     {
       id: 'ch_goose',
-      badge: '🦢 Viral Classic Badge',
+      category: 'classic',
+      badge: '🦢 《詠鵝》Goose',
       title: '30s Kid Prodigy Poem: 《詠鵝》',
       subtitle: 'Written by a 7-year-old poet — super fun rhythm for TikTok!',
       lines: [
@@ -220,25 +250,15 @@
       ]
     },
     {
-      id: 'ch_travel',
-      badge: '✈️ China Traveler Badge',
-      title: '30s Travel Survival: Beijing & Roast Duck',
-      subtitle: 'Essential lines to impress everyone on your trip to China!',
+      id: 'ch_boba',
+      category: 'classic',
+      badge: '🧋 Boba & Dumplings',
+      title: '30s Restaurant Boss: Boba & Dumplings',
+      subtitle: 'Order milk tea, mildly spicy dumplings, and ask for the check like a local!',
       lines: [
-        { zh: '你好，我來自美國。', en: 'Hello, I come from the United States.' },
-        { zh: '我非常喜歡中國美食和烤鴨。', en: 'I really love Chinese cuisine and roast duck.' },
-        { zh: '請問，可以幫我拍張照嗎？', en: 'Excuse me, could you help take a photo for me?' }
-      ]
-    },
-    {
-      id: 'ch_social',
-      badge: '🤝 Smooth Talker Badge',
-      title: '30s Instant Icebreaker: Make Chinese Friends',
-      subtitle: 'Go from zero to instant smiles in 30 seconds!',
-      lines: [
-        { zh: '很高興認識你，我的朋友！', en: 'So glad to meet you, my friend!' },
-        { zh: '你的中文說得真好，不客氣。', en: 'Your Chinese is great — you\'re welcome.' },
-        { zh: '我們加個微信吧，再見！', en: 'Let\'s add each other on WeChat, see you!' }
+        { zh: '請問，我要一杯奶茶。', en: 'Excuse me, I would like one cup of milk tea.' },
+        { zh: '還要一盤微辣的餃子。', en: 'And also a plate of mildly spicy dumplings.' },
+        { zh: '非常好吃，謝謝！買單！', en: 'So delicious, thank you! Check please!' }
       ]
     }
   ];

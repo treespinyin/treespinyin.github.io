@@ -78,7 +78,7 @@ function generateRandomReferralCode() {
   return code;
 }
 
-// 渲染記憶閃卡（包含完整雙語例句與點擊發音）
+// 渲染記憶閃卡（簡化版：無額外例句，統一書本排列）
 function renderMnemonicsPack() {
   const selEl = document.getElementById('packSelect');
   if (!selEl) return;
@@ -94,27 +94,16 @@ function renderMnemonicsPack() {
   grid.classList.remove('hidden');
   currentPack.cards.slice(0, 15).forEach((card, i) => {
     const dispHanzi = convertScript(card.hanzi, currentScriptMode);
-    const dispExZh = card.exZh ? convertScript(card.exZh, currentScriptMode) : '';
     const el = document.createElement('div');
     el.className = 'mnemonic-card';
     el.innerHTML = `
       <div class="mc-top" style="flex-direction:column; align-items:flex-start; gap:4px;">
-        <div class="mc-meaning" style="font-size:16px; color:#1b5e20;">#${i + 1} ${card.meaning}</div>
-        <div style="display:flex; justify-content:space-between; width:100%; align-items:baseline;">
-          <span class="mc-trees"><i><b>${card.trees}</b></i></span>
-          <span class="mc-hanzi" style="cursor:pointer;" data-speak="${card.hanzi.split('/')[0].trim()}">🔊 (${dispHanzi} / ${card.pinyin})</span>
+        <div class="mc-meaning" style="font-size:16px; color:#1b5e20;">
+          <span style="cursor:pointer;" data-speak="${card.hanzi.split('/')[0].trim()}">🔊</span> ${card.meaning} — <i><b>${card.trees}</b></i>
         </div>
+        <div style="font-size:13px; color:#475569;">(${dispHanzi} / ${card.pinyin})</div>
       </div>
-      <div class="mc-sound"><b>Sound:</b> ${card.sound}</div>
-      <div class="mc-tip"><b>Mnemonic:</b> ${card.mnemonic}</div>
-      ${dispExZh ? `
-      <div style="background:#f8fafc; padding:8px 10px; border-radius:10px; border:1px dashed #cbd5e1; font-size:0.83rem; margin-top:auto;">
-        <div style="font-weight:700; cursor:pointer;" data-speak="${card.exZh}">🔊 ${dispExZh}</div>
-        <div style="color:#444;">${card.exEn || ''}</div>
-      </div>` : ''}
-      <div style="display:flex; justify-content:flex-end; margin-top:6px;">
-        <button type="button" class="tp-pill-btn" data-card-export="1">🎨 Share Meme Card</button>
-      </div>
+      <div class="mc-tip">${card.mnemonic}</div>
     `;
     el.querySelectorAll('[data-speak]').forEach(spEl => {
       spEl.addEventListener('click', (e) => {
@@ -317,8 +306,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
   const reqTab = params.get('tab');
   if (reqTab === 'mnemonics') {
-    const mBtn = document.querySelector('.tab-btn[data-tab="mnemonics"]');
-    if (mBtn) mBtn.click();
+    window.location.replace('mnemonics/index.html');
+    return;
   } else if (reqTab === 'funhub' || reqTab === 'memes') {
     const fTab = document.querySelector('.tab-btn[data-tab="funhub"]');
     if (fTab) fTab.click();

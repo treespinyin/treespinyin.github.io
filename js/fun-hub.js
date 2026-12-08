@@ -28,7 +28,9 @@
   let activeCategory = 'All';
   let activeSort = 'top';
   let searchKeyword = '';
-  let activeChallengeId = 'ch_libai';
+  let activeChallengeId = 'ch_dumplings';
+  let activeChallengeCat = 'all'; // 'all' | 'funny' | 'classic' | 'custom'
+  let customChallengeText = '你好，我喜欢用 Trees Pinyin 学中文！';
   let challengeRec = null;
   let challengeTimer = null;
   let challengeSecondsLeft = 30;
@@ -1571,35 +1573,15 @@
     const host = document.getElementById('panel-funhub');
     if (!host) return;
     ensureBottomBarAndSubmitModal();
-    loadJsonMnemonics();
-    syncCommunityFromCloud();
 
-    host.innerHTML = `
-      <div class="tp-fun-subnav">
-        <button type="button" class="tp-sub-btn ${activeSubTab === 'memes' ? 'active' : ''}" data-sub="memes">🏆 Meme Wall & Daily Duel (100+)</button>
-        <button type="button" class="tp-sub-btn ${activeSubTab === 'traps' ? 'active' : ''}" data-sub="traps">😂 Tone Traps (18 Hilarious Fails)</button>
-        <button type="button" class="tp-sub-btn ${activeSubTab === 'challenge' ? 'active' : ''}" data-sub="challenge">🎤 30s Li Bai & Ordering Challenge</button>
-      </div>
-      <div id="tpFunSubContent"></div>
-    `;
-
-    host.querySelectorAll('.tp-sub-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeSubTab = btn.getAttribute('data-sub');
-        host.querySelectorAll('.tp-sub-btn').forEach(b => b.classList.toggle('active', b === btn));
-        renderActiveSubTab();
-      });
-    });
-
-    renderActiveSubTab();
+    host.innerHTML = `<div id="tpFunSubContent"></div>`;
+    render30sChallenge(document.getElementById('tpFunSubContent'));
   }
 
   function renderActiveSubTab() {
     const content = document.getElementById('tpFunSubContent');
     if (!content) return;
-    if (activeSubTab === 'memes') renderMemeWall(content);
-    else if (activeSubTab === 'traps') renderToneTraps(content);
-    else if (activeSubTab === 'challenge') render30sChallenge(content);
+    render30sChallenge(content);
   }
 
   function renderMemeWall(container) {
@@ -1919,20 +1901,50 @@
 
   function render30sChallenge(container) {
     stopChallengeRecording();
-    const list = (global.TreesFunData && global.TreesFunData.CHALLENGES_30S) || [];
-    const current = list.find(c => c.id === activeChallengeId) || list[0];
+    const allList = (global.TreesFunData && global.TreesFunData.CHALLENGES_30S) || [];
+    const filteredList = activeChallengeCat === 'funny' || activeChallengeCat === 'classic'
+      ? allList.filter(c => c.category === activeChallengeCat)
+      : allList;
+
+    const isCustom = activeChallengeCat === 'custom';
+    const current = isCustom
+      ? {
+          id: 'ch_custom',
+          badge: '✍️ Custom',
+          title: '30s Custom Challenge',
+          subtitle: 'Type or paste any Chinese sentence below and beat the 30-second clock!',
+          lines: customChallengeText
+            .split(/[\n]+/)
+            .map(s => s.trim())
+            .filter(Boolean)
+            .map(zh => ({ zh, en: '' }))
+        }
+      : (filteredList.find(c => c.id === activeChallengeId) || filteredList[0] || allList[0]);
     if (!current) return;
 
     const fullZh = current.lines.map(l => l.zh).join('');
 
     container.innerHTML = `
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-        ${list.map(ch => `
-          <button type="button" class="tp-cat-pill ${ch.id === current.id ? 'active' : ''}" data-chid="${ch.id}" style="padding:7px 13px; font-size:12.5px;">
-            ${esc(ch.badge)}
-          </button>
-        `).join('')}
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+        <button type="button" class="tp-pill-btn ${activeChallengeCat === 'all' ? 'primary' : ''}" data-chcat="all">🎯 All</button>
+        <button type="button" class="tp-pill-btn ${activeChallengeCat === 'funny' ? 'primary' : ''}" data-chcat="funny">😂 Funny &amp; Easy to Mix Up</button>
+        <button type="button" class="tp-pill-btn ${activeChallengeCat === 'classic' ? 'primary' : ''}" data-chcat="classic">📜 Classics</button>
+        <button type="button" class="tp-pill-btn ${activeChallengeCat === 'custom' ? 'primary' : ''}" data-chcat="custom">✍️ Custom Text</button>
       </div>
+
+      ${isCustom ? `
+        <div style="margin-bottom:12px;">
+          <textarea id="tpChCustomInput" class="text-input" rows="2" style="width:100%; font-family:inherit;" placeholder="Type or paste any Chinese to challenge...">${esc(customChallengeText)}</textarea>
+        </div>
+      ` : `
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          ${filteredList.map(ch => `
+            <button type="button" class="tp-cat-pill ${ch.id === current.id ? 'active' : ''}" data-chid="${ch.id}" style="padding:7px 13px; font-size:12.5px;">
+              ${esc(ch.badge)}
+            </button>
+          `).join('')}
+        </div>
+      `}
 
       <div class="tp-challenge-box">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
@@ -1946,7 +1958,7 @@
         <div id="tpChLines" style="display:flex; flex-direction:column; gap:10px;">
           ${current.lines.map(l => `
             <div class="tp-challenge-line">
-              <div style="font-size:14.5px; font-weight:700; color:#334155; margin-bottom:4px;">${esc(l.en)}</div>
+              ${l.en ? `<div style="font-size:14.5px; font-weight:700; color:#334155; margin-bottom:4px;">${esc(l.en)}</div>` : ''}
               <div style="font-size:18px; font-style:italic; font-weight:800; color:#111;">${esc(compileHanziToTrees(l.zh))}</div>
               <div style="font-size:21px; font-weight:700; color:#1b5e20; margin-top:2px;">${esc(l.zh)}</div>
             </div>
@@ -1964,6 +1976,29 @@
       </div>
     `;
 
+    container.querySelectorAll('[data-chcat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeChallengeCat = btn.getAttribute('data-chcat');
+        render30sChallenge(container);
+      });
+    });
+    const customIn = container.querySelector('#tpChCustomInput');
+    if (customIn) {
+      customIn.addEventListener('input', (e) => {
+        customChallengeText = e.target.value;
+        const linesEl = container.querySelector('#tpChLines');
+        if (linesEl) {
+          const lines = customChallengeText.split(/[\n]+/).map(s => s.trim()).filter(Boolean);
+          linesEl.innerHTML = lines.map(zh => `
+            <div class="tp-challenge-line">
+              <div style="font-size:18px; font-style:italic; font-weight:800; color:#111;">${esc(compileHanziToTrees(zh))}</div>
+              <div style="font-size:21px; font-weight:700; color:#1b5e20; margin-top:2px;">${esc(zh)}</div>
+            </div>
+          `).join('');
+        }
+      });
+    }
+
     container.querySelectorAll('[data-chid]').forEach(btn => {
       btn.addEventListener('click', () => {
         activeChallengeId = btn.getAttribute('data-chid');
@@ -1971,12 +2006,17 @@
       });
     });
 
-    container.querySelector('#tpChDemoBtn').addEventListener('click', () => speakZh(fullZh));
+    const getActiveFullZh = () => isCustom ? customChallengeText.trim() : fullZh;
+    const getActiveLines = () => isCustom
+      ? customChallengeText.split(/[\n]+/).map(s => s.trim()).filter(Boolean).map(zh => ({ zh, en: '' }))
+      : current.lines;
+
+    container.querySelector('#tpChDemoBtn').addEventListener('click', () => speakZh(getActiveFullZh()));
 
     // 一鍵導入主工作台並啟動內建 9:16 分屏錄影工坊
     container.querySelector('#tpChVideoBtn').addEventListener('click', () => {
       if (global.__tpStudioBridge && typeof global.__tpStudioBridge.loadChallengeIntoVideoStudio === 'function') {
-        global.__tpStudioBridge.loadChallengeIntoVideoStudio(current.lines);
+        global.__tpStudioBridge.loadChallengeIntoVideoStudio(getActiveLines());
       }
     });
 
@@ -2017,7 +2057,7 @@
       const finishAndScore = () => {
         stopChallengeRecording();
         startBtn.textContent = '🎙️ Try Again';
-        const score = computeSyllableMatchScore(fullZh, transcriptAll);
+        const score = computeSyllableMatchScore(getActiveFullZh(), transcriptAll);
         lastPassedScore = score;
         if (score >= 65) {
           resultEl.className = 'tp-challenge-result pass';
@@ -2053,7 +2093,7 @@
           combined += ev.results[i][0].transcript;
         }
         transcriptAll = combined.trim();
-        const liveScore = computeSyllableMatchScore(fullZh, transcriptAll);
+        const liveScore = computeSyllableMatchScore(getActiveFullZh(), transcriptAll);
         liveEl.textContent = `🗣️ Heard: "${transcriptAll}" (${liveScore}% match)`;
         if (liveScore >= 85) {
           finishAndScore();
