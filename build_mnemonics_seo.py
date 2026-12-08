@@ -222,7 +222,10 @@ def render_word_page(
     </nav>
   </main>
 
+  <script defer src="../js/pinyin-pro.js"></script>
+  <script defer src="../js/compiler.js"></script>
   <script defer src="../js/text-utils.js"></script>
+  <script defer src="../js/selection-popover.js"></script>
   <script>
     let twVoice = null;
     function pickTwVoice() {{
@@ -262,6 +265,10 @@ def render_word_page(
       el.hidden = typeof force === 'boolean' ? !force : !el.hidden;
     }}
   </script>
+  <script defer src="../js/pinyin-pro.js"></script>
+  <script defer src="../js/compiler.js"></script>
+  <script defer src="../js/text-utils.js"></script>
+  <script defer src="../js/selection-popover.js"></script>
 </body>
 </html>
 """
@@ -365,6 +372,10 @@ def render_index_page(entries: list[tuple[dict, str]]) -> str:
       }});
     }});
   </script>
+  <script defer src="../js/pinyin-pro.js"></script>
+  <script defer src="../js/compiler.js"></script>
+  <script defer src="../js/text-utils.js"></script>
+  <script defer src="../js/selection-popover.js"></script>
 </body>
 </html>
 """

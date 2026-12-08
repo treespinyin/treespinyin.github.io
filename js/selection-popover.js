@@ -1,0 +1,234 @@
+/**
+ * Trees Pinyin 全站統一劃詞翻譯注音引擎 (js/selection-popover.js)
+ * - 適用於 sounds/、mnemonics/、classics/、stories/ 等所有子頁面
+ * - 逐句拆解、一句一句即時翻譯並標註 Trees Pinyin + 台灣國語女聲朗讀
+ */
+(function (global) {
+  if (global.__tpSiteSelectionInit) return;
+  global.__tpSiteSelectionInit = true;
+
+  const HAS_ZH = /[\u4e00-\u9fa5]/;
+  const transCache = new Map();
+  let selectedText = '';
+  let iconBtn = null;
+  let popoverEl = null;
+  let activeSeq = 0;
+
+  function getBasePath() {
+    const p = location.pathname || '';
+    if (/\/(sounds|mnemonics|classics|stories)\//.test(p)) return '../';
+    return '';
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function speakTw(text) {
+    if (!('speechSynthesis' in window) || !text) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    let v = null;
+    if (global.TreesTextUtils && typeof global.TreesTextUtils.pickTaiwanFemaleVoice === 'function') {
+      v = global.TreesTextUtils.pickTaiwanFemaleVoice();
+    }
+    if (!v) {
+      const vs = window.speechSynthesis.getVoices() || [];
+      v = vs.find(x => /meijia|hsiaochen|國語/i.test(x.name || '')) ||
+          vs.find(x => /zh[-_]?tw|cmn[-_]?tw/i.test(x.lang || '')) ||
+          vs.find(x => /^zh|cmn/i.test(x.lang || '')) || null;
+    }
+    u.lang = (v && v.lang) || 'zh-TW';
+    if (v) u.voice = v;
+    u.rate = 0.86;
+    u.pitch = 1.05;
+    window.speechSynthesis.speak(u);
+  }
+
+  function splitIntoSentences(raw) {
+    const lines = String(raw || '').replace(/\r\n/g, '\n').split(/\n+/).map(s => s.trim()).filter(Boolean);
+    const out = [];
+    for (const line of lines) {
+      const parts = line.match(/[^。！？.!?]+[。！？.!?]?/g) || [line];
+      for (const part of parts) {
+        const clean = part.trim();
+        if (clean) out.push(clean);
+      }
+    }
+    return out.slice(0, 12);
+  }
+
+  function zhToTrees(zh) {
+    if (!zh) return '';
+    try {
+      if (global.pinyinPro && typeof global.pinyinPro.pinyin === 'function' && global.TreesCompiler) {
+        const arr = global.pinyinPro.pinyin(zh, { toneType: 'num', type: 'array' });
+        return arr.map((py, i) => HAS_ZH.test(zh[i]) ? global.TreesCompiler.compile(py) : zh[i]).join(' ');
+      }
+      if (global.TreesTextUtils && typeof global.TreesTextUtils.compileHanziToTrees === 'function') {
+        return global.TreesTextUtils.compileHanziToTrees(zh);
+      }
+    } catch (e) {}
+    return '';
+  }
+
+  async function translateOne(text, sl, tl) {
+    const key = `${sl}|${tl}|${text}`;
+    if (transCache.has(key)) return transCache.get(key);
+    const tryFetch = async (url, ms) => {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), ms);
+      try {
+        const r = await fetch(url, { signal: ctrl.signal });
+        clearTimeout(t);
+        return r.ok ? await r.json() : null;
+      } catch (e) {
+        clearTimeout(t);
+        return null;
+      }
+    };
+
+    let res = '';
+    const d1 = await tryFetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=${tl}&dt=t&q=${encodeURIComponent(text)}`, 2800);
+    if (Array.isArray(d1) && Array.isArray(d1[0])) {
+      res = d1[0].map(x => (x && x[0]) ? x[0] : '').join('').trim();
+    }
+    if (!res || res === text) {
+      const d2 = await tryFetch(`https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=${sl}&tl=${tl}&q=${encodeURIComponent(text)}`, 2800);
+      if (Array.isArray(d2)) res = typeof d2[0] === 'string' ? d2[0] : (Array.isArray(d2[0]) ? d2[0][0] : '');
+      else if (d2 && Array.isArray(d2.sentences)) res = d2.sentences.map(s => s.trans || '').join('');
+      res = String(res || '').trim();
+    }
+    if (!res || res === text) {
+      const pair = `${sl === 'zh-CN' ? 'zh-CN' : 'en'}|${tl === 'zh-CN' ? 'zh-CN' : 'en'}`;
+      const d3 = await tryFetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(pair)}`, 3000);
+      const s3 = d3 && d3.responseData && d3.responseData.translatedText ? String(d3.responseData.translatedText).trim() : '';
+      if (s3 && s3 !== text && !/MYMEMORY WARNING/i.test(s3)) res = s3;
+    }
+    if (res) transCache.set(key, res);
+    return res;
+  }
+
+  function ensureUI() {
+    if (iconBtn && popoverEl) return;
+    const base = getBasePath();
+
+    iconBtn = document.createElement('button');
+    iconBtn.id = 'tpSiteSelIcon';
+    iconBtn.type = 'button';
+    iconBtn.className = 'no-print';
+    iconBtn.title = 'Translate & Trees Pinyin';
+    iconBtn.style.cssText = 'position:absolute;display:none;z-index:99990;width:34px;height:34px;border-radius:50%;border:2px solid #2e7d32;background:#fff;padding:3px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.18);';
+    iconBtn.innerHTML = `<img src="${base}icon.png" alt="Trees Pinyin" style="width:100%;height:100%;border-radius:50%;display:block;">`;
+    iconBtn.addEventListener('mousedown', e => e.stopPropagation());
+    iconBtn.addEventListener('click', openPopover);
+    document.body.appendChild(iconBtn);
+
+    popoverEl = document.createElement('div');
+    popoverEl.id = 'tpSiteSelPopover';
+    popoverEl.className = 'no-print';
+    popoverEl.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;z-index:99995;width:min(92vw,480px);max-height:76vh;overflow-y:auto;background:#fff;border:2px solid #2e7d32;border-radius:16px;box-shadow:0 18px 48px rgba(0,0,0,0.22);padding:14px 16px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1b241e;';
+    popoverEl.addEventListener('mousedown', e => e.stopPropagation());
+    document.body.appendChild(popoverEl);
+  }
+
+  async function openPopover(e) {
+    if (e) { e.preventDefault(); e.stopPropagation(); }
+    if (!selectedText) return;
+    ensureUI();
+    iconBtn.style.display = 'none';
+    const mySeq = ++activeSeq;
+    const base = getBasePath();
+
+    popoverEl.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:8px;border-bottom:1px solid #e2e8f0;margin-bottom:10px;">
+        <span style="display:inline-flex;align-items:center;gap:6px;font-weight:800;color:#1b5e20;font-size:15px;">
+          <img src="${base}icon.png" alt="" style="width:20px;height:20px;border-radius:4px;"> Trees Pinyin
+        </span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" id="tpSelSpeakAll" style="border:1px solid #c8e6c9;background:#eef7f0;color:#1b5e20;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;">🔊 Speak All</button>
+          <button type="button" id="tpSelClose" style="border:none;background:#f1f5f9;color:#334155;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:800;cursor:pointer;">✕</button>
+        </div>
+      </div>
+      <div id="tpSelBody" style="display:flex;flex-direction:column;gap:10px;"></div>
+    `;
+    popoverEl.style.display = 'block';
+    popoverEl.querySelector('#tpSelClose').addEventListener('click', () => { popoverEl.style.display = 'none'; activeSeq++; });
+
+    const body = popoverEl.querySelector('#tpSelBody');
+    const sentences = splitIntoSentences(selectedText);
+    const zhCollected = [];
+
+    popoverEl.querySelector('#tpSelSpeakAll').addEventListener('click', () => {
+      const allZh = zhCollected.filter(Boolean).join('。');
+      if (allZh) speakTw(allZh);
+    });
+
+    // 一句一句即時翻譯並渲染，絕不整段卡住
+    for (let i = 0; i < sentences.length; i++) {
+      if (mySeq !== activeSeq) return;
+      const s = sentences[i];
+      const row = document.createElement('div');
+      row.style.cssText = 'background:#f8faf9;border:1px solid #d5e2d8;border-radius:10px;padding:10px 12px;';
+      body.appendChild(row);
+
+      if (HAS_ZH.test(s)) {
+        zhCollected[i] = s;
+        const tp = zhToTrees(s);
+        row.innerHTML = `
+          <div style="font-size:13px;color:#64748b;margin-bottom:3px;" data-en-slot>⏳ Translating...</div>
+          ${tp ? `<div style="font-size:16px;font-style:italic;font-weight:800;color:#1b5e20;">${esc(tp)}</div>` : ''}
+          <div style="font-size:19px;font-weight:700;color:#111;margin-top:2px;cursor:pointer;" title="Click to speak">🔊 ${esc(s)}</div>
+        `;
+        row.lastElementChild.addEventListener('click', () => speakTw(s));
+        const en = await translateOne(s, 'zh-CN', 'en');
+        if (mySeq !== activeSeq) return;
+        const enSlot = row.querySelector('[data-en-slot]');
+        if (enSlot) enSlot.textContent = en || '';
+      } else {
+        row.innerHTML = `<div style="font-size:13.5px;font-weight:700;color:#0f172a;">${esc(s)}</div><div style="font-size:12.5px;color:#64748b;margin-top:4px;">⏳ Translating...</div>`;
+        const zh = await translateOne(s, 'en', 'zh-CN');
+        if (mySeq !== activeSeq) return;
+        const finalZh = zh || s;
+        zhCollected[i] = finalZh;
+        const tp = HAS_ZH.test(finalZh) ? zhToTrees(finalZh) : '';
+        row.innerHTML = `
+          <div style="font-size:13.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">${esc(s)}</div>
+          ${tp ? `<div style="font-size:16px;font-style:italic;font-weight:800;color:#1b5e20;">${esc(tp)}</div>` : ''}
+          <div style="font-size:19px;font-weight:700;color:#111;margin-top:2px;cursor:pointer;" title="Click to speak">🔊 ${esc(finalZh)}</div>
+        `;
+        row.lastElementChild.addEventListener('click', () => speakTw(finalZh));
+      }
+    }
+  }
+
+  document.addEventListener('mouseup', (e) => {
+    if (iconBtn && iconBtn.contains(e.target)) return;
+    if (popoverEl && popoverEl.contains(e.target)) return;
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    if (tag === 'input' || tag === 'textarea') return;
+    setTimeout(() => {
+      const sel = window.getSelection();
+      const txt = (sel ? sel.toString() : '').trim();
+      if (txt && txt.length >= 1 && txt.length <= 600) {
+        ensureUI();
+        selectedText = txt;
+        let rect = { left: e.clientX || 100, top: e.clientY || 100, width: 20 };
+        try { if (sel.rangeCount > 0) rect = sel.getRangeAt(0).getBoundingClientRect(); } catch (err) {}
+        iconBtn.style.left = Math.max(10, Math.min(window.innerWidth - 46, rect.left + window.scrollX + rect.width / 2 - 17)) + 'px';
+        iconBtn.style.top = Math.max(10, rect.top + window.scrollY - 40) + 'px';
+        iconBtn.style.display = 'block';
+      } else if (iconBtn) {
+        iconBtn.style.display = 'none';
+      }
+    }, 25);
+  });
+
+  document.addEventListener('mousedown', (e) => {
+    if (iconBtn && !iconBtn.contains(e.target)) iconBtn.style.display = 'none';
+    if (popoverEl && popoverEl.style.display !== 'none' && !popoverEl.contains(e.target)) {
+      popoverEl.style.display = 'none';
+      activeSeq++;
+    }
+  });
+})(typeof window !== 'undefined' ? window : self);

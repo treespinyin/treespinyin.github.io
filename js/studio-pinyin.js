@@ -383,20 +383,40 @@ async function openSelectionMiniPopover(e) {
   const body = document.getElementById('popoverAnnotationBody');
   if (body) body.innerHTML = `<div style="font-size:0.84rem; color:#666;">⚡ ...</div>`;
 
-  const hasZh = /[\u4e00-\u9fa5]/.test(selectedPageText);
-  if (hasZh) {
-    popoverZhText = convertScript(expandMathEconTimeAndDatesToZh(selectedPageText), 'trad');
-    popoverEnText = await translateFast(popoverZhText, 'zh', 'en');
-  } else {
-    popoverEnText = selectedPageText;
-    const rawZh = await translateFast(selectedPageText, 'en', 'zh');
-    popoverZhText = convertScript(expandMathEconTimeAndDatesToZh(rawZh), 'trad');
+  const rawLines = String(selectedPageText || '').replace(/\r\n/g, '\n').split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const sentences = [];
+  for (const ln of rawLines) {
+    const parts = ln.match(/[^。！？.!?]+[。！？.!?]?/g) || [ln];
+    for (const p of parts) {
+      const c = p.trim();
+      if (c) sentences.push(c);
+    }
   }
+  const allZhOut = [];
+  const allEnOut = [];
+  if (body) body.innerHTML = '';
 
-  if (body) {
-    body.innerHTML = '';
-    appendSentenceProgressive(popoverZhText, popoverEnText, 'popoverAnnotationBody');
+  // 一句一句即時翻譯並上屏，不再整大段一次顯示
+  for (const s of sentences.slice(0, 12)) {
+    if (miniPopover.style.display === 'none') return;
+    const hasZh = /[\u4e00-\u9fa5]/.test(s);
+    let zhPart = '';
+    let enPart = '';
+    if (hasZh) {
+      zhPart = convertScript(expandMathEconTimeAndDatesToZh(s), currentScriptMode || 'trad');
+      enPart = await translateFast(zhPart, 'zh', 'en');
+    } else {
+      enPart = s;
+      const rawZh = await translateFast(s, 'en', 'zh');
+      zhPart = convertScript(expandMathEconTimeAndDatesToZh(rawZh), currentScriptMode || 'trad');
+    }
+    if (miniPopover.style.display === 'none') return;
+    allZhOut.push(zhPart);
+    allEnOut.push(enPart);
+    if (body) appendSentenceProgressive(zhPart, enPart, 'popoverAnnotationBody');
   }
+  popoverZhText = allZhOut.join('。');
+  popoverEnText = allEnOut.join(' ');
 
   // 劃選詞句點擊後同步於底部彈出社群記憶條（與點擊單字一致：顯示該詞記法或 No community trick yet + Write Your Trick）
   const cleanSelHz = (popoverZhText || '').replace(/[^\u4e00-\u9fa5]/g, '').slice(0, 12);
