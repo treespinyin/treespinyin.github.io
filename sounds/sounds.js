@@ -11,52 +11,68 @@
 
   const MASTER_RULES = [
     {
-      title: '1. Say "yen" & ee(oo)',
+      title: '1. Say ee(oo) like French "salut"',
+      tag: 'yee(oo)2',
+      hint: 'Say <b>ee</b> while rounding your lips into <b>oo</b> (just like the <i>u</i> in French <i>salut</i>) — without moving your tongue.',
+      hz: '鱼',
+      py: 'yú',
+      en: 'fish'
+    },
+    {
+      title: '2. Say "yen" with rounded lips',
       tag: '(r)th4 yee(oo)an2',
-      hint: 'Say <b>ee</b> while rounding your lips into <b>oo</b> (like French <i>u</i> in <i>salut</i>), then glide into <b>yen</b>. Hold curled-tongue <b>(r)</b> before <b>th</b>.',
+      hint: 'Keep your lips rounded from <b>ee(oo)</b> and glide smoothly into <b>yen</b>. Hold curled-tongue <b>(r)</b> before <b>th</b>.',
       hz: '日元',
       py: 'rì yuán',
       en: 'Japanese Yen'
     },
     {
-      title: '2. Lock (y)j & (r)th',
+      title: '3. Lock (y)j & (r)th',
       tag: '(y)jee (r)thoh4',
-      hint: 'Hold silent <b>"y"</b> tongue & lip posture before <b>j</b> so <b>(y)j</b> matches Mandarin <i>j</i>. Master <b>日元</b> + <b>鸡肉</b> to lock in all 3 posture cues!',
+      hint: 'Hold silent <b>"y"</b> tongue &amp; lip posture before <b>j</b> so <b>(y)j</b> matches Mandarin <i>j</i>. Master <b>日元</b> + <b>鸡肉</b> to lock in all 3 posture cues!',
       hz: '鸡肉',
       py: 'jī ròu',
       en: 'Chicken meat'
     },
     {
-      title: '3. Vowel airflow on (r)s4',
-      tag: '(r)s4 / s4 / ds',
+      title: '4. Vowel airflow on (r)s4',
+      tag: '(r)s4',
       hint: 'Every character carries a vowel: say <b>是 (r)s4</b> like <b>"shirt"</b> without the <i>t</i> — never clip <b>ds, ts, s, (r)s</b> short; release a brief voiced airflow.',
       hz: '是',
       py: 'shì',
       en: 'to be / yes'
     },
     {
-      title: '4. Drop the curling -r',
-      tag: 'er / ar (British)',
-      hint: 'Pronounce <b>er</b> and <b>ar</b> softly without curling the <i>r</i> (like British <i>her</i> or <i>bar</i>) — <b>except</b> standalone <b>二</b> (uh-er4) and <b>儿</b> ((uh)-er).',
-      hz: '这',
-      py: 'zhè',
-      en: 'this (r)dser4'
+      title: '5. Drop the curling -r (except 二, 儿)',
+      tag: '(r)dser4 · uh-er4 · (uh)-er',
+      hint: 'Say <b>er</b> &amp; <b>ar</b> softly without curling the <i>r</i> (British <i>her</i> / <i>bar</i>) — <b>except</b> standalone <b>二</b> (<i>uh-er4</i>) and <b>儿</b> (<i>(uh)-er</i>).',
+      hz: '这，二，儿',
+      py: 'zhè, èr, ér',
+      en: 'this / two / son'
     },
     {
-      title: '5. Open-mouth an / ang',
-      tag: 'an ≈ on · ang ≈ song',
-      hint: 'Say <b>an</b> & <b>ang</b> with an open mouth (closer to <i>on</i> and <i>song</i>, not flat <i>man</i>/<i>bang</i>) — except <b>yan, ian, üan</b>, which sound like <i>yen</i>.',
+      title: '6. Open-mouth an / ang',
+      tag: 'san',
+      hint: 'Say <b>an</b> &amp; <b>ang</b> with an open mouth (closer to <i>on</i> and <i>song</i>, not flat <i>man</i>/<i>bang</i>) — except <b>yan, ian, üan</b>, which sound like <i>yen</i>.',
       hz: '三',
       py: 'sān',
-      en: 'three (san)'
+      en: 'three'
     },
     {
-      title: '6. ( ), Hyphen -, Capital L',
-      tag: 'Posture · Beat · L',
-      hint: '<b>( )</b> = silent posture cues (<b>(r)</b> curl, <b>(y)</b> y-shape, <b>(oo)</b> round lips). Hyphen in <b>er-n / er-ng</b> prevents <i>rn</i> looking like <i>m</i>. <b>L</b> is always L (never I).',
+      title: '7. ( ), Hyphen -, Capital L',
+      tag: 'kooie4 Ler4',
+      hint: 'Sounds like <b><u>qui</u>(te) <u>lo</u>(vely)</b> — skip letters in <b>( )</b>. Hyphen in <b>er-n / er-ng</b> prevents <i>rn</i> looking like <i>m</i>. <b>L</b> is always L (never I).',
       hz: '快乐',
       py: 'kuài lè',
-      en: 'happy (kooie4 Ler4)'
+      en: 'happy'
+    },
+    {
+      title: '8. Read it like English + Memory Hook',
+      tag: 'Lie2 ds4',
+      hint: 'Sounds like <b>Lies</b>: <i>"The truth LIES in where you come FROM."</i> Notice <b>ds4</b> also carries a brief voiced airflow.',
+      hz: '来自',
+      py: 'lái zì',
+      en: 'come from'
     }
   ];
 
