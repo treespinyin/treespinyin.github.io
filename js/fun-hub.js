@@ -20,6 +20,10 @@
 
   let communityCache = [];
   let communityFetched = false;
+  let jsonCache = [];
+  let jsonFetched = false;
+  let jsonFetchPromise = null;
+  let visibleCardsLimit = 30;
   let activeSubTab = 'memes'; // 'memes' | 'traps' | 'challenge'
   let activeCategory = 'All';
   let activeSort = 'top';
@@ -103,6 +107,12 @@
     for (const s of seeds) {
       byId.set(s.id, { ...s, likes: (s.likes || 0) + (likesDelta[s.id] || 0) });
     }
+    for (const j of jsonCache) {
+      if (!j || !j.id) continue;
+      if (!byId.has(j.id)) {
+        byId.set(j.id, { ...j, likes: (j.likes || 0) + (likesDelta[j.id] || 0) });
+      }
+    }
     for (const c of communityCache) {
       if (!c || !c.id) continue;
       const existing = byId.get(c.id);
@@ -116,6 +126,50 @@
       }
     }
     return Array.from(byId.values());
+  }
+
+  function mapJsonMnemonicItem(it) {
+    if (!it) return null;
+    const easyHtml = it.easy && it.easy.html ? it.easy.html : '';
+    const strictHtml = it.strict && it.strict.html ? it.strict.html : '';
+    const mnemonicHtml = easyHtml || strictHtml || it.mnemonic || '';
+    if (!it.hanzi || !mnemonicHtml) return null;
+    const cat = it.category || it.chapter_title || 'Dictionary';
+    return {
+      id: it.id || ('v_' + (it.index || it.hanzi)),
+      hanzi: it.hanzi,
+      hanzi_trad: it.hanzi_trad || it.hanzi,
+      trees: it.trees || it.trees_pinyin || '',
+      pinyin: it.pinyin || '',
+      meaning: it.meaning || it.english || '',
+      hook: it.hook || '',
+      mnemonic: mnemonicHtml,
+      category: cat,
+      author: it.author || 'Author Pick',
+      likes: typeof it.likes === 'number' ? it.likes : 80
+    };
+  }
+
+  async function loadJsonMnemonics() {
+    if (jsonFetched) return jsonCache;
+    if (jsonFetchPromise) return jsonFetchPromise;
+    jsonFetchPromise = (async () => {
+      try {
+        const url = (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getURL)
+          ? chrome.runtime.getURL('data/mnemonics.json')
+          : 'data/mnemonics.json';
+        const r = await fetch(url);
+        if (r.ok) {
+          const d = await r.json().catch(() => null);
+          const arr = Array.isArray(d) ? d : (d && Array.isArray(d.items) ? d.items : []);
+          jsonCache = arr.map(mapJsonMnemonicItem).filter(Boolean);
+          jsonFetched = true;
+          renderActiveSubTab();
+        }
+      } catch (e) {}
+      return jsonCache;
+    })();
+    return jsonFetchPromise;
   }
 
   function hasVoted(id) {
@@ -1394,6 +1448,7 @@
   function showCharBar(charHz, treesStr, stdPyStr, fullSentenceZh = '', prefillMeaning = '') {
     if (!charHz || !/[\u4e00-\u9fa5]/.test(charHz)) return;
     ensureBottomBarAndSubmitModal();
+    loadJsonMnemonics();
     syncCommunityFromCloud();
     const finalTrees = treesStr || compileHanziToTrees(charHz);
     activeCharBarList = findAllMnemonicsForChar(charHz, fullSentenceZh);
@@ -1516,6 +1571,7 @@
     const host = document.getElementById('panel-funhub');
     if (!host) return;
     ensureBottomBarAndSubmitModal();
+    loadJsonMnemonics();
     syncCommunityFromCloud();
 
     host.innerHTML = `
@@ -1561,7 +1617,12 @@
       .sort((a, b) => b[1] - a[1])
       .slice(0, 6);
 
-    const categories = ['All', 'Food', 'Everyday', 'Travel', 'People', 'Culture', 'Numbers', 'Community'];
+    const catSet = new Set(['All']);
+    for (const item of all) {
+      if (item.category) catSet.add(item.category);
+    }
+    catSet.add('Community');
+    const categories = Array.from(catSet);
     let filtered = all.filter(item => {
       if (activeCategory !== 'All' && item.category !== activeCategory) return false;
       if (searchKeyword) {
@@ -1634,15 +1695,17 @@
     container.querySelector('#tpDuelSpeakBtn').addEventListener('click', () => speakZh(duel.hanzi));
     container.querySelector('#tpDuelSubmitBtn').addEventListener('click', () => openSubmitMemeModal(duel.hanzi, duel.meaning));
     container.querySelector('#tpBtnNewMeme').addEventListener('click', () => openSubmitMemeModal());
-    container.querySelector('#tpMemeSort').addEventListener('change', (e) => { activeSort = e.target.value; renderMemeWall(container); });
+    container.querySelector('#tpMemeSort').addEventListener('change', (e) => { activeSort = e.target.value; visibleCardsLimit = 30; renderMemeWall(container); });
     const searchEl = container.querySelector('#tpMemeSearch');
     searchEl.addEventListener('input', (e) => {
       searchKeyword = e.target.value;
+      visibleCardsLimit = 30;
       renderMemeCardsList(container.querySelector('#tpMemeCardsGrid'), getFilteredMemes());
     });
     container.querySelectorAll('.tp-cat-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         activeCategory = btn.getAttribute('data-cat');
+        visibleCardsLimit = 30;
         renderMemeWall(container);
       });
     });
@@ -1678,7 +1741,8 @@
     }
     const wordRankMap = getSameWordRankingMap(getAllMnemonics());
     grid.innerHTML = '';
-    items.forEach((item, idx) => {
+    const slice = items.slice(0, visibleCardsLimit);
+    slice.forEach((item, idx) => {
       const voted = hasVoted(item.id);
       const isTop20 = activeSort === 'top' && activeCategory === 'All' && !searchKeyword && idx < 20;
       const wRank = wordRankMap.get(item.id);
@@ -1745,6 +1809,17 @@
       }
       grid.appendChild(card);
     });
+    if (items.length > slice.length) {
+      const remaining = items.length - slice.length;
+      const moreWrap = document.createElement('div');
+      moreWrap.style.cssText = 'grid-column:1/-1; text-align:center; padding:16px 0;';
+      moreWrap.innerHTML = `<button type="button" class="tp-pill-btn primary" style="padding:10px 22px; font-size:14px;">Show 30 more (${remaining} remaining)</button>`;
+      moreWrap.querySelector('button').addEventListener('click', () => {
+        visibleCardsLimit += 30;
+        renderMemeCardsList(grid, items);
+      });
+      grid.appendChild(moreWrap);
+    }
   }
 
   // =========================================================================
@@ -1790,6 +1865,17 @@
       card.querySelector('[data-act="trapcard"]').addEventListener('click', () => exportToneTrapCard(trap));
       grid.appendChild(card);
     });
+    if (items.length > slice.length) {
+      const remaining = items.length - slice.length;
+      const moreWrap = document.createElement('div');
+      moreWrap.style.cssText = 'grid-column:1/-1; text-align:center; padding:16px 0;';
+      moreWrap.innerHTML = `<button type="button" class="tp-pill-btn primary" style="padding:10px 22px; font-size:14px;">Show 30 more (${remaining} remaining)</button>`;
+      moreWrap.querySelector('button').addEventListener('click', () => {
+        visibleCardsLimit += 30;
+        renderMemeCardsList(grid, items);
+      });
+      grid.appendChild(moreWrap);
+    }
   }
 
   // =========================================================================
@@ -1994,6 +2080,7 @@
   function initFunHub() {
     injectFunStyles();
     ensureBottomBarAndSubmitModal();
+    loadJsonMnemonics();
     if (!escKeyBound) {
       escKeyBound = true;
       document.addEventListener('keydown', (e) => {

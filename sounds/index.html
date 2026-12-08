@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mandarin Sound Chart with English Phonics — Trees Pinyin™</title>
+  <meta name="description" content="Interactive Mandarin pronunciation chart for English speakers. Every Chinese initial, final and tone spelled the way you already read English — tap to hear it. Free.">
+  <meta property="og:title" content="Mandarin Sound Chart — Trees Pinyin™">
+  <meta property="og:description" content="Every Mandarin sound spelled the way English speakers already read. Tap to hear it.">
+  <meta property="og:image" content="../icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="../icons/icon48.png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <style>
+    :root {
+      --bg: #f5f7f9; --card: #fff; --text: #111; --muted: #555;
+      --green-dark: #1b5e20; --green-main: #2e7d32; --green-light: #e8f5e9;
+      --border: #dcdcdc; --t1: #1565c0; --t2: #2e7d32; --t3: #ef6c00; --t4: #c62828; --t5: #757575;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    a { color: var(--green-dark); }
+    .topbar {
+      background: #fff; border-bottom: 1px solid #ddd; padding: 10px 24px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { width: 30px; height: 30px; border-radius: 6px; }
+    .brand span { font-size: 18px; font-weight: 800; color: var(--green-dark); }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav a {
+      padding: 7px 14px; border-radius: 8px; border: 1px solid #d0d7de; background: #fff;
+      font-size: 13px; font-weight: 700; color: #222; text-decoration: none;
+    }
+    .nav a.active { background: var(--green-main); color: #fff; border-color: var(--green-main); }
+    .container { max-width: 1000px; margin: 18px auto; padding: 0 16px 60px; }
+    .hero { text-align: center; margin: 8px auto 18px; max-width: 720px; }
+    .hero h1 { margin: 0; font-size: 28px; color: var(--green-dark); }
+    .hero p { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+    .jump { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
+    .jump a {
+      font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+      background: #fff; border: 1px solid #c8e6c9; text-decoration: none;
+    }
+    section { margin-top: 26px; }
+    h2 { font-size: 20px; margin: 0 0 4px; color: var(--green-dark); }
+    .sec-sub { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .rule { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--green-main); border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.5; }
+    .rule code { font-family: inherit; font-style: italic; font-weight: 800; background: var(--green-light); padding: 1px 6px; border-radius: 5px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px;
+      display: flex; flex-direction: column; gap: 6px; cursor: pointer; text-align: left;
+      font: inherit; color: inherit; transition: border-color .12s, background .12s, transform .12s;
+    }
+    .card:hover, .card:focus-visible { border-color: var(--green-main); background: #fbfefb; outline: none; }
+    .card.playing { background: var(--green-light); border-color: var(--green-main); transform: scale(1.02); }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .trees { font-size: 22px; font-style: italic; font-weight: 800; color: #000; }
+    .py { font-size: 13px; color: #666; font-weight: 600; background: #f1f3f4; border-radius: 6px; padding: 1px 7px; white-space: nowrap; }
+    .hint { font-size: 13px; color: #333; line-height: 1.45; min-height: 2.9em; }
+    .ex { display: flex; align-items: baseline; gap: 8px; border-top: 1px dashed #e0e0e0; padding-top: 6px; }
+    .ex-hz { font-size: 22px; font-weight: 600; }
+    .ex-tr { font-style: italic; font-weight: 700; }
+    .ex-en { font-size: 12px; color: #666; margin-left: auto; text-align: right; }
+    .tones { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; }
+    .tone-card .contour { height: 46px; }
+    .tone-card .contour svg { width: 100%; height: 100%; }
+    .tone-label { font-weight: 800; font-size: 14px; }
+    .practice {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    }
+    .practice input {
+      flex: 1; min-width: 200px; font-size: 16px; padding: 11px 14px; border: 1.5px solid #ccc; border-radius: 10px; font-family: inherit;
+    }
+    .practice input:focus { border-color: var(--green-dark); outline: none; }
+    .btn { background: var(--green-dark); color: #fff; border: none; border-radius: 10px; padding: 12px 18px; font-size: 15px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .btn.soft { background: var(--green-light); color: var(--green-dark); border: 1px solid #c8e6c9; }
+    .cta { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+    .note { font-size: 12.5px; color: #666; text-align: center; margin-top: 18px; line-height: 1.5; }
+    .voice-warn { display: none; background: #fff8e1; border-left: 3px solid #ffb300; padding: 8px 12px; border-radius: 8px; font-size: 13px; margin-top: 10px; }
+    footer { max-width: 1000px; margin: 0 auto 28px; padding: 14px 16px; border-top: 1px solid #e5e7eb; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 12px; color: #64748b; }
+    footer a { text-decoration: none; font-weight: 600; }
+    @media (max-width: 640px) {
+      .topbar { padding: 10px 12px; }
+      .nav a { padding: 6px 10px; font-size: 12px; }
+      .hero h1 { font-size: 22px; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .tones { grid-template-columns: repeat(2, 1fr); }
+      .trees { font-size: 19px; }
+      .ex-en { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt=""><span>Trees Pinyin™</span></a>
+    <nav class="nav">
+      <a href="../index.html">🌳 Converter</a>
+      <a href="./" class="active">🔤 Sound Chart</a>
+      <a href="../index.html?tab=mnemonics">🃏 Mnemonic Cards</a>
+      <a href="../stories/index.html">📚 Storybooks</a>
+      <a href="../classics/index.html">📜 Classics</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <h1>The Mandarin Sound Chart for English Speakers</h1>
+      <p>Every Chinese sound, spelled the way you already read English. <b>Tap any card to hear it.</b></p>
+      <div class="jump">
+        <a href="#rules">How to read it</a>
+        <a href="#tones">4 Tones</a>
+        <a href="#initials">Starting sounds</a>
+        <a href="#finals">Ending sounds</a>
+        <a href="#special">Tricky sounds</a>
+        <a href="#practice">Try a word</a>
+      </div>
+      <div class="voice-warn" id="voiceWarn">🔇 Your browser has no Chinese voice installed, so audio may sound wrong. On iPhone/Mac: Settings → Accessibility → Spoken Content → Voices → Chinese. On Windows: Settings → Time &amp; Language → Speech → add Chinese.</div>
+    </div>
+
+    <section id="rules">
+      <h2>How to read Trees Pinyin</h2>
+      <p class="sec-sub">Five simple rules — then just read it like English.</p>
+      <div class="rules">
+        <div class="rule"><b>1. Read it like English.</b><br><code>haw3</code> sounds like "how", <code>seer4</code> like "see-er".</div>
+        <div class="rule"><b>2. (r) = curl your tongue back.</b><br><code>(r)s</code> is a "sh" with the tongue tip curled up, like in <i>shirt</i>.</div>
+        <div class="rule"><b>3. ee(oo) = "ee" with round lips.</b><br>Say "ee", then round your lips like whistling — without moving your tongue.</div>
+        <div class="rule"><b>4. Numbers are tones.</b><br><code>2</code> rises, <code>3</code> dips low, <code>4</code> falls. No number = high flat tone (or light, unstressed).</div>
+        <div class="rule"><b>5. Capital L, dashes.</b><br><code>L</code> is always "L" (never "I"). A dash just splits sounds: <code>er-n</code> = "er" + "n".</div>
+      </div>
+    </section>
+
+    <section id="tones">
+      <h2>The 4 tones (+ light tone)</h2>
+      <p class="sec-sub">Same sound, different pitch, different meaning. Tap to hear the melody.</p>
+      <div class="tones" id="toneGrid"></div>
+    </section>
+
+    <section id="initials">
+      <h2>Starting sounds (initials)</h2>
+      <p class="sec-sub">The consonant at the start of a syllable. Grey tag = standard Hanyu Pinyin.</p>
+      <div class="grid" id="initialGrid"></div>
+    </section>
+
+    <section id="finals">
+      <h2>Ending sounds (finals)</h2>
+      <p class="sec-sub">The vowel part of a syllable. English comparisons are approximate — always trust your ears.</p>
+      <div class="grid" id="finalGrid"></div>
+    </section>
+
+    <section id="special">
+      <h2>Tricky sounds made easy</h2>
+      <p class="sec-sub">The sounds standard pinyin spells in ways English readers misread — and how Trees Pinyin fixes them.</p>
+      <div class="grid" id="specialGrid"></div>
+    </section>
+
+    <section id="practice">
+      <h2>Try any word</h2>
+      <p class="sec-sub">Type or paste Chinese and see it in Trees Pinyin instantly.</p>
+      <form class="practice" id="practiceForm" action="../index.html" method="get">
+        <input type="text" name="text" id="practiceInput" placeholder="e.g. 你好，很高兴认识你" autocomplete="off">
+        <button class="btn" type="submit">🌳 Show Trees Pinyin</button>
+      </form>
+      <div class="cta">
+        <a class="btn soft" href="../index.html?tab=mnemonics">🃏 45 Free Mnemonic Cards</a>
+        <a class="btn soft" href="https://www.amazon.com/dp/B0HCXLCK3K" target="_blank" rel="noopener noreferrer">📚 Get the Trees Pinyin Book</a>
+        <a class="btn soft" href="https://chromewebstore.google.com/detail/jlbjllgeebmhkdcgmcnlkbcaiobpheae" target="_blank" rel="noopener noreferrer">🌐 YouTube Subtitles Extension</a>
+      </div>
+      <p class="note">Trees Pinyin is a beginner's bridge to speaking Mandarin. English comparisons are approximate; please use standard Hanyu Pinyin for formal study. Audio uses your device's built-in Chinese voice.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Trees Pinyin™ · Read Chinese Like English</span>
+    <span style="display:flex; gap:14px; flex-wrap:wrap;">
+      <a href="../index.html">🌳 Converter</a>
+      <a href="https://www.amazon.com/dp/B0HCXLCK3K" target="_blank" rel="noopener noreferrer">📚 Amazon Books</a>
+      <a href="../privacy.html">🔒 Privacy Policy</a>
+    </span>
+  </footer>
+
+  <script defer src="../js/compiler.js"></script>
+  <script defer src="sounds.js"></script>
+</body>
+</html>

@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Trees Pinyin™ — Read Chinese Like English</title>
-  <meta name="description" content="Speak Mandarin with intuitive phonics. Fast AI Q&A, Docs/PDF/Photo translator, Memes & Challenges, and 45 free Mnemonic Cards.">
+  <meta name="description" content="Read Chinese like English. Paste any Chinese and instantly see how to say it with Trees Pinyin phonics — free, no signup. Plus 45 free mnemonic cards, bilingual storybooks and Chinese classics.">
+  <meta property="og:title" content="Trees Pinyin™ — Read Chinese Like English">
+  <meta property="og:description" content="Paste any Chinese and instantly see how to say it with English-style phonics. Free, no signup.">
+  <meta property="og:image" content="icon.png">
+  <link rel="preload" href="js/pinyin-pro.js" as="script">
   <meta name="theme-color" content="#1b5e20">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -197,7 +201,7 @@
       position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
       background: #fff; padding: 0; z-index: 99999; overflow-y: auto;
     }
-    body.big-mode .topbar, body.big-mode .smart-panel, body.big-mode .author-note-only, body.big-mode .toolbar-card, body.big-mode .preview-img { display: none !important; }
+    body.big-mode .topbar, body.big-mode .hero, body.big-mode .smart-panel, body.big-mode .author-note-only, body.big-mode .toolbar-card, body.big-mode .preview-img { display: none !important; }
     body.big-mode .container { max-width: 100%; width: 100%; margin: 0; padding: 0; }
     body.big-mode .sheet-paper {
       border: none; box-shadow: none; border-radius: 0;
@@ -259,6 +263,40 @@
 
     .hidden { display: none !important; }
 
+    /* 首頁英雄區：突出 Trees Pinyin 拼讀核心 */
+    .hero { text-align: center; margin: 6px auto 14px auto; max-width: 720px; }
+    .hero h1 { margin: 0; font-size: 28px; font-weight: 800; color: var(--green-dark); letter-spacing: -0.01em; }
+    .hero p { margin: 6px 0 0 0; font-size: 15px; color: #444; line-height: 1.5; }
+    .hero-examples { margin-top: 10px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .hero-chip {
+      display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      background: #fff; border: 1px solid #c8e6c9; font-size: 13px; cursor: pointer; color: #222;
+    }
+    .hero-chip:hover { background: var(--green-light); border-color: var(--green-main); }
+    .hero-chip b { font-style: italic; color: #000; }
+    .btn-trees { flex: 2; font-size: 16px; padding: 13px 16px; }
+    .btn-more { background: #fff; color: #333; border: 1px solid #d0d7de; flex: 0.6; min-width: 120px; }
+    .more-tools {
+      border-top: 1px dashed #d0d7de; padding-top: 10px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .more-tools .action-row .btn-main { font-size: 13.5px; padding: 9px 12px; min-width: 140px; }
+    .voice-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: #555; font-weight: 600; }
+    .voice-row .icon-action { width: 36px; height: 36px; }
+    .photo-tip {
+      font-size: 12.5px; line-height: 1.5; color: #333; background: #f1f8e9;
+      border-left: 3px solid var(--green-main); border-radius: 8px; padding: 8px 12px;
+    }
+    /* 額度 / API Key 等 AI 相關提示只在「更多工具」展開時顯示，避免弱項搶首屏 */
+    .topbar #uiKeyBtn { display: none !important; }
+    #smartDropPanel:not(.show-more) #tpInputLimitBar { display: none !important; }
+    .tp-line-en.tp-en-pending { color: #9ca3af !important; font-weight: 500 !important; }
+    #aiReplyBox.tp-demo-note { background: #f1f8e9; border-color: #c5e1a5; font-size: 14px; color: #1b5e20; }
+    #askAiPromptText {
+      width: 100%; min-height: 130px; font-family: ui-monospace, Menlo, monospace; font-size: 12.5px;
+      border: 1px solid #d0d7de; border-radius: 8px; padding: 8px 10px; resize: vertical; background: #f8fafc;
+    }
+    #askAiStatus { font-size: 13px; font-weight: 700; color: var(--green-dark); min-height: 1em; }
+
     .site-footer {
       max-width: 960px; margin: 0 auto 28px auto; padding: 14px 16px;
       border-top: 1px solid #e5e7eb; display: flex; flex-wrap: wrap;
@@ -279,6 +317,9 @@
         padding: 20px 14px; min-height: 300px;
       }
       .cards-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 22px; }
+      .hero p { font-size: 13.5px; }
+      .btn-trees { flex-basis: 100%; }
       .btn-main { min-width: 120px; font-size: 13.5px; padding: 10px 10px; }
       #customHeaderInput { width: 100% !important; }
     }
@@ -286,7 +327,7 @@
     @media print {
       @page { size: auto; margin: 14mm 16mm; }
       body { background: #fff !important; }
-      .no-print, .topbar, .smart-panel, .author-note-only, .toolbar-card, .exit-big-btn, .preview-img, .reward-cta-box, .site-footer { display: none !important; }
+      .no-print, .topbar, .hero, .smart-panel, .author-note-only, .toolbar-card, .exit-big-btn, .preview-img, .reward-cta-box, .site-footer { display: none !important; }
       .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
       .sheet-paper { border: none !important; box-shadow: none !important; min-height: auto !important; padding: 4mm 2mm !important; }
     }
@@ -305,11 +346,13 @@
       </div>
     </div>
     <div class="nav-actions">
-      <button class="tab-btn active" data-tab="workspace" id="uiTabWorkspace">✨ AI & File Translator</button>
+      <button class="tab-btn active" data-tab="workspace" id="uiTabWorkspace">🌳 Trees Pinyin Converter</button>
+      <a class="tab-btn" href="sounds/" id="uiTabSounds" style="text-decoration:none; display:inline-flex; align-items:center;">🔤 Sound Chart</a>
+      <a class="tab-btn" href="mnemonics/index.html" id="uiTabDirectory" style="text-decoration:none; display:inline-flex; align-items:center;">📖 Memory Tricks</a>
+      <button class="tab-btn" data-tab="mnemonics" id="uiTabMnemonics">🃏 Mnemonic Cards</button>
       <a class="tab-btn" href="stories/index.html" id="uiTabStories" style="text-decoration:none; display:inline-flex; align-items:center;">📚 Storybooks</a>
       <a class="tab-btn" href="classics/index.html" id="uiTabClassics" style="text-decoration:none; display:inline-flex; align-items:center;">📜 Classics</a>
-      <button class="tab-btn" data-tab="funhub" id="uiTabFunHub">🔥 Memes & Challenges</button>
-      <button class="tab-btn" data-tab="mnemonics" id="uiTabMnemonics">Mnemonic Cards (15/Pack)</button>
+      <button class="tab-btn" data-tab="funhub" id="uiTabFunHub">🔥 Challenges</button>
       <button class="top-btn" id="uiLangBtn">中文</button>
     </div>
   </div>
@@ -319,9 +362,19 @@
     <!-- ==================== 分頁 1：主工作台 ==================== -->
     <div id="panel-workspace" class="tab-panel">
 
+      <div class="hero no-print">
+        <h1 id="uiHeroTitle">Read Chinese like English.</h1>
+        <p id="uiHeroSub">Type or paste any Chinese — see exactly how to say it with Trees Pinyin phonics. Instant · Free · No signup.</p>
+        <div class="hero-examples">
+          <button type="button" class="hero-chip" data-example="谢谢">谢谢 <b></b></button>
+          <button type="button" class="hero-chip" data-example="中国">中国 <b></b></button>
+          <button type="button" class="hero-chip" data-example="我爱你">我爱你 <b></b></button>
+        </div>
+      </div>
+
       <div class="smart-panel no-print" id="smartDropPanel">
         <div class="search-box">
-          <textarea id="userInput" rows="2" placeholder="Ask AI any question, or enter/paste/drag text, PDF, Word, Google Docs link, or photo to translate..."></textarea>
+          <textarea id="userInput" rows="2" placeholder="Type or paste Chinese here (e.g. 你好，谢谢！) — Trees Pinyin appears instantly as you type…"></textarea>
 
           <!-- 🎤 語音輸入按鈕 -->
           <button class="icon-action" id="micBtn" title="Voice Input (Speak Chinese or English)">
@@ -329,25 +382,37 @@
           </button>
 
           <!-- 📁 一體化文件、圖片與 Google 網盤連結按鈕 -->
-          <button class="icon-action" id="fileMenuBtn" title="Upload File (PDF/Word/Docs/TXT/Photo) or Google Drive Link">
+          <button class="icon-action" id="fileMenuBtn" title="Open a document (PDF / Word / TXT) or Google Docs link">
             <svg viewBox="0 0 24 24">
               <path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2zm4 10h2v2h-2v2h-2v-2h-2v-2h2v-2h2v2z"/>
             </svg>
           </button>
 
-          <input type="file" id="unifiedFileInput" accept=".txt,.md,.csv,.json,.html,.rtf,.srt,.vtt,.pdf,.docx,.doc,image/*,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" style="display:none">
+          <input type="file" id="unifiedFileInput" accept=".txt,.md,.csv,.json,.html,.rtf,.srt,.vtt,.pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" style="display:none">
         </div>
 
         <div class="action-row">
-          <button class="btn-main btn-blue" id="uiAIBtn">✨ AI Reply & Pinyin</button>
-          <button class="btn-main btn-green" id="uiTransBtn">📝 Translate & Pinyin</button>
+          <button class="btn-main btn-green btn-trees" id="uiTreesBtn">🌳 Show Trees Pinyin</button>
           <button class="btn-main btn-soft" id="speakBtn">🔊 Speak</button>
+          <button class="btn-main btn-more" id="uiMoreBtn" type="button">🧰 More tools</button>
+        </div>
+
+        <!-- 進階工具（AI / 翻譯 / 金鑰）：收納起來，不在首屏搶戲 -->
+        <div class="more-tools hidden" id="moreToolsPanel">
+          <div class="action-row">
+            <button class="btn-main btn-green" id="uiAskAiBtn" type="button">📋 Ask ChatGPT / Gemini</button>
+            <button class="btn-main btn-soft" id="uiTransBtn">📝 Translate & Pinyin</button>
+            <button class="btn-main btn-soft" id="uiAIBtn" style="display:none;">✨ AI Reply</button>
+            <button class="btn-main btn-more" id="uiMoreKeyBtn" type="button">🔑 Unlock AI &amp; Photo</button>
+          </div>
+          <div class="voice-row" id="moreVoiceRow"><span id="uiVoiceLabel">🎤 Voice input (beta, works best for native speakers):</span></div>
+          <div class="photo-tip" id="uiPhotoTip">📷 <b>Photo or sign?</b> Use your phone’s built-in <b>Live Text</b> (iPhone) or <b>Google Lens</b> (Android) to copy the text, then paste it above — faster and more accurate than uploading.</div>
         </div>
       </div>
 
       <!-- 您指定的最新免責與支持提示文字 -->
       <div class="author-note-only no-print" id="uiAuthorNoteText">
-        <b>Tip:</b> Built by a former teacher now working a manual job, so I assume no liability for accuracy. For best results, paste your browser AI's reply above. Trees Pinyin is a beginner's bridge to help you speak and remember Mandarin—please use standard Hanyu Pinyin for formal study.Your share and support help me build this full-time!
+        <b>About:</b> Trees Pinyin is built by a former teacher now working a manual job. It spells Mandarin sounds the way English speakers already read, as a beginner's bridge to speaking — please use standard Hanyu Pinyin for formal study. No liability is assumed for accuracy. Your share and support help me build this full-time!
       </div>
 
       <div class="toolbar-card no-print">
@@ -448,12 +513,12 @@
   <!-- 彈窗 1：一體化「文件 + 圖片 + Google 網盤連結」上傳視窗 -->
   <div class="modal" id="fileMenuModal">
     <div class="modal-box">
-      <h3 style="margin:0; font-size:17px;" id="uiFileMenuTitle">📁 Upload File, Photo, or Google Docs/Drive Link</h3>
+      <h3 style="margin:0; font-size:17px;" id="uiFileMenuTitle">📁 Open a Document or Google Docs Link</h3>
 
       <button class="option-card-btn" id="btnTriggerUnifiedUpload">
         <div>
-          <div id="uiOptDocTitle">📄 Choose Local File or Photo (PDF / Word / TXT / SRT / JPG / PNG)</div>
-          <div style="font-size:12.5px; color:#444; font-weight:400; margin-top:4px;" id="uiOptDocSub">Instant local extraction & OCR · Or drag & drop / press Ctrl+V anywhere</div>
+          <div id="uiOptDocTitle">📄 Choose a File (PDF / Word / TXT / SRT)</div>
+          <div style="font-size:12.5px; color:#444; font-weight:400; margin-top:4px;" id="uiOptDocSub">Instant local text extraction · Or drag &amp; drop anywhere · For photos, use phone Live Text / Google Lens + paste (or unlock Photo Scan with your free AI Key)</div>
         </div>
         <span style="font-size:18px;">➔</span>
       </button>
@@ -476,6 +541,23 @@
     </div>
   </div>
 
+  <!-- 彈窗 1.5：借力使用者自己的 ChatGPT / Gemini（0 API 成本） -->
+  <div class="modal" id="askAiModal">
+    <div class="modal-box">
+      <h3 style="margin:0; font-size:17px; color:#1b5e20;" id="uiAskTitle">📋 Ask your own AI, then paste the answer here</h3>
+      <div style="font-size:13.5px; line-height:1.5;" id="uiAskStep1"><b>Step 1.</b> Copy this prompt into ChatGPT or Gemini (free):</div>
+      <textarea id="askAiPromptText" readonly></textarea>
+      <div class="action-row">
+        <button class="btn-main btn-green" id="btnAskChatGPT" type="button">Copy & open ChatGPT</button>
+        <button class="btn-main btn-blue" id="btnAskGemini" type="button">Copy & open Gemini</button>
+      </div>
+      <button class="top-btn" style="justify-content:center;" id="btnAskCopy" type="button">Copy prompt only</button>
+      <div id="askAiStatus"></div>
+      <div style="font-size:13.5px; line-height:1.5;" id="uiAskStep2"><b>Step 2.</b> Paste the AI’s answer into the box above — Trees Pinyin + English appear instantly, no waiting.</div>
+      <button class="top-btn" style="width:100%; padding:9px; justify-content:center;" id="btnAskClose" type="button">Close</button>
+    </div>
+  </div>
+
   <!-- 彈窗 2：預覽並下載高清圖片 -->
   <div class="modal" id="imgModal">
     <div class="modal-box" style="align-items:center; text-align:center;">
@@ -491,26 +573,29 @@
   <footer class="site-footer no-print">
     <span>© 2026 Trees Pinyin™ · Read Chinese Like English</span>
     <span style="display:flex; gap:14px; flex-wrap:wrap;">
+      <a href="sounds/">🔤 Sound Chart</a>
       <a href="https://chromewebstore.google.com/detail/jlbjllgeebmhkdcgmcnlkbcaiobpheae" target="_blank" rel="noopener noreferrer">🌐 Chrome Extension</a>
       <a href="https://www.amazon.com/dp/B0HCXLCK3K" target="_blank" rel="noopener noreferrer">📚 Amazon Books</a>
       <a href="privacy.html">🔒 Privacy Policy</a>
     </span>
   </footer>
 
-  <script src="js/pinyin-pro.js"></script>
-  <script src="js/text-utils.js"></script>
-  <script src="js/pdf-local.js"></script>
-  <script src="js/dict.js"></script>
-  <script src="js/segmenter.js"></script>
-  <script src="js/compiler.js"></script>
-  <script src="js/fun-data.js"></script>
-  <script src="js/fun-hub.js"></script>
-  <script src="js/studio-data.js"></script>
-  <script src="js/studio-core.js"></script>
-  <script src="js/studio-pinyin.js"></script>
-  <script src="js/studio-video.js"></script>
-  <script src="js/studio-ai.js"></script>
-  <script src="js/studio-files-voice.js"></script>
-  <script src="studio.js"></script>
+  <!-- defer：HTML 先渲染、腳本並行下載並依序執行，首屏更快 -->
+  <script defer src="js/pinyin-pro.js"></script>
+  <script defer src="js/text-utils.js"></script>
+  <script defer src="js/pdf-local.js"></script>
+  <script defer src="js/dict.js"></script>
+  <script defer src="js/segmenter.js"></script>
+  <script defer src="js/compiler.js"></script>
+  <script defer src="js/fun-data.js"></script>
+  <script defer src="js/fun-hub.js"></script>
+  <script defer src="js/studio-data.js"></script>
+  <script defer src="js/studio-core.js"></script>
+  <script defer src="js/studio-pinyin.js"></script>
+  <script defer src="js/studio-video.js"></script>
+  <script defer src="js/studio-ai.js"></script>
+  <script defer src="js/studio-files-voice.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="js/trees-home.js"></script>
 </body>
 </html>

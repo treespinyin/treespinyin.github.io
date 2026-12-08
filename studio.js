@@ -369,7 +369,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const val = document.getElementById('userInput').value.trim();
       if (val.length > 0 && !val.includes('\n')) {
         e.preventDefault();
-        runSmartAI();
+        // Enter 優先走本地即時 Trees Pinyin（0 API）；純英文則自動英翻中後注音
+        if (window.TreesHome && typeof window.TreesHome.run === 'function') window.TreesHome.run();
+        else runDirectTranslate();
       }
     }
   });

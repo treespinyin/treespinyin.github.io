@@ -855,6 +855,7 @@ function injectStudioKeyUIAndReorderLayout() {
   refreshKeyBtnStyle();
   setVoiceLangMode(spokenLang);
   updateInputCharCounter();
+  if (typeof window.TreesHomeSyncByok === 'function') window.TreesHomeSyncByok();
 }
 
 // =========================================================================
@@ -1020,6 +1021,7 @@ function refreshKeyBtnStyle() {
     }
   }
   updateInputCharCounter();
+  if (typeof window.TreesHomeSyncByok === 'function') window.TreesHomeSyncByok();
 }
 
 // 智慧版本號降序演算法：自動適配未來 Gemini 4.0 / 5.0 與新一代 Gemma，永遠免改程式碼！

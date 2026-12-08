@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""
+Trees Pinyin Static SEO Page Generator (build_mnemonics_seo.py)
+----------------------------------------------------------------
+Reads `data/mnemonics.json` and generates:
+  - `mnemonics/index.html` (full directory grouped by chapter)
+  - `mnemonics/<slug>.html` (one static SEO page per vocabulary entry)
+  - `sitemap.xml` and `robots.txt` at repository root
+
+Usage:
+    python3 build_mnemonics_seo.py
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import re
+import unicodedata
+from pathlib import Path
+from urllib.parse import quote
+
+SITE_URL = "https://treespinyin.com"
+ROOT = Path(__file__).resolve().parent
+DATA_FILE = ROOT / "data" / "mnemonics.json"
+OUT_DIR = ROOT / "mnemonics"
+
+
+def slugify_pinyin(pinyin: str, fallback_id: str) -> str:
+    norm = unicodedata.normalize("NFKD", pinyin or "")
+    ascii_str = "".join(ch for ch in norm if not unicodedata.combining(ch))
+    ascii_str = ascii_str.lower()
+    ascii_str = re.sub(r"[^a-z0-9]+", "-", ascii_str).strip("-")
+    id_part = re.sub(r"[^a-z0-9]+", "-", (fallback_id or "").lower()).strip("-")
+    if ascii_str and id_part:
+        return f"{ascii_str}-{id_part}"
+    return ascii_str or id_part or "word"
+
+
+def esc(val: object) -> str:
+    return html.escape(str(val or ""), quote=True)
+
+
+def render_word_page(item: dict, slug: str, prev_item: tuple[dict, str] | None, next_item: tuple[dict, str] | None) -> str:
+    hanzi = item.get("hanzi", "")
+    hanzi_trad = item.get("hanzi_trad", hanzi)
+    pinyin = item.get("pinyin", "")
+    trees = item.get("trees_pinyin", "")
+    tones = item.get("tones", "")
+    english = item.get("english", "")
+    chapter_title = item.get("chapter_title", "Mandarin Vocabulary")
+    section = item.get("section", "")
+
+    easy_obj = item.get("easy") or {}
+    strict_obj = item.get("strict") or {}
+    easy_html = easy_obj.get("html") or ""
+    strict_html = strict_obj.get("html") or ""
+    easy_plain = easy_obj.get("plain") or strict_obj.get("plain") or ""
+    same_as_strict = item.get("same_as_strict", easy_html == strict_html)
+
+    page_url = f"{SITE_URL}/mnemonics/{slug}.html"
+    title = f"{hanzi} ({pinyin}) — {english} | Trees Pinyin Memory Trick"
+    desc = f"Learn how to say and remember {hanzi} ({pinyin} / Trees Pinyin: {trees}) meaning '{english}'. {easy_plain}"[:158]
+
+    trad_badge = f" · 繁: {esc(hanzi_trad)}" if hanzi_trad and hanzi_trad != hanzi else ""
+
+    ld_json = json.dumps(
+        {
+            "@context": "https://schema.org",
+            "@type": "DefinedTerm",
+            "name": f"{hanzi} ({pinyin})",
+            "description": f"{english} — Trees Pinyin: {trees}. {easy_plain}",
+            "inDefinedTermSet": f"{SITE_URL}/mnemonics/",
+            "url": page_url,
+        },
+        ensure_ascii=False,
+    )
+
+    prev_link = (
+        f'<a class="nav-card" href="{esc(prev_item[1])}.html"><small>← Previous</small><b>{esc(prev_item[0].get("hanzi"))} · {esc(prev_item[0].get("english"))}</b></a>'
+        if prev_item
+        else "<span></span>"
+    )
+    next_link = (
+        f'<a class="nav-card" style="text-align:right;" href="{esc(next_item[1])}.html"><small>Next →</small><b>{esc(next_item[0].get("hanzi"))} · {esc(next_item[0].get("english"))}</b></a>'
+        if next_item
+        else "<span></span>"
+    )
+
+    strict_block = ""
+    if strict_html and not same_as_strict:
+        strict_block = f"""
+      <div class="mnemonic-box strict">
+        <div class="badge-label">📘 Strict Edition (Trees Pinyin Reference)</div>
+        <div class="mnemonic-text">{strict_html}</div>
+      </div>"""
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{esc(title)}</title>
+  <meta name="description" content="{esc(desc)}">
+  <link rel="canonical" href="{esc(page_url)}">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="{esc(title)}">
+  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:url" content="{esc(page_url)}">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <script type="application/ld+json">{ld_json}</script>
+  <style>
+    * {{ box-sizing: border-box; }}
+    body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f7f5; color: #1b241e; line-height: 1.6; }}
+    .topbar {{ background: #fff; border-bottom: 1px solid #d9e4dc; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }}
+    .brand {{ font-weight: 800; color: #1b5e20; text-decoration: none; font-size: 16px; }}
+    .top-links {{ display: flex; gap: 12px; font-size: 14px; }}
+    .top-links a {{ color: #2e7d32; text-decoration: none; font-weight: 600; }}
+    .wrap {{ max-width: 780px; margin: 28px auto; padding: 0 16px 48px; }}
+    .crumb {{ font-size: 13px; color: #526358; margin-bottom: 14px; }}
+    .crumb a {{ color: #2e7d32; text-decoration: none; }}
+    .card {{ background: #fff; border: 1px solid #d5e2d8; border-radius: 16px; padding: 28px 24px; box-shadow: 0 6px 24px rgba(27, 94, 32, 0.06); }}
+    .hanzi {{ font-size: 46px; font-weight: 800; color: #111; line-height: 1.15; margin: 0; }}
+    .trees {{ font-size: 24px; font-weight: 800; font-style: italic; color: #1b5e20; margin: 8px 0 4px; }}
+    .meta {{ font-size: 15px; color: #4a5a50; margin-bottom: 16px; }}
+    .meaning {{ font-size: 20px; font-weight: 700; color: #0f172a; padding: 10px 14px; background: #eef7f0; border-left: 4px solid #2e7d32; border-radius: 8px; margin-bottom: 20px; }}
+    .mnemonic-box {{ background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 16px 18px; margin-bottom: 14px; }}
+    .mnemonic-box.strict {{ background: #f8fafc; border-color: #cbd5e1; }}
+    .badge-label {{ font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.4px; color: #92400e; margin-bottom: 6px; }}
+    .mnemonic-box.strict .badge-label {{ color: #334155; }}
+    .mnemonic-text {{ font-size: 18px; color: #111827; }}
+    .mnemonic-text u {{ text-decoration-color: #16a34a; text-decoration-thickness: 2px; text-underline-offset: 3px; }}
+    .actions {{ display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }}
+    .btn {{ display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; border: 1px solid transparent; }}
+    .btn-primary {{ background: #1b5e20; color: #fff; }}
+    .btn-soft {{ background: #eef7f0; color: #1b5e20; border-color: #c8e6c9; }}
+    .rule-note {{ margin-top: 18px; font-size: 13px; color: #526358; background: #f8faf9; padding: 10px 14px; border-radius: 10px; }}
+    .nav-row {{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }}
+    .nav-card {{ background: #fff; border: 1px solid #d5e2d8; border-radius: 12px; padding: 12px 14px; text-decoration: none; color: #1b241e; display: flex; flex-direction: column; gap: 3px; }}
+    .nav-card small {{ color: #526358; font-size: 12px; }}
+    .nav-card b {{ font-size: 14px; color: #1b5e20; }}
+    @media (max-width: 600px) {{ .hanzi {{ font-size: 36px; }} .nav-row {{ grid-template-columns: 1fr; }} }}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">🌳 Trees Pinyin</a>
+    <nav class="top-links">
+      <a href="../index.html">Studio</a>
+      <a href="./index.html">All Memory Tricks</a>
+      <a href="../stories/index.html">Storybooks</a>
+      <a href="../classics/index.html">Classics</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="crumb">
+      <a href="../index.html">Home</a> › <a href="./index.html">Memory Tricks</a> › <span>{esc(chapter_title)}</span>
+    </div>
+
+    <article class="card">
+      <h1 class="hanzi">{esc(hanzi)}</h1>
+      <div class="trees">{esc(trees)}</div>
+      <div class="meta">Standard Pinyin: <b>{esc(pinyin)}</b>{trad_badge} · Tones: {esc(tones)} · {esc(section or chapter_title)}</div>
+      <div class="meaning">{esc(english)}</div>
+
+      <div class="mnemonic-box">
+        <div class="badge-label">💡 English Sound Memory Trick</div>
+        <div class="mnemonic-text">{easy_html or strict_html}</div>
+      </div>{strict_block}
+
+      <div class="actions">
+        <button type="button" class="btn btn-soft" onclick="speakZh({json.dumps(hanzi, ensure_ascii=False)})">🔊 Listen Pronunciation</button>
+        <a class="btn btn-primary" href="../index.html?q={quote(hanzi)}">🌳 Practice in Trees Studio</a>
+      </div>
+
+      <div class="rule-note">
+        <b>How to read Trees Pinyin cues:</b> Blend the <u><b>underlined bold</b></u> English sounds together; skip letters inside (parentheses). Numbers (1–4) indicate Mandarin tones.
+      </div>
+    </article>
+
+    <nav class="nav-row" aria-label="Adjacent vocabulary">
+      {prev_link}
+      {next_link}
+    </nav>
+  </main>
+
+  <script>
+    function speakZh(text) {{
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    }}
+  </script>
+</body>
+</html>
+"""
+
+
+def render_index_page(entries: list[tuple[dict, str]]) -> str:
+    by_chapter: dict[str, list[tuple[dict, str]]] = {}
+    for item, slug in entries:
+        ch = item.get("chapter_title") or "Vocabulary"
+        by_chapter.setdefault(ch, []).append((item, slug))
+
+    sections_html = []
+    for ch, group in by_chapter.items():
+        cards = []
+        for item, slug in group:
+            hz = esc(item.get("hanzi", ""))
+            py = esc(item.get("pinyin", ""))
+            tp = esc(item.get("trees_pinyin", ""))
+            en = esc(item.get("english", ""))
+            search_blob = esc(f"{item.get('hanzi','')} {item.get('pinyin','')} {item.get('trees_pinyin','')} {item.get('english','')}".lower())
+            cards.append(
+                f'<a class="item-card" data-q="{search_blob}" href="{esc(slug)}.html">'
+                f'<div class="item-top"><span class="item-hz">{hz}</span><span class="item-tp">{tp}</span></div>'
+                f'<div class="item-en">{en}</div>'
+                f'<div class="item-py">{py}</div>'
+                f'</a>'
+            )
+        sections_html.append(
+            f'<section class="chapter-sec"><h2>{esc(ch)} <small>({len(group)})</small></h2>'
+            f'<div class="grid">{"".join(cards)}</div></section>'
+        )
+
+    total = len(entries)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mandarin Memory Tricks &amp; English Phonics Dictionary ({total} Words) | Trees Pinyin</title>
+  <meta name="description" content="Browse {total} Mandarin Chinese words with intuitive Trees Pinyin English-sound spelling and funny memory tricks.">
+  <link rel="canonical" href="{SITE_URL}/mnemonics/">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <style>
+    * {{ box-sizing: border-box; }}
+    body {{ margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f7f5; color: #1b241e; }}
+    .topbar {{ background: #fff; border-bottom: 1px solid #d9e4dc; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }}
+    .brand {{ font-weight: 800; color: #1b5e20; text-decoration: none; font-size: 16px; }}
+    .top-links {{ display: flex; gap: 12px; font-size: 14px; }}
+    .top-links a {{ color: #2e7d32; text-decoration: none; font-weight: 600; }}
+    .wrap {{ max-width: 1080px; margin: 24px auto; padding: 0 16px 48px; }}
+    .hero {{ background: #fff; border: 1px solid #d5e2d8; border-radius: 16px; padding: 24px; margin-bottom: 22px; }}
+    .hero h1 {{ margin: 0 0 8px; color: #1b5e20; font-size: 26px; }}
+    .hero p {{ margin: 0 0 14px; color: #4a5a50; }}
+    .search-input {{ width: 100%; max-width: 420px; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; }}
+    .chapter-sec {{ margin-top: 26px; }}
+    .chapter-sec h2 {{ font-size: 19px; color: #1b5e20; border-bottom: 2px solid #d9e4dc; padding-bottom: 6px; }}
+    .chapter-sec h2 small {{ color: #64748b; font-weight: 500; }}
+    .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }}
+    .item-card {{ background: #fff; border: 1px solid #d5e2d8; border-radius: 12px; padding: 12px 14px; text-decoration: none; color: inherit; transition: transform 0.12s, border-color 0.12s; }}
+    .item-card:hover {{ transform: translateY(-2px); border-color: #2e7d32; }}
+    .item-top {{ display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }}
+    .item-hz {{ font-size: 20px; font-weight: 800; color: #111; }}
+    .item-tp {{ font-size: 13px; font-weight: 700; font-style: italic; color: #1b5e20; text-align: right; }}
+    .item-en {{ font-size: 14px; font-weight: 600; color: #1e293b; margin-top: 4px; }}
+    .item-py {{ font-size: 12px; color: #64748b; margin-top: 2px; }}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html">🌳 Trees Pinyin</a>
+    <nav class="top-links">
+      <a href="../index.html">Studio</a>
+      <a href="../stories/index.html">Storybooks</a>
+      <a href="../classics/index.html">Classics</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>🌳 Trees Pinyin Memory Tricks Directory ({total} Words)</h1>
+      <p>Learn Mandarin Chinese through intuitive English sound cues and memorable stories.</p>
+      <input id="filterInput" class="search-input" type="search" placeholder="Filter by Hanzi, English, or Pinyin...">
+    </div>
+    {"".join(sections_html)}
+  </main>
+
+  <script>
+    const input = document.getElementById('filterInput');
+    input.addEventListener('input', () => {{
+      const q = input.value.trim().toLowerCase();
+      document.querySelectorAll('.item-card').forEach(el => {{
+        el.style.display = (!q || el.dataset.q.includes(q)) ? '' : 'none';
+      }});
+      document.querySelectorAll('.chapter-sec').forEach(sec => {{
+        const anyVisible = Array.from(sec.querySelectorAll('.item-card')).some(c => c.style.display !== 'none');
+        sec.style.display = anyVisible ? '' : 'none';
+      }});
+    }});
+  </script>
+</body>
+</html>
+"""
+
+
+def write_sitemap_and_robots(slugs: list[str]) -> None:
+    urls = [
+        f"{SITE_URL}/",
+        f"{SITE_URL}/mnemonics/",
+        f"{SITE_URL}/stories/",
+        f"{SITE_URL}/classics/",
+    ] + [f"{SITE_URL}/mnemonics/{s}.html" for s in slugs]
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ]
+    for u in urls:
+        lines.append(f"  <url><loc>{esc(u)}</loc></url>")
+    lines.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    (ROOT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+
+
+def main() -> None:
+    raw = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    items = raw.get("items", []) if isinstance(raw, dict) else raw
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    # Remove previously generated html pages so deleted entries don't linger
+    for old in OUT_DIR.glob("*.html"):
+        old.unlink()
+
+    entries: list[tuple[dict, str]] = []
+    seen_slugs: set[str] = set()
+    for it in items:
+        base_slug = slugify_pinyin(it.get("pinyin", ""), it.get("id", str(it.get("index", ""))))
+        slug = base_slug
+        n = 2
+        while slug in seen_slugs or slug == "index":
+            slug = f"{base_slug}-{n}"
+            n += 1
+        seen_slugs.add(slug)
+        entries.append((it, slug))
+
+    for idx, (item, slug) in enumerate(entries):
+        prev_item = entries[idx - 1] if idx > 0 else None
+        next_item = entries[idx + 1] if idx + 1 < len(entries) else None
+        html_out = render_word_page(item, slug, prev_item, next_item)
+        (OUT_DIR / f"{slug}.html").write_text(html_out, encoding="utf-8")
+
+    (OUT_DIR / "index.html").write_text(render_index_page(entries), encoding="utf-8")
+    write_sitemap_and_robots([s for _, s in entries])
+    print(f"Generated {len(entries)} word pages + index.html in {OUT_DIR}, plus sitemap.xml & robots.txt")
+
+
+if __name__ == "__main__":
+    main()

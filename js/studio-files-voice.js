@@ -457,6 +457,25 @@ async function handleUnifiedFileUpload(file) {
   const name = (file.name || '').toLowerCase();
 
   if (file.type.startsWith('image/') || /\.(png|jpe?g|jfif|webp|bmp|gif|tiff?|avif)$/i.test(name)) {
+    const hasUserKey = !!(
+      (typeof backupKey === 'string' && backupKey.trim()) ||
+      localStorage.getItem('tp_v22_backup_key') ||
+      localStorage.getItem('tp_test_gemini_key')
+    );
+    if (!hasUserKey) {
+      const replyBox = document.getElementById('aiReplyBox');
+      if (replyBox) {
+        replyBox.style.display = 'block';
+        replyBox.style.cursor = 'pointer';
+        replyBox.textContent = currentLang === 'en'
+          ? '📷 Fast Photo Scan is a hidden BYOK feature! Click here (or 🧰 More tools → 🔑 Unlock AI & Photo) to add your free Google AI Key — or copy text with iPhone Live Text / Google Lens and paste above.'
+          : '📷 極速拍照識圖為隱藏進階功能！點此（或「🧰 更多工具 → 🔑 解鎖 AI 與識圖」）填入免費 Google AI 金鑰即可秒速識圖，或使用手機原況文字 / Google Lens 複製貼上。';
+        replyBox.onclick = () => {
+          if (typeof openStudioKeyModal === 'function') openStudioKeyModal();
+        };
+      }
+      return;
+    }
     const myReqSeq = ++activeRequestSeq;
     // 896px 輕量高清 JPEG 0.75（長截圖自動 1152px）：體積縮小 2-3 倍，極速上傳與識別
     const { dataUrl, canvas: compressedCanvas } = await compressImg(file, 768, 0.72);
@@ -968,7 +987,7 @@ function setVoiceLangMode(mode) {
   }
   if (inputEl && !inputEl.value) {
     inputEl.placeholder = (spokenLang === 'zh')
-      ? '請向 AI 提問任何問題（按 Enter 或點麥克風說普通話），或貼上文件/圖片翻譯...'
+      ? '說普通話或輸入中文，即時顯示 Trees Pinyin…'
       : UI_TEXT[currentLang].placeholder;
   }
 }
@@ -1117,7 +1136,12 @@ function toggleVoice() {
         inputEl.value = finalSpoken;
         autoResizeTextarea(inputEl);
       }
-      runSmartAI(finalSpoken, latestVoiceCandidates, true);
+      // 說中文 → 本地即時 Trees Pinyin（0 API）；說英文 → 英翻中後注音
+      if (/[\u4e00-\u9fff]/.test(finalSpoken) && window.TreesHome && typeof window.TreesHome.render === 'function') {
+        window.TreesHome.render(finalSpoken, { fromButton: true });
+      } else {
+        runDirectTranslate(finalSpoken);
+      }
     } else if (replyBox) {
       replyBox.style.display = 'none';
     }
