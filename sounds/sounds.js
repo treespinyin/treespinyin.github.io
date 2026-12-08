@@ -305,10 +305,12 @@
       setTimeout(() => { if (!pickVoice()) document.getElementById('voiceWarn').style.display = 'block'; }, 3000);
     }
     const form = document.getElementById('practiceForm');
-    form.addEventListener('submit', (e) => {
-      const v = document.getElementById('practiceInput').value.trim();
-      if (!v) { e.preventDefault(); document.getElementById('practiceInput').focus(); }
-    });
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        const v = document.getElementById('practiceInput').value.trim();
+        if (!v) { e.preventDefault(); document.getElementById('practiceInput').focus(); }
+      });
+    }
   }
 
   if (document.readyState === 'complete') init();
