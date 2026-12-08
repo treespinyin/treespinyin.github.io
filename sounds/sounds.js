@@ -9,6 +9,57 @@
   const C = () => (typeof TreesCompiler !== 'undefined' ? TreesCompiler : null);
   const tr = (pyNum) => { const c = C(); try { return c ? c.compile(pyNum) : pyNum; } catch (e) { return pyNum; } };
 
+  const MASTER_RULES = [
+    {
+      title: '1. Say "yen" & ee(oo)',
+      tag: '(r)th4 yee(oo)an2',
+      hint: 'Say <b>ee</b> while rounding your lips into <b>oo</b> (like French <i>u</i> in <i>salut</i>), then glide into <b>yen</b>. Hold curled-tongue <b>(r)</b> before <b>th</b>.',
+      hz: '日元',
+      py: 'rì yuán',
+      en: 'Japanese Yen'
+    },
+    {
+      title: '2. Lock (y)j & (r)th',
+      tag: '(y)jee (r)thoh4',
+      hint: 'Hold silent <b>"y"</b> tongue & lip posture before <b>j</b> so <b>(y)j</b> matches Mandarin <i>j</i>. Master <b>日元</b> + <b>鸡肉</b> to lock in all 3 posture cues!',
+      hz: '鸡肉',
+      py: 'jī ròu',
+      en: 'Chicken meat'
+    },
+    {
+      title: '3. Vowel airflow on (r)s4',
+      tag: '(r)s4 / s4 / ds',
+      hint: 'Every character carries a vowel: say <b>是 (r)s4</b> like <b>"shirt"</b> without the <i>t</i> — never clip <b>ds, ts, s, (r)s</b> short; release a brief voiced airflow.',
+      hz: '是',
+      py: 'shì',
+      en: 'to be / yes'
+    },
+    {
+      title: '4. Drop the curling -r',
+      tag: 'er / ar (British)',
+      hint: 'Pronounce <b>er</b> and <b>ar</b> softly without curling the <i>r</i> (like British <i>her</i> or <i>bar</i>) — <b>except</b> standalone <b>二</b> (uh-er4) and <b>儿</b> ((uh)-er).',
+      hz: '这',
+      py: 'zhè',
+      en: 'this (r)dser4'
+    },
+    {
+      title: '5. Open-mouth an / ang',
+      tag: 'an ≈ on · ang ≈ song',
+      hint: 'Say <b>an</b> & <b>ang</b> with an open mouth (closer to <i>on</i> and <i>song</i>, not flat <i>man</i>/<i>bang</i>) — except <b>yan, ian, üan</b>, which sound like <i>yen</i>.',
+      hz: '三',
+      py: 'sān',
+      en: 'three (san)'
+    },
+    {
+      title: '6. ( ), Hyphen -, Capital L',
+      tag: 'Posture · Beat · L',
+      hint: '<b>( )</b> = silent posture cues (<b>(r)</b> curl, <b>(y)</b> y-shape, <b>(oo)</b> round lips). Hyphen in <b>er-n / er-ng</b> prevents <i>rn</i> looking like <i>m</i>. <b>L</b> is always L (never I).',
+      hz: '快乐',
+      py: 'kuài lè',
+      en: 'happy (kooie4 Ler4)'
+    }
+  ];
+
   // [pinyin 標籤, 英文提示, 例字拼音(數字調), 例字, 英文意思]
   const INITIALS = [
     ['b', 'Like <b>b</b> in "boy" — no puff of air.', 'ba4', '爸', 'dad'],
@@ -22,7 +73,7 @@
     ['g', 'Like <b>g</b> in "go".', 'ge1', '哥', 'big brother'],
     ['k', 'Like <b>k</b> in "kite" — with a puff of air.', 'kan4', '看', 'look'],
     ['h', 'Like <b>h</b> in "hot", a little raspier.', 'hao3', '好', 'good'],
-    ['j', 'Like <b>j</b> in "jeep" — tongue tip down behind your lower teeth.', 'jia1', '家', 'home'],
+    ['j', 'Like <b>j</b> in "jeep" — written <b>(y)j</b> with tongue tip down behind your lower teeth.', 'jia1', '家', 'home'],
     ['q', 'Like "<b>ch</b>eese" said with a flat tongue — spelled <b>ts</b> + ee.', 'qi1', '七', 'seven'],
     ['x', 'Like "<b>see</b>" — a soft hiss with a flat tongue.', 'xie4', '谢', 'thank'],
     ['zh', '<b>(r)</b> curl your tongue back, then say <b>ds</b> — like "j" in "judge".', 'zhong1', '中', 'middle'],
@@ -170,6 +221,22 @@
     const c = C();
     const initMap = (c && c.INITIALS) || {};
     const finalMap = (c && c.FINALS) || {};
+
+    const rg = document.getElementById('rulesGrid');
+    if (rg) {
+      MASTER_RULES.forEach(r => {
+        const card = el('button', 'card');
+        card.type = 'button';
+        card.style.borderLeft = '4px solid var(--green-main)';
+        card.setAttribute('aria-label', `${r.title}: hear ${r.hz}`);
+        card.innerHTML = `
+          <div class="card-top"><span class="trees" style="font-size:17px; font-style:normal; color:var(--green-dark);">${esc(r.title)}</span><span class="py">${esc(r.tag)}</span></div>
+          <div class="hint" style="min-height:4.2em;">${r.hint}</div>
+          <div class="ex"><span class="ex-hz">${esc(r.hz)}</span><span class="ex-tr">${esc(r.py)}</span><span class="ex-en">${esc(r.en)}</span></div>`;
+        card.addEventListener('click', () => speak(r.hz, card));
+        rg.appendChild(card);
+      });
+    }
 
     const tg = document.getElementById('toneGrid');
     TONES.forEach(t => {

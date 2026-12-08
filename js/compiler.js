@@ -8,7 +8,7 @@ const TreesCompiler = {
     "b": "b", "p": "p", "m": "m", "f": "f",
     "d": "d", "t": "t", "n": "n", "l": "L",
     "g": "g", "k": "k", "h": "h",
-    "j": "j", "q": "tsee", "x": "see",
+    "j": "(y)j", "q": "tsee", "x": "see",
     "zh": "(r)ds", "ch": "(r)ts", "sh": "(r)s", "r": "(r)th",
     "z": "ds", "c": "ts", "s": "s",
     "y": "y", "w": "w"
@@ -73,7 +73,7 @@ const TreesCompiler = {
     if (py === 'wo') return `wer${tone}`;
     if (py === 'ye') return `yer${tone}`;
 
-    if (py === 'jiu') return `jeeoh${tone}`;
+    if (py === 'jiu') return `(y)jeeoh${tone}`;
     if (py === 'qiu') return `tseeoh${tone}`;
     if (py === 'xiu') return `seeoh${tone}`;
 
@@ -89,16 +89,16 @@ const TreesCompiler = {
     if (py === 'nv' || py === 'nü') return `nee(oo)${tone}`;
     if (py === 'lve' || py === 'lüe') return `Lee(oo)er${tone}`;
 
-    if (py === 'ju') return `jee(oo)${tone}`;
+    if (py === 'ju') return `(y)jee(oo)${tone}`;
     if (py === 'qu') return `tsee(oo)${tone}`;
     if (py === 'xu') return `see(oo)${tone}`;
-    if (py === 'jue') return `jee(oo)er${tone}`;
+    if (py === 'jue') return `(y)jee(oo)er${tone}`;
     if (py === 'que') return `tsee(oo)er${tone}`;
     if (py === 'xue') return `see(oo)er${tone}`;
-    if (py === 'juan') return `jee(oo)an${tone}`;
+    if (py === 'juan') return `(y)jee(oo)an${tone}`;
     if (py === 'quan') return `tsee(oo)an${tone}`;
     if (py === 'xuan') return `see(oo)an${tone}`;
-    if (py === 'jun') return `jee(oo)n${tone}`;
+    if (py === 'jun') return `(y)jee(oo)n${tone}`;
     if (py === 'qun') return `tsee(oo)n${tone}`;
     if (py === 'xun') return `see(oo)n${tone}`;
 
@@ -122,7 +122,7 @@ const TreesCompiler = {
     }
 
     if (initial === 'g' && final === 'uo') return `gooer${tone}`;
-    if (initial === 'j' && final === 'ia') return `jeeah${tone}`;
+    if (initial === 'j' && final === 'ia') return `(y)jeeah${tone}`;
 
     if (final === 'ai') {
       mappedFinal = 'ie';
