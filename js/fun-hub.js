@@ -2097,22 +2097,41 @@
     const groups = classicPickState.groups || [];
     const targetGroup = groups.find(g => g.ref === classicPickState.poemRef) || groups[0];
     if (!targetGroup) return [];
-    let items = targetGroup.items.slice();
-    // Exclude title-only heading lines when counting verse lines, if poem has > 2 lines
-    const verseItems = items.filter((s, idx) => {
-      const ref = String(s.ref || '');
-      const zh = String(s.zh_simp || s.zh_trad || '');
-      return !(idx === 0 && ref.startsWith('#') && /·/.test(zh));
-    });
-    const list = verseItems.length >= 2 ? verseItems : items;
+    const items = targetGroup.items.slice();
+    const isTang = classicPickState.bookSlug === 'tang-shi-300';
+    const firstIsHeading = items[0] && String(items[0].ref || '').startsWith('#') && /·/.test(items[0].zh_simp || items[0].zh_trad || '');
+
     const lim = classicPickState.lineCount;
-    const sliced = lim === '2' ? list.slice(0, 2) : (lim === '4' ? list.slice(0, 4) : list);
-    return sliced
-      .map(s => ({
-        zh: (s.zh_simp || s.zh_trad || '').trim(),
-        en: (s.en_modern || s.en_classic || '').trim()
-      }))
+    let sliced = items;
+    if (lim === '2' || lim === '4') {
+      const n = parseInt(lim, 10);
+      sliced = firstIsHeading ? items.slice(0, n + 1) : items.slice(0, n);
+    }
+
+    const out = sliced
+      .map((s, idx) => {
+        let zh = (s.zh_simp || s.zh_trad || '').trim();
+        let en = (s.en_modern || s.en_classic || '').trim();
+        if (isTang && idx === 0 && firstIsHeading) {
+          if (!/唐/.test(zh)) zh = `${zh}（唐）`;
+          if (en && !/Tang/i.test(en)) en = `${en} · Tang Dynasty`;
+        }
+        return { zh, en, audio_url: s.audio_url || '', isHeading: idx === 0 && firstIsHeading };
+      })
       .filter(l => l.zh);
+
+    // 道德經／論語補上書名與作者行，與 Classics 頁面完全一致
+    if (!isTang && classicCatalogCache) {
+      const b = (classicCatalogCache.books || []).find(x => x.slug === classicPickState.bookSlug);
+      if (b) {
+        out.unshift({
+          zh: `${b.title_simp || b.title_trad}${b.author_simp ? ' · ' + b.author_simp : ''}`,
+          en: `${b.title_en}${b.author_en ? ' · ' + b.author_en : ''} · Ch. ${classicPickState.chapterNum}`,
+          isHeading: true
+        });
+      }
+    }
+    return out;
   }
 
   async function initClassicChallengePicker(container, onLinesUpdated) {
@@ -2373,21 +2392,95 @@
       });
     };
 
+    let chAudioEl = null;
+    const stopChAudio = () => {
+      if (chAudioEl) { try { chAudioEl.pause(); chAudioEl.currentTime = 0; } catch (e) {} }
+    };
+    const playLineAudioOrTts = (line) => {
+      stopChAudio();
+      if (line && line.audio_url) {
+        if (!chAudioEl) chAudioEl = new Audio();
+        chAudioEl.src = line.audio_url;
+        chAudioEl.play().catch(() => speakZh(line.zh));
+      } else if (line && line.zh) {
+        speakZh(line.zh);
+      }
+    };
+    const playLinesQueue = (lines) => {
+      stopChAudio();
+      const playable = (lines || []).filter(l => l && (l.audio_url || l.zh));
+      if (!playable.length) return;
+      const hasAnyUrl = playable.some(l => l.audio_url);
+      if (!hasAnyUrl) {
+        speakZh(playable.map(l => l.zh).join('。'));
+        return;
+      }
+      let idx = 0;
+      const next = () => {
+        if (idx >= playable.length) return;
+        const item = playable[idx++];
+        if (item.audio_url) {
+          if (!chAudioEl) chAudioEl = new Audio();
+          chAudioEl.onended = next;
+          chAudioEl.onerror = () => { speakZh(item.zh); };
+          chAudioEl.src = item.audio_url;
+          chAudioEl.play().catch(() => speakZh(item.zh));
+        } else {
+          next();
+        }
+      };
+      next();
+    };
+
     const renderChallengeLinesEl = (lines) => {
       const linesEl = container.querySelector('#tpChLines');
       if (!linesEl) return;
-      linesEl.innerHTML = lines.length
-        ? lines.map(l => `
-          <div class="tp-challenge-line">
-            ${l.en ? `<div style="font-size:14.5px; font-weight:700; color:#334155; margin-bottom:4px;">${esc(l.en)}</div>` : ''}
-            <div style="font-size:18px; font-style:italic; font-weight:800; color:#111;">${esc(compileHanziToTrees(l.zh))}</div>
-            <div style="font-size:21px; font-weight:700; color:#1b5e20; margin-top:2px;">${renderClickableZh(l.zh)}</div>
-          </div>
-        `).join('')
-        : '<div style="color:#64748b; text-align:center; padding:12px;">Type any English or Chinese above and click <b>Translate &amp; Load</b>.</div>';
+      linesEl.innerHTML = '';
+      if (!lines || !lines.length) {
+        linesEl.innerHTML = '<div style="color:#64748b; text-align:center; padding:12px;">Type any English or Chinese above and click <b>Translate &amp; Load</b>.</div>';
+        return;
+      }
+      lines.forEach(l => {
+        const block = document.createElement('div');
+        block.className = 'sentence-block';
+        block.style.cssText = l.isHeading
+          ? 'border-bottom:2px solid #d9e4dc; padding-bottom:10px; margin-bottom:10px;'
+          : 'border-bottom:1px solid #eef2f0; padding:10px 0;';
+
+        if (l.en) {
+          const enDiv = document.createElement('div');
+          enDiv.className = 'tp-line-en';
+          enDiv.style.cssText = l.isHeading ? 'font-weight:800; color:#1b5e20; margin-bottom:4px;' : 'margin-bottom:4px;';
+          enDiv.textContent = l.en;
+          block.appendChild(enDiv);
+        }
+
+        const mainRow = document.createElement('div');
+        mainRow.style.cssText = 'display:flex; align-items:flex-start; gap:8px;';
+
+        const spBtn = document.createElement('button');
+        spBtn.type = 'button';
+        spBtn.className = 'tp-pill-btn';
+        spBtn.style.cssText = 'padding:3px 7px; font-size:13px; flex-shrink:0; margin-top:4px;';
+        spBtn.textContent = '🔊';
+        spBtn.title = 'Listen sentence';
+        spBtn.addEventListener('click', () => playLineAudioOrTts(l));
+        mainRow.appendChild(spBtn);
+
+        const matrixRow = document.createElement('div');
+        matrixRow.className = 'tp-matrix-row';
+        if (typeof global.buildCharColumnsIntoRow === 'function') {
+          global.buildCharColumnsIntoRow(l.zh, matrixRow);
+        } else {
+          matrixRow.innerHTML = `<div style="font-size:18px; font-style:italic; font-weight:800; color:#111;">${esc(compileHanziToTrees(l.zh))}</div><div style="font-size:21px; font-weight:700; color:#1b5e20;">${renderClickableZh(l.zh)}</div>`;
+        }
+        mainRow.appendChild(matrixRow);
+        block.appendChild(mainRow);
+        linesEl.appendChild(block);
+      });
       bindClickableChars(linesEl);
     };
-    bindClickableChars(container.querySelector('#tpChLines'));
+    renderChallengeLinesEl(current.lines);
 
     const customIn = container.querySelector('#tpChCustomInput');
     const customGoBtn = container.querySelector('#tpChCustomGoBtn');
@@ -2440,7 +2533,7 @@
       initClassicChallengePicker(container, () => renderChallengeLinesEl(getPickedClassicLines()));
     }
 
-    container.querySelector('#tpChDemoBtn').addEventListener('click', () => speakZh(getActiveFullZh()));
+    container.querySelector('#tpChDemoBtn').addEventListener('click', () => playLinesQueue(getActiveLines()));
 
     // 一鍵導入主工作台並啟動內建 9:16 分屏錄影工坊
     container.querySelector('#tpChVideoBtn').addEventListener('click', () => {

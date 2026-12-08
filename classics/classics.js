@@ -603,7 +603,7 @@
 
     listEl.innerHTML = '';
 
-    // 顯示簡潔的「書名 · 作者 · 章節/年代」標頭（含英譯與 Trees Pinyin，方便老外閱讀與列印）
+    // 道德經／論語顯示「書名 · 作者 · 章節」標頭；唐詩直接從詩名與作者行開始顯示
     const curBook = (state.catalog.books || []).find(b => b.slug === state.bookSlug) || state.meta || {};
     const bookEn = curBook.title_en || '';
     const authorEn = curBook.author_en || '';
@@ -614,29 +614,27 @@
     const chTitleEn = (data.title_en || chMeta.title_en || '').trim();
     const chTitleZh = pickScript(chMeta.title_trad, chMeta.title_simp) || '';
 
-    const topicHeader = document.createElement('div');
-    topicHeader.className = 'sentence-block';
-    topicHeader.style.cssText = 'border-bottom:2px solid #d9e4dc; padding-bottom:10px; margin-bottom:14px;';
-    const enLine = isTang
-      ? `${bookEn} · Tang Dynasty${chTitleEn ? ' · ' + chTitleEn : ''}`
-      : `${bookEn}${authorEn ? ' · ' + authorEn : ''}${chTitleEn ? ' · ' + chTitleEn : ''}`;
-    const zhLine = isTang
-      ? `${bookZh} · 唐代`
-      : `${bookZh}${authorZh ? ' · ' + authorZh : ''}${chTitleZh ? ' · ' + chTitleZh : ''}`;
-    const enHeadDiv = document.createElement('div');
-    enHeadDiv.className = 'tp-line-en';
-    enHeadDiv.style.cssText = 'font-weight:800; color:#1b5e20;';
-    enHeadDiv.textContent = enLine;
-    topicHeader.appendChild(enHeadDiv);
-    const headRow = document.createElement('div');
-    headRow.className = 'tp-matrix-row';
-    if (typeof buildCharColumnsIntoRow === 'function') {
-      buildCharColumnsIntoRow(zhLine, headRow);
-    } else {
-      headRow.textContent = zhLine;
+    if (!isTang) {
+      const topicHeader = document.createElement('div');
+      topicHeader.className = 'sentence-block';
+      topicHeader.style.cssText = 'border-bottom:2px solid #d9e4dc; padding-bottom:10px; margin-bottom:14px;';
+      const enLine = `${bookEn}${authorEn ? ' · ' + authorEn : ''}${chTitleEn ? ' · ' + chTitleEn : ''}`;
+      const zhLine = `${bookZh}${authorZh ? ' · ' + authorZh : ''}${chTitleZh ? ' · ' + chTitleZh : ''}`;
+      const enHeadDiv = document.createElement('div');
+      enHeadDiv.className = 'tp-line-en';
+      enHeadDiv.style.cssText = 'font-weight:800; color:#1b5e20;';
+      enHeadDiv.textContent = enLine;
+      topicHeader.appendChild(enHeadDiv);
+      const headRow = document.createElement('div');
+      headRow.className = 'tp-matrix-row';
+      if (typeof buildCharColumnsIntoRow === 'function') {
+        buildCharColumnsIntoRow(zhLine, headRow);
+      } else {
+        headRow.textContent = zhLine;
+      }
+      topicHeader.appendChild(headRow);
+      listEl.appendChild(topicHeader);
     }
-    topicHeader.appendChild(headRow);
-    listEl.appendChild(topicHeader);
 
     const allSentences = Array.isArray(data.sentences) ? data.sentences : [];
     let filtered = state.selectedPoemRef
