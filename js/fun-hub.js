@@ -28,8 +28,8 @@
   let activeCategory = 'All';
   let activeSort = 'top';
   let searchKeyword = '';
-  let activeChallengeId = 'ch_dumplings';
-  let activeChallengeCat = 'all'; // 'all' | 'funny' | 'classic' | 'pick_classic' | 'custom'
+  let activeChallengeId = '';
+  let activeChallengeCat = ''; // '' | 'funny' | 'pick_classic' | 'custom'
   let customChallengeText = '';
   let customChallengeLines = [];
   let classicCatalogCache = null;
@@ -1971,8 +1971,12 @@
     for (const s of (sents || [])) {
       const ref = String(s.ref || 'all').trim() || 'all';
       if (!byRef.has(ref)) {
-        const label = (s.zh_simp || s.zh_trad || ref).slice(0, 22);
-        const g = { ref, label: ref !== 'all' ? `${ref} ${label}` : label, items: [] };
+        const enTitle = (s.en_modern || s.en_classic || '').trim().slice(0, 34);
+        const zhTitle = (s.zh_simp || s.zh_trad || '').trim().slice(0, 12);
+        const label = enTitle
+          ? `${ref !== 'all' ? ref + ' ' : ''}${enTitle}${zhTitle ? ' (' + zhTitle + ')' : ''}`
+          : (ref !== 'all' ? `${ref} ${zhTitle}` : zhTitle);
+        const g = { ref, label, items: [] };
         byRef.set(ref, g);
         groups.push(g);
       }
@@ -2031,7 +2035,7 @@
     const cdnBase = classicCatalogCache.cdnBaseUrl || 'https://media.treespinyin.com/classics';
     const books = classicCatalogCache.books || FALLBACK_CATALOG.books;
 
-    bookSel.innerHTML = books.map(b => `<option value="${esc(b.slug)}">${esc(b.title_simp || b.title_trad)} · ${esc(b.title_en)}</option>`).join('');
+    bookSel.innerHTML = books.map(b => `<option value="${esc(b.slug)}">${esc(b.title_en)} (${esc(b.title_simp || b.title_trad)})</option>`).join('');
     bookSel.value = classicPickState.bookSlug;
     lenSel.value = classicPickState.lineCount;
 
@@ -2083,7 +2087,11 @@
         }
         const meta = classicMetaCache[slug];
         const chaps = (meta && Array.isArray(meta.chapters)) ? meta.chapters : [];
-        chapSel.innerHTML = chaps.map(c => `<option value="${c.chapter}">#${c.chapter} ${esc(c.title_simp || c.title_trad || '')} ${esc(c.title_en || '')}</option>`).join('');
+        chapSel.innerHTML = chaps.map(c => {
+          const enT = (c.title_en || '').replace(/^(?:Chapter|Book)\s+\d+\s*[·\-:]\s*/i, '');
+          const zhT = c.title_simp || c.title_trad || '';
+          return `<option value="${c.chapter}">#${c.chapter} ${esc(enT || zhT)}${enT && zhT ? ' (' + esc(zhT) + ')' : ''}</option>`;
+        }).join('');
         const targetChap = chaps.some(c => Number(c.chapter) === Number(classicPickState.chapterNum))
           ? classicPickState.chapterNum
           : (chaps[0] ? chaps[0].chapter : 1);
@@ -2117,10 +2125,10 @@
   function render30sChallenge(container) {
     stopChallengeRecording();
     const allList = (global.TreesFunData && global.TreesFunData.CHALLENGES_30S) || [];
-    const filteredList = activeChallengeCat === 'funny' || activeChallengeCat === 'classic'
-      ? allList.filter(c => c.category === activeChallengeCat)
-      : allList;
+    const funnyList = allList.filter(c => c.category === 'funny');
 
+    const isEmpty = !activeChallengeCat;
+    const isFunny = activeChallengeCat === 'funny';
     const isCustom = activeChallengeCat === 'custom';
     const isPickClassic = activeChallengeCat === 'pick_classic';
 
@@ -2135,29 +2143,30 @@
       : isPickClassic
       ? {
           id: 'ch_pick_classic',
-          badge: '📚 Classic Picker',
+          badge: '📜 Classics',
           title: '30s Classics Challenge',
           subtitle: 'Pick Book → Chapter → Poem & length (2 / 4 / Full), then start speaking!',
           lines: getPickedClassicLines()
         }
-      : (filteredList.find(c => c.id === activeChallengeId) || filteredList[0] || allList[0]);
-    if (!current) return;
+      : isFunny
+      ? (funnyList.find(c => c.id === activeChallengeId) || null)
+      : null;
 
-    const fullZh = current.lines.map(l => l.zh).join('');
+    const fullZh = current ? current.lines.map(l => l.zh).join('') : '';
 
     container.innerHTML = `
       <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
-        <select id="tpChCatSelect" class="select-box" aria-label="Challenge Category" style="min-width:200px;">
-          <option value="all" ${activeChallengeCat === 'all' ? 'selected' : ''}>🎯 All Challenges</option>
-          <option value="funny" ${activeChallengeCat === 'funny' ? 'selected' : ''}>😂 Funny &amp; Easy to Mix Up</option>
-          <option value="classic" ${activeChallengeCat === 'classic' ? 'selected' : ''}>📜 Classics (Presets)</option>
-          <option value="pick_classic" ${activeChallengeCat === 'pick_classic' ? 'selected' : ''}>📚 Pick Any Classic</option>
-          <option value="custom" ${activeChallengeCat === 'custom' ? 'selected' : ''}>✍️ Custom (English / Chinese)</option>
+        <select id="tpChCatSelect" class="select-box" aria-label="Challenge Category" style="min-width:230px;">
+          <option value="" ${isEmpty ? 'selected' : ''}>🎯 Choose Challenge Category…</option>
+          <option value="funny" ${isFunny ? 'selected' : ''}>😂 Funny &amp; Easy to Mix Up (${funnyList.length})</option>
+          <option value="pick_classic" ${isPickClassic ? 'selected' : ''}>📜 All Classics (Tang Poems · Tao Te Ching · Analects)</option>
+          <option value="custom" ${isCustom ? 'selected' : ''}>✍️ Custom (Any English / Chinese)</option>
         </select>
 
-        ${!isCustom && !isPickClassic ? `
-          <select id="tpChItemSelect" class="select-box" aria-label="Choose Challenge" style="min-width:220px;">
-            ${filteredList.map(ch => `<option value="${esc(ch.id)}" ${ch.id === current.id ? 'selected' : ''}>${esc(ch.badge)}</option>`).join('')}
+        ${isFunny ? `
+          <select id="tpChItemSelect" class="select-box" aria-label="Choose Funny Challenge" style="min-width:220px;">
+            <option value="" ${!current ? 'selected' : ''}>👇 Pick a topic…</option>
+            ${funnyList.map(ch => `<option value="${esc(ch.id)}" ${current && ch.id === current.id ? 'selected' : ''}>${esc(ch.badge)}</option>`).join('')}
           </select>
         ` : ''}
       </div>
@@ -2169,9 +2178,9 @@
         </div>
       ` : isPickClassic ? `
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
-          <select id="tpClassicBookSel" class="select-box" style="min-width:165px;"></select>
-          <select id="tpClassicChapSel" class="select-box" style="min-width:170px; max-width:240px;"></select>
-          <select id="tpClassicPoemSel" class="select-box" style="min-width:160px; max-width:230px; display:none;"></select>
+          <select id="tpClassicBookSel" class="select-box" style="min-width:190px;"></select>
+          <select id="tpClassicChapSel" class="select-box" style="min-width:190px; max-width:260px;"></select>
+          <select id="tpClassicPoemSel" class="select-box" style="min-width:180px; max-width:250px; display:none;"></select>
           <select id="tpClassicLenSel" class="select-box" style="min-width:120px;">
             <option value="2">2 Lines</option>
             <option value="4" selected>4 Lines</option>
@@ -2181,6 +2190,11 @@
         </div>
       ` : ''}
 
+      ${!current ? `
+        <div style="background:#fff; border:1px solid #d5e2d8; border-radius:14px; padding:32px 20px; text-align:center; color:#526358; font-size:15px;">
+          🎯 Choose a category and topic above to load your 30-second Mandarin voice challenge.
+        </div>
+      ` : `
       <div class="tp-challenge-box">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
           <div>
@@ -2209,12 +2223,14 @@
         <div id="tpChLiveTranscript" style="font-size:13.5px; color:#475569; text-align:center; min-height:22px;"></div>
         <div id="tpChResultBox" class="tp-challenge-result"></div>
       </div>
+      `}
     `;
 
     const catSel = container.querySelector('#tpChCatSelect');
     if (catSel) {
       catSel.addEventListener('change', () => {
         activeChallengeCat = catSel.value;
+        activeChallengeId = '';
         render30sChallenge(container);
       });
     }
@@ -2225,6 +2241,8 @@
         render30sChallenge(container);
       });
     }
+
+    if (!current) return;
     const renderChallengeLinesEl = (lines) => {
       const linesEl = container.querySelector('#tpChLines');
       if (!linesEl) return;

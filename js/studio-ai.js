@@ -1062,6 +1062,17 @@ async function translateBatchFast(sentences, fromLang, toLang, skipClassicsLooku
         }
       } catch (e) {}
     }
+    if (!tr) {
+      try {
+        const pair = `${src === 'zh-CN' ? 'zh-CN' : 'en'}|${tgt === 'zh-CN' ? 'zh-CN' : 'en'}`;
+        const r3 = await fetchWithTimeout(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=${encodeURIComponent(pair)}`, {}, 3000);
+        if (r3.ok) {
+          const d3 = await r3.json();
+          const s3 = d3 && d3.responseData && d3.responseData.translatedText ? String(d3.responseData.translatedText).trim() : '';
+          if (s3 && s3 !== clean && !/MYMEMORY WARNING/i.test(s3)) tr = s3;
+        }
+      } catch (e) {}
+    }
     if (tr) {
       const finalVal = finalizeVal(tr, clean);
       results[origIdx] = finalVal;
@@ -1478,10 +1489,10 @@ async function runDirectTranslate(inputOverride, options = {}) {
     const chunkResults = new Array(slice.length);
     const zhIdx = [], zhList = [], enIdx = [], enList = [];
 
-    // 並行優先查 classics-api（僅前 25 行或 OCR 圖片，避免超長小說打過多請求；單行 10-40ms）
+    // 並行優先查 classics-api（僅限含中文的行或 OCR 圖片，純英文絕不浪費網路等待）
     const checkClassics = isOcr || validLines.length <= 25;
     const classicLookups = checkClassics
-      ? await Promise.all(slice.map(line => (line.includes('|||') ? Promise.resolve(null) : matchClassicForOcrLine(line, isOcr))))
+      ? await Promise.all(slice.map(line => (line.includes('|||') || !/[\u4e00-\u9fa5]/.test(line) ? Promise.resolve(null) : matchClassicForOcrLine(line, isOcr))))
       : slice.map(() => null);
     if (myReqSeq !== activeRequestSeq) return;
 

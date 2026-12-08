@@ -209,6 +209,30 @@
         { zh: '老闆，我要一杯湯，不要糖！', en: 'Boss, I want a cup of soup, not sugar!' }
       ]
     },
+    {
+      id: 'ch_kiss_glasses',
+      category: 'funny',
+      badge: '😘 Excuse Me vs Kiss?!',
+      title: '30s Street Survival: Excuse Me or Kiss Me?!',
+      subtitle: 'One tone slip turns a polite question into a rom-com scene!',
+      lines: [
+        { zh: '請問，地鐵站在哪裡？', en: 'Excuse me, where is the subway station?' },
+        { zh: '我說的是請問，不是親吻！', en: 'I said "excuse me", NOT "kiss"!' },
+        { zh: '我的眼鏡掉了，不是眼睛！', en: 'I dropped my eyeglasses, NOT my eyeballs!' }
+      ]
+    },
+    {
+      id: 'ch_boss_shoes',
+      category: 'funny',
+      badge: '👔 Boss vs Spouse & Shoes',
+      title: '30s Office & Shopping Fails',
+      subtitle: 'Don\'t propose to your boss or ask to buy children at the shoe store!',
+      lines: [
+        { zh: '老闆，請問今天幾點下班？', en: 'Boss, what time do we get off work today?' },
+        { zh: '我想買兩雙鞋子，不是孩子！', en: 'I want to buy two pairs of shoes, NOT kids!' },
+        { zh: '謝謝，不客氣，再見！', en: 'Thank you, you\'re welcome, goodbye!' }
+      ]
+    },
     // === 📜 Classics & Essential ===
     {
       id: 'ch_libai',

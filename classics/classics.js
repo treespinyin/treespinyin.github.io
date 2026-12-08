@@ -103,6 +103,7 @@
     hasUserPicked: false,
     meta: null,
     chapterData: null,
+    visibleSentences: [],
     metaCache: new Map(),
     chapterCache: new Map(),
     enMode: loadEnMode(),
@@ -200,9 +201,17 @@
   window.ClassicsAudio = { stop: stopAudio };
 
   function playSentenceByIndex(idx, continueChapter) {
-    const sentences = state.chapterData?.sentences || [];
+    const sentences = (state.visibleSentences && state.visibleSentences.length)
+      ? state.visibleSentences
+      : (state.chapterData?.sentences || []);
     const sent = sentences[idx];
-    if (!sent || !sent.audio_url) {
+    if (!sent) {
+      stopAudio();
+      return;
+    }
+    if (!sent.audio_url) {
+      const zhTxt = pickScript(sent.zh_trad, sent.zh_simp);
+      if (zhTxt && typeof speakNativeBrowserTTS === 'function') speakNativeBrowserTTS(zhTxt);
       stopAudio();
       return;
     }
@@ -237,14 +246,19 @@
     state.audio.src = sent.audio_url;
     state.audio.playbackRate = rate;
     state.audio.play().catch(() => {
+      const zhTxt = pickScript(sent.zh_trad, sent.zh_simp);
+      if (zhTxt && typeof speakNativeBrowserTTS === 'function') speakNativeBrowserTTS(zhTxt);
       stopAudio();
     });
   }
 
   state.audio.addEventListener('ended', () => {
-    if (state.isChapterReading && state.chapterData?.sentences) {
+    const sentences = (state.visibleSentences && state.visibleSentences.length)
+      ? state.visibleSentences
+      : (state.chapterData?.sentences || []);
+    if (state.isChapterReading && sentences.length) {
       const nextIdx = state.chapterQueueIdx + 1;
-      if (nextIdx < state.chapterData.sentences.length) {
+      if (nextIdx < sentences.length) {
         playSentenceByIndex(nextIdx, true);
         return;
       }
@@ -476,10 +490,12 @@
       const ref = String(sent.ref || '').trim();
       if (ref && ref !== lastRef) {
         lastRef = ref;
+        const enLabel = (sent.en_modern || sent.en_classic || '').trim().slice(0, 36);
+        const zhLabel = (pickScript(sent.zh_trad, sent.zh_simp) || '').trim().slice(0, 14);
         poems.push({
           ref,
           id: sent.id,
-          label: (pickScript(sent.zh_trad, sent.zh_simp) || ref).slice(0, 26)
+          label: enLabel ? `${enLabel}${zhLabel ? ' (' + zhLabel + ')' : ''}` : (zhLabel || ref)
         });
       }
     }
@@ -581,8 +597,8 @@
     if (!data || !listEl) return;
 
     if (chBox) {
-      chBox.classList.remove('hidden');
-      renderHeaderTokenBlock(chBox, data.title_en, data.title_tokens);
+      chBox.classList.add('hidden');
+      chBox.style.display = 'none';
     }
 
     listEl.innerHTML = '';
@@ -598,6 +614,7 @@
       const firstIsHeading = filtered[0] && String(filtered[0].ref || '').startsWith('#') && /·/.test(filtered[0].zh_trad || filtered[0].zh_simp || '');
       sentences = firstIsHeading ? filtered.slice(0, lim + 1) : filtered.slice(0, lim);
     }
+    state.visibleSentences = sentences;
     let lastPassageRef = null;
 
     sentences.forEach((sent, idx) => {
@@ -605,14 +622,6 @@
       const isNewRef = Boolean(refStr && refStr !== lastPassageRef);
       if (isNewRef) {
         lastPassageRef = refStr;
-        const refDiv = document.createElement('div');
-        refDiv.className = 'passage-ref-divider';
-        const badge = document.createElement('span');
-        badge.className = 'passage-ref-badge';
-        badge.dataset.rawRef = refStr;
-        badge.textContent = formatRefLabel(refStr);
-        refDiv.appendChild(badge);
-        listEl.appendChild(refDiv);
       }
 
       const isPoemHeading = isNewRef && refStr.startsWith('#') && /·/.test(sent.zh_trad || sent.zh_simp || '');
@@ -703,7 +712,7 @@
 
     books.forEach(b => {
       const zhName = pickScript(b.title_trad, b.title_simp);
-      const label = `${zhName} · ${b.title_en || b.slug}`;
+      const label = b.title_en ? `${b.title_en} (${zhName})` : zhName;
       if (sel) {
         const opt = document.createElement('option');
         opt.value = b.slug;
@@ -747,7 +756,9 @@
       opt.value = String(ch.chapter);
       const zhTitle = pickScript(ch.title_trad, ch.title_simp);
       const cleanEn = ch.title_en ? ch.title_en.replace(/^(?:Chapter|Book)\s+\d+\s*[·\-:]\s*/i, '') : '';
-      opt.textContent = `${zhTitle}${cleanEn ? ' — ' + cleanEn : ''}`;
+      opt.textContent = cleanEn
+        ? `Ch. ${ch.chapter} · ${cleanEn}${zhTitle ? ' (' + zhTitle + ')' : ''}`
+        : `Ch. ${ch.chapter} · ${zhTitle}`;
       sel.appendChild(opt);
     });
     sel.value = String(state.chapterNum);

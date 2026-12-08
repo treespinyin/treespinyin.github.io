@@ -151,10 +151,10 @@
       })();
     </script>
 
-    <!-- Main 4-Row Sheet Paper -->
+    <!-- Main 4-Row Sheet Paper (Pure Selected Content for Clean Reading & Printing) -->
     <article id="printableSheet" class="sheet-paper" style="--tp-base-size: 18px; --tp-font-size: 18px;">
-      <div id="bookHeaderBox" class="book-header-box"></div>
-      <div id="chapterTitleBox" class="header-token-block is-chapter-title hidden"></div>
+      <div id="bookHeaderBox" class="book-header-box no-print" style="display:none;"></div>
+      <div id="chapterTitleBox" class="header-token-block is-chapter-title hidden no-print" style="display:none;"></div>
       <div id="sentencesContainer" class="annotation-list">
         <div class="status-box">Loading classic text...</div>
       </div>
@@ -167,7 +167,7 @@
       <button id="btnBottomNext" class="btn-soft-sm" type="button" disabled>Next Chapter →</button>
     </nav>
 
-    <div id="editionNote" class="edition-note"></div>
+    <div id="editionNote" class="edition-note no-print" style="display:none;"></div>
   </main>
 
   <!-- Chapter Directory Modal -->
