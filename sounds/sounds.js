@@ -10,8 +10,34 @@
   const tr = (pyNum) => { const c = C(); try { return c ? c.compile(pyNum) : pyNum; } catch (e) { return pyNum; } };
 
   const MASTER_RULES = [
+    // Row 1: 日元, 日, 元
     {
-      title: '1. Say ee(oo) like French "salut"',
+      title: '1. 3 Posture Cues in 2 Words',
+      tag: '(r)th4 yee(oo)an2',
+      hint: 'Master <b>日元</b> + <b>鸡肉</b> to lock in all 3 posture cues: <b>(r)th</b> (日/肉), <b>ee(oo)</b> (元), and <b>(y)j</b> (鸡).',
+      hz: '日元',
+      py: 'rì yuán',
+      en: 'Japanese Yen'
+    },
+    {
+      title: '2. Curled-tongue (r)th',
+      tag: '(r)th4',
+      hint: 'Hold curled-tongue <b>(r)</b> posture and buzz into <b>th</b> (like <i>s</i> in <i>pleasure</i> with tongue curled back).',
+      hz: '日',
+      py: 'rì',
+      en: 'sun / day'
+    },
+    {
+      title: '3. Say "yen" with rounded lips',
+      tag: 'yee(oo)an2',
+      hint: '<i>"If you can say \'yen\' in Chinese, you can pronounce any Chinese word."</i> Keep lips rounded from <b>ee(oo)</b> and glide into <b>yen</b>.',
+      hz: '元',
+      py: 'yuán',
+      en: 'yuan'
+    },
+    // Row 2: 鱼, 鸡, 鸡肉
+    {
+      title: '4. Say ee(oo) like French "salut"',
       tag: 'yee(oo)2',
       hint: 'Say <b>ee</b> while rounding your lips into <b>oo</b> (just like the <i>u</i> in French <i>salut</i>) — without moving your tongue.',
       hz: '鱼',
@@ -19,31 +45,49 @@
       en: 'fish'
     },
     {
-      title: '2. Say "yen" with rounded lips',
-      tag: '(r)th4 yee(oo)an2',
-      hint: 'Keep your lips rounded from <b>ee(oo)</b> and glide smoothly into <b>yen</b>. Hold curled-tongue <b>(r)</b> before <b>th</b>.',
-      hz: '日元',
-      py: 'rì yuán',
-      en: 'Japanese Yen'
+      title: '5. Hold "y" posture for (y)j',
+      tag: '(y)jee',
+      hint: 'Silently hold the <b>"y"</b> tongue &amp; lip posture before <b>j</b> so <b>(y)j</b> matches Mandarin <i>j</i>.',
+      hz: '鸡',
+      py: 'jī',
+      en: 'chicken'
     },
     {
-      title: '3. Lock (y)j & (r)th',
+      title: '6. Combine (y)j + (r)th',
       tag: '(y)jee (r)thoh4',
-      hint: 'Hold silent <b>"y"</b> tongue &amp; lip posture before <b>j</b> so <b>(y)j</b> matches Mandarin <i>j</i>. Master <b>日元</b> + <b>鸡肉</b> to lock in all 3 posture cues!',
+      hint: 'Pair <b>(y)j</b> (鸡) with curled <b>(r)th</b> (肉) in one smooth beat. Together with <b>日元</b>, all 3 posture cues are locked!',
       hz: '鸡肉',
       py: 'jī ròu',
-      en: 'Chicken meat'
+      en: 'chicken meat'
+    },
+    // Row 3: 二, 人, 来自
+    {
+      title: '7. Standalone er (curls -r)',
+      tag: 'uh-er4',
+      hint: 'Standalone <b>二</b> also curls the <i>r</i>: start with a relaxed <b>uh</b> and glide into American <b>er</b> (Tone 4 drop).',
+      hz: '二',
+      py: 'èr',
+      en: 'two'
     },
     {
-      title: '4. Vowel airflow on (r)s4',
-      tag: '(r)s4',
-      hint: 'Every character carries a vowel: say <b>是 (r)s4</b> like <b>"shirt"</b> without the <i>t</i> — never clip <b>ds, ts, s, (r)s</b> short; release a brief voiced airflow.',
-      hz: '是',
-      py: 'shì',
-      en: 'to be / yes'
+      title: '8. Hyphen er-n & (r)th',
+      tag: '(r)ther-n2',
+      hint: 'Curled <b>(r)th</b> + <b>er-n</b> (British <i>her</i> + <i>n</i>, no curling on <i>er</i>). Hyphen keeps italic <i>rn</i> from looking like <i>m</i>.',
+      hz: '人',
+      py: 'rén',
+      en: 'person'
     },
     {
-      title: '5. Drop the curling -r',
+      title: '9. Vowel airflow + Memory Hook',
+      tag: 'Lie2 ds4',
+      hint: 'Sounds like <b>Lies</b>: <i>"The truth LIES in where you come FROM."</i> Every character carries a vowel — <b>ds4</b> carries a brief voiced airflow.',
+      hz: '来自',
+      py: 'lái zì',
+      en: 'come from'
+    },
+    // Row 4: 这, 儿, 快乐
+    {
+      title: '10. Drop the curling -r',
       tag: '(r)dser4',
       hint: 'Say <b>er</b> &amp; <b>ar</b> softly without curling the <i>r</i> (like British <i>her</i> or <i>bar</i>) — except standalone <b>二</b> and <b>儿</b>.',
       hz: '这',
@@ -51,36 +95,20 @@
       en: 'this'
     },
     {
-      title: '6. Standalone er (curls -r)',
-      tag: 'uh-er4',
-      hint: 'Standalone <b>二</b> <i>does</i> curl the <i>r</i>: start with a relaxed <b>uh</b> and glide into American <b>er</b> (Tone 4 drop).',
-      hz: '二',
-      py: 'èr',
-      en: 'two'
-    },
-    {
-      title: '7. Standalone er (curls -r)',
+      title: '11. Standalone er (curls -r)',
       tag: '(uh)-er',
-      hint: 'Standalone <b>儿</b> also curls the <i>r</i>: a light <b>(uh)</b> glide into American <b>er</b>.',
+      hint: 'Standalone <b>儿</b> <i>does</i> curl the <i>r</i>: a light <b>(uh)</b> glide into American <b>er</b>.',
       hz: '儿',
       py: 'ér',
       en: 'son / child'
     },
     {
-      title: '8. ( ), Hyphen -, Capital L',
+      title: '12. ( ), Hyphen -, Capital L',
       tag: 'kooie4 Ler4',
       hint: 'Sounds like <b><u>qui</u>(te) <u>lo</u>(vely)</b> — skip letters in <b>( )</b>. Hyphen in <b>er-n / er-ng</b> prevents <i>rn</i> looking like <i>m</i>. <b>L</b> is always L (never I).',
       hz: '快乐',
       py: 'kuài lè',
       en: 'happy'
-    },
-    {
-      title: '9. Read it like English + Memory Hook',
-      tag: 'Lie2 ds4',
-      hint: 'Sounds like <b>Lies</b>: <i>"The truth LIES in where you come FROM."</i> Notice <b>ds4</b> also carries a brief voiced airflow.',
-      hz: '来自',
-      py: 'lái zì',
-      en: 'come from'
     }
   ];
 
