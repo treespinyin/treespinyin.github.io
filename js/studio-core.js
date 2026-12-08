@@ -1227,15 +1227,17 @@ function speakNativeBrowserTTS(text) {
 
   window.speechSynthesis.cancel();
   if (!selectedVoiceObj) initSilentFemaleVoice();
-  const utter = new SpeechSynthesisUtterance(text);
+  const cleanTxt = String(text).trim();
+  const isSingleChar = cleanTxt.length === 1 && /[\u4e00-\u9fa5]/.test(cleanTxt);
+  const utter = new SpeechSynthesisUtterance(isSingleChar ? `${cleanTxt}。` : cleanTxt);
   if (selectedVoiceObj) {
     utter.voice = selectedVoiceObj;
     utter.lang = selectedVoiceObj.lang;
   } else {
     utter.lang = 'zh-TW';
   }
-  utter.rate = 0.86;
-  utter.pitch = 1.05;
+  utter.rate = isSingleChar ? 1.0 : 0.86;
+  utter.pitch = isSingleChar ? 1.0 : 1.05;
   window.speechSynthesis.speak(utter);
 }
 

@@ -238,11 +238,13 @@
     if (!('speechSynthesis' in window)) return;
     speechSynthesis.cancel();
     if (!zhVoice) pickVoice();
-    const u = new SpeechSynthesisUtterance(text);
+    const cleanTxt = String(text || '').trim();
+    const isSingleChar = cleanTxt.length === 1 && /[\u4e00-\u9fa5]/.test(cleanTxt);
+    const u = new SpeechSynthesisUtterance(isSingleChar ? `${cleanTxt}。` : cleanTxt);
     u.lang = (zhVoice && zhVoice.lang) || 'zh-TW';
     if (zhVoice) u.voice = zhVoice;
-    u.rate = 0.86;
-    u.pitch = 1.05;
+    u.rate = isSingleChar ? 1.0 : 0.86;
+    u.pitch = isSingleChar ? 1.0 : 1.05;
     document.querySelectorAll('.card.playing').forEach(c => c.classList.remove('playing'));
     if (card) {
       card.classList.add('playing');

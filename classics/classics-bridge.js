@@ -40,7 +40,9 @@ function speakNativeBrowserTTS(text) {
       window.ClassicsAudio.stop();
     }
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
+    const cleanTxt = String(text).trim();
+    const isSingleChar = cleanTxt.length === 1 && /[\u4e00-\u9fa5]/.test(cleanTxt);
+    const utter = new SpeechSynthesisUtterance(isSingleChar ? `${cleanTxt}。` : cleanTxt);
     const twVoice = (window.TreesTextUtils && typeof window.TreesTextUtils.pickTaiwanFemaleVoice === 'function')
       ? window.TreesTextUtils.pickTaiwanFemaleVoice()
       : null;
@@ -50,8 +52,8 @@ function speakNativeBrowserTTS(text) {
     } else {
       utter.lang = 'zh-TW';
     }
-    utter.rate = 0.86;
-    utter.pitch = 1.04;
+    utter.rate = isSingleChar ? 1.0 : 0.86;
+    utter.pitch = isSingleChar ? 1.0 : 1.04;
     window.speechSynthesis.speak(utter);
   } catch (e) {}
 }

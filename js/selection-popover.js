@@ -27,7 +27,9 @@
   function speakTw(text) {
     if (!('speechSynthesis' in window) || !text) return;
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
+    const cleanTxt = String(text).trim();
+    const isSingleChar = cleanTxt.length === 1 && /[\u4e00-\u9fa5]/.test(cleanTxt);
+    const u = new SpeechSynthesisUtterance(isSingleChar ? `${cleanTxt}。` : cleanTxt);
     let v = null;
     if (global.TreesTextUtils && typeof global.TreesTextUtils.pickTaiwanFemaleVoice === 'function') {
       v = global.TreesTextUtils.pickTaiwanFemaleVoice();
@@ -40,8 +42,8 @@
     }
     u.lang = (v && v.lang) || 'zh-TW';
     if (v) u.voice = v;
-    u.rate = 0.86;
-    u.pitch = 1.05;
+    u.rate = isSingleChar ? 1.0 : 0.86;
+    u.pitch = isSingleChar ? 1.0 : 1.05;
     window.speechSynthesis.speak(u);
   }
 
