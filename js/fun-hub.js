@@ -1421,25 +1421,39 @@
       modal.querySelector('#tpHubToneClose').addEventListener('click', () => { modal.style.display = 'none'; });
       modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
     }
+    const key = String(anchor || '').trim();
     const titleEl = modal.querySelector('#tpHubToneTitle');
     const bodyEl = modal.querySelector('#tpHubToneBody');
-    titleEl.textContent = `🎵 Tone Chain (${anchor})`;
+    titleEl.textContent = `🎵 Tone Chain (${key})`;
     bodyEl.innerHTML = '<p style="color:#64748b;">⏳ Loading tone memory story...</p>';
     modal.style.display = 'flex';
 
     const chains = await loadToneChainsForHub();
-    const entry = chains[String(anchor || '').trim()];
-    if (!entry || !Array.isArray(entry.scenes) || !entry.scenes.length) {
-      bodyEl.innerHTML = '<p style="color:#64748b;">No tone story found for this pattern.</p>';
-      return;
-    }
-    let scenes = entry.scenes.slice();
+    const entry = chains[key];
+    let scenes = (entry && Array.isArray(entry.scenes)) ? entry.scenes.slice() : [];
     const kws = String(enHint || '').toLowerCase().match(/[a-z]{3,}/g) || [];
     if (scenes.length > 1 && kws.length) {
       const matched = scenes.filter(s => kws.some(w => s.toLowerCase().includes(w)));
       if (matched.length) scenes = [...matched, ...scenes.filter(s => !matched.includes(s))];
     }
-    bodyEl.innerHTML = scenes.slice(0, 3).map(s => `<p style="margin:8px 0;">${esc(s).replace(/\[([^\]]+)\]/g, '<mark style="background:#dcfce7; color:#14532d; font-weight:700; padding:0 3px; border-radius:4px;">$1</mark>')}</p>`).join('');
+    const customKey = `tp_custom_tone_chain_${key}`;
+    let userNote = '';
+    try { userNote = localStorage.getItem(customKey) || ''; } catch (e) {}
+
+    const parts = [];
+    if (userNote) parts.push(`<p style="margin:6px 0; padding:8px 10px; background:#fefce8; border-radius:8px; border:1px solid #fde68a;"><b>✍️ My Tone Note:</b> ${esc(userNote)}</p>`);
+    if (scenes.length) {
+      parts.push(...scenes.slice(0, 3).map((s, idx) => `<p style="margin:8px 0;${idx === 0 ? ' font-weight:600; background:#f0fdf4; padding:8px 10px; border-radius:8px;' : ''}">${esc(s).replace(/\[([^\]]+)\]/g, '<mark style="background:#dcfce7; color:#14532d; font-weight:700; padding:0 3px; border-radius:4px;">$1</mark>')}</p>`));
+    } else {
+      parts.push('<p style="color:#64748b;">No preset tone story for this pattern yet.</p>');
+    }
+    parts.push(`<div style="margin-top:10px; padding-top:10px; border-top:1px dashed #d1d5db; display:flex; gap:6px;"><input id="tpHubToneInput" type="text" value="${esc(userNote)}" placeholder="Add your own tone-chain sentence..." style="flex:1; padding:6px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;"><button type="button" id="tpHubToneSave" style="padding:6px 12px; border:none; border-radius:8px; background:#1b5e20; color:#fff; font-weight:700; cursor:pointer; font-size:12.5px;">Save</button></div>`);
+    bodyEl.innerHTML = parts.join('');
+    bodyEl.querySelector('#tpHubToneSave')?.addEventListener('click', () => {
+      const v = (bodyEl.querySelector('#tpHubToneInput')?.value || '').trim();
+      try { if (v) localStorage.setItem(customKey, v); else localStorage.removeItem(customKey); } catch (e) {}
+      openHubToneModal(anchor, enHint);
+    });
   }
 
   function buildPhonicsMicroTip(treesStr) {

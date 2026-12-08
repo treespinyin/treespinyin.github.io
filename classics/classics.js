@@ -623,7 +623,11 @@
     const zhLine = isTang
       ? `${bookZh} · 唐代`
       : `${bookZh}${authorZh ? ' · ' + authorZh : ''}${chTitleZh ? ' · ' + chTitleZh : ''}`;
-    topicHeader.innerHTML = `<div class="tp-line-en" style="font-weight:800; color:#1b5e20;">${escapeHtml(enLine)}</div>`;
+    const enHeadDiv = document.createElement('div');
+    enHeadDiv.className = 'tp-line-en';
+    enHeadDiv.style.cssText = 'font-weight:800; color:#1b5e20;';
+    enHeadDiv.textContent = enLine;
+    topicHeader.appendChild(enHeadDiv);
     const headRow = document.createElement('div');
     headRow.className = 'tp-matrix-row';
     if (typeof buildCharColumnsIntoRow === 'function') {
