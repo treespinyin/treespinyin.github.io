@@ -30,15 +30,18 @@
   let searchKeyword = '';
   let activeChallengeId = 'ch_dumplings';
   let activeChallengeCat = 'all'; // 'all' | 'funny' | 'classic' | 'pick_classic' | 'custom'
-  let customChallengeText = '你好，我喜欢用 Trees Pinyin 学中文！';
+  let customChallengeText = '';
+  let customChallengeLines = [];
   let classicCatalogCache = null;
   let classicMetaCache = {};
   let classicChapterCache = {};
   let classicPickState = {
-    bookSlug: 'dao-de-jing',
+    bookSlug: 'tang-shi-300',
     chapterNum: 1,
+    poemRef: '',
+    lineCount: '4', // '2' | '4' | 'all'
     sentences: [],
-    selectedIdxs: [0, 1, 2],
+    groups: [],
     loading: false,
     error: ''
   };
@@ -1935,19 +1938,85 @@
     }
   }
 
+  async function translateEnToZhForChallenge(enText) {
+    const clean = String(enText || '').trim();
+    if (!clean) return '';
+    try {
+      const r = await fetch(`https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=en&tl=zh-CN&q=${encodeURIComponent(clean)}`);
+      if (r.ok) {
+        const d = await r.json().catch(() => null);
+        if (Array.isArray(d) && typeof d[0] === 'string') return d[0].trim();
+        if (Array.isArray(d) && Array.isArray(d[0]) && typeof d[0][0] === 'string') return d[0][0].trim();
+      }
+    } catch (e) {}
+    for (const base of API_BASES) {
+      try {
+        const r = await fetch(`${base}/translate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ q: clean, sl: 'en', tl: 'zh-CN' })
+        });
+        if (r.ok) {
+          const d = await r.json().catch(() => null);
+          if (d && (d.text || d.translation)) return String(d.text || d.translation).trim();
+        }
+      } catch (e) {}
+    }
+    return '';
+  }
+
+  function groupClassicSentences(sents) {
+    const groups = [];
+    const byRef = new Map();
+    for (const s of (sents || [])) {
+      const ref = String(s.ref || 'all').trim() || 'all';
+      if (!byRef.has(ref)) {
+        const label = (s.zh_simp || s.zh_trad || ref).slice(0, 22);
+        const g = { ref, label: ref !== 'all' ? `${ref} ${label}` : label, items: [] };
+        byRef.set(ref, g);
+        groups.push(g);
+      }
+      byRef.get(ref).items.push(s);
+    }
+    return groups;
+  }
+
+  function getPickedClassicLines() {
+    const groups = classicPickState.groups || [];
+    const targetGroup = groups.find(g => g.ref === classicPickState.poemRef) || groups[0];
+    if (!targetGroup) return [];
+    let items = targetGroup.items.slice();
+    // Exclude title-only heading lines when counting verse lines, if poem has > 2 lines
+    const verseItems = items.filter((s, idx) => {
+      const ref = String(s.ref || '');
+      const zh = String(s.zh_simp || s.zh_trad || '');
+      return !(idx === 0 && ref.startsWith('#') && /·/.test(zh));
+    });
+    const list = verseItems.length >= 2 ? verseItems : items;
+    const lim = classicPickState.lineCount;
+    const sliced = lim === '2' ? list.slice(0, 2) : (lim === '4' ? list.slice(0, 4) : list);
+    return sliced
+      .map(s => ({
+        zh: (s.zh_simp || s.zh_trad || '').trim(),
+        en: (s.en_modern || s.en_classic || '').trim()
+      }))
+      .filter(l => l.zh);
+  }
+
   async function initClassicChallengePicker(container, onLinesUpdated) {
     const bookSel = container.querySelector('#tpClassicBookSel');
     const chapSel = container.querySelector('#tpClassicChapSel');
-    const sentListEl = container.querySelector('#tpClassicSentList');
-    const randBtn = container.querySelector('#tpClassicRandBtn');
-    if (!bookSel || !chapSel || !sentListEl) return;
+    const poemSel = container.querySelector('#tpClassicPoemSel');
+    const lenSel = container.querySelector('#tpClassicLenSel');
+    const statusEl = container.querySelector('#tpClassicPickStatus');
+    if (!bookSel || !chapSel || !poemSel || !lenSel) return;
 
     const FALLBACK_CATALOG = {
       cdnBaseUrl: 'https://media.treespinyin.com/classics',
       books: [
+        { slug: 'tang-shi-300', title_simp: '唐诗三百首', title_en: '300 Tang Poems', chapters_count: 8 },
         { slug: 'dao-de-jing', title_simp: '道德经', title_en: 'Tao Te Ching', chapters_count: 81 },
-        { slug: 'analects', title_simp: '论语', title_en: 'The Analects', chapters_count: 20 },
-        { slug: 'tang-shi-300', title_simp: '唐诗三百首', title_en: '300 Tang Poems', chapters_count: 8 }
+        { slug: 'analects', title_simp: '论语', title_en: 'The Analects', chapters_count: 20 }
       ]
     };
 
@@ -1964,33 +2033,25 @@
 
     bookSel.innerHTML = books.map(b => `<option value="${esc(b.slug)}">${esc(b.title_simp || b.title_trad)} · ${esc(b.title_en)}</option>`).join('');
     bookSel.value = classicPickState.bookSlug;
+    lenSel.value = classicPickState.lineCount;
 
-    const renderSentencesCheckboxes = () => {
-      const sents = classicPickState.sentences || [];
-      if (!sents.length) {
-        sentListEl.innerHTML = '<div style="color:#64748b;">No sentences loaded.</div>';
-        return;
+    const renderPoemDropdown = () => {
+      const groups = classicPickState.groups || [];
+      if (groups.length > 1) {
+        poemSel.style.display = '';
+        poemSel.innerHTML = groups.map(g => `<option value="${esc(g.ref)}">${esc(g.label)}</option>`).join('');
+        if (!groups.some(g => g.ref === classicPickState.poemRef)) {
+          classicPickState.poemRef = groups[0].ref;
+        }
+        poemSel.value = classicPickState.poemRef;
+      } else {
+        poemSel.style.display = 'none';
+        classicPickState.poemRef = groups[0] ? groups[0].ref : '';
       }
-      sentListEl.innerHTML = sents.map((s, idx) => {
-        const zh = (s.zh_simp || s.zh_trad || '').trim();
-        const checked = classicPickState.selectedIdxs.includes(idx) ? 'checked' : '';
-        return `<label style="display:flex; gap:8px; align-items:flex-start; cursor:pointer; padding:4px 6px; border-radius:6px; background:${checked ? '#f0fdf4' : 'transparent'};">
-          <input type="checkbox" data-sidx="${idx}" ${checked} style="margin-top:3px;">
-          <span><b>${esc(zh)}</b> <span style="color:#64748b;">${esc(s.en_modern || s.en_classic || '')}</span></span>
-        </label>`;
-      }).join('');
-      sentListEl.querySelectorAll('input[data-sidx]').forEach(cb => {
-        cb.addEventListener('change', () => {
-          const checkedIdxs = Array.from(sentListEl.querySelectorAll('input[data-sidx]:checked')).map(el => parseInt(el.getAttribute('data-sidx'), 10));
-          classicPickState.selectedIdxs = checkedIdxs;
-          renderSentencesCheckboxes();
-          onLinesUpdated();
-        });
-      });
     };
 
     const loadChapter = async (slug, chapNum) => {
-      sentListEl.innerHTML = '<div style="color:#64748b; padding:6px;">⏳ Loading chapter...</div>';
+      if (statusEl) statusEl.textContent = '⏳ Loading...';
       const cacheKey = `${slug}:${chapNum}`;
       try {
         if (!classicChapterCache[cacheKey]) {
@@ -2003,11 +2064,13 @@
         classicPickState.bookSlug = slug;
         classicPickState.chapterNum = chapNum;
         classicPickState.sentences = sents;
-        classicPickState.selectedIdxs = sents.slice(0, 3).map((_, i) => i);
-        renderSentencesCheckboxes();
+        classicPickState.groups = groupClassicSentences(sents);
+        classicPickState.poemRef = classicPickState.groups[0] ? classicPickState.groups[0].ref : '';
+        renderPoemDropdown();
+        if (statusEl) statusEl.textContent = '';
         onLinesUpdated();
       } catch (e) {
-        sentListEl.innerHTML = '<div style="color:#b91c1c;">⚠️ Could not load chapter.</div>';
+        if (statusEl) statusEl.textContent = '⚠️ Could not load chapter.';
       }
     };
 
@@ -2039,17 +2102,14 @@
     chapSel.addEventListener('change', () => {
       loadChapter(bookSel.value, parseInt(chapSel.value, 10) || 1);
     });
-    if (randBtn) {
-      randBtn.addEventListener('click', () => {
-        const sents = classicPickState.sentences || [];
-        if (!sents.length) return;
-        const maxStart = Math.max(0, sents.length - 3);
-        const start = Math.floor(Math.random() * (maxStart + 1));
-        classicPickState.selectedIdxs = [start, start + 1, start + 2].filter(i => i < sents.length);
-        renderSentencesCheckboxes();
-        onLinesUpdated();
-      });
-    }
+    poemSel.addEventListener('change', () => {
+      classicPickState.poemRef = poemSel.value;
+      onLinesUpdated();
+    });
+    lenSel.addEventListener('change', () => {
+      classicPickState.lineCount = lenSel.value;
+      onLinesUpdated();
+    });
 
     await loadBookMeta(classicPickState.bookSlug);
   }
@@ -2064,37 +2124,21 @@
     const isCustom = activeChallengeCat === 'custom';
     const isPickClassic = activeChallengeCat === 'pick_classic';
 
-    const buildPickedLines = () => {
-      const sents = classicPickState.sentences || [];
-      return classicPickState.selectedIdxs
-        .map(idx => sents[idx])
-        .filter(Boolean)
-        .map(s => ({
-          zh: (s.zh_simp || s.zh_trad || '').trim(),
-          en: (s.en_modern || s.en_classic || '').trim()
-        }))
-        .filter(l => l.zh);
-    };
-
     const current = isCustom
       ? {
           id: 'ch_custom',
           badge: '✍️ Custom',
-          title: '30s Custom Challenge',
-          subtitle: 'Type or paste any Chinese sentence below and beat the 30-second clock!',
-          lines: customChallengeText
-            .split(/[\n]+/)
-            .map(s => s.trim())
-            .filter(Boolean)
-            .map(zh => ({ zh, en: '' }))
+          title: '30s Custom Challenge (English or Chinese)',
+          subtitle: 'Type any English or Chinese below — English auto-translates into Mandarin + Trees Pinyin!',
+          lines: customChallengeLines
         }
       : isPickClassic
       ? {
           id: 'ch_pick_classic',
           badge: '📚 Classic Picker',
-          title: '30s Classics Challenge (Pick Any Lines)',
-          subtitle: 'Choose any book & chapter, check the lines you want, and start your 30-second challenge!',
-          lines: buildPickedLines()
+          title: '30s Classics Challenge',
+          subtitle: 'Pick Book → Chapter → Poem & length (2 / 4 / Full), then start speaking!',
+          lines: getPickedClassicLines()
         }
       : (filteredList.find(c => c.id === activeChallengeId) || filteredList[0] || allList[0]);
     if (!current) return;
@@ -2108,7 +2152,7 @@
           <option value="funny" ${activeChallengeCat === 'funny' ? 'selected' : ''}>😂 Funny &amp; Easy to Mix Up</option>
           <option value="classic" ${activeChallengeCat === 'classic' ? 'selected' : ''}>📜 Classics (Presets)</option>
           <option value="pick_classic" ${activeChallengeCat === 'pick_classic' ? 'selected' : ''}>📚 Pick Any Classic</option>
-          <option value="custom" ${activeChallengeCat === 'custom' ? 'selected' : ''}>✍️ Custom Text</option>
+          <option value="custom" ${activeChallengeCat === 'custom' ? 'selected' : ''}>✍️ Custom (English / Chinese)</option>
         </select>
 
         ${!isCustom && !isPickClassic ? `
@@ -2119,17 +2163,21 @@
       </div>
 
       ${isCustom ? `
-        <div style="margin-bottom:12px;">
-          <textarea id="tpChCustomInput" class="text-input" rows="2" style="width:100%; font-family:inherit;" placeholder="Type or paste any Chinese to challenge...">${esc(customChallengeText)}</textarea>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:flex-start; margin-bottom:12px;">
+          <textarea id="tpChCustomInput" class="text-input" rows="2" style="flex:1; min-width:240px; font-family:inherit;" placeholder="Type any English (e.g. I love dumplings!) or Chinese to challenge...">${esc(customChallengeText)}</textarea>
+          <button type="button" id="tpChCustomGoBtn" class="btn-main btn-green" style="white-space:nowrap;">🌳 Translate &amp; Load</button>
         </div>
       ` : isPickClassic ? `
-        <div style="background:#fff; border:1px solid #d5e2d8; border-radius:12px; padding:12px 14px; margin-bottom:12px;">
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-            <select id="tpClassicBookSel" class="select-box" style="min-width:170px;"></select>
-            <select id="tpClassicChapSel" class="select-box" style="min-width:190px; max-width:280px;"></select>
-            <button type="button" id="tpClassicRandBtn" class="tp-pill-btn">🎲 Random 3 Lines</button>
-          </div>
-          <div id="tpClassicSentList" style="max-height:170px; overflow-y:auto; display:flex; flex-direction:column; gap:5px; font-size:13px;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+          <select id="tpClassicBookSel" class="select-box" style="min-width:165px;"></select>
+          <select id="tpClassicChapSel" class="select-box" style="min-width:170px; max-width:240px;"></select>
+          <select id="tpClassicPoemSel" class="select-box" style="min-width:160px; max-width:230px; display:none;"></select>
+          <select id="tpClassicLenSel" class="select-box" style="min-width:120px;">
+            <option value="2">2 Lines</option>
+            <option value="4" selected>4 Lines</option>
+            <option value="all">Full Poem / Passage</option>
+          </select>
+          <span id="tpClassicPickStatus" style="font-size:12.5px; color:#64748b;"></span>
         </div>
       ` : ''}
 
@@ -2177,52 +2225,69 @@
         render30sChallenge(container);
       });
     }
+    const renderChallengeLinesEl = (lines) => {
+      const linesEl = container.querySelector('#tpChLines');
+      if (!linesEl) return;
+      linesEl.innerHTML = lines.length
+        ? lines.map(l => `
+          <div class="tp-challenge-line">
+            ${l.en ? `<div style="font-size:14.5px; font-weight:700; color:#334155; margin-bottom:4px;">${esc(l.en)}</div>` : ''}
+            <div style="font-size:18px; font-style:italic; font-weight:800; color:#111;">${esc(compileHanziToTrees(l.zh))}</div>
+            <div style="font-size:21px; font-weight:700; color:#1b5e20; margin-top:2px;">${esc(l.zh)}</div>
+          </div>
+        `).join('')
+        : '<div style="color:#64748b; text-align:center; padding:12px;">Type any English or Chinese above and click <b>Translate &amp; Load</b>.</div>';
+    };
+
     const customIn = container.querySelector('#tpChCustomInput');
-    if (customIn) {
-      customIn.addEventListener('input', (e) => {
-        customChallengeText = e.target.value;
-        const linesEl = container.querySelector('#tpChLines');
-        if (linesEl) {
-          const lines = customChallengeText.split(/[\n]+/).map(s => s.trim()).filter(Boolean);
-          linesEl.innerHTML = lines.map(zh => `
-            <div class="tp-challenge-line">
-              <div style="font-size:18px; font-style:italic; font-weight:800; color:#111;">${esc(compileHanziToTrees(zh))}</div>
-              <div style="font-size:21px; font-weight:700; color:#1b5e20; margin-top:2px;">${esc(zh)}</div>
-            </div>
-          `).join('');
+    const customGoBtn = container.querySelector('#tpChCustomGoBtn');
+    const processCustomInput = async () => {
+      if (!customIn) return;
+      const raw = customIn.value.trim();
+      customChallengeText = raw;
+      if (!raw) {
+        customChallengeLines = [];
+        renderChallengeLinesEl([]);
+        return;
+      }
+      const rawLines = raw.split(/[\n]+/).map(s => s.trim()).filter(Boolean);
+      const hasAnyEnglishOnly = rawLines.some(l => !/[\u4e00-\u9fa5]/.test(l));
+      if (hasAnyEnglishOnly && customGoBtn) {
+        customGoBtn.disabled = true;
+        customGoBtn.textContent = '⏳ Translating...';
+      }
+      const out = [];
+      for (const line of rawLines) {
+        if (/[\u4e00-\u9fa5]/.test(line)) {
+          out.push({ zh: line, en: '' });
+        } else {
+          const zh = await translateEnToZhForChallenge(line);
+          if (zh) out.push({ zh, en: line });
         }
+      }
+      customChallengeLines = out;
+      if (customGoBtn) {
+        customGoBtn.disabled = false;
+        customGoBtn.textContent = '🌳 Translate & Load';
+      }
+      renderChallengeLinesEl(customChallengeLines);
+    };
+    if (customGoBtn) customGoBtn.addEventListener('click', processCustomInput);
+    if (customIn) {
+      customIn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); processCustomInput(); }
       });
     }
 
-    container.querySelectorAll('[data-chid]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeChallengeId = btn.getAttribute('data-chid');
-        render30sChallenge(container);
-      });
-    });
-
     const getActiveFullZh = () => isCustom
-      ? customChallengeText.trim()
-      : (isPickClassic ? buildPickedLines().map(l => l.zh).join('') : fullZh);
+      ? customChallengeLines.map(l => l.zh).join('')
+      : (isPickClassic ? getPickedClassicLines().map(l => l.zh).join('') : fullZh);
     const getActiveLines = () => isCustom
-      ? customChallengeText.split(/[\n]+/).map(s => s.trim()).filter(Boolean).map(zh => ({ zh, en: '' }))
-      : (isPickClassic ? buildPickedLines() : current.lines);
+      ? customChallengeLines
+      : (isPickClassic ? getPickedClassicLines() : current.lines);
 
     if (isPickClassic) {
-      initClassicChallengePicker(container, () => {
-        const linesEl = container.querySelector('#tpChLines');
-        if (!linesEl) return;
-        const lines = buildPickedLines();
-        linesEl.innerHTML = lines.length
-          ? lines.map(l => `
-            <div class="tp-challenge-line">
-              ${l.en ? `<div style="font-size:14.5px; font-weight:700; color:#334155; margin-bottom:4px;">${esc(l.en)}</div>` : ''}
-              <div style="font-size:18px; font-style:italic; font-weight:800; color:#111;">${esc(compileHanziToTrees(l.zh))}</div>
-              <div style="font-size:21px; font-weight:700; color:#1b5e20; margin-top:2px;">${esc(l.zh)}</div>
-            </div>
-          `).join('')
-          : '<div style="color:#64748b; text-align:center; padding:12px;">Select at least 1 sentence above to start.</div>';
-      });
+      initClassicChallengePicker(container, () => renderChallengeLinesEl(getPickedClassicLines()));
     }
 
     container.querySelector('#tpChDemoBtn').addEventListener('click', () => speakZh(getActiveFullZh()));

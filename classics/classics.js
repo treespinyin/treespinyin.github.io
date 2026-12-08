@@ -98,6 +98,9 @@
     },
     bookSlug: DEFAULT_BOOK_SLUG,
     chapterNum: 1,
+    selectedPoemRef: '',
+    lineLimit: '4',
+    hasUserPicked: false,
     meta: null,
     chapterData: null,
     metaCache: new Map(),
@@ -471,34 +474,33 @@
     let lastRef = null;
     for (const sent of sentences) {
       const ref = String(sent.ref || '').trim();
-      if (ref.startsWith('#') && ref !== lastRef) {
+      if (ref && ref !== lastRef) {
         lastRef = ref;
         poems.push({
           ref,
           id: sent.id,
-          label: pickScript(sent.zh_trad, sent.zh_simp) || ref
+          label: (pickScript(sent.zh_trad, sent.zh_simp) || ref).slice(0, 26)
         });
       }
     }
     if (poems.length < 2) {
       sel.classList.add('hidden');
       sel.innerHTML = '';
+      state.selectedPoemRef = '';
       return;
     }
     sel.classList.remove('hidden');
     sel.innerHTML = '';
-    const placeholder = document.createElement('option');
-    placeholder.value = '';
-    placeholder.textContent = currentLang === 'zh'
-      ? `🎯 快速跳轉本卷詩作 (${poems.length} 首)...`
-      : `🎯 Jump to Poem (${poems.length} in book)...`;
-    sel.appendChild(placeholder);
     poems.forEach(p => {
       const opt = document.createElement('option');
-      opt.value = p.id;
+      opt.value = p.ref;
       opt.textContent = `${p.ref} ${p.label}`;
       sel.appendChild(opt);
     });
+    if (!state.selectedPoemRef || !poems.some(p => p.ref === state.selectedPoemRef)) {
+      state.selectedPoemRef = poems[0].ref;
+    }
+    sel.value = state.selectedPoemRef;
   }
 
   function buildEnglishHtml(enEl, sent) {
@@ -584,7 +586,18 @@
     }
 
     listEl.innerHTML = '';
-    const sentences = Array.isArray(data.sentences) ? data.sentences : [];
+    const allSentences = Array.isArray(data.sentences) ? data.sentences : [];
+    let filtered = state.selectedPoemRef
+      ? allSentences.filter(s => String(s.ref || '').trim() === state.selectedPoemRef)
+      : allSentences;
+    if (!filtered.length) filtered = allSentences;
+
+    let sentences = filtered;
+    if (state.lineLimit === '2' || state.lineLimit === '4') {
+      const lim = parseInt(state.lineLimit, 10);
+      const firstIsHeading = filtered[0] && String(filtered[0].ref || '').startsWith('#') && /·/.test(filtered[0].zh_trad || filtered[0].zh_simp || '');
+      sentences = firstIsHeading ? filtered.slice(0, lim + 1) : filtered.slice(0, lim);
+    }
     let lastPassageRef = null;
 
     sentences.forEach((sent, idx) => {
@@ -891,7 +904,24 @@
       renderBookSelect();
       renderBookHeader();
       renderChapterSelect();
-      await loadChapter(targetCh, false);
+      if (state.hasUserPicked || requestedChapter) {
+        await loadChapter(targetCh, false);
+      } else {
+        const chSel = document.getElementById('chapterSelect');
+        if (chSel) {
+          const ph = document.createElement('option');
+          ph.value = '';
+          ph.textContent = currentLang === 'zh' ? '📖 請選擇章節 / 卷次...' : '📖 Choose Chapter / Volume...';
+          chSel.insertBefore(ph, chSel.firstChild);
+          chSel.value = '';
+        }
+        const chBox = document.getElementById('chapterTitleBox');
+        if (chBox) chBox.classList.add('hidden');
+        const listEl = document.getElementById('sentencesContainer');
+        if (listEl) {
+          listEl.innerHTML = `<div style="text-align:center; padding:36px 16px; color:#526358; font-size:15px;">📖 ${currentLang === 'zh' ? '請在上方選擇經典、章節或詩作開始閱讀與朗讀。' : 'Choose a book, chapter, or poem above to start reading.'}</div>`;
+        }
+      }
     } catch (err) {
       console.error('[Classics] Failed to load book meta:', err);
       showStatus(t('errorLoad'), true, () => loadBook(state.bookSlug, requestedChapter));
@@ -924,6 +954,8 @@
         state.chapterCache.set(cacheKey, data);
       }
       state.chapterData = data;
+      state.selectedPoemRef = '';
+      renderPoemJumpSelect();
       renderChapterContent();
       if (shouldScrollTop) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1064,19 +1096,21 @@
   function bindEvents() {
     // Book & Chapter navigation
     document.getElementById('bookSelect')?.addEventListener('change', (e) => {
-      loadBook(e.target.value, null);
+      state.hasUserPicked = true;
+      loadBook(e.target.value, 1);
     });
     document.getElementById('chapterSelect')?.addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      state.hasUserPicked = true;
       loadChapter(e.target.value, true);
     });
     document.getElementById('poemJumpSelect')?.addEventListener('change', (e) => {
-      const targetId = e.target.value;
-      if (!targetId) return;
-      const el = document.querySelector(`.sentence-block[data-sentence-id="${CSS.escape(targetId)}"]`);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      e.target.value = '';
+      state.selectedPoemRef = e.target.value || '';
+      renderChapterContent();
+    });
+    document.getElementById('classicsLenSelect')?.addEventListener('change', (e) => {
+      state.lineLimit = e.target.value || '4';
+      if (state.chapterData) renderChapterContent();
     });
     document.getElementById('btnPrevChapter')?.addEventListener('click', () => stepChapter(-1));
     document.getElementById('btnNextChapter')?.addEventListener('click', () => stepChapter(1));

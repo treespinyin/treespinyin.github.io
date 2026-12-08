@@ -388,7 +388,7 @@
     const val = (e.target.value || '').trim();
     clearTimeout(liveTimer);
     if (!val || !HAS_ZH.test(val) || val.length > LIVE_MAX_CHARS) return;
-    liveTimer = setTimeout(() => renderTrees(val, { englishDelay: 700 }), 280);
+    liveTimer = setTimeout(() => renderTrees(val, { englishDelay: 120 }), 180);
   }
 
   function runFromInput() {
@@ -498,6 +498,12 @@
       else $('uiKeyBtn')?.click();
     });
     on('userInput', 'input', onInput);
+    on('userInput', 'keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+        e.preventDefault();
+        runFromInput();
+      }
+    });
     on('uiLangBtn', 'click', () => setTimeout(applyTexts, 0));
 
     on('btnAskChatGPT', 'click', () => askCopyAndOpen('chatgpt'));

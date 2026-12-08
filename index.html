@@ -375,17 +375,12 @@
 
       <div class="hero no-print">
         <h1 id="uiHeroTitle">Read Chinese like English.</h1>
-        <p id="uiHeroSub">Type or paste any Chinese or English — English auto-translates to Chinese, giving you 4 lines (English · Trees Pinyin · Pinyin · 漢字). Click any character to speak &amp; remember.</p>
-        <div class="hero-contrast" aria-label="Natural Phonics Contrast Examples">
-          <button type="button" class="contrast-pill" data-contrast-zh="谢谢"><span class="py-old">xièxie</span> → <span class="tp-new">seer4 seer</span> <span class="hz-sm">谢谢</span> 🔊</button>
-          <button type="button" class="contrast-pill" data-contrast-zh="请问"><span class="py-old">qǐng wèn</span> → <span class="tp-new">tsing3 wer-n4</span> <span class="hz-sm">请问</span> 🔊</button>
-          <button type="button" class="contrast-pill" data-contrast-zh="日元"><span class="py-old">rì yuán</span> → <span class="tp-new">(r)th4 yee(oo)an2</span> <span class="hz-sm">日元</span> 🔊</button>
-        </div>
+        <p id="uiHeroSub">Type or paste any Chinese or English and press Enter — English auto-translates to Chinese with 4 lines (English · Trees Pinyin · Pinyin · 漢字). Click any character to speak &amp; remember.</p>
       </div>
 
       <div class="smart-panel no-print" id="smartDropPanel">
         <div class="search-box">
-          <textarea id="userInput" rows="2" placeholder="Type or paste any Chinese or English here (e.g. 你好 or Where is the restroom?)…"></textarea>
+          <textarea id="userInput" rows="2" placeholder="Type any Chinese or English, then press Enter…"></textarea>
 
           <!-- 🎤 語音輸入按鈕 -->
           <button class="icon-action" id="micBtn" title="Voice Input (Speak Chinese or English)">
@@ -402,33 +397,12 @@
           <input type="file" id="unifiedFileInput" accept=".txt,.md,.csv,.json,.html,.rtf,.srt,.vtt,.pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" style="display:none">
         </div>
 
-        <div class="action-row">
-          <button class="btn-main btn-green btn-trees" id="uiTreesBtn">🌳 Show Trees Pinyin</button>
-          <button class="btn-main btn-soft" id="speakBtn">🔊 Speak</button>
-          <button class="btn-main btn-more" id="uiMoreBtn" type="button">🧰 More tools</button>
-        </div>
-
-        <!-- 進階工具（AI / 翻譯 / 金鑰）：收納起來，不在首屏搶戲 -->
-        <div class="more-tools hidden" id="moreToolsPanel">
-          <div class="action-row">
-            <button class="btn-main btn-green" id="uiAskAiBtn" type="button">📋 Ask ChatGPT / Gemini</button>
-            <button class="btn-main btn-soft" id="uiTransBtn">📝 Translate & Pinyin</button>
-            <button class="btn-main btn-soft" id="uiAIBtn" style="display:none;">✨ AI Reply</button>
-            <button class="btn-main btn-more" id="uiMoreKeyBtn" type="button">🔑 Unlock AI &amp; Photo</button>
+        <div class="row-flex" style="justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <div class="row-flex" style="gap:8px;">
+            <button class="btn-main btn-soft" id="speakBtn" style="flex:0 0 auto; min-width:auto; padding:8px 14px;">🔊 Speak</button>
+            <button class="btn-main btn-more" id="uiMoreBtn" type="button" style="flex:0 0 auto; min-width:auto; padding:8px 14px;">🧰 More tools</button>
           </div>
-          <div class="voice-row" id="moreVoiceRow"><span id="uiVoiceLabel">🎤 Voice input (beta, works best for native speakers):</span></div>
-        </div>
-      </div>
-
-      <!-- 您指定的最新免責與支持提示文字（已隱藏保持首頁極簡） -->
-      <div class="author-note-only no-print" id="uiAuthorNoteText" style="display:none;">
-        <b>About:</b> Trees Pinyin is built by a former teacher now working a manual job. It spells Mandarin sounds the way English speakers already read, as a beginner's bridge to speaking — please use standard Hanyu Pinyin for formal study. No liability is assumed for accuracy. Your share and support help me build this full-time!
-      </div>
-
-      <div class="toolbar-card no-print">
-        <div class="row-flex space-between">
-          <span id="uiHint" style="color:#1b5e20; font-size:13px; font-weight:600;">🔊 Left-click character to speak · ✍️ Right-click to edit polyphone</span>
-          <div class="row-flex">
+          <div class="row-flex" style="gap:8px;">
             <select id="displayMenuSelect" class="select-box" aria-label="Display and Layout options">
               <option value="row:trees_en">🌳 Display: Trees Pinyin + English</option>
               <option value="row:all4">🔤 Display: 4 Lines (+ Standard Pinyin)</option>
@@ -458,6 +432,8 @@
 
         <!-- 隱藏保留底層控制元件，確保所有既有腳本相容 -->
         <div style="display:none;">
+          <button id="uiTreesBtn" type="button">🌳 Show Trees Pinyin</button>
+          <span id="uiHint"></span>
           <div class="chk-group">
             <label><input type="checkbox" id="chkRowEn" checked> English</label>
             <label><input type="checkbox" id="chkRowTrees" checked> <b><i>Trees Pinyin</i></b></label>
@@ -479,6 +455,22 @@
           <input type="range" id="fontSizeRange" min="14" max="34" value="20"><span id="fontSizeVal">20px</span>
           <input type="text" id="customHeaderInput" class="text-input">
         </div>
+
+        <!-- 進階工具（AI / 翻譯 / 金鑰）：收納起來，不在首屏搶戲 -->
+        <div class="more-tools hidden" id="moreToolsPanel">
+          <div class="action-row">
+            <button class="btn-main btn-green" id="uiAskAiBtn" type="button">📋 Ask ChatGPT / Gemini</button>
+            <button class="btn-main btn-soft" id="uiTransBtn">📝 Translate & Pinyin</button>
+            <button class="btn-main btn-soft" id="uiAIBtn" style="display:none;">✨ AI Reply</button>
+            <button class="btn-main btn-more" id="uiMoreKeyBtn" type="button">🔑 Unlock AI &amp; Photo</button>
+          </div>
+          <div class="voice-row" id="moreVoiceRow"><span id="uiVoiceLabel">🎤 Voice input (beta, works best for native speakers):</span></div>
+        </div>
+      </div>
+
+      <!-- 您指定的最新免責與支持提示文字（已隱藏保持首頁極簡） -->
+      <div class="author-note-only no-print" id="uiAuthorNoteText" style="display:none;">
+        <b>About:</b> Trees Pinyin is built by a former teacher now working a manual job. It spells Mandarin sounds the way English speakers already read, as a beginner's bridge to speaking — please use standard Hanyu Pinyin for formal study. No liability is assumed for accuracy. Your share and support help me build this full-time!
       </div>
 
       <div id="printableSheet" class="sheet-paper layout-standard hide-py">

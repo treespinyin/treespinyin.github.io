@@ -1015,17 +1015,16 @@ async function translateBatchFast(sentences, fromLang, toLang, skipClassicsLooku
 
   const finalizeVal = (rawVal, origSrc) => isEnToZh ? normalizeCanonicalChineseOutput(rawVal, origSrc) : rawVal;
 
-  // 1.5 呼叫 AI / NMT 翻譯前，按句優先請求 classics-api.treespinyin.com/api/classic/match；命中的句子直接使用經典原文，完全跳過 AI 翻譯
-  if (!skipClassicsLookup && missTexts.length <= 25) {
+  // 1.5 僅在明確需要經典比對（中譯英且非跳過）時才查詢 classics-api，避免一般英譯中白等網路往返
+  if (!skipClassicsLookup && !isEnToZh && missTexts.length <= 12) {
     const classicHits = await Promise.all(missTexts.map(txt => matchClassicForOcrLine(txt, false)));
     const remainingIdx = [];
     const remainingTexts = [];
     for (let k = 0; k < missIdx.length; k++) {
       const cHit = classicHits[k];
-      if (cHit && (isEnToZh ? cHit.zh : cHit.en)) {
-        const val = isEnToZh ? cHit.zh : cHit.en;
-        results[missIdx[k]] = val;
-        studioTransCache.set(`${src}|${tgt}|${missTexts[k]}`, val);
+      if (cHit && cHit.en) {
+        results[missIdx[k]] = cHit.en;
+        studioTransCache.set(`${src}|${tgt}|${missTexts[k]}`, cHit.en);
       } else {
         remainingIdx.push(missIdx[k]);
         remainingTexts.push(missTexts[k]);
@@ -1038,72 +1037,13 @@ async function translateBatchFast(sentences, fromLang, toLang, skipClassicsLooku
     if (missTexts.length === 0) return results;
   }
 
-  // 2. 雙向優先嘗試用戶端 Chrome 內建 Gemini Nano (LanguageModel)：100% 免費、懂中英口語與成語、0 伺服器成本
-  if (missTexts.length <= 2 && window.TreesTextUtils && typeof window.TreesTextUtils.translateLinesWithLocalNano === 'function') {
-    const nanoRes = await window.TreesTextUtils.translateLinesWithLocalNano(missTexts, src, tgt);
-    if (Array.isArray(nanoRes) && nanoRes.length === missTexts.length) {
-      for (let k = 0; k < missIdx.length; k++) {
-        const val = finalizeVal((nanoRes[k] || '').trim(), missTexts[k]);
-        if (val) {
-          results[missIdx[k]] = val;
-          studioTransCache.set(`${src}|${tgt}|${missTexts[k]}`, val);
-        }
-      }
-      return results;
-    }
-  }
-
-  // 3. 走背景 Service Worker 單一批次雲端 NMT（整段上下文合併翻譯 + 持久化快取，比 50MB 離線小模型精準且 0 伺服器費用）
-  if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
-    const bgRes = await new Promise((resolve) => {
-      try {
-        chrome.runtime.sendMessage({ type: 'TP_TRANSLATE_BATCH', sentences: missTexts, sl: src, tl: tgt }, (res) => {
-          if (chrome.runtime.lastError || !res || !res.ok) resolve(null);
-          else resolve(res.translations || []);
-        });
-      } catch (e) {
-        resolve(null);
-      }
-    });
-
-    if (Array.isArray(bgRes) && bgRes.length === missTexts.length) {
-      for (let k = 0; k < missIdx.length; k++) {
-        const val = finalizeVal((bgRes[k] || '').trim() || missTexts[k], missTexts[k]);
-        results[missIdx[k]] = val;
-        if (val !== missTexts[k]) studioTransCache.set(`${src}|${tgt}|${missTexts[k]}`, val);
-      }
-      return results;
-    }
-  }
-
-  // 4. 離線保底：若網路不可用，雙向皆降級使用 Chrome 本機離線 Translator
-  if (window.TreesTextUtils && typeof window.TreesTextUtils.getLocalTranslator === 'function') {
-    const offlineTr = await window.TreesTextUtils.getLocalTranslator(src, tgt, false);
-    if (offlineTr) {
-      let filledAll = true;
-      for (let k = 0; k < missIdx.length; k++) {
-        try {
-          const r = await offlineTr.translate(missTexts[k]);
-          if (r && r.trim() && r.trim() !== missTexts[k]) {
-            const val = finalizeVal(r.trim(), missTexts[k]);
-            results[missIdx[k]] = val;
-            studioTransCache.set(`${src}|${tgt}|${missTexts[k]}`, val);
-          } else {
-            filledAll = false;
-          }
-        } catch (e) { filledAll = false; }
-      }
-      if (filledAll) return results;
-    }
-  }
-
-  // 5. 非擴充環境（網頁直接預覽時）單一主端點降級，限流不併發轟炸
-  for (let k = 0; k < missIdx.length; k++) {
-    if (results[missIdx[k]]) continue;
+  // 2. 優先直連免費 Google Translate 並發批次翻譯（200-400ms 秒回，避免被 LocalNano / 離線模型卡住）
+  await Promise.all(missIdx.map(async (origIdx, k) => {
+    if (results[origIdx]) return;
     const clean = missTexts[k];
     let tr = '';
     try {
-      const r = await fetchWithTimeout(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${src}&tl=${tgt}&dt=t&q=${encodeURIComponent(clean)}`, {}, 5000);
+      const r = await fetchWithTimeout(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${src}&tl=${tgt}&dt=t&q=${encodeURIComponent(clean)}`, {}, 2800);
       if (r.ok) {
         const d = await r.json();
         const j = d?.[0]?.map(x => x[0]).join('').trim();
@@ -1112,7 +1052,7 @@ async function translateBatchFast(sentences, fromLang, toLang, skipClassicsLooku
     } catch (e) {}
     if (!tr) {
       try {
-        const r2 = await fetchWithTimeout(`https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=${src}&tl=${tgt}&q=${encodeURIComponent(clean)}`, {}, 5000);
+        const r2 = await fetchWithTimeout(`https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=${src}&tl=${tgt}&q=${encodeURIComponent(clean)}`, {}, 2800);
         if (r2.ok) {
           const d2 = await r2.json();
           let s2 = '';
@@ -1122,9 +1062,48 @@ async function translateBatchFast(sentences, fromLang, toLang, skipClassicsLooku
         }
       } catch (e) {}
     }
-    const finalVal = finalizeVal(tr || clean, clean);
-    results[missIdx[k]] = finalVal;
-    if (tr) studioTransCache.set(`${src}|${tgt}|${clean}`, finalVal);
+    if (tr) {
+      const finalVal = finalizeVal(tr, clean);
+      results[origIdx] = finalVal;
+      studioTransCache.set(`${src}|${tgt}|${clean}`, finalVal);
+    }
+  }));
+
+  // 3. 仍有漏網之魚時，才交給擴充背景或離線保底
+  const stillMissIdx = [];
+  const stillMissTexts = [];
+  for (let k = 0; k < missIdx.length; k++) {
+    if (!results[missIdx[k]]) {
+      stillMissIdx.push(missIdx[k]);
+      stillMissTexts.push(missTexts[k]);
+    }
+  }
+  if (stillMissIdx.length === 0) return results;
+
+  if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.sendMessage) {
+    const bgRes = await new Promise((resolve) => {
+      try {
+        chrome.runtime.sendMessage({ type: 'TP_TRANSLATE_BATCH', sentences: stillMissTexts, sl: src, tl: tgt }, (res) => {
+          if (chrome.runtime.lastError || !res || !res.ok) resolve(null);
+          else resolve(res.translations || []);
+        });
+      } catch (e) {
+        resolve(null);
+      }
+    });
+
+    if (Array.isArray(bgRes) && bgRes.length === stillMissTexts.length) {
+      for (let k = 0; k < stillMissIdx.length; k++) {
+        const val = finalizeVal((bgRes[k] || '').trim() || stillMissTexts[k], stillMissTexts[k]);
+        results[stillMissIdx[k]] = val;
+        if (val !== stillMissTexts[k]) studioTransCache.set(`${src}|${tgt}|${stillMissTexts[k]}`, val);
+      }
+      return results;
+    }
+  }
+
+  for (let k = 0; k < stillMissIdx.length; k++) {
+    if (!results[stillMissIdx[k]]) results[stillMissIdx[k]] = stillMissTexts[k];
   }
 
   return results;
