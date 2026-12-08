@@ -70,7 +70,7 @@
 
     <article class="card">
       <h1 class="entry-header">
-        <button type="button" class="speak-btn" onclick="speakZh("依赖")" title="Listen (Taiwan Mandarin)">🔊</button>
+        <button type="button" class="speak-btn" id="speakWordBtn" data-speak="依赖" title="Listen (Taiwan Mandarin)">🔊</button>
         <span class="entry-en">Rely on / Depend on</span> — <span class="entry-tp">yee Lie4</span>
         <span class="entry-meta">(依赖 / yī lài / <button type="button" class="tone-trigger" onclick="toggleTonePopup()" title="Click for tone memory story">*, 4</button>)</span>
       </h1>
@@ -86,10 +86,15 @@
     </nav>
   </main>
 
+  <script defer src="../js/text-utils.js"></script>
   <script>
     let twVoice = null;
     function pickTwVoice() {
       if (!('speechSynthesis' in window)) return null;
+      if (window.TreesTextUtils && typeof window.TreesTextUtils.pickTaiwanFemaleVoice === 'function') {
+        const picked = window.TreesTextUtils.pickTaiwanFemaleVoice();
+        if (picked) { twVoice = picked; return twVoice; }
+      }
       const vs = window.speechSynthesis.getVoices() || [];
       twVoice = vs.find(v => /meijia|hsiaochen|國語/i.test(v.name || '')) ||
                 vs.find(v => /zh[-_]?tw|cmn[-_]?tw/i.test(v.lang || '')) ||
@@ -101,7 +106,7 @@
       window.speechSynthesis.onvoiceschanged = pickTwVoice;
     }
     function speakZh(text) {
-      if (!('speechSynthesis' in window)) return;
+      if (!('speechSynthesis' in window) || !text) return;
       window.speechSynthesis.cancel();
       if (!twVoice) pickTwVoice();
       const u = new SpeechSynthesisUtterance(text);
@@ -110,6 +115,10 @@
       u.rate = 0.86;
       u.pitch = 1.05;
       window.speechSynthesis.speak(u);
+    }
+    const speakBtn = document.getElementById('speakWordBtn');
+    if (speakBtn) {
+      speakBtn.addEventListener('click', () => speakZh(speakBtn.getAttribute('data-speak') || ''));
     }
     function toggleTonePopup(force) {
       const el = document.getElementById('tonePopup');

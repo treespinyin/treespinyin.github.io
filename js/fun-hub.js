@@ -29,8 +29,19 @@
   let activeSort = 'top';
   let searchKeyword = '';
   let activeChallengeId = 'ch_dumplings';
-  let activeChallengeCat = 'all'; // 'all' | 'funny' | 'classic' | 'custom'
+  let activeChallengeCat = 'all'; // 'all' | 'funny' | 'classic' | 'pick_classic' | 'custom'
   let customChallengeText = '你好，我喜欢用 Trees Pinyin 学中文！';
+  let classicCatalogCache = null;
+  let classicMetaCache = {};
+  let classicChapterCache = {};
+  let classicPickState = {
+    bookSlug: 'dao-de-jing',
+    chapterNum: 1,
+    sentences: [],
+    selectedIdxs: [0, 1, 2],
+    loading: false,
+    error: ''
+  };
   let challengeRec = null;
   let challengeTimer = null;
   let challengeSecondsLeft = 30;
@@ -1899,6 +1910,125 @@
     }
   }
 
+  async function initClassicChallengePicker(container, onLinesUpdated) {
+    const bookSel = container.querySelector('#tpClassicBookSel');
+    const chapSel = container.querySelector('#tpClassicChapSel');
+    const sentListEl = container.querySelector('#tpClassicSentList');
+    const randBtn = container.querySelector('#tpClassicRandBtn');
+    if (!bookSel || !chapSel || !sentListEl) return;
+
+    const FALLBACK_CATALOG = {
+      cdnBaseUrl: 'https://media.treespinyin.com/classics',
+      books: [
+        { slug: 'dao-de-jing', title_simp: '道德经', title_en: 'Tao Te Ching', chapters_count: 81 },
+        { slug: 'analects', title_simp: '论语', title_en: 'The Analects', chapters_count: 20 },
+        { slug: 'tang-shi-300', title_simp: '唐诗三百首', title_en: '300 Tang Poems', chapters_count: 8 }
+      ]
+    };
+
+    if (!classicCatalogCache) {
+      try {
+        const r = await fetch('classics/catalog.json');
+        classicCatalogCache = r.ok ? await r.json() : FALLBACK_CATALOG;
+      } catch (e) {
+        classicCatalogCache = FALLBACK_CATALOG;
+      }
+    }
+    const cdnBase = classicCatalogCache.cdnBaseUrl || 'https://media.treespinyin.com/classics';
+    const books = classicCatalogCache.books || FALLBACK_CATALOG.books;
+
+    bookSel.innerHTML = books.map(b => `<option value="${esc(b.slug)}">${esc(b.title_simp || b.title_trad)} · ${esc(b.title_en)}</option>`).join('');
+    bookSel.value = classicPickState.bookSlug;
+
+    const renderSentencesCheckboxes = () => {
+      const sents = classicPickState.sentences || [];
+      if (!sents.length) {
+        sentListEl.innerHTML = '<div style="color:#64748b;">No sentences loaded.</div>';
+        return;
+      }
+      sentListEl.innerHTML = sents.map((s, idx) => {
+        const zh = (s.zh_simp || s.zh_trad || '').trim();
+        const checked = classicPickState.selectedIdxs.includes(idx) ? 'checked' : '';
+        return `<label style="display:flex; gap:8px; align-items:flex-start; cursor:pointer; padding:4px 6px; border-radius:6px; background:${checked ? '#f0fdf4' : 'transparent'};">
+          <input type="checkbox" data-sidx="${idx}" ${checked} style="margin-top:3px;">
+          <span><b>${esc(zh)}</b> <span style="color:#64748b;">${esc(s.en_modern || s.en_classic || '')}</span></span>
+        </label>`;
+      }).join('');
+      sentListEl.querySelectorAll('input[data-sidx]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const checkedIdxs = Array.from(sentListEl.querySelectorAll('input[data-sidx]:checked')).map(el => parseInt(el.getAttribute('data-sidx'), 10));
+          classicPickState.selectedIdxs = checkedIdxs;
+          renderSentencesCheckboxes();
+          onLinesUpdated();
+        });
+      });
+    };
+
+    const loadChapter = async (slug, chapNum) => {
+      sentListEl.innerHTML = '<div style="color:#64748b; padding:6px;">⏳ Loading chapter...</div>';
+      const cacheKey = `${slug}:${chapNum}`;
+      try {
+        if (!classicChapterCache[cacheKey]) {
+          const url = `${cdnBase}/${slug}/chapters/${String(chapNum).padStart(2, '0')}.json`;
+          const r = await fetch(url, { mode: 'cors' });
+          classicChapterCache[cacheKey] = await r.json();
+        }
+        const data = classicChapterCache[cacheKey];
+        const sents = (data && Array.isArray(data.sentences)) ? data.sentences : [];
+        classicPickState.bookSlug = slug;
+        classicPickState.chapterNum = chapNum;
+        classicPickState.sentences = sents;
+        classicPickState.selectedIdxs = sents.slice(0, 3).map((_, i) => i);
+        renderSentencesCheckboxes();
+        onLinesUpdated();
+      } catch (e) {
+        sentListEl.innerHTML = '<div style="color:#b91c1c;">⚠️ Could not load chapter.</div>';
+      }
+    };
+
+    const loadBookMeta = async (slug) => {
+      chapSel.innerHTML = '<option>Loading...</option>';
+      try {
+        if (!classicMetaCache[slug]) {
+          const r = await fetch(`${cdnBase}/${slug}/meta.json`, { mode: 'cors' });
+          classicMetaCache[slug] = await r.json();
+        }
+        const meta = classicMetaCache[slug];
+        const chaps = (meta && Array.isArray(meta.chapters)) ? meta.chapters : [];
+        chapSel.innerHTML = chaps.map(c => `<option value="${c.chapter}">#${c.chapter} ${esc(c.title_simp || c.title_trad || '')} ${esc(c.title_en || '')}</option>`).join('');
+        const targetChap = chaps.some(c => Number(c.chapter) === Number(classicPickState.chapterNum))
+          ? classicPickState.chapterNum
+          : (chaps[0] ? chaps[0].chapter : 1);
+        chapSel.value = String(targetChap);
+        await loadChapter(slug, targetChap);
+      } catch (e) {
+        chapSel.innerHTML = '<option value="1">Chapter 1</option>';
+        await loadChapter(slug, 1);
+      }
+    };
+
+    bookSel.addEventListener('change', () => {
+      classicPickState.chapterNum = 1;
+      loadBookMeta(bookSel.value);
+    });
+    chapSel.addEventListener('change', () => {
+      loadChapter(bookSel.value, parseInt(chapSel.value, 10) || 1);
+    });
+    if (randBtn) {
+      randBtn.addEventListener('click', () => {
+        const sents = classicPickState.sentences || [];
+        if (!sents.length) return;
+        const maxStart = Math.max(0, sents.length - 3);
+        const start = Math.floor(Math.random() * (maxStart + 1));
+        classicPickState.selectedIdxs = [start, start + 1, start + 2].filter(i => i < sents.length);
+        renderSentencesCheckboxes();
+        onLinesUpdated();
+      });
+    }
+
+    await loadBookMeta(classicPickState.bookSlug);
+  }
+
   function render30sChallenge(container) {
     stopChallengeRecording();
     const allList = (global.TreesFunData && global.TreesFunData.CHALLENGES_30S) || [];
@@ -1907,6 +2037,20 @@
       : allList;
 
     const isCustom = activeChallengeCat === 'custom';
+    const isPickClassic = activeChallengeCat === 'pick_classic';
+
+    const buildPickedLines = () => {
+      const sents = classicPickState.sentences || [];
+      return classicPickState.selectedIdxs
+        .map(idx => sents[idx])
+        .filter(Boolean)
+        .map(s => ({
+          zh: (s.zh_simp || s.zh_trad || '').trim(),
+          en: (s.en_modern || s.en_classic || '').trim()
+        }))
+        .filter(l => l.zh);
+    };
+
     const current = isCustom
       ? {
           id: 'ch_custom',
@@ -1919,6 +2063,14 @@
             .filter(Boolean)
             .map(zh => ({ zh, en: '' }))
         }
+      : isPickClassic
+      ? {
+          id: 'ch_pick_classic',
+          badge: '📚 Classic Picker',
+          title: '30s Classics Challenge (Pick Any Lines)',
+          subtitle: 'Choose any book & chapter, check the lines you want, and start your 30-second challenge!',
+          lines: buildPickedLines()
+        }
       : (filteredList.find(c => c.id === activeChallengeId) || filteredList[0] || allList[0]);
     if (!current) return;
 
@@ -1929,12 +2081,22 @@
         <button type="button" class="tp-pill-btn ${activeChallengeCat === 'all' ? 'primary' : ''}" data-chcat="all">🎯 All</button>
         <button type="button" class="tp-pill-btn ${activeChallengeCat === 'funny' ? 'primary' : ''}" data-chcat="funny">😂 Funny &amp; Easy to Mix Up</button>
         <button type="button" class="tp-pill-btn ${activeChallengeCat === 'classic' ? 'primary' : ''}" data-chcat="classic">📜 Classics</button>
+        <button type="button" class="tp-pill-btn ${activeChallengeCat === 'pick_classic' ? 'primary' : ''}" data-chcat="pick_classic">📚 Pick Any Classic</button>
         <button type="button" class="tp-pill-btn ${activeChallengeCat === 'custom' ? 'primary' : ''}" data-chcat="custom">✍️ Custom Text</button>
       </div>
 
       ${isCustom ? `
         <div style="margin-bottom:12px;">
           <textarea id="tpChCustomInput" class="text-input" rows="2" style="width:100%; font-family:inherit;" placeholder="Type or paste any Chinese to challenge...">${esc(customChallengeText)}</textarea>
+        </div>
+      ` : isPickClassic ? `
+        <div style="background:#fff; border:1px solid #d5e2d8; border-radius:12px; padding:12px 14px; margin-bottom:12px;">
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+            <select id="tpClassicBookSel" class="select-box" style="min-width:170px;"></select>
+            <select id="tpClassicChapSel" class="select-box" style="min-width:190px; max-width:280px;"></select>
+            <button type="button" id="tpClassicRandBtn" class="tp-pill-btn">🎲 Random 3 Lines</button>
+          </div>
+          <div id="tpClassicSentList" style="max-height:170px; overflow-y:auto; display:flex; flex-direction:column; gap:5px; font-size:13px;"></div>
         </div>
       ` : `
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
@@ -2006,10 +2168,29 @@
       });
     });
 
-    const getActiveFullZh = () => isCustom ? customChallengeText.trim() : fullZh;
+    const getActiveFullZh = () => isCustom
+      ? customChallengeText.trim()
+      : (isPickClassic ? buildPickedLines().map(l => l.zh).join('') : fullZh);
     const getActiveLines = () => isCustom
       ? customChallengeText.split(/[\n]+/).map(s => s.trim()).filter(Boolean).map(zh => ({ zh, en: '' }))
-      : current.lines;
+      : (isPickClassic ? buildPickedLines() : current.lines);
+
+    if (isPickClassic) {
+      initClassicChallengePicker(container, () => {
+        const linesEl = container.querySelector('#tpChLines');
+        if (!linesEl) return;
+        const lines = buildPickedLines();
+        linesEl.innerHTML = lines.length
+          ? lines.map(l => `
+            <div class="tp-challenge-line">
+              ${l.en ? `<div style="font-size:14.5px; font-weight:700; color:#334155; margin-bottom:4px;">${esc(l.en)}</div>` : ''}
+              <div style="font-size:18px; font-style:italic; font-weight:800; color:#111;">${esc(compileHanziToTrees(l.zh))}</div>
+              <div style="font-size:21px; font-weight:700; color:#1b5e20; margin-top:2px;">${esc(l.zh)}</div>
+            </div>
+          `).join('')
+          : '<div style="color:#64748b; text-align:center; padding:12px;">Select at least 1 sentence above to start.</div>';
+      });
+    }
 
     container.querySelector('#tpChDemoBtn').addEventListener('click', () => speakZh(getActiveFullZh()));
 

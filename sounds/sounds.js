@@ -264,7 +264,7 @@
     card.innerHTML = `
       <div class="card-top"><span class="trees">${esc(bigTrees)}</span><span class="py">${esc(pyTag)}</span></div>
       <div class="hint">${hint}</div>
-      <div class="ex"><span class="ex-hz">${esc(exHz)}</span><span class="ex-tr">${esc(tr(exPy))}</span><span class="ex-en">${esc(markPinyin(exPy))} · ${esc(exEn)}</span></div>`;
+      <div class="ex"><span class="ex-tr">${esc(tr(exPy))}</span><span class="ex-en">${esc(exEn)}</span><span class="ex-hz">${esc(exHz)} · ${esc(markPinyin(exPy))}</span></div>`;
     card.addEventListener('click', () => speak(exHz, card));
     return card;
   }
@@ -280,11 +280,12 @@
         const card = el('button', 'card');
         card.type = 'button';
         card.style.borderLeft = '4px solid var(--green-main)';
-        card.setAttribute('aria-label', `${r.title}: hear ${r.hz}`);
+        card.setAttribute('aria-label', `${r.en} (${r.tag}): hear ${r.hz}`);
         card.innerHTML = `
-          <div class="card-top"><span class="trees" style="font-size:17px; font-style:normal; color:var(--green-dark);">${esc(r.title)}</span><span class="py">${esc(r.tag)}</span></div>
+          <div class="card-top"><span class="trees" style="font-size:22px;">${esc(r.tag)}</span><span class="py">${esc(r.en)}</span></div>
+          <div style="font-size:14.5px; font-weight:800; color:#0f172a;">${esc(r.title)}</div>
           <div class="hint" style="min-height:4.2em;">${r.hint}</div>
-          <div class="ex"><span class="ex-hz">${esc(r.hz)}</span><span class="ex-tr">${esc(r.py)}</span><span class="ex-en">${esc(r.en)}</span></div>`;
+          <div class="ex"><span class="ex-hz">${esc(r.hz)}</span><span class="py">${esc(r.py)}</span><span class="ex-en">🔊 ${esc(r.en)}</span></div>`;
         card.addEventListener('click', () => speak(r.hz, card));
         rg.appendChild(card);
       });

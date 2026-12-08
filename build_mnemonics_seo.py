@@ -206,7 +206,7 @@ def render_word_page(
 
     <article class="card">
       <h1 class="entry-header">
-        <button type="button" class="speak-btn" onclick="speakZh({json.dumps(hanzi, ensure_ascii=False)})" title="Listen (Taiwan Mandarin)">🔊</button>
+        <button type="button" class="speak-btn" id="speakWordBtn" data-speak="{esc(hanzi)}" title="Listen (Taiwan Mandarin)">🔊</button>
         <span class="entry-en">{esc(english)}</span> — <span class="entry-tp">{esc(trees)}</span>
         <span class="entry-meta">({hz_display} / {esc(pinyin)} / {tones_el})</span>
       </h1>
@@ -222,10 +222,15 @@ def render_word_page(
     </nav>
   </main>
 
+  <script defer src="../js/text-utils.js"></script>
   <script>
     let twVoice = null;
     function pickTwVoice() {{
       if (!('speechSynthesis' in window)) return null;
+      if (window.TreesTextUtils && typeof window.TreesTextUtils.pickTaiwanFemaleVoice === 'function') {{
+        const picked = window.TreesTextUtils.pickTaiwanFemaleVoice();
+        if (picked) {{ twVoice = picked; return twVoice; }}
+      }}
       const vs = window.speechSynthesis.getVoices() || [];
       twVoice = vs.find(v => /meijia|hsiaochen|國語/i.test(v.name || '')) ||
                 vs.find(v => /zh[-_]?tw|cmn[-_]?tw/i.test(v.lang || '')) ||
@@ -237,7 +242,7 @@ def render_word_page(
       window.speechSynthesis.onvoiceschanged = pickTwVoice;
     }}
     function speakZh(text) {{
-      if (!('speechSynthesis' in window)) return;
+      if (!('speechSynthesis' in window) || !text) return;
       window.speechSynthesis.cancel();
       if (!twVoice) pickTwVoice();
       const u = new SpeechSynthesisUtterance(text);
@@ -246,6 +251,10 @@ def render_word_page(
       u.rate = 0.86;
       u.pitch = 1.05;
       window.speechSynthesis.speak(u);
+    }}
+    const speakBtn = document.getElementById('speakWordBtn');
+    if (speakBtn) {{
+      speakBtn.addEventListener('click', () => speakZh(speakBtn.getAttribute('data-speak') || ''));
     }}
     function toggleTonePopup(force) {{
       const el = document.getElementById('tonePopup');
