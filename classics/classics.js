@@ -602,6 +602,38 @@
     }
 
     listEl.innerHTML = '';
+
+    // 顯示簡潔的「書名 · 作者 · 章節/年代」標頭（含英譯與 Trees Pinyin，方便老外閱讀與列印）
+    const curBook = (state.catalog.books || []).find(b => b.slug === state.bookSlug) || state.meta || {};
+    const bookEn = curBook.title_en || '';
+    const authorEn = curBook.author_en || '';
+    const bookZh = pickScript(curBook.title_trad, curBook.title_simp) || '';
+    const authorZh = pickScript(curBook.author_trad, curBook.author_simp) || '';
+    const isTang = state.bookSlug === 'tang-shi-300';
+    const chMeta = getChapterMeta(state.chapterNum) || {};
+    const chTitleEn = (data.title_en || chMeta.title_en || '').trim();
+    const chTitleZh = pickScript(chMeta.title_trad, chMeta.title_simp) || '';
+
+    const topicHeader = document.createElement('div');
+    topicHeader.className = 'sentence-block';
+    topicHeader.style.cssText = 'border-bottom:2px solid #d9e4dc; padding-bottom:10px; margin-bottom:14px;';
+    const enLine = isTang
+      ? `${bookEn} · Tang Dynasty${chTitleEn ? ' · ' + chTitleEn : ''}`
+      : `${bookEn}${authorEn ? ' · ' + authorEn : ''}${chTitleEn ? ' · ' + chTitleEn : ''}`;
+    const zhLine = isTang
+      ? `${bookZh} · 唐代`
+      : `${bookZh}${authorZh ? ' · ' + authorZh : ''}${chTitleZh ? ' · ' + chTitleZh : ''}`;
+    topicHeader.innerHTML = `<div class="tp-line-en" style="font-weight:800; color:#1b5e20;">${escapeHtml(enLine)}</div>`;
+    const headRow = document.createElement('div');
+    headRow.className = 'tp-matrix-row';
+    if (typeof buildCharColumnsIntoRow === 'function') {
+      buildCharColumnsIntoRow(zhLine, headRow);
+    } else {
+      headRow.textContent = zhLine;
+    }
+    topicHeader.appendChild(headRow);
+    listEl.appendChild(topicHeader);
+
     const allSentences = Array.isArray(data.sentences) ? data.sentences : [];
     let filtered = state.selectedPoemRef
       ? allSentences.filter(s => String(s.ref || '').trim() === state.selectedPoemRef)
@@ -1187,7 +1219,10 @@
         const mode = btn.dataset.enMode;
         if (!mode) return;
         saveEnMode(mode);
-        applyEnModeButtons();
+        if (window.TreesFunHub && typeof window.TreesFunHub.init === 'function') {
+      window.TreesFunHub.init();
+    }
+    applyEnModeButtons();
         refreshAllSentenceEnglish();
       });
     });
@@ -1258,6 +1293,9 @@
       if (savedFont) applyFontSize(savedFont);
     } catch (e) {}
 
+    if (window.TreesFunHub && typeof window.TreesFunHub.init === 'function') {
+      window.TreesFunHub.init();
+    }
     applyEnModeButtons();
     applyUiLanguage();
     bindEvents();

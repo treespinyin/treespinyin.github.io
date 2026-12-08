@@ -51,7 +51,7 @@
           </select>
         </div>
 
-        <div class="row-flex">
+        <div class="row-flex" style="flex-wrap:wrap; gap:6px;">
           <button id="btnPrevChapter" class="btn-soft-sm" type="button" disabled>← <span id="uiPrevLabel">Prev</span></button>
           <button id="btnNextChapter" class="btn-soft-sm" type="button" disabled><span id="uiNextLabel">Next</span> →</button>
           <button id="btnPlayChapter" class="btn-green-sm" type="button">▶ <span id="uiPlayChapterLabel">Read Chapter</span></button>
@@ -61,15 +61,6 @@
             <option value="1" selected>1.0×</option>
             <option value="1.15">1.15×</option>
           </select>
-        </div>
-      </div>
-    </section>
-
-    <!-- Official Trees Pinyin Display & Interaction Toolbar (2 Clean Menus) -->
-    <section class="toolbar-card no-print">
-      <div class="row-flex space-between">
-        <span id="uiHint" style="color:#1b5e20; font-size:13px; font-weight:600;">🔊 Tap 🔊 for HD audio · Tap character to speak · ✍️ Right-click to edit</span>
-        <div class="row-flex">
           <select id="classicsDisplayMenu" class="select-box" aria-label="Display and Font Options">
             <option value="row:all4">🌳 Display: 4 Lines (All)</option>
             <option value="row:trees_en">✨ Display: Trees Pinyin + English</option>
@@ -97,6 +88,7 @@
 
       <!-- 隱藏保留底層控制元件，確保 classics.js 完整相容 -->
       <div style="display:none;">
+        <span id="uiHint"></span>
         <button id="btnOpenToc" type="button">📖 <span id="uiTocLabel">All Chapters</span></button>
         <button id="uiBigBtn" type="button">🔄 Big Screen</button>
         <button id="uiPrintBtn" type="button">🖨️ Print / PDF</button>

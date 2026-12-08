@@ -1365,6 +1365,83 @@
 
   let activeCharBarSnapshot = null;
 
+  let toneChainsHubCache = null;
+  async function loadToneChainsForHub() {
+    if (toneChainsHubCache) return toneChainsHubCache;
+    const paths = ['data/tone_chains.json', '../data/tone_chains.json'];
+    for (const p of paths) {
+      try {
+        const r = await fetch(p);
+        if (r.ok) {
+          toneChainsHubCache = await r.json();
+          return toneChainsHubCache;
+        }
+      } catch (e) {}
+    }
+    return {};
+  }
+
+  function getToneAnchorForHub(pyStr) {
+    const map = { '1': '*', '2': '10', '3': '5', '4': '4', '5': '*' };
+    const toneChars = {
+      'ā':'1','ē':'1','ī':'1','ō':'1','ū':'1','ǖ':'1',
+      'á':'2','é':'2','í':'2','ó':'2','ú':'2','ǘ':'2',
+      'ǎ':'3','ě':'3','ǐ':'3','ǒ':'3','ǔ':'3','ǚ':'3',
+      'à':'4','è':'4','ì':'4','ò':'4','ù':'4','ǜ':'4'
+    };
+    const parts = String(pyStr || '').split(/[\s,，]+/).filter(Boolean);
+    if (!parts.length) return '';
+    return parts.map(p => {
+      const mNum = p.match(/([1-5])$/);
+      if (mNum) return map[mNum[1]] || '*';
+      for (const ch of p) {
+        if (toneChars[ch]) return map[toneChars[ch]];
+      }
+      return '*';
+    }).join(', ');
+  }
+
+  async function openHubToneModal(anchor, enHint) {
+    let modal = document.getElementById('tpHubToneModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'tpHubToneModal';
+      modal.className = 'no-print';
+      modal.style.cssText = 'position:fixed; inset:0; background:rgba(15,23,42,0.45); display:flex; align-items:center; justify-content:center; padding:16px; z-index:99999;';
+      modal.innerHTML = `
+        <div style="background:#fff; border:1px solid #bbf7d0; border-radius:16px; max-width:560px; width:100%; max-height:80vh; overflow-y:auto; padding:18px 20px; box-shadow:0 18px 48px rgba(0,0,0,0.2);">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-weight:800; color:#166534; font-size:15px; margin-bottom:10px;">
+            <span id="tpHubToneTitle">🎵 Tone Chain</span>
+            <button type="button" id="tpHubToneClose" style="border:none; background:#f1f5f9; border-radius:8px; padding:4px 10px; cursor:pointer; font-weight:800;">✕</button>
+          </div>
+          <div id="tpHubToneBody" style="font-size:14.5px; line-height:1.55; color:#1e293b;"></div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modal.querySelector('#tpHubToneClose').addEventListener('click', () => { modal.style.display = 'none'; });
+      modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+    }
+    const titleEl = modal.querySelector('#tpHubToneTitle');
+    const bodyEl = modal.querySelector('#tpHubToneBody');
+    titleEl.textContent = `🎵 Tone Chain (${anchor})`;
+    bodyEl.innerHTML = '<p style="color:#64748b;">⏳ Loading tone memory story...</p>';
+    modal.style.display = 'flex';
+
+    const chains = await loadToneChainsForHub();
+    const entry = chains[String(anchor || '').trim()];
+    if (!entry || !Array.isArray(entry.scenes) || !entry.scenes.length) {
+      bodyEl.innerHTML = '<p style="color:#64748b;">No tone story found for this pattern.</p>';
+      return;
+    }
+    let scenes = entry.scenes.slice();
+    const kws = String(enHint || '').toLowerCase().match(/[a-z]{3,}/g) || [];
+    if (scenes.length > 1 && kws.length) {
+      const matched = scenes.filter(s => kws.some(w => s.toLowerCase().includes(w)));
+      if (matched.length) scenes = [...matched, ...scenes.filter(s => !matched.includes(s))];
+    }
+    bodyEl.innerHTML = scenes.slice(0, 3).map(s => `<p style="margin:8px 0;">${esc(s).replace(/\[([^\]]+)\]/g, '<mark style="background:#dcfce7; color:#14532d; font-weight:700; padding:0 3px; border-radius:4px;">$1</mark>')}</p>`).join('');
+  }
+
   function buildPhonicsMicroTip(treesStr) {
     const t = String(treesStr || '').trim();
     if (!t) return '';
@@ -1413,13 +1490,17 @@
       const navBtns = total > 1
         ? `<button type="button" class="tp-pill-btn" id="tpBarPrevBtn" title="Previous trick">◀</button><button type="button" class="tp-pill-btn" id="tpBarNextBtn" title="Next competing trick">▶</button>`
         : '';
+      const phraseAnchor = getToneAnchorForHub(match.pinyin || stdPyStr || match.trees || '');
+      const toneBtnHtml = phraseAnchor
+        ? `<button type="button" class="tp-pill-btn" id="tpBarToneBtn" style="background:#fffbeb; color:#92400e; border-color:#fde68a;" title="Click for tone memory story">🎵 ${esc(phraseAnchor)}</button>`
+        : '';
       bar.innerHTML = `
         <div class="tp-cmb-main">
           <div class="tp-cmb-head">
-            <span class="tp-cmb-hz">${esc(match.hanzi)}</span>
+            <button type="button" class="tp-pill-btn" id="tpBarSpeakPhraseBtn" title="Listen phrase (Taiwan Mandarin)" style="font-weight:800;">🔊 ${esc(match.hanzi)}</button>
             <span class="tp-cmb-tp">${esc(match.trees)}</span>
+            ${toneBtnHtml}
             ${rankBadge}
-            <span class="tp-cmb-badge">💡 ${esc(match.author || 'Author Pick')}</span>
           </div>
           <div class="tp-cmb-text"><b>"${esc(match.meaning)}"</b> — ${renderSafeRich(match.mnemonic)}</div>
           ${buildPhonicsMicroTip(treesStr || match.trees)}
@@ -1432,6 +1513,10 @@
           <button type="button" class="tp-pill-btn" id="tpBarCloseBtn" title="Close">✕</button>
         </div>
       `;
+      const spBtn = bar.querySelector('#tpBarSpeakPhraseBtn');
+      if (spBtn) spBtn.addEventListener('click', () => speakZh(match.hanzi));
+      const tBtn = bar.querySelector('#tpBarToneBtn');
+      if (tBtn) tBtn.addEventListener('click', () => openHubToneModal(phraseAnchor, match.meaning));
       if (total > 1) {
         bar.querySelector('#tpBarPrevBtn').addEventListener('click', () => {
           activeCharBarIdx = (activeCharBarIdx - 1 + total) % total;
@@ -1462,11 +1547,16 @@
         isNew: true,
         rankText: ''
       };
+      const charAnchor = getToneAnchorForHub(stdPyStr || treesStr || '');
+      const charToneBtnHtml = charAnchor
+        ? `<button type="button" class="tp-pill-btn" id="tpBarToneBtn" style="background:#fffbeb; color:#92400e; border-color:#fde68a;" title="Click for tone memory story">🎵 ${esc(charAnchor)}</button>`
+        : '';
       bar.innerHTML = `
         <div class="tp-cmb-main">
           <div class="tp-cmb-head">
-            <span class="tp-cmb-hz">${esc(charHz)}</span>
+            <button type="button" class="tp-pill-btn" id="tpBarSpeakPhraseBtn" title="Listen (Taiwan Mandarin)" style="font-weight:800;">🔊 ${esc(charHz)}</button>
             <span class="tp-cmb-tp">${esc(treesStr || '')}</span>
+            ${charToneBtnHtml}
             <span class="tp-cmb-badge">🌱 New Word</span>
           </div>
           <div class="tp-cmb-text">No community trick for <b>${esc(charHz)}</b> yet — invent a funny English sound association and get featured!</div>
@@ -1477,6 +1567,10 @@
           <button type="button" class="tp-pill-btn" id="tpBarCloseBtn" title="Close">✕</button>
         </div>
       `;
+      const spBtn2 = bar.querySelector('#tpBarSpeakPhraseBtn');
+      if (spBtn2) spBtn2.addEventListener('click', () => speakZh(charHz));
+      const tBtn2 = bar.querySelector('#tpBarToneBtn');
+      if (tBtn2) tBtn2.addEventListener('click', () => openHubToneModal(charAnchor, prefillMeaning));
       bar.querySelector('#tpBarAddBtn').addEventListener('click', () => openSubmitMemeModal(charHz, prefillMeaning || ''));
     }
 
@@ -2243,6 +2337,28 @@
     }
 
     if (!current) return;
+    const renderClickableZh = (zhStr) => {
+      return Array.from(String(zhStr || '')).map(ch => {
+        if (/[\u4e00-\u9fa5]/.test(ch)) {
+          return `<span class="tp-ch-click" data-ch="${esc(ch)}" data-line="${esc(zhStr)}" style="cursor:pointer; padding:0 1px; border-radius:4px;" title="Click to speak &amp; see memory trick">${esc(ch)}</span>`;
+        }
+        return esc(ch);
+      }).join('');
+    };
+
+    const bindClickableChars = (rootEl) => {
+      if (!rootEl) return;
+      rootEl.querySelectorAll('.tp-ch-click').forEach(sp => {
+        sp.addEventListener('click', () => {
+          const ch = sp.getAttribute('data-ch') || '';
+          const line = sp.getAttribute('data-line') || ch;
+          if (!ch) return;
+          speakZh(ch);
+          showCharBar(ch, compileHanziToTrees(ch), '', line);
+        });
+      });
+    };
+
     const renderChallengeLinesEl = (lines) => {
       const linesEl = container.querySelector('#tpChLines');
       if (!linesEl) return;
@@ -2251,11 +2367,13 @@
           <div class="tp-challenge-line">
             ${l.en ? `<div style="font-size:14.5px; font-weight:700; color:#334155; margin-bottom:4px;">${esc(l.en)}</div>` : ''}
             <div style="font-size:18px; font-style:italic; font-weight:800; color:#111;">${esc(compileHanziToTrees(l.zh))}</div>
-            <div style="font-size:21px; font-weight:700; color:#1b5e20; margin-top:2px;">${esc(l.zh)}</div>
+            <div style="font-size:21px; font-weight:700; color:#1b5e20; margin-top:2px;">${renderClickableZh(l.zh)}</div>
           </div>
         `).join('')
         : '<div style="color:#64748b; text-align:center; padding:12px;">Type any English or Chinese above and click <b>Translate &amp; Load</b>.</div>';
+      bindClickableChars(linesEl);
     };
+    bindClickableChars(container.querySelector('#tpChLines'));
 
     const customIn = container.querySelector('#tpChCustomInput');
     const customGoBtn = container.querySelector('#tpChCustomGoBtn');
