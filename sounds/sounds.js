@@ -90,9 +90,9 @@
   ];
 
   const TONES = [
-    { n: 1, py: 'du1', mark: 'dū', hz: '都', en: 'all / capital', label: 'Tone 1 (doo)', hint: "Do me a favor. (High and steady, but we omit the number marker '1'.)", pts: '6,8 94,8', color: 'var(--t1)' },
+    { n: 1, py: 'du1', mark: 'dū', hz: '督', en: 'supervise', label: 'Tone 1 (doo)', hint: "Do me a favor. (High and steady, but we omit the number marker '1'.)", pts: '6,8 94,8', color: 'var(--t1)' },
     { n: 2, py: 'du2', mark: 'dú', hz: '读', en: 'read', label: 'Tone 2 ( doo2 )', hint: 'Will it do? (Rising like a question)', pts: '6,30 94,6', color: 'var(--t2)' },
-    { n: 3, py: 'du3', mark: 'dǔ', hz: '堵', en: 'block / bet', label: 'Tone 3 ( doo3 )', hint: 'Do you like reading? (Dipping and rising with curiosity)', pts: '6,22 45,40 94,12', color: 'var(--t3)' },
+    { n: 3, py: 'du3', mark: 'dǔ', hz: '笃', en: 'sincere', label: 'Tone 3 ( doo3 )', hint: 'Do you like reading? (Dipping and rising with curiosity)', pts: '6,22 45,40 94,12', color: 'var(--t3)' },
     { n: 4, py: 'du4', mark: 'dù', hz: '度', en: 'degree', label: 'Tone 4 ( doo4 )', hint: 'Yes, I do. (Falling with emphasis and certainty)', pts: '6,6 94,40', color: 'var(--t4)' }
   ];
 
@@ -198,6 +198,11 @@
 
     const sg = document.getElementById('specialGrid');
     SPECIAL.forEach(([p, hint, exPy, hz, en]) => sg.appendChild(soundCard(tr(exPy), p, hint, exPy, hz, en)));
+
+    const rapBtn = document.getElementById('toneRapBtn');
+    if (rapBtn) {
+      rapBtn.addEventListener('click', () => speak('督，读，笃，度', rapBtn));
+    }
   }
 
   function init() {
