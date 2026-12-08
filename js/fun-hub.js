@@ -2077,12 +2077,20 @@
     const fullZh = current.lines.map(l => l.zh).join('');
 
     container.innerHTML = `
-      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-        <button type="button" class="tp-pill-btn ${activeChallengeCat === 'all' ? 'primary' : ''}" data-chcat="all">🎯 All</button>
-        <button type="button" class="tp-pill-btn ${activeChallengeCat === 'funny' ? 'primary' : ''}" data-chcat="funny">😂 Funny &amp; Easy to Mix Up</button>
-        <button type="button" class="tp-pill-btn ${activeChallengeCat === 'classic' ? 'primary' : ''}" data-chcat="classic">📜 Classics</button>
-        <button type="button" class="tp-pill-btn ${activeChallengeCat === 'pick_classic' ? 'primary' : ''}" data-chcat="pick_classic">📚 Pick Any Classic</button>
-        <button type="button" class="tp-pill-btn ${activeChallengeCat === 'custom' ? 'primary' : ''}" data-chcat="custom">✍️ Custom Text</button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
+        <select id="tpChCatSelect" class="select-box" aria-label="Challenge Category" style="min-width:200px;">
+          <option value="all" ${activeChallengeCat === 'all' ? 'selected' : ''}>🎯 All Challenges</option>
+          <option value="funny" ${activeChallengeCat === 'funny' ? 'selected' : ''}>😂 Funny &amp; Easy to Mix Up</option>
+          <option value="classic" ${activeChallengeCat === 'classic' ? 'selected' : ''}>📜 Classics (Presets)</option>
+          <option value="pick_classic" ${activeChallengeCat === 'pick_classic' ? 'selected' : ''}>📚 Pick Any Classic</option>
+          <option value="custom" ${activeChallengeCat === 'custom' ? 'selected' : ''}>✍️ Custom Text</option>
+        </select>
+
+        ${!isCustom && !isPickClassic ? `
+          <select id="tpChItemSelect" class="select-box" aria-label="Choose Challenge" style="min-width:220px;">
+            ${filteredList.map(ch => `<option value="${esc(ch.id)}" ${ch.id === current.id ? 'selected' : ''}>${esc(ch.badge)}</option>`).join('')}
+          </select>
+        ` : ''}
       </div>
 
       ${isCustom ? `
@@ -2098,15 +2106,7 @@
           </div>
           <div id="tpClassicSentList" style="max-height:170px; overflow-y:auto; display:flex; flex-direction:column; gap:5px; font-size:13px;"></div>
         </div>
-      ` : `
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-          ${filteredList.map(ch => `
-            <button type="button" class="tp-cat-pill ${ch.id === current.id ? 'active' : ''}" data-chid="${ch.id}" style="padding:7px 13px; font-size:12.5px;">
-              ${esc(ch.badge)}
-            </button>
-          `).join('')}
-        </div>
-      `}
+      ` : ''}
 
       <div class="tp-challenge-box">
         <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
@@ -2138,12 +2138,20 @@
       </div>
     `;
 
-    container.querySelectorAll('[data-chcat]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeChallengeCat = btn.getAttribute('data-chcat');
+    const catSel = container.querySelector('#tpChCatSelect');
+    if (catSel) {
+      catSel.addEventListener('change', () => {
+        activeChallengeCat = catSel.value;
         render30sChallenge(container);
       });
-    });
+    }
+    const itemSel = container.querySelector('#tpChItemSelect');
+    if (itemSel) {
+      itemSel.addEventListener('change', () => {
+        activeChallengeId = itemSel.value;
+        render30sChallenge(container);
+      });
+    }
     const customIn = container.querySelector('#tpChCustomInput');
     if (customIn) {
       customIn.addEventListener('input', (e) => {

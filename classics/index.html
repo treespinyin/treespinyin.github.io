@@ -36,7 +36,7 @@
   <main class="container">
     <!-- Book & Chapter Navigation Bar -->
     <section class="classics-nav-card no-print">
-      <div id="bookPillsRow" class="book-pills-row" role="tablist" aria-label="Select Classic Book"></div>
+      <div id="bookPillsRow" class="book-pills-row" style="display:none;" role="tablist" aria-label="Select Classic Book"></div>
       <div class="row-flex space-between">
         <div class="row-flex" style="flex: 1 1 520px;">
           <select id="bookSelect" class="select-box book-select" aria-label="Select Classic Book"></select>
@@ -44,7 +44,6 @@
             <option value="1">Loading chapters...</option>
           </select>
           <select id="poemJumpSelect" class="select-box poem-jump-select hidden" aria-label="Jump to Poem"></select>
-          <button id="btnOpenToc" class="btn-soft-sm" type="button">📖 <span id="uiTocLabel">All Chapters</span></button>
         </div>
 
         <div class="row-flex">
@@ -61,41 +60,91 @@
       </div>
     </section>
 
-    <!-- Official Trees Pinyin Display & Interaction Toolbar -->
+    <!-- Official Trees Pinyin Display & Interaction Toolbar (2 Clean Menus) -->
     <section class="toolbar-card no-print">
       <div class="row-flex space-between">
-        <div class="chk-group">
-          <span id="uiHint" style="color:#1b5e20;">🔊 Tap 🔊 for HD sentence audio · Tap character to speak · ✍️ Right-click to edit polyphone</span>
-        </div>
+        <span id="uiHint" style="color:#1b5e20; font-size:13px; font-weight:600;">🔊 Tap 🔊 for HD audio · Tap character to speak · ✍️ Right-click to edit</span>
         <div class="row-flex">
-          <button class="btn-dark" id="uiBigBtn" type="button">🔄 Big Screen</button>
-          <button class="btn-dark" id="uiPrintBtn" type="button">🖨️ Print / PDF</button>
+          <select id="classicsDisplayMenu" class="select-box" aria-label="Display and Font Options">
+            <option value="row:all4">🌳 Display: 4 Lines (All)</option>
+            <option value="row:trees_en">✨ Display: Trees Pinyin + English</option>
+            <option value="row:py_en">📖 Display: Standard Pinyin + English</option>
+            <option disabled>──────────</option>
+            <option value="script:trad">繁 Traditional Chinese</option>
+            <option value="script:simp">简 Simplified Chinese</option>
+            <option disabled>──────────</option>
+            <option value="en:modern">🌐 EN: Modern</option>
+            <option value="en:classic">📜 EN: Classic (Legge)</option>
+            <option value="en:dual">⚖️ EN: Dual</option>
+            <option disabled>──────────</option>
+            <option value="font:15">🔤 Font: Small (15px)</option>
+            <option value="font:18">🔤 Font: Medium (18px)</option>
+            <option value="font:24">🔤 Font: Large (24px)</option>
+          </select>
+          <select id="classicsActionMenu" class="select-box" aria-label="Tools and Export">
+            <option value="">⚡ Tools &amp; Export…</option>
+            <option value="toc">📖 All Chapters (TOC)</option>
+            <option value="big">🔄 Big Screen</option>
+            <option value="print">🖨️ Print / PDF</option>
+          </select>
         </div>
       </div>
 
-      <div class="row-flex space-between" style="padding-top:6px; border-top:1px dashed #c8e6c9;">
-        <div class="chk-group">
-          <label><input type="checkbox" id="chkRowEn" checked> <span id="uiChkEn">English</span></label>
-          <label><input type="checkbox" id="chkRowTrees" checked> <b><i>Trees Pinyin</i></b></label>
-          <label><input type="checkbox" id="chkRowPy" checked> <span id="uiChkPy">Standard Pinyin (ā á ǎ à)</span></label>
-          <label><input type="checkbox" id="chkTrad" checked> <span id="uiChkTrad">Traditional Chinese</span></label>
-          <label><input type="checkbox" id="chkSimp"> <span id="uiChkSimp">Simplified Chinese</span></label>
-        </div>
-
-        <div class="row-flex" style="font-size:12px;">
-          <div class="en-mode-group" role="group" aria-label="English Translation Style">
-            <button type="button" class="en-mode-btn active" data-en-mode="modern" id="btnEnModern">Modern EN</button>
-            <button type="button" class="en-mode-btn" data-en-mode="classic" id="btnEnClassic">Classic (Legge)</button>
-            <button type="button" class="en-mode-btn" data-en-mode="dual" id="btnEnDual">Dual EN</button>
-          </div>
-          <label style="display:inline-flex; align-items:center; gap:5px; font-weight:600;">
-            <span id="uiFontLabel">Font:</span>
-            <input type="range" id="fontSizeRange" min="14" max="30" value="18" style="vertical-align:middle; width:74px;">
-            <span id="fontSizeVal">18px</span>
-          </label>
-        </div>
+      <!-- 隱藏保留底層控制元件，確保 classics.js 完整相容 -->
+      <div style="display:none;">
+        <button id="btnOpenToc" type="button">📖 <span id="uiTocLabel">All Chapters</span></button>
+        <button id="uiBigBtn" type="button">🔄 Big Screen</button>
+        <button id="uiPrintBtn" type="button">🖨️ Print / PDF</button>
+        <label><input type="checkbox" id="chkRowEn" checked> <span id="uiChkEn">English</span></label>
+        <label><input type="checkbox" id="chkRowTrees" checked> <b><i>Trees Pinyin</i></b></label>
+        <label><input type="checkbox" id="chkRowPy" checked> <span id="uiChkPy">Standard Pinyin (ā á ǎ à)</span></label>
+        <label><input type="checkbox" id="chkTrad" checked> <span id="uiChkTrad">Traditional Chinese</span></label>
+        <label><input type="checkbox" id="chkSimp"> <span id="uiChkSimp">Simplified Chinese</span></label>
+        <button type="button" class="en-mode-btn active" data-en-mode="modern" id="btnEnModern">Modern EN</button>
+        <button type="button" class="en-mode-btn" data-en-mode="classic" id="btnEnClassic">Classic (Legge)</button>
+        <button type="button" class="en-mode-btn" data-en-mode="dual" id="btnEnDual">Dual EN</button>
+        <span id="uiFontLabel">Font:</span>
+        <input type="range" id="fontSizeRange" min="14" max="30" value="18">
+        <span id="fontSizeVal">18px</span>
       </div>
     </section>
+
+    <script>
+      (function () {
+        const disp = document.getElementById('classicsDisplayMenu');
+        const act = document.getElementById('classicsActionMenu');
+        if (disp) {
+          disp.addEventListener('change', () => {
+            const v = disp.value || '';
+            const setChk = (id, checked) => {
+              const el = document.getElementById(id);
+              if (el && el.checked !== checked) { el.checked = checked; el.dispatchEvent(new Event('change')); }
+            };
+            if (v === 'row:all4') { setChk('chkRowEn', true); setChk('chkRowTrees', true); setChk('chkRowPy', true); }
+            else if (v === 'row:trees_en') { setChk('chkRowEn', true); setChk('chkRowTrees', true); setChk('chkRowPy', false); }
+            else if (v === 'row:py_en') { setChk('chkRowEn', true); setChk('chkRowTrees', false); setChk('chkRowPy', true); }
+            else if (v === 'script:trad') { const el = document.getElementById('chkTrad'); if (el) { el.checked = true; el.dispatchEvent(new Event('change')); } }
+            else if (v === 'script:simp') { const el = document.getElementById('chkSimp'); if (el) { el.checked = true; el.dispatchEvent(new Event('change')); } }
+            else if (v === 'en:modern') document.getElementById('btnEnModern')?.click();
+            else if (v === 'en:classic') document.getElementById('btnEnClassic')?.click();
+            else if (v === 'en:dual') document.getElementById('btnEnDual')?.click();
+            else if (v.startsWith('font:')) {
+              const r = document.getElementById('fontSizeRange');
+              if (r) { r.value = v.split(':')[1]; r.dispatchEvent(new Event('input')); }
+            }
+          });
+        }
+        if (act) {
+          act.addEventListener('change', () => {
+            const v = act.value || '';
+            act.value = '';
+            if (v === 'toc') document.getElementById('btnOpenToc')?.click();
+            else if (v === 'big') document.getElementById('uiBigBtn')?.click();
+            else if (v === 'print') document.getElementById('uiPrintBtn')?.click();
+          });
+        }
+      })();
+    </script>
 
     <!-- Main 4-Row Sheet Paper -->
     <article id="printableSheet" class="sheet-paper" style="--tp-base-size: 18px; --tp-font-size: 18px;">

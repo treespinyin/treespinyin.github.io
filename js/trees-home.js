@@ -21,7 +21,7 @@
   const T = {
     en: {
       heroTitle: 'Read Chinese like English.',
-      heroSub: 'Type or paste any Chinese — see exactly how to say it with Trees Pinyin phonics. Instant · Free · No signup.',
+      heroSub: 'Type or paste any Chinese or English — English auto-translates to Chinese, giving you 4 lines (English · Trees Pinyin · Pinyin · 漢字). Click any character to speak & remember.',
       treesBtn: '🌳 Show Trees Pinyin',
       moreBtn: '🧰 More tools',
       moreBtnOpen: '🧰 Hide tools',
@@ -34,7 +34,7 @@
       docSubUnlocked: 'Instant local text extraction + direct fast Photo Scan unlocked with your AI Key',
       voiceLabel: '🎤 Voice input (beta, works best for native speakers):',
       photoTip: '📷 <b>Photo or sign?</b> Use your phone’s built-in <b>Live Text</b> (iPhone) or <b>Google Lens</b> (Android) to copy the text, then paste it above — faster and more accurate than uploading.',
-      demoNote: '✨ Example — type or paste your own Chinese above and Trees Pinyin appears instantly.',
+      demoNote: '✨ Example — type or paste any Chinese or English above, then click any character to hear and remember it.',
       askTitle: '📋 Ask your own AI, then paste the answer here',
       askStep1: '<b>Step 1.</b> Copy this prompt into ChatGPT or Gemini (free):',
       askStep2: '<b>Step 2.</b> Paste the AI’s answer into the box above — Trees Pinyin + English appear instantly, no waiting.',
@@ -48,7 +48,7 @@
     },
     zh: {
       heroTitle: '像讀英文一樣讀中文。',
-      heroSub: '輸入或貼上任何中文，立刻看到 Trees Pinyin 拼讀發音。即時 · 免費 · 免註冊。',
+      heroSub: '輸入或貼上任意中文或英文——英文會自動翻譯成中文並注音，即時呈現四行對照（英文 · Trees Pinyin · 漢語拼音 · 漢字），點擊單字即可發音與記憶。',
       treesBtn: '🌳 顯示 Trees Pinyin',
       moreBtn: '🧰 更多工具',
       moreBtnOpen: '🧰 收起工具',
@@ -61,7 +61,7 @@
       docSubUnlocked: '本地秒級解析 + 已透過您的 AI 金鑰解鎖直連極速拍照識圖',
       voiceLabel: '🎤 語音輸入（beta，母語者效果最佳）：',
       photoTip: '📷 <b>圖片或招牌？</b>用手機內建的「<b>原況文字</b>」(iPhone) 或 <b>Google Lens</b> (Android) 複製文字，再貼到上方——比上傳圖片更快更準。',
-      demoNote: '✨ 範例——在上方輸入或貼上您自己的中文，Trees Pinyin 即時出現。',
+      demoNote: '✨ 範例——在上方輸入或貼上任意中文或英文，點擊單字即可發音與記憶。',
       askTitle: '📋 用您自己的 AI 提問，再把回答貼回來',
       askStep1: '<b>第 1 步：</b>把這段提示詞複製到 ChatGPT 或 Gemini（免費）：',
       askStep2: '<b>第 2 步：</b>把 AI 的回答貼到上方輸入框——Trees Pinyin 與英文即時出現，無需等待。',
@@ -437,6 +437,53 @@
     initExampleChips();
     on('uiTreesBtn', 'click', runFromInput);
     on('uiMoreBtn', 'click', () => toggleMore());
+
+    const dispSel = $('displayMenuSelect');
+    if (dispSel) {
+      dispSel.addEventListener('change', () => {
+        const val = dispSel.value || '';
+        const setChk = (id, checked) => {
+          const el = $(id);
+          if (el && el.checked !== checked) {
+            el.checked = checked;
+            el.dispatchEvent(new Event('change'));
+          }
+        };
+        if (val === 'row:trees_en') {
+          setChk('chkRowEn', true); setChk('chkRowTrees', true); setChk('chkRowPy', false);
+        } else if (val === 'row:all4') {
+          setChk('chkRowEn', true); setChk('chkRowTrees', true); setChk('chkRowPy', true);
+        } else if (val === 'row:trees_only') {
+          setChk('chkRowEn', false); setChk('chkRowTrees', true); setChk('chkRowPy', false);
+        } else if (val === 'row:py_only') {
+          setChk('chkRowEn', false); setChk('chkRowTrees', false); setChk('chkRowPy', true);
+        } else if (val.startsWith('script:')) {
+          const mode = val.split(':')[1];
+          if (typeof switchScriptMode === 'function') switchScriptMode(mode);
+        } else if (val.startsWith('layout:')) {
+          const lSel = $('layoutModeSelect');
+          if (lSel) { lSel.value = val.split(':')[1]; lSel.dispatchEvent(new Event('change')); }
+        } else if (val.startsWith('font:')) {
+          const fRange = $('fontSizeRange');
+          if (fRange) { fRange.value = val.split(':')[1]; fRange.dispatchEvent(new Event('input')); }
+        }
+      });
+    }
+
+    const actSel = $('actionMenuSelect');
+    if (actSel) {
+      actSel.addEventListener('change', () => {
+        const val = actSel.value || '';
+        actSel.value = '';
+        if (val === 'big') $('uiBigBtn')?.click();
+        else if (val === 'save') $('uiSaveBtn')?.click();
+        else if (val === 'print') $('uiPrintBtn')?.click();
+        else if (val === 'video') {
+          if (typeof openCreatorStudio === 'function') openCreatorStudio('9-16');
+          else $('uiRecordBtn')?.click();
+        }
+      });
+    }
     on('uiAskAiBtn', 'click', openAskModal);
     on('uiMoreKeyBtn', 'click', () => {
       if (typeof openStudioKeyModal === 'function') openStudioKeyModal();

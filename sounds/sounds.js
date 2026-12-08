@@ -257,14 +257,92 @@
   function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
+  function getToneAnchor(pyStr) {
+    const map = { '1': '*', '2': '10', '3': '5', '4': '4', '5': '*' };
+    const toneChars = {
+      'ā':'1','ē':'1','ī':'1','ō':'1','ū':'1','ǖ':'1',
+      'á':'2','é':'2','í':'2','ó':'2','ú':'2','ǘ':'2',
+      'ǎ':'3','ě':'3','ǐ':'3','ǒ':'3','ǔ':'3','ǚ':'3',
+      'à':'4','è':'4','ì':'4','ò':'4','ù':'4','ǜ':'4'
+    };
+    const parts = String(pyStr || '').split(/[\s,，]+/).filter(Boolean);
+    return parts.map(p => {
+      const mNum = p.match(/([1-5])$/);
+      if (mNum) return map[mNum[1]] || '*';
+      for (const ch of p) {
+        if (toneChars[ch]) return map[toneChars[ch]];
+      }
+      return '*';
+    }).join(', ');
+  }
+
+  let toneChainsData = null;
+  async function loadToneChains() {
+    if (toneChainsData) return toneChainsData;
+    try {
+      const r = await fetch('../data/tone_chains.json');
+      if (r.ok) toneChainsData = await r.json();
+    } catch (e) {}
+    return toneChainsData || {};
+  }
+
+  function formatToneScene(text) {
+    return esc(text).replace(/\[([^\]]+)\]/g, '<mark>$1</mark>');
+  }
+
+  async function openToneChainModal(anchor, enHint) {
+    const modal = document.getElementById('soundToneModal');
+    const titleEl = document.getElementById('soundToneTitle');
+    const bodyEl = document.getElementById('soundToneBody');
+    if (!modal || !titleEl || !bodyEl) return;
+
+    titleEl.textContent = `🎵 Tone Chain (${anchor})`;
+    bodyEl.innerHTML = '<p style="color:#64748b;">⏳ Loading tone memory story...</p>';
+    modal.hidden = false;
+
+    const chains = await loadToneChains();
+    const entry = chains[String(anchor || '').trim()];
+    if (!entry || !Array.isArray(entry.scenes) || !entry.scenes.length) {
+      bodyEl.innerHTML = '<p style="color:#64748b;">No tone story found for this pattern.</p>';
+      return;
+    }
+    let scenes = entry.scenes.slice();
+    const kws = String(enHint || '').toLowerCase().match(/[a-z]{3,}/g) || [];
+    if (scenes.length > 1 && kws.length) {
+      const matched = scenes.filter(s => kws.some(w => s.toLowerCase().includes(w)));
+      if (matched.length) scenes = [...matched, ...scenes.filter(s => !matched.includes(s))];
+    }
+    bodyEl.innerHTML = scenes.slice(0, 3).map(s => `<p>${formatToneScene(s)}</p>`).join('');
+  }
+
+  function anchorHtml(anchor, enHint) {
+    return `<span role="button" tabindex="0" class="tone-anchor-btn" data-anchor="${esc(anchor)}" data-en="${esc(enHint)}" title="Click for tone memory story">${esc(anchor)}</span>`;
+  }
+
+  function bindAnchorClick(card) {
+    const btn = card.querySelector('.tone-anchor-btn');
+    if (!btn) return;
+    const trigger = (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      openToneChainModal(btn.getAttribute('data-anchor'), btn.getAttribute('data-en'));
+    };
+    btn.addEventListener('click', trigger);
+    btn.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') trigger(e);
+    });
+  }
+
   function soundCard(bigTrees, pyTag, hint, exPy, exHz, exEn) {
     const card = el('button', 'card');
     card.type = 'button';
     card.setAttribute('aria-label', `${pyTag}: hear ${exHz}`);
+    const anchor = getToneAnchor(exPy);
     card.innerHTML = `
       <div class="card-top"><span class="trees">${esc(bigTrees)}</span><span class="py">${esc(pyTag)}</span></div>
       <div class="hint">${hint}</div>
-      <div class="ex"><span class="ex-tr">${esc(tr(exPy))}</span><span class="ex-en">${esc(exEn)}</span><span class="ex-hz">${esc(exHz)} · ${esc(markPinyin(exPy))}</span></div>`;
+      <div class="ex"><span class="ex-en">${esc(exEn)}</span> — <span class="ex-tr">${esc(tr(exPy))}</span> <span class="ex-hz">(${esc(exHz)} / ${esc(markPinyin(exPy))} / ${anchorHtml(anchor, exEn)})</span></div>`;
+    bindAnchorClick(card);
     card.addEventListener('click', () => speak(exHz, card));
     return card;
   }
@@ -281,11 +359,13 @@
         card.type = 'button';
         card.style.borderLeft = '4px solid var(--green-main)';
         card.setAttribute('aria-label', `${r.en} (${r.tag}): hear ${r.hz}`);
+        const anchor = getToneAnchor(r.py);
         card.innerHTML = `
           <div class="card-top"><span class="trees" style="font-size:22px;">${esc(r.tag)}</span><span class="py">${esc(r.en)}</span></div>
           <div style="font-size:14.5px; font-weight:800; color:#0f172a;">${esc(r.title)}</div>
           <div class="hint" style="min-height:4.2em;">${r.hint}</div>
-          <div class="ex"><span class="ex-hz">${esc(r.hz)}</span><span class="py">${esc(r.py)}</span><span class="ex-en">🔊 ${esc(r.en)}</span></div>`;
+          <div class="ex"><span class="ex-en">${esc(r.en)}</span> — <span class="ex-tr">${esc(r.tag)}</span> <span class="ex-hz">(${esc(r.hz)} / ${esc(r.py)} / ${anchorHtml(anchor, r.en)})</span></div>`;
+        bindAnchorClick(card);
         card.addEventListener('click', () => speak(r.hz, card));
         rg.appendChild(card);
       });
@@ -295,12 +375,14 @@
     TONES.forEach(t => {
       const card = el('button', 'card tone-card');
       card.type = 'button';
+      const anchor = getToneAnchor(t.py);
       card.innerHTML = `
         <div class="card-top"><span class="trees" style="color:${t.color}">${esc(tr(t.py))}</span><span class="py">${esc(t.mark)}</span></div>
         <div class="tone-label" style="color:${t.color}">${esc(t.label)}</div>
         <div class="contour"><svg viewBox="0 0 100 46" preserveAspectRatio="none"><polyline points="${t.pts}" fill="none" stroke="${t.color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="hint">${esc(t.hint)}</div>
-        <div class="ex"><span class="ex-hz">${esc(t.hz)}</span><span class="ex-en">${esc(t.en)}</span></div>`;
+        <div class="ex"><span class="ex-en">${esc(t.en)}</span> — <span class="ex-tr">${esc(tr(t.py))}</span> <span class="ex-hz">(${esc(t.hz)} / ${esc(t.mark)} / ${anchorHtml(anchor, t.en)})</span></div>`;
+      bindAnchorClick(card);
       card.addEventListener('click', () => speak(t.hz, card));
       tg.appendChild(card);
     });
@@ -323,6 +405,12 @@
     if (rapBtn) {
       rapBtn.addEventListener('click', () => speak('督，读，笃，度', rapBtn));
     }
+
+    const toneModal = document.getElementById('soundToneModal');
+    const toneClose = document.getElementById('soundToneClose');
+    if (toneClose && toneModal) toneClose.addEventListener('click', () => { toneModal.hidden = true; });
+    if (toneModal) toneModal.addEventListener('click', (e) => { if (e.target === toneModal) toneModal.hidden = true; });
+    loadToneChains();
   }
 
   function init() {
