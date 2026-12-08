@@ -288,7 +288,7 @@
     }
     /* 額度 / API Key 等 AI 相關提示只在「更多工具」展開時顯示，避免弱項搶首屏 */
     .topbar #uiKeyBtn { display: none !important; }
-    #smartDropPanel:not(.show-more) #tpInputLimitBar { display: none !important; }
+    #tpInputLimitBar { display: none !important; }
     .tp-line-en.tp-en-pending { color: #9ca3af !important; font-weight: 500 !important; }
     #aiReplyBox.tp-demo-note { background: #f1f8e9; border-color: #c5e1a5; font-size: 14px; color: #1b5e20; }
     #askAiPromptText {
@@ -399,12 +399,11 @@
             <button class="btn-main btn-more" id="uiMoreKeyBtn" type="button">🔑 Unlock AI &amp; Photo</button>
           </div>
           <div class="voice-row" id="moreVoiceRow"><span id="uiVoiceLabel">🎤 Voice input (beta, works best for native speakers):</span></div>
-          <div class="photo-tip" id="uiPhotoTip">📷 <b>Photo or sign?</b> Use your phone’s built-in <b>Live Text</b> (iPhone) or <b>Google Lens</b> (Android) to copy the text, then paste it above — faster and more accurate than uploading.</div>
         </div>
       </div>
 
-      <!-- 您指定的最新免責與支持提示文字 -->
-      <div class="author-note-only no-print" id="uiAuthorNoteText">
+      <!-- 您指定的最新免責與支持提示文字（已隱藏保持首頁極簡） -->
+      <div class="author-note-only no-print" id="uiAuthorNoteText" style="display:none;">
         <b>About:</b> Trees Pinyin is built by a former teacher now working a manual job. It spells Mandarin sounds the way English speakers already read, as a beginner's bridge to speaking — please use standard Hanyu Pinyin for formal study. No liability is assumed for accuracy. Your share and support help me build this full-time!
       </div>
 
@@ -586,16 +585,6 @@
       </div>
     </div>
   </div>
-
-  <footer class="site-footer no-print">
-    <span>© 2026 Trees Pinyin™ · Read Chinese Like English</span>
-    <span style="display:flex; gap:14px; flex-wrap:wrap;">
-      <a href="sounds/">🔤 Sound Chart</a>
-      <a href="https://chromewebstore.google.com/detail/jlbjllgeebmhkdcgmcnlkbcaiobpheae" target="_blank" rel="noopener noreferrer">🌐 Chrome Extension</a>
-      <a href="https://www.amazon.com/dp/B0HCXLCK3K" target="_blank" rel="noopener noreferrer">📚 Amazon Books</a>
-      <a href="privacy.html">🔒 Privacy Policy</a>
-    </span>
-  </footer>
 
   <!-- defer：HTML 先渲染、腳本並行下載並依序執行，首屏更快 -->
   <script defer src="js/pinyin-pro.js"></script>

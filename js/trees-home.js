@@ -511,8 +511,6 @@
       if (input) input.value = deepText.slice(0, 5000);
       if (typeof updateInputCharCounter === 'function') updateInputCharCounter();
       renderTrees(deepText.slice(0, 5000), { fromButton: true });
-    } else if (!params.get('tab') && !params.get('autoRecord')) {
-      renderDemo();
     }
   }
 
