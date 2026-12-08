@@ -90,11 +90,10 @@
   ];
 
   const TONES = [
-    { n: 1, py: 'ma1', mark: 'mā', hz: '妈', en: 'mom', label: 'Tone 1 · High & flat', hint: 'Hold a high note, like singing "laaa".', pts: '6,8 94,8', color: 'var(--t1)' },
-    { n: 2, py: 'ma2', mark: 'má', hz: '麻', en: 'numb', label: 'Tone 2 · Rising', hint: 'Like asking "What?" in surprise.', pts: '6,30 94,6', color: 'var(--t2)' },
-    { n: 3, py: 'ma3', mark: 'mǎ', hz: '马', en: 'horse', label: 'Tone 3 · Low dip', hint: 'Low and lazy, like a doubtful "hmm…".', pts: '6,22 45,40 94,12', color: 'var(--t3)' },
-    { n: 4, py: 'ma4', mark: 'mà', hz: '骂', en: 'scold', label: 'Tone 4 · Falling', hint: 'Short and sharp, like "No!"', pts: '6,6 94,40', color: 'var(--t4)' },
-    { n: 5, py: 'ma5', mark: 'ma', hz: '吗', en: '(question)', label: 'Light tone', hint: 'Quick and soft, unstressed. Also no number.', pts: '40,26 60,26', color: 'var(--t5)' }
+    { n: 1, py: 'du1', mark: 'dū', hz: '都', en: 'all / capital', label: 'Tone 1 (doo)', hint: "Do me a favor. (High and steady, but we omit the number marker '1'.)", pts: '6,8 94,8', color: 'var(--t1)' },
+    { n: 2, py: 'du2', mark: 'dú', hz: '读', en: 'read', label: 'Tone 2 ( doo2 )', hint: 'Will it do? (Rising like a question)', pts: '6,30 94,6', color: 'var(--t2)' },
+    { n: 3, py: 'du3', mark: 'dǔ', hz: '堵', en: 'block / bet', label: 'Tone 3 ( doo3 )', hint: 'Do you like reading? (Dipping and rising with curiosity)', pts: '6,22 45,40 94,12', color: 'var(--t3)' },
+    { n: 4, py: 'du4', mark: 'dù', hz: '度', en: 'degree', label: 'Tone 4 ( doo4 )', hint: 'Yes, I do. (Falling with emphasis and certainty)', pts: '6,6 94,40', color: 'var(--t4)' }
   ];
 
   const TONE_MARK = { a: 'āáǎà', e: 'ēéěè', i: 'īíǐì', o: 'ōóǒò', u: 'ūúǔù', 'ü': 'ǖǘǚǜ' };
@@ -115,22 +114,32 @@
     return s.slice(0, idx) + TONE_MARK[v][tone - 1] + s.slice(idx + 1);
   }
 
-  // ---------------- 語音 ----------------
+  // ---------------- 語音（全網統一台灣國語女聲） ----------------
   let zhVoice = null;
   function pickVoice() {
     if (!('speechSynthesis' in window)) return null;
+    if (window.TreesTextUtils && typeof window.TreesTextUtils.pickTaiwanFemaleVoice === 'function') {
+      const picked = window.TreesTextUtils.pickTaiwanFemaleVoice();
+      if (picked) {
+        zhVoice = picked;
+        return zhVoice;
+      }
+    }
     const vs = speechSynthesis.getVoices() || [];
-    const zh = vs.filter(v => /^zh|cmn/i.test(v.lang));
-    zhVoice = zh.find(v => /zh[-_]CN/i.test(v.lang)) || zh.find(v => /zh[-_]TW/i.test(v.lang)) || zh[0] || null;
+    const tw = vs.find(v => /zh[-_]?tw|cmn[-_]?tw/i.test(v.lang || '') || /meijia|hsiaochen|國語/i.test(v.name || ''));
+    const zh = vs.filter(v => /^zh|cmn/i.test(v.lang || ''));
+    zhVoice = tw || zh.find(v => /zh[-_]TW/i.test(v.lang)) || zh[0] || null;
     return zhVoice;
   }
   function speak(text, card) {
     if (!('speechSynthesis' in window)) return;
     speechSynthesis.cancel();
+    if (!zhVoice) pickVoice();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = (zhVoice && zhVoice.lang) || 'zh-CN';
+    u.lang = (zhVoice && zhVoice.lang) || 'zh-TW';
     if (zhVoice) u.voice = zhVoice;
-    u.rate = 0.75;
+    u.rate = 0.86;
+    u.pitch = 1.05;
     document.querySelectorAll('.card.playing').forEach(c => c.classList.remove('playing'));
     if (card) {
       card.classList.add('playing');
