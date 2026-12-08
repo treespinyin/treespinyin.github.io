@@ -1362,6 +1362,29 @@
 
   let activeCharBarSnapshot = null;
 
+  function buildPhonicsMicroTip(treesStr) {
+    const t = String(treesStr || '').trim();
+    if (!t) return '';
+    const cues = [];
+    if (t.includes('(y)j')) cues.push('<b>(y)j</b>: hold silent "y" shape before j');
+    if (t.includes('ee(oo)')) cues.push('<b>ee(oo)</b>: say "ee" + round lips (French <i>salut</i>)');
+    if (t.includes('(r)th')) cues.push('<b>(r)th</b>: curl tongue back &amp; buzz (<i>pleasure</i>)');
+    else if (t.includes('(r)s')) cues.push('<b>(r)s</b>: curl tongue back (<i>shirt</i> without t) + vowel airflow');
+    else if (t.includes('(r)')) cues.push('<b>(r)</b>: curl tongue tip back');
+    if (/^(ds|ts|s)[234]?$/.test(t)) cues.push('release a brief voiced vowel airflow');
+    if (/uh-er|\(uh\)-er/.test(t)) cues.push('standalone <b>er</b>: curl the -r');
+    else if (/er-n|er-ng|er-oong/.test(t)) cues.push('<b>er</b>: drop curling -r (British <i>her</i>); hyphen splits <i>rn</i>');
+    else if (/er/.test(t)) cues.push('<b>er</b>: drop curling -r (soft British <i>her</i>)');
+
+    const lastTone = (t.match(/([234])\b/) || [])[1] || '';
+    const toneCue = lastTone === '2' ? '↗ Tone 2: "Will it do?"'
+      : lastTone === '3' ? '↘↗ Tone 3: "Do you like reading?"'
+      : lastTone === '4' ? '↘ Tone 4: "Yes, I do."'
+      : '→ Tone 1: "Do me a favor."';
+    cues.push(toneCue);
+    return `<div style="font-size:12px; color:#166534; background:#f0fdf4; border-radius:6px; padding:3px 8px; margin-top:4px; display:inline-block;">🗣️ ${cues.join(' · ')}</div>`;
+  }
+
   function renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning = '') {
     const bar = document.getElementById('tpCharMnemonicBar');
     if (!bar) return;
@@ -1396,6 +1419,7 @@
             <span class="tp-cmb-badge">💡 ${esc(match.author || 'Author Pick')}</span>
           </div>
           <div class="tp-cmb-text"><b>"${esc(match.meaning)}"</b> — ${renderSafeRich(match.mnemonic)}</div>
+          ${buildPhonicsMicroTip(treesStr || match.trees)}
         </div>
         <div class="tp-cmb-actions">
           ${navBtns}
@@ -1443,6 +1467,7 @@
             <span class="tp-cmb-badge">🌱 New Word</span>
           </div>
           <div class="tp-cmb-text">No community trick for <b>${esc(charHz)}</b> yet — invent a funny English sound association and get featured!</div>
+          ${buildPhonicsMicroTip(treesStr)}
         </div>
         <div class="tp-cmb-actions">
           <button type="button" class="tp-pill-btn primary" id="tpBarAddBtn">+ Write Your Trick</button>

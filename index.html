@@ -60,6 +60,19 @@
 
     .container { max-width: 960px; margin: 18px auto; padding: 0 16px 60px 16px; }
 
+    .hero-contrast {
+      display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px;
+    }
+    .contrast-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid #c8e6c9; background: #fff; color: #1b241e; font-size: 13px; cursor: pointer;
+      transition: background .12s, border-color .12s;
+    }
+    .contrast-pill:hover { background: #e8f5e9; border-color: #2e7d32; }
+    .contrast-pill .py-old { color: #64748b; text-decoration: line-through; font-size: 12px; }
+    .contrast-pill .tp-new { color: #1b5e20; font-style: italic; font-weight: 800; font-size: 14px; }
+    .contrast-pill .hz-sm { color: #475569; font-size: 12px; }
+
     .smart-panel {
       width: 100%; background: var(--card); padding: 14px 16px; border-radius: 16px;
       box-shadow: 0 2px 12px rgba(0,0,0,0.04); border: 1px solid var(--border);
@@ -363,6 +376,11 @@
       <div class="hero no-print">
         <h1 id="uiHeroTitle">Read Chinese like English.</h1>
         <p id="uiHeroSub">Type or paste any Chinese or English — English auto-translates to Chinese, giving you 4 lines (English · Trees Pinyin · Pinyin · 漢字). Click any character to speak &amp; remember.</p>
+        <div class="hero-contrast" aria-label="Natural Phonics Contrast Examples">
+          <button type="button" class="contrast-pill" data-contrast-zh="谢谢"><span class="py-old">xièxie</span> → <span class="tp-new">seer4 seer</span> <span class="hz-sm">谢谢</span> 🔊</button>
+          <button type="button" class="contrast-pill" data-contrast-zh="请问"><span class="py-old">qǐng wèn</span> → <span class="tp-new">tsing3 wer-n4</span> <span class="hz-sm">请问</span> 🔊</button>
+          <button type="button" class="contrast-pill" data-contrast-zh="日元"><span class="py-old">rì yuán</span> → <span class="tp-new">(r)th4 yee(oo)an2</span> <span class="hz-sm">日元</span> 🔊</button>
+        </div>
       </div>
 
       <div class="smart-panel no-print" id="smartDropPanel">

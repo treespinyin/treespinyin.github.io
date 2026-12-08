@@ -435,6 +435,14 @@
     const on = (id, evt, fn) => { const el = $(id); if (el) el.addEventListener(evt, fn); };
     moveVoiceToMoreTools();
     initExampleChips();
+    document.querySelectorAll('.contrast-pill[data-contrast-zh]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const zh = btn.getAttribute('data-contrast-zh') || '';
+        if (zh && typeof speakSingleOrSentence === 'function') {
+          try { speakSingleOrSentence(zh); } catch (e) {}
+        }
+      });
+    });
     on('uiTreesBtn', 'click', runFromInput);
     on('uiMoreBtn', 'click', () => toggleMore());
 
