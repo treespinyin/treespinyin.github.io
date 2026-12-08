@@ -43,23 +43,31 @@
       en: 'to be / yes'
     },
     {
-      title: '5. Drop the curling -r (except 二, 儿)',
-      tag: '(r)dser4 · uh-er4 · (uh)-er',
-      hint: 'Say <b>er</b> &amp; <b>ar</b> softly without curling the <i>r</i> (British <i>her</i> / <i>bar</i>) — <b>except</b> standalone <b>二</b> (<i>uh-er4</i>) and <b>儿</b> (<i>(uh)-er</i>).',
-      hz: '这，二，儿',
-      py: 'zhè, èr, ér',
-      en: 'this / two / son'
+      title: '5. Drop the curling -r',
+      tag: '(r)dser4',
+      hint: 'Say <b>er</b> &amp; <b>ar</b> softly without curling the <i>r</i> (like British <i>her</i> or <i>bar</i>) — except standalone <b>二</b> and <b>儿</b>.',
+      hz: '这',
+      py: 'zhè',
+      en: 'this'
     },
     {
-      title: '6. Open-mouth an / ang',
-      tag: 'san',
-      hint: 'Say <b>an</b> &amp; <b>ang</b> with an open mouth (closer to <i>on</i> and <i>song</i>, not flat <i>man</i>/<i>bang</i>) — except <b>yan, ian, üan</b>, which sound like <i>yen</i>.',
-      hz: '三',
-      py: 'sān',
-      en: 'three'
+      title: '6. Standalone er (curls -r)',
+      tag: 'uh-er4',
+      hint: 'Standalone <b>二</b> <i>does</i> curl the <i>r</i>: start with a relaxed <b>uh</b> and glide into American <b>er</b> (Tone 4 drop).',
+      hz: '二',
+      py: 'èr',
+      en: 'two'
     },
     {
-      title: '7. ( ), Hyphen -, Capital L',
+      title: '7. Standalone er (curls -r)',
+      tag: '(uh)-er',
+      hint: 'Standalone <b>儿</b> also curls the <i>r</i>: a light <b>(uh)</b> glide into American <b>er</b>.',
+      hz: '儿',
+      py: 'ér',
+      en: 'son / child'
+    },
+    {
+      title: '8. ( ), Hyphen -, Capital L',
       tag: 'kooie4 Ler4',
       hint: 'Sounds like <b><u>qui</u>(te) <u>lo</u>(vely)</b> — skip letters in <b>( )</b>. Hyphen in <b>er-n / er-ng</b> prevents <i>rn</i> looking like <i>m</i>. <b>L</b> is always L (never I).',
       hz: '快乐',
@@ -67,7 +75,7 @@
       en: 'happy'
     },
     {
-      title: '8. Read it like English + Memory Hook',
+      title: '9. Read it like English + Memory Hook',
       tag: 'Lie2 ds4',
       hint: 'Sounds like <b>Lies</b>: <i>"The truth LIES in where you come FROM."</i> Notice <b>ds4</b> also carries a brief voiced airflow.',
       hz: '来自',
