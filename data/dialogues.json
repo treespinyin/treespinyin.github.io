@@ -3,8 +3,20 @@
   "note": "Add new dialogue levels to the 'items' array below — Challenges will load them automatically with zero code changes.",
   "items": [
     {
+      "id": "dlg_starter",
+      "badge": "🌱 Lv.1 First 4 Phrases (Super Short)",
+      "title": "Level 1: First 4 Everyday Phrases",
+      "subtitle": "Start super short — just 2 to 3 characters per line!",
+      "lines": [
+        { "speaker": "You", "zh": "你好！", "en": "Hello!" },
+        { "speaker": "You", "zh": "謝謝！", "en": "Thank you!" },
+        { "speaker": "Friend", "zh": "不客氣。", "en": "You're welcome." },
+        { "speaker": "You", "zh": "再見！", "en": "Goodbye!" }
+      ]
+    },
+    {
       "id": "dlg_boba",
-      "badge": "🧋 Ordering Milk Tea",
+      "badge": "🧋 Lv.2 Ordering Milk Tea",
       "title": "Dialogue 1: Ordering Milk Tea & Dumplings",
       "subtitle": "Order a drink, ask for mildly spicy food, and get the check!",
       "lines": [

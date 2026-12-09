@@ -30,7 +30,8 @@
   let searchKeyword = '';
   let activeChallengeId = '';
   let activeChallengeCat = ''; // '' | 'dialogue' | 'funny' | 'pick_classic' | 'custom'
-  let activeChallengeStep = 1; // 1 = Listen, 2 = Repeat, 3 = Recite (blanked)
+  let activeChallengeStep = 1; // 1 = Listen (1 line), 2 = Repeat (1 line), 3 = Full Recite (blanked)
+  let activeLineIdx = 0;
   let dialoguesCache = null;
   let customChallengeText = '';
   let customChallengeLines = [];
@@ -2383,22 +2384,27 @@
       ` : `
       <div class="tp-challenge-box">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="tp-pill-btn ${activeChallengeStep === 1 ? 'primary' : ''}" data-chstep="1">⭐ 1. Listen</button>
-            <button type="button" class="tp-pill-btn ${activeChallengeStep === 2 ? 'primary' : ''}" data-chstep="2">⭐⭐ 2. Repeat</button>
-            <button type="button" class="tp-pill-btn ${activeChallengeStep === 3 ? 'primary' : ''}" data-chstep="3">⭐⭐⭐ 3. Recite (Blanked)</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="tp-pill-btn ${activeChallengeStep !== 3 ? 'primary' : ''}" data-chstep="1">🎯 Practice (1 Sentence)</button>
+            <button type="button" class="tp-pill-btn ${activeChallengeStep === 3 ? 'primary' : ''}" data-chstep="3">🙈 Recite (Blanked)</button>
           </div>
           <div style="display:flex; align-items:center; gap:8px;">
             <span style="font-size:13px; font-weight:700; color:#b45309;">${curStars > 0 ? '⭐'.repeat(curStars) : '☆ ☆ ☆'}</span>
-            <span id="tpChTimer" style="font-family:monospace; font-size:16px; font-weight:800; background:#f1f8e9; color:#1b5e20; padding:4px 12px; border-radius:10px; border:1px solid #c5e1a5;">⏱️ 30s</span>
+            <span id="tpChTimer" style="font-family:monospace; font-size:14px; font-weight:800; background:#f1f8e9; color:#1b5e20; padding:4px 10px; border-radius:10px; border:1px solid #c5e1a5;">⏱️ 10s</span>
           </div>
+        </div>
+
+        <div id="tpChLineNav" style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 0;">
+          <button type="button" id="tpChPrevLine" class="tp-pill-btn">◀ Prev</button>
+          <span id="tpChLineCounter" style="font-size:13.5px; font-weight:800; color:#1b5e20;">Sentence 1 / 1</span>
+          <button type="button" id="tpChNextLine" class="tp-pill-btn">Next ▶</button>
         </div>
 
         <div id="tpChLines" style="display:flex; flex-direction:column; gap:6px;"></div>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button type="button" id="tpChDemoBtn" class="btn-main btn-soft" style="flex:0.6;">🔊 Listen Demo</button>
-          <button type="button" id="tpChStartBtn" class="btn-main btn-green">${activeChallengeStep === 3 ? '🎙️ Start Recite Test' : '🎙️ Start 30s Voice Challenge'}</button>
+          <button type="button" id="tpChDemoBtn" class="btn-main btn-soft" style="flex:0.6;">🔊 Listen</button>
+          <button type="button" id="tpChStartBtn" class="btn-main btn-green">🎙️ Speak This Sentence</button>
           <button type="button" id="tpChVideoBtn" class="btn-main btn-blue" style="flex:0.8;">🎬 Record 9:16 Video</button>
         </div>
 
@@ -2414,6 +2420,7 @@
         activeChallengeCat = catSel.value;
         activeChallengeId = '';
         activeChallengeStep = 1;
+        activeLineIdx = 0;
         render30sChallenge(container);
       });
     }
@@ -2422,12 +2429,14 @@
       itemSel.addEventListener('change', () => {
         activeChallengeId = itemSel.value;
         activeChallengeStep = 1;
+        activeLineIdx = 0;
         render30sChallenge(container);
       });
     }
     container.querySelectorAll('[data-chstep]').forEach(btn => {
       btn.addEventListener('click', () => {
         activeChallengeStep = parseInt(btn.getAttribute('data-chstep'), 10) || 1;
+        activeLineIdx = 0;
         render30sChallenge(container);
       });
     });
@@ -2495,15 +2504,37 @@
       next();
     };
 
+    let cachedRenderedLines = current.lines || [];
+    const getStepTargetLines = (allLines) => {
+      const list = allLines || [];
+      if (list.length <= 1) return list;
+      const idx = Math.max(0, Math.min(list.length - 1, activeLineIdx));
+      return [list[idx]];
+    };
+
     const renderChallengeLinesEl = (lines) => {
+      cachedRenderedLines = lines || [];
       const linesEl = container.querySelector('#tpChLines');
       if (!linesEl) return;
+      const counterEl = container.querySelector('#tpChLineCounter');
+      const prevLineBtn = container.querySelector('#tpChPrevLine');
+      const nextLineBtn = container.querySelector('#tpChNextLine');
+      if (cachedRenderedLines.length > 0) {
+        activeLineIdx = Math.max(0, Math.min(cachedRenderedLines.length - 1, activeLineIdx));
+      } else {
+        activeLineIdx = 0;
+      }
+      if (counterEl) counterEl.textContent = cachedRenderedLines.length ? `Sentence ${activeLineIdx + 1} / ${cachedRenderedLines.length}` : 'Sentence 0 / 0';
+      if (prevLineBtn) prevLineBtn.disabled = activeLineIdx <= 0;
+      if (nextLineBtn) nextLineBtn.disabled = activeLineIdx >= cachedRenderedLines.length - 1;
+
+      const toDisplay = getStepTargetLines(cachedRenderedLines);
       linesEl.innerHTML = '';
-      if (!lines || !lines.length) {
+      if (!toDisplay.length) {
         linesEl.innerHTML = '<div style="color:#64748b; text-align:center; padding:12px;">Type any English or Chinese above and click <b>Translate &amp; Load</b>.</div>';
         return;
       }
-      lines.forEach(l => {
+      toDisplay.forEach(l => {
         const block = document.createElement('div');
         block.className = 'sentence-block';
         block.style.cssText = l.isHeading
@@ -2600,20 +2631,23 @@
       });
     }
 
-    const getActiveFullZh = () => isCustom
-      ? customChallengeLines.map(l => l.zh).join('')
-      : (isPickClassic ? getPickedClassicLines().map(l => l.zh).join('') : fullZh);
+    const prevLineBtn = container.querySelector('#tpChPrevLine');
+    const nextLineBtn = container.querySelector('#tpChNextLine');
+    if (prevLineBtn) prevLineBtn.addEventListener('click', () => { activeLineIdx = Math.max(0, activeLineIdx - 1); renderChallengeLinesEl(cachedRenderedLines); });
+    if (nextLineBtn) nextLineBtn.addEventListener('click', () => { activeLineIdx = Math.min(Math.max(0, cachedRenderedLines.length - 1), activeLineIdx + 1); renderChallengeLinesEl(cachedRenderedLines); });
+
     const getActiveLines = () => isCustom
       ? customChallengeLines
       : (isPickClassic ? getPickedClassicLines() : current.lines);
+    const getActiveFullZh = () => getStepTargetLines(getActiveLines()).map(l => l.zh).join('');
 
     if (isPickClassic) {
-      initClassicChallengePicker(container, () => renderChallengeLinesEl(getPickedClassicLines()));
+      initClassicChallengePicker(container, () => { activeLineIdx = 0; renderChallengeLinesEl(getPickedClassicLines()); });
     }
 
     container.querySelector('#tpChDemoBtn').addEventListener('click', () => {
       awardChallengeStars(current.id, 1);
-      playLinesQueue(getActiveLines());
+      playLinesQueue(getStepTargetLines(getActiveLines()));
     });
 
     // 一鍵導入主工作台並啟動內建 9:16 分屏錄影工坊
@@ -2647,8 +2681,8 @@
       liveEl.textContent = '🎙️ Listening... Read the Trees Pinyin lines aloud now!';
       startBtn.textContent = '⏹️ Finish & Grade Now';
 
-      challengeSecondsLeft = 30;
-      timerEl.textContent = '⏱️ 30s';
+      challengeSecondsLeft = 10;
+      timerEl.textContent = '⏱️ 10s';
 
       let transcriptAll = '';
       const rec = new SR();
