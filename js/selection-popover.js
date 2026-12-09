@@ -20,6 +20,17 @@
     return '';
   }
 
+  function ensureBilingualAlignLoaded() {
+    if (global.TreesBilingualAlign) return;
+    if (document.querySelector('script[data-tp-bilingual-align]')) return;
+    const sc = document.createElement('script');
+    sc.src = `${getBasePath()}js/bilingual-align.js`;
+    sc.async = true;
+    sc.dataset.tpBilingualAlign = '1';
+    (document.head || document.documentElement).appendChild(sc);
+  }
+  ensureBilingualAlignLoaded();
+
   function esc(str) {
     return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
@@ -78,7 +89,8 @@
 
     for (const ch of Array.from(String(zh || ''))) {
       const col = document.createElement('span');
-      col.style.cssText = 'display:inline-flex; flex-direction:column; align-items:center; line-height:1.25;';
+      col.className = 'tp-char-col';
+      col.style.cssText = 'display:inline-flex; flex-direction:column; align-items:center; line-height:1.25; padding:1px 2px;';
       if (HAS_ZH.test(ch)) {
         let numPy = '';
         let symPy = '';
@@ -93,9 +105,9 @@
         col.style.cursor = 'pointer';
         col.title = `Click to speak ${ch}`;
         col.innerHTML = `
-          <span style="font-size:13.5px; font-style:italic; font-weight:800; color:#1b5e20;">${esc(tp)}</span>
-          <span style="font-size:11px; color:#64748b;">${esc(symPy || numPy)}</span>
-          <span style="font-size:20px; font-weight:700; color:#111;">${esc(ch)}</span>
+          <span class="tp-cell-trees" style="font-size:13.5px; font-style:italic; font-weight:800; color:#1b5e20;">${esc(tp)}</span>
+          <span class="tp-cell-py" style="font-size:11px; color:#64748b;">${esc(symPy || numPy)}</span>
+          <span class="tp-cell-hz" style="font-size:20px; font-weight:700; color:#111;">${esc(ch)}</span>
         `;
         col.addEventListener('click', () => {
           speakTw(ch);
@@ -210,25 +222,37 @@
       if (mySeq !== activeSeq) return;
       const s = sentences[i];
       const row = document.createElement('div');
+      row.className = 'sentence-block';
       row.style.cssText = 'background:#f8faf9;border:1px solid #d5e2d8;border-radius:10px;padding:10px 12px;';
       body.appendChild(row);
 
       if (HAS_ZH.test(s)) {
         zhCollected[i] = s;
-        row.innerHTML = `<div style="font-size:13px;color:#64748b;margin-bottom:4px;" data-en-slot>⏳ Translating...</div>`;
+        row.innerHTML = `<div class="tp-line-en tp-en-pending" style="font-size:13px;color:#64748b;margin-bottom:4px;" data-en-slot>⏳ Translating...</div>`;
         row.appendChild(buildAlignedCharRow(s));
         const en = await translateOne(s, 'zh-CN', 'en');
         if (mySeq !== activeSeq) return;
         const enSlot = row.querySelector('[data-en-slot]');
-        if (enSlot) enSlot.textContent = en || '';
+        if (enSlot) {
+          enSlot.classList.remove('tp-en-pending');
+          enSlot.style.color = '#0f172a';
+          enSlot.style.fontWeight = '700';
+          enSlot.textContent = en || '';
+        }
+        if (global.TreesBilingualAlign && typeof global.TreesBilingualAlign.enhanceSentenceBlock === 'function') {
+          global.TreesBilingualAlign.enhanceSentenceBlock(row);
+        }
       } else {
-        row.innerHTML = `<div style="font-size:13.5px;font-weight:700;color:#0f172a;">${esc(s)}</div><div style="font-size:12.5px;color:#64748b;margin-top:4px;">⏳ Translating...</div>`;
+        row.innerHTML = `<div class="tp-line-en tp-en-pending" style="font-size:13.5px;font-weight:700;color:#0f172a;">${esc(s)}</div><div style="font-size:12.5px;color:#64748b;margin-top:4px;">⏳ Translating...</div>`;
         const zh = await translateOne(s, 'en', 'zh-CN');
         if (mySeq !== activeSeq) return;
         const finalZh = zh || s;
         zhCollected[i] = finalZh;
-        row.innerHTML = `<div style="font-size:13.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">${esc(s)}</div>`;
+        row.innerHTML = `<div class="tp-line-en" style="font-size:13.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">${esc(s)}</div>`;
         row.appendChild(buildAlignedCharRow(finalZh));
+        if (global.TreesBilingualAlign && typeof global.TreesBilingualAlign.enhanceSentenceBlock === 'function') {
+          global.TreesBilingualAlign.enhanceSentenceBlock(row);
+        }
       }
     }
   }
