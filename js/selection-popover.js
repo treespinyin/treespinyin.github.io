@@ -24,7 +24,7 @@
     if (global.TreesBilingualAlign) return;
     if (document.querySelector('script[data-tp-bilingual-align]')) return;
     const sc = document.createElement('script');
-    sc.src = `${getBasePath()}js/bilingual-align.js?v=20261209b`;
+    sc.src = `${getBasePath()}js/bilingual-align.js?v=20261209c`;
     sc.async = true;
     sc.dataset.tpBilingualAlign = '1';
     (document.head || document.documentElement).appendChild(sc);

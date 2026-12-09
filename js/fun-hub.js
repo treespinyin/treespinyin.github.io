@@ -173,19 +173,27 @@
     if (jsonFetched) return jsonCache;
     if (jsonFetchPromise) return jsonFetchPromise;
     jsonFetchPromise = (async () => {
-      try {
-        const url = (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getURL)
-          ? chrome.runtime.getURL('data/mnemonics.json')
-          : 'data/mnemonics.json';
-        const r = await fetch(url);
-        if (r.ok) {
-          const d = await r.json().catch(() => null);
-          const arr = Array.isArray(d) ? d : (d && Array.isArray(d.items) ? d.items : []);
-          jsonCache = arr.map(mapJsonMnemonicItem).filter(Boolean);
-          jsonFetched = true;
-          renderActiveSubTab();
-        }
-      } catch (e) {}
+      const urls = (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getURL)
+        ? ['https://media.treespinyin.com/mnemonics/mnemonics.json', chrome.runtime.getURL('data/mnemonics.json')]
+        : ['https://media.treespinyin.com/mnemonics/mnemonics.json', 'data/mnemonics.json', '../data/mnemonics.json'];
+      for (const url of urls) {
+        try {
+          const ctrl = new AbortController();
+          const timer = setTimeout(() => ctrl.abort(), 3000);
+          const r = await fetch(url, { signal: ctrl.signal });
+          clearTimeout(timer);
+          if (r.ok) {
+            const d = await r.json().catch(() => null);
+            const arr = Array.isArray(d) ? d : (d && Array.isArray(d.items) ? d.items : []);
+            if (arr.length > 0) {
+              jsonCache = arr.map(mapJsonMnemonicItem).filter(Boolean);
+              jsonFetched = true;
+              renderActiveSubTab();
+              return jsonCache;
+            }
+          }
+        } catch (e) {}
+      }
       return jsonCache;
     })();
     return jsonFetchPromise;
@@ -1357,24 +1365,14 @@
     const clean = normHanziKey(phraseZh).replace(/[^\u4e00-\u9fa5]/g, '');
     if (clean.length < 2) return [];
     const all = getAllMnemonics().sort((a, b) => (b.likes || 0) - (a.likes || 0) || (b.createdAt || 0) - (a.createdAt || 0));
-    const sentClauses = splitHanziClauses(fullSentenceZh);
-    const skipParticles = new Set(['的', '地', '得', '了', '着', '过', '们', '吗', '呢', '吧', '不', '没', '一', '是', '在', '有', '这', '那', '个', '之']);
     const seen = new Set();
     const out = [];
+    // 嚴格規則：拆字只展示詞庫裡「精確單字匹配」的記憶法，絕不硬拉無關多字詞（如碳中和、不客氣）湊數！
     for (const ch of Array.from(clean)) {
-      if (seen.has(ch) || skipParticles.has(ch)) continue;
+      if (seen.has(ch)) continue;
       seen.add(ch);
       const exact = all.find(item => normHanziKey(item.hanzi) === ch);
-      if (exact) { out.push({ ch, item: exact }); continue; }
-      const inSent = sentClauses.length
-        ? all.find(item => { const k = normHanziKey(item.hanzi); return k.length >= 2 && k.includes(ch) && sentClauses.some(cl => cl.includes(k)); })
-        : null;
-      if (inSent) { out.push({ ch, item: inSent }); continue; }
-      const shortHits = all.filter(item => {
-        const k = normHanziKey(item.hanzi);
-        return k.includes(ch) && k.length <= 3;
-      }).sort((a, b) => a.hanzi.length - b.hanzi.length);
-      if (shortHits[0]) out.push({ ch, item: shortHits[0] });
+      if (exact) out.push({ ch, item: exact });
     }
     return out;
   }
@@ -1388,7 +1386,7 @@
     const exactHits = all.filter(item => normHanziKey(item.hanzi) === simpChar);
     if (exactHits.length > 0) return exactHits;
 
-    // 2. 包含該字且完整出現在同一分句裡的多字詞（嚴禁跨逗號/句號拼接，例如絕不把「太平，山」拼成「太平山」）
+    // 2. 包含該字且完整出現在同一分句裡的多字詞（嚴禁跨逗號/句號拼接）
     if (sentClauses.length) {
       const phraseHits = all.filter(item => {
         const sHz = normHanziKey(item.hanzi);
@@ -1397,11 +1395,7 @@
       if (phraseHits.length > 0) return phraseHits;
     }
 
-    // 3. 單字時：包含該字的詞條（多字詞組無整詞收錄時留給拆字區展示每個字的記憶法）
-    if (simpChar.length === 1) {
-      const partialHits = all.filter(item => normHanziKey(item.hanzi).includes(simpChar));
-      if (partialHits.length > 0) return partialHits.slice(0, 10);
-    }
+    // 3. 嚴格原則：詞庫若沒有該字/詞的精確記憶條，絕不硬拉無關詞湊數，返回空陣列讓底部欄乾淨顯示讀音、聲調與拆字記憶
     return [];
   }
 

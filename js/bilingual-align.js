@@ -102,10 +102,20 @@
         background: rgba(34, 197, 94, 0.22);
       }
       .tp-en-word.tp-word-active,
-      .word-token.tp-word-active {
+      .word-token.tp-word-active,
+      .tp-char-col.tp-word-active {
         background: #fef08a !important;
         color: #111827 !important;
-        border-radius: 4px !important;
+        border-radius: 5px !important;
+      }
+      .tp-char-col.tp-word-active .tp-cell-trees {
+        color: #166534 !important;
+      }
+      .tp-char-col.tp-word-active .tp-cell-py {
+        color: #475569 !important;
+      }
+      .tp-char-col.tp-word-active .tp-cell-hz {
+        color: #111827 !important;
       }
     `;
     (document.head || document.documentElement).appendChild(style);
@@ -187,30 +197,100 @@
     return null;
   }
 
-  async function translateEnToZh(word) {
+  const STOP_EN = new Set(['the','a','an','to','of','in','on','at','is','are','was','were','be','and','or','it','for','with','by','as','that','this','from','into','its']);
+  const ZH_PARTICLES = new Set(['的','地','得','了','着','著','过','過','们','們','吗','嗎','呢','吧','啊','之','和','与','與','及']);
+
+  async function translateEnToZhCandidates(word) {
     const clean = String(word || '').trim().toLowerCase();
-    if (!clean) return '';
+    if (!clean) return { primary: '', candidates: [] };
     if (transCache.has(clean)) return transCache.get(clean);
 
-    if (typeof global.translateFast === 'function') {
-      try {
-        const r = await global.translateFast(clean, 'en', 'zh');
-        const zh = String(r || '').replace(/[^\u4e00-\u9fa5]/g, '');
-        if (zh) { transCache.set(clean, zh); return zh; }
-      } catch (e) {}
-    }
     try {
-      const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&q=${encodeURIComponent(clean)}`);
+      const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&dt=bd&q=${encodeURIComponent(clean)}`);
       if (r.ok) {
         const d = await r.json();
         const raw = (Array.isArray(d) && Array.isArray(d[0]))
           ? d[0].map(x => (x && x[0]) ? x[0] : '').join('').trim()
           : '';
-        const zh = raw.replace(/[^\u4e00-\u9fa5]/g, '');
-        if (zh) { transCache.set(clean, zh); return zh; }
+        const primary = raw.replace(/[^\u4e00-\u9fa5]/g, '');
+        const set = new Set();
+        if (primary) set.add(primary);
+        if (Array.isArray(d) && Array.isArray(d[1])) {
+          for (const posBlock of d[1]) {
+            if (Array.isArray(posBlock) && Array.isArray(posBlock[1])) {
+              for (const syn of posBlock[1].slice(0, 8)) {
+                const s = String(syn || '').replace(/[^\u4e00-\u9fa5]/g, '');
+                if (s) set.add(s);
+              }
+            }
+          }
+        }
+        const res = { primary, candidates: Array.from(set).slice(0, 12) };
+        if (res.candidates.length) { transCache.set(clean, res); return res; }
       }
     } catch (e) {}
-    return '';
+
+    if (typeof global.translateFast === 'function') {
+      try {
+        const r = await global.translateFast(clean, 'en', 'zh');
+        const zh = String(r || '').replace(/[^\u4e00-\u9fa5]/g, '');
+        if (zh) {
+          const res = { primary: zh, candidates: [zh] };
+          transCache.set(clean, res);
+          return res;
+        }
+      } catch (e) {}
+    }
+    return { primary: '', candidates: [] };
+  }
+
+  function toSimpStr(s) {
+    return (global.TreesTextUtils && typeof global.TreesTextUtils.toSimplified === 'function')
+      ? global.TreesTextUtils.toSimplified(String(s || ''))
+      : String(s || '');
+  }
+
+  // 高置信度實詞比對：嚴格只在「單一無標點分句內」找精確連續命中，絕不跨逗號、絕不盲猜
+  function findExactZhColsInBlock(block, zhCandidates) {
+    if (!block || !zhCandidates || !zhCandidates.length) return null;
+    const cols = Array.from(block.querySelectorAll('.tp-char-col'));
+    if (!cols.length) return null;
+
+    // 按標點切分成完全獨立的分句陣列，杜絕跨逗號拼接（如絕不把「太平，山」拼成「太平山」）
+    const clauses = [];
+    let cur = [];
+    cols.forEach(col => {
+      const hzEl = col.querySelector('.tp-cell-hz');
+      const raw = (hzEl ? hzEl.textContent : '') || '';
+      const ch = raw.replace(/[^\u4e00-\u9fa5]/g, '');
+      if (ch) {
+        cur.push({ col, ch, simp: toSimpStr(ch) });
+      } else if (cur.length) {
+        clauses.push(cur);
+        cur = [];
+      }
+    });
+    if (cur.length) clauses.push(cur);
+
+    // 優先比對 2 字以上實詞，再比對 1 字實詞（排除虛詞）
+    const sortedCands = Array.from(new Set(zhCandidates.map(c => toSimpStr(c).replace(/[^\u4e00-\u9fa5]/g, '')).filter(Boolean)))
+      .sort((a, b) => b.length - a.length);
+
+    for (const cand of sortedCands) {
+      if (cand.length === 1 && ZH_PARTICLES.has(cand)) continue;
+      for (const cl of clauses) {
+        const clStr = cl.map(x => x.simp).join('');
+        const pos = clStr.indexOf(cand);
+        if (pos >= 0) {
+          const matched = cl.slice(pos, pos + cand.length);
+          return {
+            cols: matched.map(x => x.col),
+            word: matched.map(x => x.ch).join('')
+          };
+        }
+      }
+    }
+    return null;
   }
 
   function compileZhToPhonetics(zh) {
@@ -275,34 +355,55 @@
 
     const candidates = lemmatizeEnglish(cleanWord);
     if (!candidates.length) return;
-    const baseLemma = candidates[candidates.length > 1 ? 1 : 0];
+    const isContentEn = !STOP_EN.has(candidates[0]);
+    const sentenceBlock = activeEl && activeEl.closest ? activeEl.closest('.sentence-block') : null;
 
-    // 1. 優先查詢 Cloudflare 託管的 Trees Pinyin 核心詞庫 JSON
+    // 1. 查詢 Cloudflare 核心詞庫 + 免費多義詞典，收集候選中文實詞
     const vocab = await loadCoreVocab();
     const hit = matchVocabByCandidates(vocab, candidates);
+    const queryWord = candidates[1] || candidates[0];
+    let dictRes = { primary: '', candidates: [] };
+    if (!hit || (sentenceBlock && isContentEn)) {
+      dictRes = await translateEnToZhCandidates(queryWord);
+      if (!dictRes.primary && queryWord !== candidates[0]) {
+        dictRes = await translateEnToZhCandidates(candidates[0]);
+      }
+    }
+
+    // 2. 高置信度實詞比對：若在當前句子的同一分句裡精確命中實詞中文，高亮該中文詞組並以它為主顯示記憶條；對不上則絕不亂亮！
+    if (sentenceBlock && isContentEn) {
+      const searchList = [];
+      if (hit && hit.hanzi) searchList.push(hit.hanzi);
+      searchList.push(...(dictRes.candidates || []));
+      const exactInSent = findExactZhColsInBlock(sentenceBlock, searchList);
+      if (exactInSent && exactInSent.cols.length) {
+        exactInSent.cols.forEach(c => c.classList.add('tp-word-active'));
+        const treesStr = exactInSent.cols.map(c => (c.querySelector('.tp-cell-trees') || {}).textContent || '').filter(Boolean).join(' ');
+        const pyStr = exactInSent.cols.map(c => (c.querySelector('.tp-cell-py') || {}).textContent || '').filter(Boolean).join(' ');
+        speakZhClean(exactInSent.word);
+        if (global.TreesFunHub && typeof global.TreesFunHub.showCharBar === 'function') {
+          global.TreesFunHub.showCharBar(exactInSent.word, treesStr, pyStr, '', cleanWord);
+        }
+        return;
+      }
+    }
+
+    // 3. 句中無精確對應（例如古詩文學意譯）：不亂亮任何漢字，直接用詞庫/詞典中文朗讀並乾淨顯示記憶條
     if (hit) {
       const phon = hit.trees ? { trees: hit.trees, py: hit.pinyin } : compileZhToPhonetics(hit.hanzi);
       speakZhClean(hit.hanzi);
       if (global.TreesFunHub && typeof global.TreesFunHub.showCharBar === 'function') {
-        const label = baseLemma !== cleanWord.toLowerCase()
-          ? `${cleanWord} → ${baseLemma} · ${hit.meaning}`
-          : `${cleanWord} · ${hit.meaning}`;
-        global.TreesFunHub.showCharBar(hit.hanzi, phon.trees, phon.py, '', label);
+        global.TreesFunHub.showCharBar(hit.hanzi, phon.trees, phon.py, '', cleanWord);
       }
       return;
     }
 
-    // 2. 詞庫未命中：走輕量翻譯接口返回中文並自動轉 Trees Pinyin 注音
-    const queryWord = candidates[1] || candidates[0];
-    let zh = await translateEnToZh(queryWord);
-    if (!zh && queryWord !== candidates[0]) zh = await translateEnToZh(candidates[0]);
+    const zh = dictRes.primary || '';
     if (!zh) return;
-
     const phon = compileZhToPhonetics(zh);
     speakZhClean(zh);
     if (global.TreesFunHub && typeof global.TreesFunHub.showCharBar === 'function') {
-      const label = queryWord !== cleanWord.toLowerCase() ? `${cleanWord} (${queryWord})` : cleanWord;
-      global.TreesFunHub.showCharBar(zh, phon.trees, phon.py, '', label);
+      global.TreesFunHub.showCharBar(zh, phon.trees, phon.py, '', cleanWord);
     }
   }
 
