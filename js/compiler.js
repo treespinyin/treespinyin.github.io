@@ -145,3 +145,4 @@ const TreesCompiler = {
     return `${mappedInitial}${mappedFinal}${tone}`;
   }
 };
+if (typeof window !== 'undefined') window.TreesCompiler = TreesCompiler;

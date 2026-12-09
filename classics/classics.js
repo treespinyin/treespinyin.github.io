@@ -17,7 +17,7 @@
 
   const UI_STRINGS = {
     en: {
-      navTranslator: '✨ AI & File Translator',
+      navTranslator: '🌳 Trees Pinyin Converter',
       navStories: '📚 Storybooks',
       navClassics: '📜 Classics',
       langBtn: '中文',

@@ -65,7 +65,8 @@
     const tParts = [];
     const pParts = [];
     const hasPP = !!(global.pinyinPro && typeof global.pinyinPro.pinyin === 'function');
-    const hasComp = !!(global.TreesCompiler && typeof global.TreesCompiler.compile === 'function');
+    const comp = (typeof TreesCompiler !== 'undefined' ? TreesCompiler : global.TreesCompiler);
+    const hasComp = !!(comp && typeof comp.compile === 'function');
     for (const ch of Array.from(String(zh))) {
       if (HAS_ZH.test(ch)) {
         let numPy = '';
@@ -77,7 +78,7 @@
         if (!numPy && global.TreesDict && global.TreesDict[ch]) {
           numPy = String(global.TreesDict[ch]).split(/[,\s/]+/)[0] || '';
         }
-        tParts.push(numPy && hasComp ? global.TreesCompiler.compile(numPy) : (numPy || ch));
+        tParts.push(numPy && hasComp ? comp.compile(numPy) : (numPy || ch));
         pParts.push(symPy || numPy || ch);
       } else if (ch.trim()) {
         tParts.push(ch);
