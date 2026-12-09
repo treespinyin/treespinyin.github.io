@@ -60,18 +60,34 @@
     return out.slice(0, 12);
   }
 
-  function zhToTrees(zh) {
-    if (!zh) return '';
-    try {
-      if (global.pinyinPro && typeof global.pinyinPro.pinyin === 'function' && global.TreesCompiler) {
-        const arr = global.pinyinPro.pinyin(zh, { toneType: 'num', type: 'array' });
-        return arr.map((py, i) => HAS_ZH.test(zh[i]) ? global.TreesCompiler.compile(py) : zh[i]).join(' ');
+  function zhToTreesAndPinyin(zh) {
+    if (!zh) return { trees: '', py: '' };
+    const tParts = [];
+    const pParts = [];
+    const hasPP = !!(global.pinyinPro && typeof global.pinyinPro.pinyin === 'function');
+    const hasComp = !!(global.TreesCompiler && typeof global.TreesCompiler.compile === 'function');
+    for (const ch of Array.from(String(zh))) {
+      if (HAS_ZH.test(ch)) {
+        let numPy = '';
+        let symPy = '';
+        if (hasPP) {
+          try { numPy = global.pinyinPro.pinyin(ch, { toneType: 'num' }) || ''; } catch (e) {}
+          try { symPy = global.pinyinPro.pinyin(ch, { toneType: 'symbol' }) || ''; } catch (e) {}
+        }
+        if (!numPy && global.TreesDict && global.TreesDict[ch]) {
+          numPy = String(global.TreesDict[ch]).split(/[,\s/]+/)[0] || '';
+        }
+        tParts.push(numPy && hasComp ? global.TreesCompiler.compile(numPy) : (numPy || ch));
+        pParts.push(symPy || numPy || ch);
+      } else if (ch.trim()) {
+        tParts.push(ch);
+        pParts.push(ch);
       }
-      if (global.TreesTextUtils && typeof global.TreesTextUtils.compileHanziToTrees === 'function') {
-        return global.TreesTextUtils.compileHanziToTrees(zh);
-      }
-    } catch (e) {}
-    return '';
+    }
+    return {
+      trees: tParts.join(' ').trim(),
+      py: pParts.join(' ').trim()
+    };
   }
 
   async function translateOne(text, sl, tl) {
@@ -176,10 +192,11 @@
 
       if (HAS_ZH.test(s)) {
         zhCollected[i] = s;
-        const tp = zhToTrees(s);
+        const { trees, py } = zhToTreesAndPinyin(s);
         row.innerHTML = `
           <div style="font-size:13px;color:#64748b;margin-bottom:3px;" data-en-slot>⏳ Translating...</div>
-          ${tp ? `<div style="font-size:16px;font-style:italic;font-weight:800;color:#1b5e20;">${esc(tp)}</div>` : ''}
+          ${trees ? `<div style="font-size:16px;font-style:italic;font-weight:800;color:#1b5e20;">${esc(trees)}</div>` : ''}
+          ${py ? `<div style="font-size:12.5px;color:#64748b;margin-top:1px;">${esc(py)}</div>` : ''}
           <div style="font-size:19px;font-weight:700;color:#111;margin-top:2px;cursor:pointer;" title="Click to speak">🔊 ${esc(s)}</div>
         `;
         row.lastElementChild.addEventListener('click', () => speakTw(s));
@@ -193,10 +210,11 @@
         if (mySeq !== activeSeq) return;
         const finalZh = zh || s;
         zhCollected[i] = finalZh;
-        const tp = HAS_ZH.test(finalZh) ? zhToTrees(finalZh) : '';
+        const { trees, py } = HAS_ZH.test(finalZh) ? zhToTreesAndPinyin(finalZh) : { trees: '', py: '' };
         row.innerHTML = `
           <div style="font-size:13.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">${esc(s)}</div>
-          ${tp ? `<div style="font-size:16px;font-style:italic;font-weight:800;color:#1b5e20;">${esc(tp)}</div>` : ''}
+          ${trees ? `<div style="font-size:16px;font-style:italic;font-weight:800;color:#1b5e20;">${esc(trees)}</div>` : ''}
+          ${py ? `<div style="font-size:12.5px;color:#64748b;margin-top:1px;">${esc(py)}</div>` : ''}
           <div style="font-size:19px;font-weight:700;color:#111;margin-top:2px;cursor:pointer;" title="Click to speak">🔊 ${esc(finalZh)}</div>
         `;
         row.lastElementChild.addEventListener('click', () => speakTw(finalZh));
