@@ -666,9 +666,6 @@
       block.dataset.zh = pickScript(sent.zh_trad, sent.zh_simp);
       block.dataset.zhTrad = sent.zh_trad || '';
       block.dataset.zhSimp = sent.zh_simp || '';
-      if (Array.isArray(sent.align) && sent.align.length) {
-        block.dataset.align = JSON.stringify(sent.align);
-      }
 
       // 1. English line
       const enDiv = document.createElement('div');

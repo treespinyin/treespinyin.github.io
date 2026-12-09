@@ -1349,7 +1349,7 @@
     if (clean.length < 2) return [];
     const all = getAllMnemonics().sort((a, b) => (b.likes || 0) - (a.likes || 0) || (b.createdAt || 0) - (a.createdAt || 0));
     const simpSent = normHanziKey(fullSentenceZh);
-    const skipParticles = new Set(['的', '地', '得', '了', '着', '过', '们', '吗', '呢', '吧']);
+    const skipParticles = new Set(['的', '地', '得', '了', '着', '过', '们', '吗', '呢', '吧', '不', '没', '一', '是', '在', '有', '这', '那', '个', '之']);
     const seen = new Set();
     const out = [];
     for (const ch of Array.from(clean)) {
@@ -1361,8 +1361,11 @@
         ? all.find(item => { const k = normHanziKey(item.hanzi); return k.length >= 2 && k.includes(ch) && simpSent.includes(k); })
         : null;
       if (inSent) { out.push({ ch, item: inSent }); continue; }
-      const anyHit = all.find(item => normHanziKey(item.hanzi).includes(ch));
-      if (anyHit) out.push({ ch, item: anyHit });
+      const shortHits = all.filter(item => {
+        const k = normHanziKey(item.hanzi);
+        return k.includes(ch) && k.length <= 3;
+      }).sort((a, b) => a.hanzi.length - b.hanzi.length);
+      if (shortHits[0]) out.push({ ch, item: shortHits[0] });
     }
     return out;
   }
@@ -2168,7 +2171,7 @@
           if (!/唐/.test(zh)) zh = `${zh}（唐）`;
           if (en && !/Tang/i.test(en)) en = `${en} · Tang Dynasty`;
         }
-        return { zh, en, audio_url: s.audio_url || '', align: Array.isArray(s.align) ? s.align : null, isHeading: idx === 0 && firstIsHeading };
+        return { zh, en, audio_url: s.audio_url || '', isHeading: idx === 0 && firstIsHeading };
       })
       .filter(l => l.zh);
 
@@ -2586,9 +2589,6 @@
       toDisplay.forEach(l => {
         const block = document.createElement('div');
         block.className = 'sentence-block';
-        if (Array.isArray(l.align) && l.align.length) {
-          block.dataset.align = JSON.stringify(l.align);
-        }
         block.style.cssText = l.isHeading
           ? 'border-bottom:2px solid #d9e4dc; padding-bottom:10px; margin-bottom:10px;'
           : 'border-bottom:1px solid #eef2f0; padding:10px 0;';
