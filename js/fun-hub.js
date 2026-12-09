@@ -29,7 +29,9 @@
   let activeSort = 'top';
   let searchKeyword = '';
   let activeChallengeId = '';
-  let activeChallengeCat = ''; // '' | 'funny' | 'pick_classic' | 'custom'
+  let activeChallengeCat = ''; // '' | 'dialogue' | 'funny' | 'pick_classic' | 'custom'
+  let activeChallengeStep = 1; // 1 = Listen, 2 = Repeat, 3 = Recite (blanked)
+  let dialoguesCache = null;
   let customChallengeText = '';
   let customChallengeLines = [];
   let classicCatalogCache = null;
@@ -2249,53 +2251,110 @@
     await loadBookMeta(classicPickState.bookSlug);
   }
 
+  const LOCAL_CHALLENGE_STARS_KEY = 'tp_challenge_stars_v1';
+  function getChallengeStarsMap() {
+    return getLocalJson(LOCAL_CHALLENGE_STARS_KEY, {});
+  }
+  function awardChallengeStars(levelKey, stars) {
+    if (!levelKey || !stars) return;
+    const map = getChallengeStarsMap();
+    if ((map[levelKey] || 0) < stars) {
+      map[levelKey] = stars;
+      setLocalJson(LOCAL_CHALLENGE_STARS_KEY, map);
+    }
+  }
+  function getTotalChallengeStars() {
+    const map = getChallengeStarsMap();
+    return Object.values(map).reduce((sum, n) => sum + (Number(n) || 0), 0);
+  }
+  function starsBadge(levelKey) {
+    const n = getChallengeStarsMap()[levelKey] || 0;
+    return n > 0 ? ' ' + '⭐'.repeat(Math.min(3, n)) : '';
+  }
+
+  async function loadDialoguesJson() {
+    if (dialoguesCache) return dialoguesCache;
+    const paths = ['data/dialogues.json', '../data/dialogues.json'];
+    for (const p of paths) {
+      try {
+        const r = await fetch(p);
+        if (r.ok) {
+          const d = await r.json().catch(() => null);
+          dialoguesCache = (d && Array.isArray(d.items)) ? d.items : [];
+          return dialoguesCache;
+        }
+      } catch (e) {}
+    }
+    dialoguesCache = [];
+    return dialoguesCache;
+  }
+
   function render30sChallenge(container) {
     stopChallengeRecording();
     const allList = (global.TreesFunData && global.TreesFunData.CHALLENGES_30S) || [];
     const funnyList = allList.filter(c => c.category === 'funny');
+    const dialogueList = dialoguesCache || [];
 
     const isEmpty = !activeChallengeCat;
+    const isDialogue = activeChallengeCat === 'dialogue';
     const isFunny = activeChallengeCat === 'funny';
     const isCustom = activeChallengeCat === 'custom';
     const isPickClassic = activeChallengeCat === 'pick_classic';
+
+    if (isDialogue && !dialoguesCache) {
+      loadDialoguesJson().then(() => render30sChallenge(container));
+    }
 
     const current = isCustom
       ? {
           id: 'ch_custom',
           badge: '✍️ Custom',
-          title: '30s Custom Challenge (English or Chinese)',
+          title: 'Custom Challenge (English or Chinese)',
           subtitle: 'Type any English or Chinese below — English auto-translates into Mandarin + Trees Pinyin!',
           lines: customChallengeLines
         }
       : isPickClassic
       ? {
-          id: 'ch_pick_classic',
+          id: `classic_${classicPickState.bookSlug}_${classicPickState.chapterNum}_${classicPickState.poemRef || 'all'}_${classicPickState.lineCount}`,
           badge: '📜 Classics',
-          title: '30s Classics Challenge',
-          subtitle: 'Pick Book → Chapter → Poem & length (2 / 4 / Full), then start speaking!',
+          title: 'Classics Read-Along & Recite',
+          subtitle: 'Pick Book → Chapter → Poem & length, then level up from ⭐ Listen to ⭐⭐⭐ Recite!',
           lines: getPickedClassicLines()
         }
+      : isDialogue
+      ? (dialogueList.find(c => c.id === activeChallengeId) || null)
       : isFunny
       ? (funnyList.find(c => c.id === activeChallengeId) || null)
       : null;
 
     const fullZh = current ? current.lines.map(l => l.zh).join('') : '';
+    const totalStars = getTotalChallengeStars();
+    const curStars = current ? (getChallengeStarsMap()[current.id] || 0) : 0;
 
     container.innerHTML = `
-      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
-        <select id="tpChCatSelect" class="select-box" aria-label="Challenge Category" style="min-width:230px;">
-          <option value="" ${isEmpty ? 'selected' : ''}>🎯 Choose Challenge Category…</option>
-          <option value="funny" ${isFunny ? 'selected' : ''}>😂 Funny &amp; Easy to Mix Up (${funnyList.length})</option>
-          <option value="pick_classic" ${isPickClassic ? 'selected' : ''}>📜 All Classics (Tang Poems · Tao Te Ching · Analects)</option>
-          <option value="custom" ${isCustom ? 'selected' : ''}>✍️ Custom (Any English / Chinese)</option>
-        </select>
-
-        ${isFunny ? `
-          <select id="tpChItemSelect" class="select-box" aria-label="Choose Funny Challenge" style="min-width:220px;">
-            <option value="" ${!current ? 'selected' : ''}>👇 Pick a topic…</option>
-            ${funnyList.map(ch => `<option value="${esc(ch.id)}" ${current && ch.id === current.id ? 'selected' : ''}>${esc(ch.badge)}</option>`).join('')}
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-bottom:12px;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <select id="tpChCatSelect" class="select-box" aria-label="Challenge Category" style="min-width:230px;">
+            <option value="" ${isEmpty ? 'selected' : ''}>🎯 Choose Challenge Category…</option>
+            <option value="dialogue" ${isDialogue ? 'selected' : ''}>💬 Dialogues (Roleplay &amp; Speaking)</option>
+            <option value="funny" ${isFunny ? 'selected' : ''}>😂 Funny &amp; Easy to Mix Up (${funnyList.length})</option>
+            <option value="pick_classic" ${isPickClassic ? 'selected' : ''}>📜 All Classics (Tang Poems · Tao Te Ching · Analects)</option>
+            <option value="custom" ${isCustom ? 'selected' : ''}>✍️ Custom (Any English / Chinese)</option>
           </select>
-        ` : ''}
+
+          ${isDialogue ? `
+            <select id="tpChItemSelect" class="select-box" aria-label="Choose Dialogue" style="min-width:220px;">
+              <option value="" ${!current ? 'selected' : ''}>👇 Pick a dialogue…</option>
+              ${dialogueList.map(ch => `<option value="${esc(ch.id)}" ${current && ch.id === current.id ? 'selected' : ''}>${esc(ch.badge)}${starsBadge(ch.id)}</option>`).join('')}
+            </select>
+          ` : isFunny ? `
+            <select id="tpChItemSelect" class="select-box" aria-label="Choose Funny Challenge" style="min-width:220px;">
+              <option value="" ${!current ? 'selected' : ''}>👇 Pick a topic…</option>
+              ${funnyList.map(ch => `<option value="${esc(ch.id)}" ${current && ch.id === current.id ? 'selected' : ''}>${esc(ch.badge)}${starsBadge(ch.id)}</option>`).join('')}
+            </select>
+          ` : ''}
+        </div>
+        <span style="font-size:13px; font-weight:800; color:#92400e; background:#fffbeb; border:1px solid #fde68a; padding:5px 11px; border-radius:999px;">🌟 Stars: ${totalStars}</span>
       </div>
 
       ${isCustom ? `
@@ -2319,32 +2378,28 @@
 
       ${!current ? `
         <div style="background:#fff; border:1px solid #d5e2d8; border-radius:14px; padding:32px 20px; text-align:center; color:#526358; font-size:15px;">
-          🎯 Choose a category and topic above to load your 30-second Mandarin voice challenge.
+          🎯 Choose a category and topic above to start your 3-step challenge (⭐ Listen → ⭐⭐ Repeat → ⭐⭐⭐ Recite).
         </div>
       ` : `
       <div class="tp-challenge-box">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
-          <div>
-            <h3 style="margin:0; font-size:19px; color:#1b5e20;">${esc(current.title)}</h3>
-            <div style="font-size:13px; color:#475569; margin-top:4px;">${esc(current.subtitle)}</div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; padding-bottom:10px; border-bottom:1px solid #e2e8f0;">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="tp-pill-btn ${activeChallengeStep === 1 ? 'primary' : ''}" data-chstep="1">⭐ 1. Listen</button>
+            <button type="button" class="tp-pill-btn ${activeChallengeStep === 2 ? 'primary' : ''}" data-chstep="2">⭐⭐ 2. Repeat</button>
+            <button type="button" class="tp-pill-btn ${activeChallengeStep === 3 ? 'primary' : ''}" data-chstep="3">⭐⭐⭐ 3. Recite (Blanked)</button>
           </div>
-          <span id="tpChTimer" style="font-family:monospace; font-size:18px; font-weight:800; background:#f1f8e9; color:#1b5e20; padding:6px 14px; border-radius:10px; border:1px solid #c5e1a5;">⏱️ 30s</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:13px; font-weight:700; color:#b45309;">${curStars > 0 ? '⭐'.repeat(curStars) : '☆ ☆ ☆'}</span>
+            <span id="tpChTimer" style="font-family:monospace; font-size:16px; font-weight:800; background:#f1f8e9; color:#1b5e20; padding:4px 12px; border-radius:10px; border:1px solid #c5e1a5;">⏱️ 30s</span>
+          </div>
         </div>
 
-        <div id="tpChLines" style="display:flex; flex-direction:column; gap:10px;">
-          ${current.lines.map(l => `
-            <div class="tp-challenge-line">
-              ${l.en ? `<div style="font-size:14.5px; font-weight:700; color:#334155; margin-bottom:4px;">${esc(l.en)}</div>` : ''}
-              <div style="font-size:18px; font-style:italic; font-weight:800; color:#111;">${esc(compileHanziToTrees(l.zh))}</div>
-              <div style="font-size:21px; font-weight:700; color:#1b5e20; margin-top:2px;">${esc(l.zh)}</div>
-            </div>
-          `).join('')}
-        </div>
+        <div id="tpChLines" style="display:flex; flex-direction:column; gap:6px;"></div>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button type="button" id="tpChDemoBtn" class="btn-main btn-soft" style="flex:0.6;">🔊 Listen Demo</button>
-          <button type="button" id="tpChStartBtn" class="btn-main btn-green">🎙️ Start 30s Voice Challenge</button>
-          <button type="button" id="tpChVideoBtn" class="btn-main btn-blue" style="flex:0.8;">🎬 Record 9:16 TikTok Video</button>
+          <button type="button" id="tpChStartBtn" class="btn-main btn-green">${activeChallengeStep === 3 ? '🎙️ Start Recite Test' : '🎙️ Start 30s Voice Challenge'}</button>
+          <button type="button" id="tpChVideoBtn" class="btn-main btn-blue" style="flex:0.8;">🎬 Record 9:16 Video</button>
         </div>
 
         <div id="tpChLiveTranscript" style="font-size:13.5px; color:#475569; text-align:center; min-height:22px;"></div>
@@ -2358,6 +2413,7 @@
       catSel.addEventListener('change', () => {
         activeChallengeCat = catSel.value;
         activeChallengeId = '';
+        activeChallengeStep = 1;
         render30sChallenge(container);
       });
     }
@@ -2365,9 +2421,16 @@
     if (itemSel) {
       itemSel.addEventListener('change', () => {
         activeChallengeId = itemSel.value;
+        activeChallengeStep = 1;
         render30sChallenge(container);
       });
     }
+    container.querySelectorAll('[data-chstep]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeChallengeStep = parseInt(btn.getAttribute('data-chstep'), 10) || 1;
+        render30sChallenge(container);
+      });
+    });
 
     if (!current) return;
     const renderClickableZh = (zhStr) => {
@@ -2451,7 +2514,7 @@
           const enDiv = document.createElement('div');
           enDiv.className = 'tp-line-en';
           enDiv.style.cssText = l.isHeading ? 'font-weight:800; color:#1b5e20; margin-bottom:4px;' : 'margin-bottom:4px;';
-          enDiv.textContent = l.en;
+          enDiv.textContent = l.speaker ? `${l.speaker}: ${l.en}` : l.en;
           block.appendChild(enDiv);
         }
 
@@ -2471,6 +2534,21 @@
         matrixRow.className = 'tp-matrix-row';
         if (typeof global.buildCharColumnsIntoRow === 'function') {
           global.buildCharColumnsIntoRow(l.zh, matrixRow);
+          // Step 3 遮字背誦模式：保留標題，正文隔字遮住（點擊該格可偷看）
+          if (activeChallengeStep === 3 && !l.isHeading) {
+            const cols = Array.from(matrixRow.querySelectorAll('.tp-char-col'));
+            cols.forEach((col, cIdx) => {
+              if (cIdx % 2 === 1) {
+                col.style.filter = 'blur(6px)';
+                col.style.opacity = '0.35';
+                col.title = 'Click to peek';
+                col.addEventListener('click', () => {
+                  col.style.filter = '';
+                  col.style.opacity = '1';
+                }, { once: true });
+              }
+            });
+          }
         } else {
           matrixRow.innerHTML = `<div style="font-size:18px; font-style:italic; font-weight:800; color:#111;">${esc(compileHanziToTrees(l.zh))}</div><div style="font-size:21px; font-weight:700; color:#1b5e20;">${renderClickableZh(l.zh)}</div>`;
         }
@@ -2533,7 +2611,10 @@
       initClassicChallengePicker(container, () => renderChallengeLinesEl(getPickedClassicLines()));
     }
 
-    container.querySelector('#tpChDemoBtn').addEventListener('click', () => playLinesQueue(getActiveLines()));
+    container.querySelector('#tpChDemoBtn').addEventListener('click', () => {
+      awardChallengeStars(current.id, 1);
+      playLinesQueue(getActiveLines());
+    });
 
     // 一鍵導入主工作台並啟動內建 9:16 分屏錄影工坊
     container.querySelector('#tpChVideoBtn').addEventListener('click', () => {
@@ -2582,6 +2663,8 @@
         const score = computeSyllableMatchScore(getActiveFullZh(), transcriptAll);
         lastPassedScore = score;
         if (score >= 65) {
+          const earned = activeChallengeStep === 3 ? 3 : 2;
+          awardChallengeStars(current.id, earned);
           resultEl.className = 'tp-challenge-result pass';
           resultEl.innerHTML = `
             <div style="font-size:20px; font-weight:800;">🎉 PASSED! ${score}% Match — Native Speakers Understood You!</div>
