@@ -1,7 +1,8 @@
 /**
- * Trees Pinyin 全站中英雙向詞組聯動高亮與發聲引擎 (js/bilingual-align.js)
- * - 點擊英文單詞：依句中相對位置 + 真實分詞，高亮並朗讀對應中文詞組（含相鄰複合詞如 免責聲明、形容詞緊鄰助詞如 電子的）
- * - 點擊中文單字：朗讀單字，同時高亮所屬完整中文詞組（含緊鄰助詞/複合詞）+ 句中位置最接近的對應英文單詞
+ * Trees Pinyin 全站中英雙向詞組聯動高亮、發聲與記憶詞條引擎 (js/bilingual-align.js)
+ * - 以英文單詞為核心建立句內雙向對應表 (enToZh / zhToEn)，確保中英點擊一一對應
+ * - 點擊英文單詞：高亮對應中文詞組 + 朗讀中文詞組 + 彈出該詞的記憶詞條/聲調錨點
+ * - 點擊中文單字：朗讀單字 + 高亮整個所屬中文詞組（含緊鄰助詞/複合詞）+ 高亮對應英文單詞
  * - 自動透過 MutationObserver 掛載到首頁 (#sentencesContainer)、Classics、Challenges (#tpChLines) 與全站劃詞彈窗
  */
 (function (global) {
@@ -210,7 +211,7 @@
             sp.dataset.word = tok.toLowerCase();
             sp.textContent = tok;
             sp.style.cssText = 'cursor:pointer; padding:0 2px; transition:background .15s;';
-            sp.title = 'Click to highlight & speak matching Chinese';
+            sp.title = 'Click to highlight, speak & view memory trick';
             enWordEls.push(sp);
             frag.appendChild(sp);
           } else {
@@ -221,149 +222,240 @@
       });
     });
 
+    // 句內雙向對應緩存（確保正反點擊一一對應）
+    const enToZhMap = new Map(); // enIdx -> { zhIdxs: number[], enIdxs: number[] }
+    const zhToEnMap = new Map(); // gIdx -> Set<number>
+
+    const recordLink = (enIdxs, zhIdxs) => {
+      if (!enIdxs.length || !zhIdxs.length) return;
+      const uniqZh = Array.from(new Set(zhIdxs)).sort((a, b) => a - b);
+      const uniqEn = Array.from(new Set(enIdxs)).sort((a, b) => a - b);
+      uniqEn.forEach(ei => enToZhMap.set(ei, { zhIdxs: uniqZh, enIdxs: uniqEn }));
+      uniqZh.forEach(gi => {
+        if (!zhToEnMap.has(gi)) zhToEnMap.set(gi, new Set());
+        uniqEn.forEach(ei => zhToEnMap.get(gi).add(ei));
+      });
+    };
+
+    const matchZhByTarget = (zhTarget, myEnRatio) => {
+      if (!zhTarget) return [];
+      const allChars = expandZhVariants(zhTarget);
+      const contentChars = allChars.filter(c => !EN_CLICK_PARTICLES.has(c));
+      const tSet = new Set(contentChars.length ? contentChars : allChars);
+
+      const candidates = [];
+      zhWordGroups.forEach((g, gIdx) => {
+        const gChars = expandZhVariants(g.word).filter(c => !EN_CLICK_PARTICLES.has(c));
+        const checkList = contentChars.length ? gChars : expandZhVariants(g.word);
+        const overlap = checkList.filter(c => tSet.has(c)).length;
+        if (overlap > 0) {
+          const gRatio = zhWordGroups.length > 1 ? gIdx / (zhWordGroups.length - 1) : 0;
+          const dist = Math.abs(gRatio - myEnRatio);
+          candidates.push({ gIdx, overlap, dist });
+        }
+      });
+
+      if (!candidates.length) return [];
+      candidates.sort((a, b) => (b.overlap - a.overlap) || (a.dist - b.dist));
+      const anchorIdx = candidates[0].gIdx;
+      const idxs = [anchorIdx];
+      for (const c of candidates) {
+        if (Math.abs(c.gIdx - anchorIdx) === 1 && !idxs.includes(c.gIdx)) {
+          idxs.push(c.gIdx);
+        }
+      }
+      idxs.sort((a, b) => a - b);
+
+      const lastTargetCh = zhTarget[zhTarget.length - 1];
+      const nextIdx = idxs[idxs.length - 1] + 1;
+      if (EN_CLICK_PARTICLES.has(lastTargetCh) && zhWordGroups[nextIdx] && zhWordGroups[nextIdx].word === lastTargetCh) {
+        idxs.push(nextIdx);
+      }
+      return idxs;
+    };
+
+    const resolveEnWord = async (wIdx) => {
+      if (enToZhMap.has(wIdx)) return enToZhMap.get(wIdx);
+      const sp = enWordEls[wIdx];
+      if (!sp) return { zhIdxs: [], enIdxs: [wIdx] };
+      const clickedW = sp.dataset.word || '';
+      const myEnRatio = enWordEls.length > 1 ? wIdx / (enWordEls.length - 1) : 0;
+      await ensureGlosses();
+
+      // A. 直接用該英文單詞查中文 + 相對位置打分
+      const zhTarget = (await translateQuick(clickedW, 'en', 'zh-CN')).replace(/[^\u4e00-\u9fa5]/g, '');
+      let matchedIdxs = matchZhByTarget(zhTarget, myEnRatio);
+      let matchedEnIdxs = [wIdx];
+
+      // B. 若未命中，用本句各中文詞組的釋義 + 位置距離比對
+      if (!matchedIdxs.length) {
+        let bestIdx = -1;
+        let bestScore = -999;
+        zhWordGroups.forEach((g, gIdx) => {
+          const toks = g.glossTokens || [];
+          let sc = 0;
+          for (const gw of toks) {
+            if (gw === clickedW) sc += 4;
+            else if (enWordsMatch(clickedW, gw)) sc += 3;
+          }
+          if (sc > 0) {
+            const gRatio = zhWordGroups.length > 1 ? gIdx / (zhWordGroups.length - 1) : 0;
+            sc -= Math.abs(gRatio - myEnRatio) * 1.5;
+            if (sc > bestScore) { bestScore = sc; bestIdx = gIdx; }
+          }
+        });
+        if (bestIdx >= 0) matchedIdxs = [bestIdx];
+      }
+
+      // C. 若仍未命中，嘗試相鄰兩詞英文片語（如 every day / of course / each other）
+      if (!matchedIdxs.length) {
+        const neighborPairs = [];
+        if (wIdx + 1 < enWordEls.length) neighborPairs.push([wIdx, wIdx + 1]);
+        if (wIdx - 1 >= 0) neighborPairs.push([wIdx - 1, wIdx]);
+        for (const [a, b] of neighborPairs) {
+          const phrase = `${enWordEls[a].dataset.word || ''} ${enWordEls[b].dataset.word || ''}`.trim();
+          const pZh = (await translateQuick(phrase, 'en', 'zh-CN')).replace(/[^\u4e00-\u9fa5]/g, '');
+          const hit = matchZhByTarget(pZh, myEnRatio);
+          if (hit.length) {
+            matchedIdxs = hit;
+            matchedEnIdxs = [a, b];
+            break;
+          }
+        }
+      }
+
+      if (matchedIdxs.length) recordLink(matchedEnIdxs, matchedIdxs);
+      return { zhIdxs: matchedIdxs, enIdxs: matchedEnIdxs };
+    };
+
+    // 3. 以英文單詞為核心：點擊英文單詞 -> 高亮對應中文 + 朗讀 + 彈出記憶詞條
     enWordEls.forEach((sp, wIdx) => {
       sp.addEventListener('click', async (e) => {
         e.stopPropagation();
         clearHighlights(block);
         markHighlight(sp);
-        const clickedW = sp.dataset.word || '';
-        const myEnRatio = enWordEls.length > 1 ? wIdx / (enWordEls.length - 1) : 0;
-        await ensureGlosses();
 
-        const zhTarget = (await translateQuick(clickedW, 'en', 'zh-CN')).replace(/[^\u4e00-\u9fa5]/g, '');
+        const { zhIdxs, enIdxs } = await resolveEnWord(wIdx);
+        enIdxs.forEach(ei => markHighlight(enWordEls[ei]));
 
-        // 2a. 按語義 + 句中相對位置打分，找出距離英文位置最近的實詞組
-        let matchedIdxs = [];
-        if (zhTarget) {
-          const allChars = expandZhVariants(zhTarget);
-          const contentChars = allChars.filter(c => !EN_CLICK_PARTICLES.has(c));
-          const tSet = new Set(contentChars.length ? contentChars : allChars);
-
-          const candidates = [];
-          zhWordGroups.forEach((g, gIdx) => {
-            const gChars = expandZhVariants(g.word).filter(c => !EN_CLICK_PARTICLES.has(c));
-            const checkList = contentChars.length ? gChars : expandZhVariants(g.word);
-            const overlap = checkList.filter(c => tSet.has(c)).length;
-            if (overlap > 0) {
-              const gRatio = zhWordGroups.length > 1 ? gIdx / (zhWordGroups.length - 1) : 0;
-              const dist = Math.abs(gRatio - myEnRatio);
-              candidates.push({ gIdx, overlap, dist });
-            }
-          });
-
-          if (candidates.length) {
-            candidates.sort((a, b) => (b.overlap - a.overlap) || (a.dist - b.dist));
-            const anchorIdx = candidates[0].gIdx;
-            matchedIdxs = [anchorIdx];
-            // 相鄰候選詞組一併納入（如 免責 + 聲明）
-            for (const c of candidates) {
-              if (Math.abs(c.gIdx - anchorIdx) === 1 && !matchedIdxs.includes(c.gIdx)) {
-                matchedIdxs.push(c.gIdx);
-              }
-            }
-            matchedIdxs.sort((a, b) => a - b);
-
-            // 若形容詞/副詞譯文末尾帶有「的/地/得」，且緊鄰的下一個詞組正是該助詞，只納入緊鄰的那一個（如 電子的）
-            const lastTargetCh = zhTarget[zhTarget.length - 1];
-            const nextIdx = matchedIdxs[matchedIdxs.length - 1] + 1;
-            if (EN_CLICK_PARTICLES.has(lastTargetCh) && zhWordGroups[nextIdx] && zhWordGroups[nextIdx].word === lastTargetCh) {
-              matchedIdxs.push(nextIdx);
-            }
-          }
-        }
-
-        // 2b. 若直譯未命中（如 every -> 日常），用本句詞組釋義 + 位置距離比對
-        if (!matchedIdxs.length) {
-          let bestIdx = -1;
-          let bestScore = -999;
-          zhWordGroups.forEach((g, gIdx) => {
-            const toks = g.glossTokens || [];
-            let sc = 0;
-            for (const gw of toks) {
-              if (gw === clickedW) sc += 4;
-              else if (enWordsMatch(clickedW, gw)) sc += 3;
-            }
-            if (sc > 0) {
-              const gRatio = zhWordGroups.length > 1 ? gIdx / (zhWordGroups.length - 1) : 0;
-              sc -= Math.abs(gRatio - myEnRatio) * 1.5;
-              if (sc > bestScore) { bestScore = sc; bestIdx = gIdx; }
-            }
-          });
-          if (bestIdx >= 0) matchedIdxs = [bestIdx];
-        }
-
-        if (matchedIdxs.length) {
-          const matchedGroups = matchedIdxs.map(idx => zhWordGroups[idx]).filter(Boolean);
+        if (zhIdxs.length) {
+          const matchedGroups = zhIdxs.map(idx => zhWordGroups[idx]).filter(Boolean);
           matchedGroups.forEach(g => g.cols.forEach(markHighlight));
-          const combinedToks = matchedGroups.flatMap(g => g.glossTokens || []);
-          enWordEls.forEach(ws => {
-            const w = ws.dataset.word || '';
-            if (combinedToks.some(gw => enWordsMatch(w, gw))) markHighlight(ws);
-          });
-          speakZhClean(matchedGroups.map(g => g.word).join(''));
+          const matchedWord = matchedGroups.map(g => g.word).join('');
+          speakZhClean(matchedWord);
+
+          // 同步顯示全站統一記憶詞條欄
+          if (global.TreesFunHub && typeof global.TreesFunHub.showCharBar === 'function') {
+            const matchedCols = matchedGroups.flatMap(g => g.cols);
+            const matchedTrees = matchedCols
+              .map(c => (c.querySelector('.tp-cell-trees') || {}).textContent || '')
+              .filter(Boolean).join(' ');
+            const matchedPy = matchedCols
+              .map(c => (c.querySelector('.tp-cell-py') || {}).textContent || '')
+              .filter(Boolean).join(' ');
+            const enLabel = enIdxs.map(ei => (enWordEls[ei] ? enWordEls[ei].textContent : '')).filter(Boolean).join(' ');
+            global.TreesFunHub.showCharBar(matchedWord, matchedTrees, matchedPy, fullZh, enLabel);
+          }
         }
       });
     });
 
-    // 3. 點擊中文單字：原有事件照常朗讀單字，這裡同步高亮整個所屬中文詞組 + 對應英文單詞
+    // 4. 點擊中文單字：原有事件照常朗讀單字並顯示記憶欄，這裡同步高亮整個所屬中文詞組 + 對應英文單詞
     zhColPairs.forEach(({ col }) => {
       col.addEventListener('click', async () => {
         clearHighlights(block);
         let gIdx = parseInt(col.dataset.tpWordGroupIdx || '-1', 10);
         let group = (gIdx >= 0 && zhWordGroups[gIdx]) ? zhWordGroups[gIdx] : null;
-        const hlGroups = [];
+        const hlIdxs = [];
 
         // 若點到「的/地/得」等緊鄰助詞，連同前面修飾的實詞一起高亮（如 電子的）
         if (group && ZH_CLICK_PARTICLES.has(group.word) && gIdx > 0 && zhWordGroups[gIdx - 1]) {
-          hlGroups.push(zhWordGroups[gIdx - 1], group);
+          hlIdxs.push(gIdx - 1, gIdx);
           group = zhWordGroups[gIdx - 1];
           gIdx = gIdx - 1;
         } else if (group) {
-          hlGroups.push(group);
+          hlIdxs.push(gIdx);
           if (zhWordGroups[gIdx + 1] && ZH_CLICK_PARTICLES.has(zhWordGroups[gIdx + 1].word)) {
-            hlGroups.push(zhWordGroups[gIdx + 1]);
+            hlIdxs.push(gIdx + 1);
           }
         }
-        if (hlGroups.length) hlGroups.forEach(g => g.cols.forEach(markHighlight));
+        if (hlIdxs.length) hlIdxs.forEach(idx => zhWordGroups[idx].cols.forEach(markHighlight));
         else markHighlight(col);
 
         if (!group || !enWordEls.length) return;
+
+        // 4a. 優先使用已建立的雙向對應表（與點擊英文完全一一對應）
+        if (zhToEnMap.has(gIdx) && zhToEnMap.get(gIdx).size > 0) {
+          const linkedEn = Array.from(zhToEnMap.get(gIdx));
+          linkedEn.forEach(ei => {
+            markHighlight(enWordEls[ei]);
+            const rev = enToZhMap.get(ei);
+            if (rev && rev.zhIdxs) rev.zhIdxs.forEach(zi => zhWordGroups[zi] && zhWordGroups[zi].cols.forEach(markHighlight));
+          });
+          return;
+        }
+
         await ensureGlosses();
         const myZhRatio = zhWordGroups.length > 1 ? gIdx / (zhWordGroups.length - 1) : 0;
 
-        const highlightMatchingEn = (toks) => {
+        const highlightMatchingEn = (toks, zhIdxList) => {
           const hits = [];
           enWordEls.forEach((ws, wIdx) => {
             const w = ws.dataset.word || '';
             if (toks.some(gw => enWordsMatch(w, gw))) {
               const wRatio = enWordEls.length > 1 ? wIdx / (enWordEls.length - 1) : 0;
-              hits.push({ ws, dist: Math.abs(wRatio - myZhRatio) });
+              hits.push({ wIdx, ws, dist: Math.abs(wRatio - myZhRatio) });
             }
           });
           if (hits.length) {
             hits.sort((a, b) => a.dist - b.dist);
+            const picked = [hits[0].wIdx];
             markHighlight(hits[0].ws);
             for (let j = 1; j < hits.length; j++) {
-              if (hits[j].dist - hits[0].dist < 0.22) markHighlight(hits[j].ws);
+              if (hits[j].dist - hits[0].dist < 0.22) {
+                picked.push(hits[j].wIdx);
+                markHighlight(hits[j].ws);
+              }
             }
+            recordLink(picked, zhIdxList);
             return true;
           }
           return false;
         };
 
-        // 3a. 先用本詞組釋義匹配英文
-        if (highlightMatchingEn(group.glossTokens || [])) return;
+        // 4b. 用本詞組釋義匹配英文
+        if (highlightMatchingEn(group.glossTokens || [], hlIdxs)) return;
 
-        // 3b. 若未命中，嘗試與相鄰詞組組成複合詞再比對（如 免責+聲明 -> Disclaimer）
+        // 4c. 嘗試與相鄰詞組組成複合詞再比對（如 免責+聲明 -> Disclaimer）
         const pairs = [];
         if (gIdx + 1 < zhWordGroups.length) pairs.push([gIdx, gIdx + 1]);
         if (gIdx - 1 >= 0) pairs.push([gIdx - 1, gIdx]);
         for (const [a, b] of pairs) {
           const combo = zhWordGroups[a].word + zhWordGroups[b].word;
           const comboGloss = await translateQuick(combo, 'zh-CN', 'en');
-          if (highlightMatchingEn(extractEnTokens(comboGloss))) {
+          if (highlightMatchingEn(extractEnTokens(comboGloss), [a, b])) {
             zhWordGroups[a].cols.forEach(markHighlight);
             zhWordGroups[b].cols.forEach(markHighlight);
+            return;
+          }
+        }
+
+        // 4d. 反向兜底：檢查句中位置最接近的 3 個英文實詞，看哪一個翻回中文正好命中本詞組（解決意譯/同義詞如 事先 <-> prior）
+        const nearbyEn = enWordEls
+          .map((ws, wIdx) => ({
+            wIdx,
+            w: ws.dataset.word || '',
+            dist: Math.abs((enWordEls.length > 1 ? wIdx / (enWordEls.length - 1) : 0) - myZhRatio)
+          }))
+          .filter(x => x.w.length >= 2 && !STOP_EN.has(x.w))
+          .sort((a, b) => a.dist - b.dist)
+          .slice(0, 3);
+
+        for (const cand of nearbyEn) {
+          const res = await resolveEnWord(cand.wIdx);
+          if (res.zhIdxs.includes(gIdx)) {
+            res.enIdxs.forEach(ei => markHighlight(enWordEls[ei]));
+            res.zhIdxs.forEach(zi => zhWordGroups[zi] && zhWordGroups[zi].cols.forEach(markHighlight));
             return;
           }
         }

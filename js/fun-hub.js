@@ -1363,7 +1363,26 @@
     if (exactHits.length > 0) return exactHits;
 
     // 3. 包含該字的詞條
-    return all.filter(item => normHanziKey(item.hanzi).includes(simpChar)).slice(0, 10);
+    const partialHits = all.filter(item => normHanziKey(item.hanzi).includes(simpChar));
+    if (partialHits.length > 0) return partialHits.slice(0, 10);
+
+    // 4. 若傳入的是多字詞組（例如點擊英文單詞觸發「電子的 / 免責聲明」），逐字回退查找記憶詞條
+    if (simpChar.length >= 2) {
+      const skipParticles = new Set(['的', '地', '得', '了', '着', '过', '们', '吗', '呢', '吧']);
+      const chars = Array.from(simpChar).filter(c => !skipParticles.has(c));
+      for (const ch of chars) {
+        const chHits = all.filter(item => {
+          const sHz = normHanziKey(item.hanzi);
+          return sHz === ch || (simpSent && sHz.length >= 2 && sHz.includes(ch) && simpSent.includes(sHz));
+        });
+        if (chHits.length > 0) return chHits.slice(0, 10);
+      }
+      for (const ch of chars) {
+        const chAny = all.filter(item => normHanziKey(item.hanzi).includes(ch));
+        if (chAny.length > 0) return chAny.slice(0, 10);
+      }
+    }
+    return [];
   }
 
   let activeCharBarSnapshot = null;
