@@ -1344,11 +1344,20 @@
     }
   }
 
+  function splitHanziClauses(sentenceZh) {
+    const raw = String(sentenceZh || '');
+    if (!raw) return [];
+    const simp = (global.TreesTextUtils && typeof global.TreesTextUtils.toSimplified === 'function')
+      ? global.TreesTextUtils.toSimplified(raw)
+      : raw;
+    return simp.split(/[^\u4e00-\u9fa5]+/).filter(Boolean);
+  }
+
   function findCharBreakdownMnemonics(phraseZh, fullSentenceZh = '') {
     const clean = normHanziKey(phraseZh).replace(/[^\u4e00-\u9fa5]/g, '');
     if (clean.length < 2) return [];
     const all = getAllMnemonics().sort((a, b) => (b.likes || 0) - (a.likes || 0) || (b.createdAt || 0) - (a.createdAt || 0));
-    const simpSent = normHanziKey(fullSentenceZh);
+    const sentClauses = splitHanziClauses(fullSentenceZh);
     const skipParticles = new Set(['的', '地', '得', '了', '着', '过', '们', '吗', '呢', '吧', '不', '没', '一', '是', '在', '有', '这', '那', '个', '之']);
     const seen = new Set();
     const out = [];
@@ -1357,8 +1366,8 @@
       seen.add(ch);
       const exact = all.find(item => normHanziKey(item.hanzi) === ch);
       if (exact) { out.push({ ch, item: exact }); continue; }
-      const inSent = simpSent
-        ? all.find(item => { const k = normHanziKey(item.hanzi); return k.length >= 2 && k.includes(ch) && simpSent.includes(k); })
+      const inSent = sentClauses.length
+        ? all.find(item => { const k = normHanziKey(item.hanzi); return k.length >= 2 && k.includes(ch) && sentClauses.some(cl => cl.includes(k)); })
         : null;
       if (inSent) { out.push({ ch, item: inSent }); continue; }
       const shortHits = all.filter(item => {
@@ -1373,17 +1382,17 @@
   function findAllMnemonicsForChar(charHz, fullSentenceZh = '') {
     const all = getAllMnemonics().sort((a, b) => (b.likes || 0) - (a.likes || 0) || (b.createdAt || 0) - (a.createdAt || 0));
     const simpChar = normHanziKey(charHz);
-    const simpSent = normHanziKey(fullSentenceZh);
+    const sentClauses = splitHanziClauses(fullSentenceZh);
 
     // 1. 精確整詞/單字匹配（優先）
     const exactHits = all.filter(item => normHanziKey(item.hanzi) === simpChar);
     if (exactHits.length > 0) return exactHits;
 
-    // 2. 包含該字且出現在目前整句裡的多字詞（按讚數降序）
-    if (simpSent) {
+    // 2. 包含該字且完整出現在同一分句裡的多字詞（嚴禁跨逗號/句號拼接，例如絕不把「太平，山」拼成「太平山」）
+    if (sentClauses.length) {
       const phraseHits = all.filter(item => {
         const sHz = normHanziKey(item.hanzi);
-        return sHz.length >= 2 && sHz.includes(simpChar) && simpSent.includes(sHz);
+        return sHz.length >= 2 && sHz.includes(simpChar) && sentClauses.some(cl => cl.includes(sHz));
       });
       if (phraseHits.length > 0) return phraseHits;
     }
