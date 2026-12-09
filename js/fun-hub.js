@@ -1344,12 +1344,39 @@
     }
   }
 
+  function findCharBreakdownMnemonics(phraseZh, fullSentenceZh = '') {
+    const clean = normHanziKey(phraseZh).replace(/[^\u4e00-\u9fa5]/g, '');
+    if (clean.length < 2) return [];
+    const all = getAllMnemonics().sort((a, b) => (b.likes || 0) - (a.likes || 0) || (b.createdAt || 0) - (a.createdAt || 0));
+    const simpSent = normHanziKey(fullSentenceZh);
+    const skipParticles = new Set(['的', '地', '得', '了', '着', '过', '们', '吗', '呢', '吧']);
+    const seen = new Set();
+    const out = [];
+    for (const ch of Array.from(clean)) {
+      if (seen.has(ch) || skipParticles.has(ch)) continue;
+      seen.add(ch);
+      const exact = all.find(item => normHanziKey(item.hanzi) === ch);
+      if (exact) { out.push({ ch, item: exact }); continue; }
+      const inSent = simpSent
+        ? all.find(item => { const k = normHanziKey(item.hanzi); return k.length >= 2 && k.includes(ch) && simpSent.includes(k); })
+        : null;
+      if (inSent) { out.push({ ch, item: inSent }); continue; }
+      const anyHit = all.find(item => normHanziKey(item.hanzi).includes(ch));
+      if (anyHit) out.push({ ch, item: anyHit });
+    }
+    return out;
+  }
+
   function findAllMnemonicsForChar(charHz, fullSentenceZh = '') {
     const all = getAllMnemonics().sort((a, b) => (b.likes || 0) - (a.likes || 0) || (b.createdAt || 0) - (a.createdAt || 0));
     const simpChar = normHanziKey(charHz);
     const simpSent = normHanziKey(fullSentenceZh);
 
-    // 1. 優先收集包含該字且出現在目前整句裡的所有多字詞（按讚數降序）
+    // 1. 精確整詞/單字匹配（優先）
+    const exactHits = all.filter(item => normHanziKey(item.hanzi) === simpChar);
+    if (exactHits.length > 0) return exactHits;
+
+    // 2. 包含該字且出現在目前整句裡的多字詞（按讚數降序）
     if (simpSent) {
       const phraseHits = all.filter(item => {
         const sHz = normHanziKey(item.hanzi);
@@ -1358,29 +1385,10 @@
       if (phraseHits.length > 0) return phraseHits;
     }
 
-    // 2. 精確單字所有競品記法（按讚數降序）
-    const exactHits = all.filter(item => normHanziKey(item.hanzi) === simpChar);
-    if (exactHits.length > 0) return exactHits;
-
-    // 3. 包含該字的詞條
-    const partialHits = all.filter(item => normHanziKey(item.hanzi).includes(simpChar));
-    if (partialHits.length > 0) return partialHits.slice(0, 10);
-
-    // 4. 若傳入的是多字詞組（例如點擊英文單詞觸發「電子的 / 免責聲明」），逐字回退查找記憶詞條
-    if (simpChar.length >= 2) {
-      const skipParticles = new Set(['的', '地', '得', '了', '着', '过', '们', '吗', '呢', '吧']);
-      const chars = Array.from(simpChar).filter(c => !skipParticles.has(c));
-      for (const ch of chars) {
-        const chHits = all.filter(item => {
-          const sHz = normHanziKey(item.hanzi);
-          return sHz === ch || (simpSent && sHz.length >= 2 && sHz.includes(ch) && simpSent.includes(sHz));
-        });
-        if (chHits.length > 0) return chHits.slice(0, 10);
-      }
-      for (const ch of chars) {
-        const chAny = all.filter(item => normHanziKey(item.hanzi).includes(ch));
-        if (chAny.length > 0) return chAny.slice(0, 10);
-      }
+    // 3. 單字時：包含該字的詞條（多字詞組無整詞收錄時留給拆字區展示每個字的記憶法）
+    if (simpChar.length === 1) {
+      const partialHits = all.filter(item => normHanziKey(item.hanzi).includes(simpChar));
+      if (partialHits.length > 0) return partialHits.slice(0, 10);
     }
     return [];
   }
@@ -1587,22 +1595,44 @@
       const charToneBtnHtml = charAnchor
         ? `<button type="button" class="tp-pill-btn" id="tpBarToneBtn" style="background:#fffbeb; color:#92400e; border-color:#fde68a;" title="Click for tone memory story">🎵 ${esc(charAnchor)}</button>`
         : '';
+      const meaningBadge = prefillMeaning
+        ? `<span style="font-size:13px;font-weight:700;color:#1b5e20;background:#eef7f0;border:1px solid #c8e6c9;border-radius:8px;padding:2px 8px;">"${esc(prefillMeaning)}"</span>`
+        : '';
+      const breakdown = findCharBreakdownMnemonics(charHz, fullSentenceZh);
+      const breakdownHtml = breakdown.length
+        ? `<div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;">${breakdown.map((b, idx) => {
+            const bAnchor = getToneAnchorForHub(b.item.pinyin || b.item.trees || '');
+            return `<div style="font-size:12.5px;line-height:1.45;padding:4px 8px;background:#f8faf9;border:1px solid #e2e8f0;border-radius:8px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="tp-pill-btn tp-bd-spk" data-hz="${esc(b.item.hanzi)}" style="padding:1px 6px;font-size:12px;font-weight:800;">🔊 ${esc(b.item.hanzi)}</button>
+              <span style="font-style:italic;font-weight:700;color:#1b5e20;">${esc(b.item.trees || '')}</span>
+              ${bAnchor ? `<button type="button" class="tp-pill-btn tp-bd-tone" data-anchor="${esc(bAnchor)}" data-meaning="${esc(b.item.meaning || '')}" style="padding:1px 6px;font-size:11px;background:#fffbeb;color:#92400e;border-color:#fde68a;">🎵 ${esc(bAnchor)}</button>` : ''}
+              <span><b>"${esc(b.item.meaning || '')}"</b> — ${renderSafeRich(b.item.mnemonic || '')}</span>
+            </div>`;
+          }).join('')}</div>`
+        : `<div class="tp-cmb-text">No community trick for <b>${esc(charHz)}</b> yet — invent a funny English sound association and get featured!</div>`;
+
       bar.innerHTML = `
         <div class="tp-cmb-main">
           <div class="tp-cmb-head">
             <button type="button" class="tp-pill-btn" id="tpBarSpeakPhraseBtn" title="Listen (Taiwan Mandarin)" style="font-weight:800;">🔊 ${esc(charHz)}</button>
             <span class="tp-cmb-tp">${esc(treesStr || '')}</span>
             ${charToneBtnHtml}
-            <span class="tp-cmb-badge">🌱 New Word</span>
+            ${meaningBadge}
           </div>
-          <div class="tp-cmb-text">No community trick for <b>${esc(charHz)}</b> yet — invent a funny English sound association and get featured!</div>
+          ${breakdownHtml}
           ${buildPhonicsMicroTip(treesStr)}
         </div>
         <div class="tp-cmb-actions">
-          <button type="button" class="tp-pill-btn primary" id="tpBarAddBtn">+ Write Your Trick</button>
+          <button type="button" class="tp-pill-btn primary" id="tpBarAddBtn">+ Write Trick</button>
           <button type="button" class="tp-pill-btn" id="tpBarCloseBtn" title="Close">✕</button>
         </div>
       `;
+      bar.querySelectorAll('.tp-bd-spk').forEach(btn => {
+        btn.addEventListener('click', () => speakZh(btn.dataset.hz || ''));
+      });
+      bar.querySelectorAll('.tp-bd-tone').forEach(btn => {
+        btn.addEventListener('click', () => openHubToneModal(btn.dataset.anchor || '', btn.dataset.meaning || ''));
+      });
       const spBtn2 = bar.querySelector('#tpBarSpeakPhraseBtn');
       if (spBtn2) spBtn2.addEventListener('click', () => speakZh(charHz));
       const tBtn2 = bar.querySelector('#tpBarToneBtn');
