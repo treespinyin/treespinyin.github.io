@@ -2168,7 +2168,7 @@
           if (!/唐/.test(zh)) zh = `${zh}（唐）`;
           if (en && !/Tang/i.test(en)) en = `${en} · Tang Dynasty`;
         }
-        return { zh, en, audio_url: s.audio_url || '', isHeading: idx === 0 && firstIsHeading };
+        return { zh, en, audio_url: s.audio_url || '', align: Array.isArray(s.align) ? s.align : null, isHeading: idx === 0 && firstIsHeading };
       })
       .filter(l => l.zh);
 
@@ -2586,6 +2586,9 @@
       toDisplay.forEach(l => {
         const block = document.createElement('div');
         block.className = 'sentence-block';
+        if (Array.isArray(l.align) && l.align.length) {
+          block.dataset.align = JSON.stringify(l.align);
+        }
         block.style.cssText = l.isHeading
           ? 'border-bottom:2px solid #d9e4dc; padding-bottom:10px; margin-bottom:10px;'
           : 'border-bottom:1px solid #eef2f0; padding:10px 0;';

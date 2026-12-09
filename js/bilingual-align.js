@@ -396,22 +396,145 @@
     });
     const totalEnClauses = enWordEls.length ? (parseInt(enWordEls[enWordEls.length - 1].dataset.clauseIdx || '0', 10) + 1) : 1;
 
-    // 句內雙向對應緩存
+    // 2.5 若句子自帶預設 align 意群對齊表（來自 R2 經典 JSON），100% 精準綁定，零猜測、零延遲
+    if (block.dataset.align) {
+      try {
+        const rawAlign = JSON.parse(block.dataset.align);
+        if (Array.isArray(rawAlign) && rawAlign.length) {
+          const toSimp = (s) => (global.TreesTextUtils && typeof global.TreesTextUtils.toSimplified === 'function')
+            ? global.TreesTextUtils.toSimplified(String(s || ''))
+            : String(s || '');
+          const zhNormArr = zhColPairs.map(p => toSimp(p.ch));
+          const enNormArr = enWordEls.map(el => (el.dataset.word || '').toLowerCase());
+
+          let zhCursor = 0;
+          let enCursor = 0;
+          const presetPairs = [];
+
+          for (const item of rawAlign) {
+            const enStr = Array.isArray(item) ? String(item[0] || '') : String((item && item.en) || '');
+            const zhStr = Array.isArray(item) ? String(item[1] || '') : String((item && item.zh) || '');
+            const enToks = enStr.toLowerCase().match(/[a-z']+/g) || [];
+            const zhChars = Array.from(toSimp(zhStr).replace(/[^\u4e00-\u9fa5]/g, ''));
+
+            // 定位英文短語對應的連續單詞（先從游標往後找，找不到再全句找）
+            let enIdxs = [];
+            if (enToks.length) {
+              const findEnSeq = (start) => {
+                for (let i = start; i <= enNormArr.length - enToks.length; i++) {
+                  let ok = true;
+                  for (let k = 0; k < enToks.length; k++) {
+                    if (enNormArr[i + k] !== enToks[k]) { ok = false; break; }
+                  }
+                  if (ok) return Array.from({ length: enToks.length }, (_, k) => i + k);
+                }
+                return [];
+              };
+              enIdxs = findEnSeq(enCursor);
+              if (!enIdxs.length) enIdxs = findEnSeq(0);
+              if (enIdxs.length) enCursor = Math.max(enCursor, enIdxs[enIdxs.length - 1] + 1);
+            }
+
+            // 定位中文詞塊對應的連續字欄（支援繁簡互換）
+            let zhIdxs = [];
+            if (zhChars.length) {
+              const findZhSeq = (start) => {
+                for (let i = start; i <= zhNormArr.length - zhChars.length; i++) {
+                  let ok = true;
+                  for (let k = 0; k < zhChars.length; k++) {
+                    if (zhNormArr[i + k] !== zhChars[k]) { ok = false; break; }
+                  }
+                  if (ok) return Array.from({ length: zhChars.length }, (_, k) => i + k);
+                }
+                return [];
+              };
+              zhIdxs = findZhSeq(zhCursor);
+              if (!zhIdxs.length) zhIdxs = findZhSeq(0);
+              if (zhIdxs.length) zhCursor = Math.max(zhCursor, zhIdxs[zhIdxs.length - 1] + 1);
+            }
+
+            if (enIdxs.length || zhIdxs.length) {
+              presetPairs.push({ enStr, zhStr, enIdxs, zhIdxs });
+            }
+          }
+
+          if (presetPairs.length) {
+            const enToPair = new Map();
+            const zhToPair = new Map();
+            presetPairs.forEach((p, pIdx) => {
+              p.enIdxs.forEach(ei => enToPair.set(ei, pIdx));
+              p.zhIdxs.forEach(zi => zhToPair.set(zi, pIdx));
+            });
+
+            enWordEls.forEach((sp, wIdx) => {
+              sp.addEventListener('click', (e) => {
+                e.stopPropagation();
+                clearHighlights(block);
+                const pIdx = enToPair.get(wIdx);
+                if (pIdx === undefined) { markHighlight(sp); return; }
+                const p = presetPairs[pIdx];
+                p.enIdxs.forEach(ei => markHighlight(enWordEls[ei]));
+                p.zhIdxs.forEach(zi => markHighlight(zhColPairs[zi].col));
+                if (p.zhIdxs.length) {
+                  const matchedCols = p.zhIdxs.map(zi => zhColPairs[zi].col);
+                  const matchedWord = p.zhIdxs.map(zi => zhColPairs[zi].ch).join('');
+                  speakZhClean(matchedWord);
+                  if (global.TreesFunHub && typeof global.TreesFunHub.showCharBar === 'function') {
+                    const matchedTrees = matchedCols.map(c => (c.querySelector('.tp-cell-trees') || {}).textContent || '').filter(Boolean).join(' ');
+                    const matchedPy = matchedCols.map(c => (c.querySelector('.tp-cell-py') || {}).textContent || '').filter(Boolean).join(' ');
+                    global.TreesFunHub.showCharBar(matchedWord, matchedTrees, matchedPy, fullZh, p.enStr);
+                  }
+                }
+              });
+            });
+
+            zhColPairs.forEach(({ col }, zIdx) => {
+              col.addEventListener('click', () => {
+                clearHighlights(block);
+                const pIdx = zhToPair.get(zIdx);
+                if (pIdx === undefined) { markHighlight(col); return; }
+                const p = presetPairs[pIdx];
+                p.zhIdxs.forEach(zi => markHighlight(zhColPairs[zi].col));
+                p.enIdxs.forEach(ei => markHighlight(enWordEls[ei]));
+              });
+            });
+            return;
+          }
+        }
+      } catch (e) {}
+    }
+
+    // 句內雙向對應緩存（嚴格隔離分句，絕不跨逗號亂亮前後句）
     const enToZhMap = new Map(); // enIdx -> { zhIdxs, enIdxs, isModuleFallback, dictZh }
-    const zhToEnMap = new Map(); // gIdx -> Set<number>
+    const zhToEnMap = new Map(); // gIdx -> number[] (只記最近一次對應，避免滾雪球越亮越多)
+
+    const useStrictClause = totalEnClauses === totalZhClauses && totalEnClauses > 1;
 
     const recordLink = (enIdxs, zhIdxs, isModuleFallback = false, dictZh = '') => {
       if (!enIdxs.length || !zhIdxs.length) return;
       const uniqZh = Array.from(new Set(zhIdxs)).sort((a, b) => a - b);
       const uniqEn = Array.from(new Set(enIdxs)).sort((a, b) => a - b);
       uniqEn.forEach(ei => enToZhMap.set(ei, { zhIdxs: uniqZh, enIdxs: uniqEn, isModuleFallback, dictZh }));
-      uniqZh.forEach(gi => {
-        if (!zhToEnMap.has(gi)) zhToEnMap.set(gi, new Set());
-        uniqEn.forEach(ei => zhToEnMap.get(gi).add(ei));
-      });
+      uniqZh.forEach(gi => zhToEnMap.set(gi, uniqEn));
     };
 
-    const matchZhByTarget = (zhTarget, myEnRatio) => {
+    const getEnClauseRatio = (wIdx, clauseIdx) => {
+      const list = useStrictClause
+        ? enWordEls.map((el, i) => ({ el, i })).filter(x => parseInt(x.el.dataset.clauseIdx || '0', 10) === clauseIdx)
+        : enWordEls.map((el, i) => ({ el, i }));
+      const pos = list.findIndex(x => x.i === wIdx);
+      return list.length > 1 && pos >= 0 ? pos / (list.length - 1) : 0;
+    };
+
+    const getZhClauseRatio = (gIdx, clauseIdx) => {
+      const list = useStrictClause
+        ? zhWordGroups.map((g, i) => ({ g, i })).filter(x => x.g.clauseIdx === clauseIdx)
+        : zhWordGroups.map((g, i) => ({ g, i }));
+      const pos = list.findIndex(x => x.i === gIdx);
+      return list.length > 1 && pos >= 0 ? pos / (list.length - 1) : 0;
+    };
+
+    const matchZhByTarget = (zhTarget, myEnRatio, targetClauseIdx) => {
       if (!zhTarget) return [];
       const allChars = expandZhVariants(zhTarget);
       const contentChars = allChars.filter(c => !EN_CLICK_PARTICLES.has(c));
@@ -419,11 +542,12 @@
 
       const candidates = [];
       zhWordGroups.forEach((g, gIdx) => {
+        if (useStrictClause && g.clauseIdx !== targetClauseIdx) return;
         const gChars = expandZhVariants(g.word).filter(c => !EN_CLICK_PARTICLES.has(c));
         const checkList = contentChars.length ? gChars : expandZhVariants(g.word);
         const overlap = checkList.filter(c => tSet.has(c)).length;
         if (overlap > 0) {
-          const gRatio = zhWordGroups.length > 1 ? gIdx / (zhWordGroups.length - 1) : 0;
+          const gRatio = getZhClauseRatio(gIdx, g.clauseIdx);
           const dist = Math.abs(gRatio - myEnRatio);
           candidates.push({ gIdx, overlap, dist });
         }
@@ -432,9 +556,10 @@
       if (!candidates.length) return [];
       candidates.sort((a, b) => (b.overlap - a.overlap) || (a.dist - b.dist));
       const anchorIdx = candidates[0].gIdx;
+      const anchorClause = zhWordGroups[anchorIdx].clauseIdx;
       const idxs = [anchorIdx];
       for (const c of candidates) {
-        if (Math.abs(c.gIdx - anchorIdx) === 1 && !idxs.includes(c.gIdx)) {
+        if (Math.abs(c.gIdx - anchorIdx) === 1 && zhWordGroups[c.gIdx].clauseIdx === anchorClause && !idxs.includes(c.gIdx)) {
           idxs.push(c.gIdx);
         }
       }
@@ -442,7 +567,12 @@
 
       const lastTargetCh = zhTarget[zhTarget.length - 1];
       const nextIdx = idxs[idxs.length - 1] + 1;
-      if (EN_CLICK_PARTICLES.has(lastTargetCh) && zhWordGroups[nextIdx] && zhWordGroups[nextIdx].word === lastTargetCh) {
+      if (
+        EN_CLICK_PARTICLES.has(lastTargetCh) &&
+        zhWordGroups[nextIdx] &&
+        zhWordGroups[nextIdx].clauseIdx === anchorClause &&
+        zhWordGroups[nextIdx].word === lastTargetCh
+      ) {
         idxs.push(nextIdx);
       }
       return idxs;
@@ -507,20 +637,22 @@
       const sp = enWordEls[wIdx];
       if (!sp) return { zhIdxs: [], enIdxs: [wIdx], isModuleFallback: false, dictZh: '' };
       const clickedW = sp.dataset.word || '';
-      const myEnRatio = enWordEls.length > 1 ? wIdx / (enWordEls.length - 1) : 0;
+      const enCl = parseInt(sp.dataset.clauseIdx || '0', 10);
+      const myEnRatio = getEnClauseRatio(wIdx, enCl);
       await ensureGlosses();
 
-      // A. 直接用英文單詞查中文 + 相對位置打分
+      // A. 直接用英文單詞查中文 + 同分句相對位置打分
       const zhTarget = (await translateQuick(clickedW, 'en', 'zh-CN')).replace(/[^\u4e00-\u9fa5]/g, '');
-      let matchedIdxs = matchZhByTarget(zhTarget, myEnRatio);
+      let matchedIdxs = matchZhByTarget(zhTarget, myEnRatio, enCl);
       let matchedEnIdxs = [wIdx];
       let isModuleFallback = false;
 
-      // B. 本句中文詞組釋義（含古文單字詞庫）+ 位置距離比對
+      // B. 同分句中文詞組釋義（含古文單字詞庫）+ 位置距離比對
       if (!matchedIdxs.length) {
         let bestIdx = -1;
         let bestScore = -999;
         zhWordGroups.forEach((g, gIdx) => {
+          if (useStrictClause && g.clauseIdx !== enCl) return;
           const toks = g.glossTokens || [];
           let sc = 0;
           for (const gw of toks) {
@@ -528,7 +660,7 @@
             else if (enWordsMatch(clickedW, gw)) sc += 3;
           }
           if (sc > 0) {
-            const gRatio = zhWordGroups.length > 1 ? gIdx / (zhWordGroups.length - 1) : 0;
+            const gRatio = getZhClauseRatio(gIdx, g.clauseIdx);
             sc -= Math.abs(gRatio - myEnRatio) * 1.5;
             if (sc > bestScore) { bestScore = sc; bestIdx = gIdx; }
           }
@@ -536,15 +668,19 @@
         if (bestIdx >= 0) matchedIdxs = [bestIdx];
       }
 
-      // C. 相鄰兩詞英文片語（如 every day / years gone / at peace）
+      // C. 同分句相鄰兩詞英文片語（如 every day / years gone / at peace）
       if (!matchedIdxs.length) {
         const neighborPairs = [];
-        if (wIdx + 1 < enWordEls.length) neighborPairs.push([wIdx, wIdx + 1]);
-        if (wIdx - 1 >= 0) neighborPairs.push([wIdx - 1, wIdx]);
+        if (wIdx + 1 < enWordEls.length && (!useStrictClause || parseInt(enWordEls[wIdx + 1].dataset.clauseIdx || '0', 10) === enCl)) {
+          neighborPairs.push([wIdx, wIdx + 1]);
+        }
+        if (wIdx - 1 >= 0 && (!useStrictClause || parseInt(enWordEls[wIdx - 1].dataset.clauseIdx || '0', 10) === enCl)) {
+          neighborPairs.push([wIdx - 1, wIdx]);
+        }
         for (const [a, b] of neighborPairs) {
           const phrase = `${enWordEls[a].dataset.word || ''} ${enWordEls[b].dataset.word || ''}`.trim();
           const pZh = (await translateQuick(phrase, 'en', 'zh-CN')).replace(/[^\u4e00-\u9fa5]/g, '');
-          const hit = matchZhByTarget(pZh, myEnRatio);
+          const hit = matchZhByTarget(pZh, myEnRatio, enCl);
           if (hit.length) {
             matchedIdxs = hit;
             matchedEnIdxs = [a, b];
@@ -553,7 +689,7 @@
         }
       }
 
-      // D. 意群模組兜底（古詩詞/文學意譯仍確保有字詞模組對應）
+      // D. 意群模組兜底（嚴格限定在同一分句內）
       if (!matchedIdxs.length) {
         const mod = pickModuleFallbackForEn(wIdx);
         matchedIdxs = mod.zhIdxs;
@@ -622,35 +758,40 @@
 
         if (!group || !enWordEls.length) return;
 
-        // 4a. 優先使用已建立的雙向對應表
-        if (zhToEnMap.has(gIdx) && zhToEnMap.get(gIdx).size > 0) {
-          const linkedEn = Array.from(zhToEnMap.get(gIdx));
-          linkedEn.forEach(ei => {
-            markHighlight(enWordEls[ei]);
-            const rev = enToZhMap.get(ei);
-            if (rev && rev.zhIdxs) rev.zhIdxs.forEach(zi => zhWordGroups[zi] && zhWordGroups[zi].cols.forEach(markHighlight));
-          });
+        // 4a. 優先使用已建立的雙向對應表（不滾雪球）
+        if (zhToEnMap.has(gIdx) && zhToEnMap.get(gIdx).length > 0) {
+          const linkedEn = zhToEnMap.get(gIdx);
+          linkedEn.forEach(ei => markHighlight(enWordEls[ei]));
+          const firstRev = enToZhMap.get(linkedEn[0]);
+          if (firstRev && firstRev.zhIdxs) {
+            firstRev.zhIdxs.forEach(zi => zhWordGroups[zi] && zhWordGroups[zi].cols.forEach(markHighlight));
+          }
           return;
         }
 
         await ensureGlosses();
-        const myZhRatio = zhWordGroups.length > 1 ? gIdx / (zhWordGroups.length - 1) : 0;
+        const zhCl = group.clauseIdx;
+        const myZhRatio = getZhClauseRatio(gIdx, zhCl);
 
         const highlightMatchingEn = (toks, zhIdxList) => {
           const hits = [];
           enWordEls.forEach((ws, wIdx) => {
+            const wCl = parseInt(ws.dataset.clauseIdx || '0', 10);
+            if (useStrictClause && wCl !== zhCl) return;
             const w = ws.dataset.word || '';
             if (toks.some(gw => enWordsMatch(w, gw))) {
-              const wRatio = enWordEls.length > 1 ? wIdx / (enWordEls.length - 1) : 0;
+              const wRatio = getEnClauseRatio(wIdx, wCl);
               hits.push({ wIdx, ws, dist: Math.abs(wRatio - myZhRatio) });
             }
           });
           if (hits.length) {
             hits.sort((a, b) => a.dist - b.dist);
-            const picked = [hits[0].wIdx];
+            const bestWIdx = hits[0].wIdx;
+            const picked = [bestWIdx];
             markHighlight(hits[0].ws);
+            // 只納入與最佳命中詞「緊鄰」的單詞，絕不跨句亂亮
             for (let j = 1; j < hits.length; j++) {
-              if (hits[j].dist - hits[0].dist < 0.22) {
+              if (Math.abs(hits[j].wIdx - bestWIdx) === 1) {
                 picked.push(hits[j].wIdx);
                 markHighlight(hits[j].ws);
               }
@@ -661,13 +802,13 @@
           return false;
         };
 
-        // 4b. 本詞組釋義（含古文詞庫）匹配英文
+        // 4b. 同分句本詞組釋義（含古文詞庫）匹配英文
         if (highlightMatchingEn(group.glossTokens || [], hlIdxs)) return;
 
-        // 4c. 相鄰兩詞複合詞比對（如 免責+聲明 -> Disclaimer）
+        // 4c. 同分句相鄰兩詞複合詞比對（如 免責+聲明 -> Disclaimer）
         const pairs = [];
-        if (gIdx + 1 < zhWordGroups.length) pairs.push([gIdx, gIdx + 1]);
-        if (gIdx - 1 >= 0) pairs.push([gIdx - 1, gIdx]);
+        if (gIdx + 1 < zhWordGroups.length && zhWordGroups[gIdx + 1].clauseIdx === zhCl) pairs.push([gIdx, gIdx + 1]);
+        if (gIdx - 1 >= 0 && zhWordGroups[gIdx - 1].clauseIdx === zhCl) pairs.push([gIdx - 1, gIdx]);
         for (const [a, b] of pairs) {
           const combo = zhWordGroups[a].word + zhWordGroups[b].word;
           const comboGloss = await translateQuick(combo, 'zh-CN', 'en');
@@ -678,14 +819,15 @@
           }
         }
 
-        // 4d. 反向近鄰驗證（3 個最近的英文實詞）
+        // 4d. 同分句反向近鄰驗證（3 個最近的英文實詞）
         const nearbyEn = enWordEls
           .map((ws, wIdx) => ({
             wIdx,
-            w: ws.dataset.word || '',
-            dist: Math.abs((enWordEls.length > 1 ? wIdx / (enWordEls.length - 1) : 0) - myZhRatio)
+            wCl: parseInt(ws.dataset.clauseIdx || '0', 10),
+            w: ws.dataset.word || ''
           }))
-          .filter(x => x.w.length >= 2 && !STOP_EN.has(x.w))
+          .filter(x => (!useStrictClause || x.wCl === zhCl) && x.w.length >= 2 && !STOP_EN.has(x.w))
+          .map(x => ({ ...x, dist: Math.abs(getEnClauseRatio(x.wIdx, x.wCl) - myZhRatio) }))
           .sort((a, b) => a.dist - b.dist)
           .slice(0, 3);
 
