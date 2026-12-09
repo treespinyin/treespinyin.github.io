@@ -60,14 +60,25 @@
     return out.slice(0, 12);
   }
 
-  function zhToTreesAndPinyin(zh) {
-    if (!zh) return { trees: '', py: '' };
-    const tParts = [];
-    const pParts = [];
+  function buildAlignedCharRow(zh) {
+    const wrap = document.createElement('div');
+    wrap.style.cssText = 'display:flex; flex-wrap:wrap; align-items:flex-end; gap:6px 8px; margin-top:4px;';
+
+    const spBtn = document.createElement('button');
+    spBtn.type = 'button';
+    spBtn.textContent = '🔊';
+    spBtn.title = 'Speak sentence';
+    spBtn.style.cssText = 'border:1px solid #c8e6c9; background:#eef7f0; color:#1b5e20; border-radius:8px; padding:3px 7px; font-size:13px; cursor:pointer; align-self:center; flex-shrink:0;';
+    spBtn.addEventListener('click', () => speakTw(zh));
+    wrap.appendChild(spBtn);
+
     const hasPP = !!(global.pinyinPro && typeof global.pinyinPro.pinyin === 'function');
     const comp = (typeof TreesCompiler !== 'undefined' ? TreesCompiler : global.TreesCompiler);
     const hasComp = !!(comp && typeof comp.compile === 'function');
-    for (const ch of Array.from(String(zh))) {
+
+    for (const ch of Array.from(String(zh || ''))) {
+      const col = document.createElement('span');
+      col.style.cssText = 'display:inline-flex; flex-direction:column; align-items:center; line-height:1.25;';
       if (HAS_ZH.test(ch)) {
         let numPy = '';
         let symPy = '';
@@ -78,17 +89,28 @@
         if (!numPy && global.TreesDict && global.TreesDict[ch]) {
           numPy = String(global.TreesDict[ch]).split(/[,\s/]+/)[0] || '';
         }
-        tParts.push(numPy && hasComp ? comp.compile(numPy) : (numPy || ch));
-        pParts.push(symPy || numPy || ch);
+        const tp = numPy && hasComp ? comp.compile(numPy) : (numPy || '');
+        col.style.cursor = 'pointer';
+        col.title = `Click to speak ${ch}`;
+        col.innerHTML = `
+          <span style="font-size:13.5px; font-style:italic; font-weight:800; color:#1b5e20;">${esc(tp)}</span>
+          <span style="font-size:11px; color:#64748b;">${esc(symPy || numPy)}</span>
+          <span style="font-size:20px; font-weight:700; color:#111;">${esc(ch)}</span>
+        `;
+        col.addEventListener('click', () => {
+          speakTw(ch);
+          if (global.TreesFunHub && typeof global.TreesFunHub.showCharBar === 'function') {
+            global.TreesFunHub.showCharBar(ch, tp, symPy || numPy, zh);
+          }
+        });
       } else if (ch.trim()) {
-        tParts.push(ch);
-        pParts.push(ch);
+        col.innerHTML = `<span style="font-size:19px; font-weight:700; color:#334155;">${esc(ch)}</span>`;
+      } else {
+        continue;
       }
+      wrap.appendChild(col);
     }
-    return {
-      trees: tParts.join(' ').trim(),
-      py: pParts.join(' ').trim()
-    };
+    return wrap;
   }
 
   async function translateOne(text, sl, tl) {
@@ -193,14 +215,8 @@
 
       if (HAS_ZH.test(s)) {
         zhCollected[i] = s;
-        const { trees, py } = zhToTreesAndPinyin(s);
-        row.innerHTML = `
-          <div style="font-size:13px;color:#64748b;margin-bottom:3px;" data-en-slot>⏳ Translating...</div>
-          ${trees ? `<div style="font-size:16px;font-style:italic;font-weight:800;color:#1b5e20;">${esc(trees)}</div>` : ''}
-          ${py ? `<div style="font-size:12.5px;color:#64748b;margin-top:1px;">${esc(py)}</div>` : ''}
-          <div style="font-size:19px;font-weight:700;color:#111;margin-top:2px;cursor:pointer;" title="Click to speak">🔊 ${esc(s)}</div>
-        `;
-        row.lastElementChild.addEventListener('click', () => speakTw(s));
+        row.innerHTML = `<div style="font-size:13px;color:#64748b;margin-bottom:4px;" data-en-slot>⏳ Translating...</div>`;
+        row.appendChild(buildAlignedCharRow(s));
         const en = await translateOne(s, 'zh-CN', 'en');
         if (mySeq !== activeSeq) return;
         const enSlot = row.querySelector('[data-en-slot]');
@@ -211,14 +227,8 @@
         if (mySeq !== activeSeq) return;
         const finalZh = zh || s;
         zhCollected[i] = finalZh;
-        const { trees, py } = HAS_ZH.test(finalZh) ? zhToTreesAndPinyin(finalZh) : { trees: '', py: '' };
-        row.innerHTML = `
-          <div style="font-size:13.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">${esc(s)}</div>
-          ${trees ? `<div style="font-size:16px;font-style:italic;font-weight:800;color:#1b5e20;">${esc(trees)}</div>` : ''}
-          ${py ? `<div style="font-size:12.5px;color:#64748b;margin-top:1px;">${esc(py)}</div>` : ''}
-          <div style="font-size:19px;font-weight:700;color:#111;margin-top:2px;cursor:pointer;" title="Click to speak">🔊 ${esc(finalZh)}</div>
-        `;
-        row.lastElementChild.addEventListener('click', () => speakTw(finalZh));
+        row.innerHTML = `<div style="font-size:13.5px;font-weight:700;color:#0f172a;margin-bottom:4px;">${esc(s)}</div>`;
+        row.appendChild(buildAlignedCharRow(finalZh));
       }
     }
   }
