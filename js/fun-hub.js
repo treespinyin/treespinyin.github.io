@@ -68,14 +68,24 @@
     return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  // 安全富文字渲染：轉義所有 HTML（防 XSS），精準保留 Trees Pinyin 常用的 <b>粗體</b>、<i>斜體</i>、<u>底線</u> 與 (靜音括弧)
+  // 安全富文字渲染：轉義所有 HTML（防 XSS），清除任何殘留 * 號；<u> 僅畫連續底線代表一字，<b> 突出顏色代表發音字母，(...) 靜音字母淡化
   function renderSafeRich(str) {
     const decoded = String(str || '')
       .replace(/&amp;/g, '&')
       .replace(/&#x27;|&#39;|&apos;/gi, "'")
-      .replace(/&quot;/gi, '"');
+      .replace(/&quot;/gi, '"')
+      .replace(/\*{2,}([^*]+)\*{2,}/g, '<b>$1</b>')
+      .replace(/\*/g, '');
     return esc(decoded)
-      .replace(/&lt;(\/?)(u|b|i)&gt;/gi, (_, slash, tag) => `<${slash}${tag.toLowerCase()}>`);
+      .replace(/&lt;u&gt;/gi, '<u style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:#16a34a;font-weight:400;color:inherit;">')
+      .replace(/&lt;\/u&gt;/gi, '</u>')
+      .replace(/&lt;b&gt;/gi, '<b style="font-weight:800;color:#16a34a;">')
+      .replace(/&lt;\/b&gt;/gi, '</b>')
+      .replace(/&lt;(\/?)i&gt;/gi, '<$1i>')
+      .replace(/(<u\b[^>]*>)([\s\S]*?)(<\/u>)/gi, (_, openU, inner, closeU) => {
+        const styledInner = inner.replace(/\(([^)]+)\)/g, '<span style="font-weight:400;opacity:0.62;">($1)</span>');
+        return openU + styledInner + closeU;
+      });
   }
 
   function stripRichTags(str) {
@@ -1591,14 +1601,28 @@ Rules:
 3. STRICT UNDERLINE BOUNDARY: Wrap ONLY the Mandarin sound cues in EXACTLY ${charCount} [...] blocks in left-to-right order (pronounced letters in **...**, silent letters in (...) so reading ONLY bold letters sounds like the Mandarin syllable; for q+ü like quan/qu use (O-lips) chee(se)..., never choo/chew). NEVER put extra English grammar words (like "for", "a", "the", "of", "to", "in", "with", "and", "(O-lips)") or the English meaning word inside [...]. Every word inside [...] MUST contain **bold** sound letters.
 Return ONLY JSON: {"marked":"...","english":"..."}`;
     const cleanMarkedBrackets = (str) => String(str || '').replace(/\[([^\]]+)\]/g, (_, inner) => {
-      const toks = inner.trim().split(/\s+/).filter(Boolean);
+      let body = inner.trim().replace(/\*{3,}/g, '**');
+      const toks = body.split(/\s+/).filter(Boolean);
       const pre = [];
       const post = [];
       while (toks.length > 1 && !toks[0].includes('**')) pre.push(toks.shift());
       while (toks.length > 1 && !toks[toks.length - 1].includes('**')) post.unshift(toks.pop());
-      return `${pre.length ? pre.join(' ') + ' ' : ''}[${toks.join(' ')}]${post.length ? ' ' + post.join(' ') : ''}`;
+      let core = toks.join(' ');
+      let leadSilent = '';
+      let trailSilent = '';
+      const lm = core.match(/^(\([^)]+\))(?=\S)/);
+      if (lm) { leadSilent = lm[1]; core = core.slice(lm[1].length); }
+      const tm = core.match(/(\([^)]+\))$/);
+      if (tm && core.length > tm[1].length) { trailSilent = tm[1]; core = core.slice(0, -tm[1].length); }
+      return `${pre.length ? pre.join(' ') + ' ' : ''}${leadSilent}[${core}]${trailSilent}${post.length ? ' ' + post.join(' ') : ''}`;
     });
-    const models = await getEvergreenByokModels(userKey);
+    const discovered = await getEvergreenByokModels(userKey);
+    const models = Array.from(new Set([
+      ...discovered.filter(m => /flash-lite/i.test(m)),
+      'gemini-flash-lite-latest',
+      ...discovered.filter(m => !/flash-lite/i.test(m)),
+      'gemini-flash-latest'
+    ])).filter(m => !deadByokModels.has(m)).slice(0, 3);
     const temp = exclude.length ? 0.85 : 0.55;
     for (const model of models) {
       const ep = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(userKey)}`;
@@ -1607,13 +1631,13 @@ Return ONLY JSON: {"marked":"...","english":"..."}`;
       const fallbackThink = isLegacy25 ? { thinkingLevel: 'minimal' } : { thinkingBudget: 0 };
       try {
         const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 8500);
+        const t = setTimeout(() => ctrl.abort(), 5500);
         let r = await fetch(ep, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contents: [{ role: 'user', parts: [{ text: prompt }] }],
-            generationConfig: { temperature: temp, maxOutputTokens: 180, thinkingConfig: primaryThink }
+            generationConfig: { temperature: temp, maxOutputTokens: 160, thinkingConfig: primaryThink }
           }),
           signal: ctrl.signal
         });
@@ -1623,7 +1647,7 @@ Return ONLY JSON: {"marked":"...","english":"..."}`;
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               contents: [{ role: 'user', parts: [{ text: prompt }] }],
-              generationConfig: { temperature: temp, maxOutputTokens: 180, thinkingConfig: fallbackThink }
+              generationConfig: { temperature: temp, maxOutputTokens: 160, thinkingConfig: fallbackThink }
             }),
             signal: ctrl.signal
           });
@@ -1638,7 +1662,10 @@ Return ONLY JSON: {"marked":"...","english":"..."}`;
         const parsed = JSON.parse(jm[0]);
         const marked = cleanMarkedBrackets(String(parsed.marked || '').trim());
         if (!marked || !marked.includes('[')) continue;
-        const html = esc(marked).replace(/\[([^\]]+)\]/g, (_, inner) => `<u>${inner.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</u>`);
+        const html = esc(marked)
+          .replace(/\[([^\]]+)\]/g, (_, inner) => `<u>${inner.replace(/\*{2,}([^*]+)\*{2,}/g, '<b>$1</b>').replace(/\*/g, '')}</u>`)
+          .replace(/\*{2,}([^*]+)\*{2,}/g, '<b>$1</b>')
+          .replace(/\*/g, '');
         return {
           ok: true,
           cached: false,

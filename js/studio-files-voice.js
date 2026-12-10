@@ -1148,7 +1148,23 @@ function toggleVoice() {
   };
 
   activeRec.onend = finishVoiceSession;
-  activeRec.onerror = finishVoiceSession;
+  activeRec.onerror = (ev) => {
+    const code = ev && ev.error ? String(ev.error) : '';
+    if (code === 'not-allowed' || code === 'service-not-allowed' || code === 'audio-capture') {
+      voiceSubmitted = true;
+      clearTimeout(voiceSilenceTimer);
+      if (btn) btn.classList.remove('recording');
+      activeRec = null;
+      if (replyBox) {
+        replyBox.style.display = 'block';
+        replyBox.textContent = currentLang === 'en'
+          ? '⚠️ Microphone unavailable. Click the 🔒 icon in Chrome address bar → Allow Microphone (and check macOS System Settings → Privacy & Security → Microphone).'
+          : '⚠️ 麥克風不可用：請點瀏覽器網址列左側的 🔒 圖示允許麥克風權限，並確認 macOS 系統設定 → 隱私權與安全性 → 麥克風已勾選 Chrome。';
+      }
+      return;
+    }
+    finishVoiceSession();
+  };
 
   try {
     activeRec.start();

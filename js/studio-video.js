@@ -44,7 +44,12 @@ async function getBuiltInComputerStream() {
 
     return await navigator.mediaDevices.getUserMedia({ video: videoConstraint, audio: audioConstraint });
   } catch (e) {
-    return await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    try {
+      return await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+    } catch (e2) {
+      // 若攝影機被佔用或無權限，降級為純麥克風音訊以免整個錄音失效
+      return await navigator.mediaDevices.getUserMedia({ audio: true });
+    }
   }
 }
 
