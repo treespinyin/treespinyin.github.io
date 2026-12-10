@@ -7,15 +7,14 @@ description: Author, review, and format Mandarin Chinese mnemonic sentences and 
 
 ## 1. Semantic & Memory Association Rules (语义强关联与画面感 — 最高优先级)
 Every mnemonic sentence MUST lock the Chinese meaning and Mandarin sound together in one vivid scene:
-- **Must directly convey the exact Chinese/English meaning**: The reader should immediately recall the meaning of the Chinese word from the sentence itself—never write cryptic filler or unrelated scenes just to force a pun.
-- **Vivid, logical, and natural**: Create a concrete everyday image or mini-story. Never contradict the meaning or common sense (e.g., for 迟到 "be late", never write "arrives down to the last second"; for 露一手 "show off skills", never write "Stay low" without contrast; for 试戴 "try on accessory", never use "shirt").
-- **100% grammatical, idiomatic English**: Complete sentences or punchy natural phrases only—no broken fragments or awkward word salad.
+- **Vivid semantic link (no need to force literal English meaning word)**: Because the card header ALREADY displays the English meaning (`English — Trees Pinyin (Hanzi / Pinyin / Tones)`), the mnemonic sentence does NOT need to force the literal English meaning word into the sentence—just make the scene unmistakably evoke the meaning. Never write cryptic filler or contradict common sense (e.g., for 迟到 "be late", never write "arrives down to the last second"; for 露一手 "show off skills", never write "Stay low" without contrast; for 试戴 "try on accessory", never use "shirt").
+- **100% native-speaker everyday grammar**: Complete, idiomatic, natural General American English ONLY. NEVER force awkward or ungrammatical phrases just to cram in a pun, NEVER invent non-words (`zooer`, `soonly`), NEVER use object pronouns (`her/him/them/me/us`) as grammatical subjects, and NEVER write Trees Pinyin phonetic codes (`see(oo)er`, `ee(oo)`, `(r)ds`, `(y)j`, `er-oong`) or Chinese characters inside the English sentence.
 - **Keep it ultra-short & catchy**:
   - 1-char: 4–6 English words (max 7)
   - 2-char: 5–8 English words (max 9)
   - 3-char: 7–10 English words (max 12)
   - 4+ char idioms/phrases: 8–12 English words (hard cap 12)
-- **Exact syllable order**: Sound cues must appear in the exact left-to-right order of the Chinese characters (1 continuous underline = 1 Chinese character).
+- **Exact left-to-right order & adjacent cues**: Sound cues must appear in the exact left-to-right order of the Chinese characters, kept adjacent or close together. **1 continuous underline = 1 Chinese character** (2-word blends sit inside ONE single `[...]` block). ONLY underline the sound-cue word(s)—NEVER underline the English meaning word itself.
 
 ## 2. Two-Edition Strategy (Strict vs Easy)
 - **Strict Edition (`strict` — Book / Publication Standard)**:
