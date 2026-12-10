@@ -107,13 +107,16 @@ async function callSingleGeminiModel(modelName, fullPromptText, activeKey, signa
     parts.push({ inlineData: { mimeType: mime, data: dataUrl.split(',')[1] } });
   }
 
-  // 對 Gemini Flash 優先啟用 thinkingBudget: 0 消除思考延遲（若模型不支援報 400 則無縫重試）
+  // 依模型代際首次即帶正確的零思考參數（Gemini 3.x+/latest 用 thinkingLevel:minimal，2.5 用 thinkingBudget:0），避免 400 多跑一趟
   const isGemma = /gemma/i.test(modelName);
+  const isLegacy25 = /gemini-2\.5-/i.test(modelName);
+  const primaryThink = isLegacy25 ? { thinkingBudget: 0 } : { thinkingLevel: 'minimal' };
+  const fallbackThink = isLegacy25 ? { thinkingLevel: 'minimal' } : { thinkingBudget: 0 };
   const isPdfData = !!(dataUrl && dataUrl.startsWith('data:application/pdf'));
   const maxTokens = isPdfData ? 2500 : 1500;
   const genConfig = isGemma
     ? { temperature: 0.1, maxOutputTokens: maxTokens }
-    : { temperature: 0.1, maxOutputTokens: maxTokens, thinkingConfig: { thinkingBudget: 0 } };
+    : { temperature: 0.1, maxOutputTokens: maxTokens, thinkingConfig: primaryThink };
 
   let r = await fetch(url, {
     method: 'POST',
@@ -126,13 +129,12 @@ async function callSingleGeminiModel(modelName, fullPromptText, activeKey, signa
   });
 
   if (r.status === 400 && !isGemma) {
-    // Gemini 3.x+ 使用 thinkingLevel: 'minimal' 關閉深度思考，避免直接移除 thinkingConfig 反而觸發 10 秒慢思考
     r = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ role: 'user', parts }],
-        generationConfig: { temperature: 0.1, maxOutputTokens: maxTokens, thinkingConfig: { thinkingLevel: 'minimal' } }
+        generationConfig: { temperature: 0.1, maxOutputTokens: maxTokens, thinkingConfig: fallbackThink }
       }),
       signal
     });
@@ -326,9 +328,12 @@ async function streamSingleGeminiModel(modelName, fullPromptText, activeKey, sig
   const cleanKey = activeKey.replace(/\s+/g, '');
   const url = buildGoogleGenAiUrl(modelName, cleanKey, true);
   const isGemma = /gemma/i.test(modelName);
+  const isLegacy25 = /gemini-2\.5-/i.test(modelName);
+  const primaryThink = isLegacy25 ? { thinkingBudget: 0 } : { thinkingLevel: 'minimal' };
+  const fallbackThink = isLegacy25 ? { thinkingLevel: 'minimal' } : { thinkingBudget: 0 };
   const genConfig = isGemma
     ? { temperature: 0.1, maxOutputTokens: 1500 }
-    : { temperature: 0.1, maxOutputTokens: 1500, thinkingConfig: { thinkingBudget: 0 } };
+    : { temperature: 0.1, maxOutputTokens: 1500, thinkingConfig: primaryThink };
 
   let r = await fetch(url, {
     method: 'POST',
@@ -341,13 +346,12 @@ async function streamSingleGeminiModel(modelName, fullPromptText, activeKey, sig
   });
 
   if (r.status === 400 && !isGemma) {
-    // Gemini 3.x+ 使用 thinkingLevel: 'minimal' 關閉深度思考，避免直接移除 thinkingConfig 反而觸發 10 秒慢思考
     r = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: fullPromptText }] }],
-        generationConfig: { temperature: 0.1, maxOutputTokens: 1500, thinkingConfig: { thinkingLevel: 'minimal' } }
+        generationConfig: { temperature: 0.1, maxOutputTokens: 1500, thinkingConfig: fallbackThink }
       }),
       signal
     });

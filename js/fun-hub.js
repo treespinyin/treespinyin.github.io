@@ -1588,12 +1588,23 @@ Hanzi: ${hanzi} (${charCount} chars) | Pinyin: ${payload.pinyin || ''} | Trees P
 Rules:
 1. Reader seeing ONLY this sentence must immediately guess "${meaning}".
 2. 100% grammatical, natural everyday American English (verify after stripping brackets & parentheses). NEVER write phonetic codes like see(oo)er or (r)ds.
-3. Wrap ONLY the Mandarin sound cues in EXACTLY ${charCount} [...] blocks in left-to-right order (pronounced letters in **...**, silent letters in (...) so reading ONLY bold letters sounds like the Mandarin syllable; for q+ü like quan/qu use (O-lips) chee(se)..., never choo/chew). NEVER underline the English meaning word.
+3. STRICT UNDERLINE BOUNDARY: Wrap ONLY the Mandarin sound cues in EXACTLY ${charCount} [...] blocks in left-to-right order (pronounced letters in **...**, silent letters in (...) so reading ONLY bold letters sounds like the Mandarin syllable; for q+ü like quan/qu use (O-lips) chee(se)..., never choo/chew). NEVER put extra English grammar words (like "for", "a", "the", "of", "to", "in", "with", "and", "(O-lips)") or the English meaning word inside [...]. Every word inside [...] MUST contain **bold** sound letters.
 Return ONLY JSON: {"marked":"...","english":"..."}`;
+    const cleanMarkedBrackets = (str) => String(str || '').replace(/\[([^\]]+)\]/g, (_, inner) => {
+      const toks = inner.trim().split(/\s+/).filter(Boolean);
+      const pre = [];
+      const post = [];
+      while (toks.length > 1 && !toks[0].includes('**')) pre.push(toks.shift());
+      while (toks.length > 1 && !toks[toks.length - 1].includes('**')) post.unshift(toks.pop());
+      return `${pre.length ? pre.join(' ') + ' ' : ''}[${toks.join(' ')}]${post.length ? ' ' + post.join(' ') : ''}`;
+    });
     const models = await getEvergreenByokModels(userKey);
     const temp = exclude.length ? 0.85 : 0.55;
     for (const model of models) {
       const ep = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(userKey)}`;
+      const isLegacy25 = /gemini-2\.5-/i.test(model);
+      const primaryThink = isLegacy25 ? { thinkingBudget: 0 } : { thinkingLevel: 'minimal' };
+      const fallbackThink = isLegacy25 ? { thinkingLevel: 'minimal' } : { thinkingBudget: 0 };
       try {
         const ctrl = new AbortController();
         const t = setTimeout(() => ctrl.abort(), 8500);
@@ -1602,7 +1613,7 @@ Return ONLY JSON: {"marked":"...","english":"..."}`;
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contents: [{ role: 'user', parts: [{ text: prompt }] }],
-            generationConfig: { temperature: temp, maxOutputTokens: 200, thinkingConfig: { thinkingBudget: 0 } }
+            generationConfig: { temperature: temp, maxOutputTokens: 180, thinkingConfig: primaryThink }
           }),
           signal: ctrl.signal
         });
@@ -1612,7 +1623,7 @@ Return ONLY JSON: {"marked":"...","english":"..."}`;
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               contents: [{ role: 'user', parts: [{ text: prompt }] }],
-              generationConfig: { temperature: temp, maxOutputTokens: 200, thinkingConfig: { thinkingLevel: 'minimal' } }
+              generationConfig: { temperature: temp, maxOutputTokens: 180, thinkingConfig: fallbackThink }
             }),
             signal: ctrl.signal
           });
@@ -1625,7 +1636,7 @@ Return ONLY JSON: {"marked":"...","english":"..."}`;
         const jm = raw.match(/\{[\s\S]*\}/);
         if (!jm) continue;
         const parsed = JSON.parse(jm[0]);
-        const marked = String(parsed.marked || '').trim();
+        const marked = cleanMarkedBrackets(String(parsed.marked || '').trim());
         if (!marked || !marked.includes('[')) continue;
         const html = esc(marked).replace(/\[([^\]]+)\]/g, (_, inner) => `<u>${inner.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</u>`);
         return {
@@ -1922,7 +1933,7 @@ Return ONLY JSON: {"marked":"...","english":"..."}`;
     renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning, '✨ Searching / generating Trees Pinyin memory trick...');
     const userKey = getWebsiteUserGeminiKey();
     if (userKey) {
-      const cachedItems = (await fetchTrickCacheFromCloud(simpKey, 1200)).filter(it => !weakSet.has(String(it.id || '')));
+      const cachedItems = (await fetchTrickCacheFromCloud(simpKey, 500)).filter(it => !weakSet.has(String(it.id || '')));
       if (mySeq !== activeCharBarSeq) return;
       if (cachedItems.length > 0) {
         activeCharBarList = cachedItems;
