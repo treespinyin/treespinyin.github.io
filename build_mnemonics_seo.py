@@ -417,7 +417,8 @@ def main() -> None:
     entries: list[tuple[dict, str]] = []
     seen_slugs: set[str] = set()
     for it in items:
-        base_slug = slugify_pinyin(it.get("pinyin", ""), it.get("id", str(it.get("index", ""))))
+        raw_slug = re.sub(r"[^a-z0-9-]+", "-", str(it.get("slug") or "").lower()).strip("-")
+        base_slug = raw_slug or slugify_pinyin(it.get("pinyin", ""), it.get("id", str(it.get("index", ""))))
         slug = base_slug
         n = 2
         while slug in seen_slugs or slug == "index":
