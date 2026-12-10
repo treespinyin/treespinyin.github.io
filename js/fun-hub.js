@@ -1607,17 +1607,22 @@
         : '';
       const phraseAnchor = getToneAnchorForHub(match.pinyin || stdPyStr || match.trees || '');
       const toneBtnHtml = phraseAnchor
-        ? `<button type="button" class="tp-pill-btn" id="tpBarToneBtn" style="background:#fffbeb; color:#92400e; border-color:#fde68a;" title="Click for tone memory story">🎵 ${esc(phraseAnchor)}</button>`
+        ? `<button type="button" class="tp-pill-btn" id="tpBarToneBtn" style="padding:1px 7px; font-size:12px; background:#fffbeb; color:#92400e; border-color:#fde68a;" title="Click for tone memory story">${esc(phraseAnchor)}</button>`
         : '';
+      const displayEn = match.meaning || prefillMeaning || '';
+      const displayPy = match.pinyin || stdPyStr || '';
+      const metaParts = [esc(match.hanzi), displayPy ? esc(displayPy) : '', toneBtnHtml].filter(Boolean).join(' / ');
       bar.innerHTML = `
         <div class="tp-cmb-main">
-          <div class="tp-cmb-head">
-            <button type="button" class="tp-pill-btn" id="tpBarSpeakPhraseBtn" title="Listen phrase (Taiwan Mandarin)" style="font-weight:800;">🔊 ${esc(match.hanzi)}</button>
-            <span class="tp-cmb-tp">${esc(match.trees || treesStr || '')}</span>
-            ${toneBtnHtml}
+          <div class="tp-cmb-head" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="tp-pill-btn" id="tpBarSpeakPhraseBtn" title="Listen (Taiwan Mandarin)" style="padding:2px 7px; font-weight:800;">🔊</button>
+            ${displayEn ? `<b style="font-size:14.5px; color:#111;">${esc(displayEn)}</b>` : ''}
+            <span style="color:#64748b;">—</span>
+            <span class="tp-cmb-tp" style="font-style:italic; font-weight:800; color:#1b5e20;">${esc(match.trees || treesStr || '')}</span>
+            <span style="font-size:13px; color:#475569;">(${metaParts})</span>
             ${rankBadge}
           </div>
-          <div class="tp-cmb-text"><b>"${esc(match.meaning)}"</b> — ${renderSafeRich(match.mnemonic)}</div>
+          <div class="tp-cmb-text" style="margin-top:3px;">${renderSafeRich(match.mnemonic)}</div>
           ${buildPhonicsMicroTip(treesStr || match.trees)}
         </div>
         <div class="tp-cmb-actions">
@@ -1700,31 +1705,31 @@
       };
       const charAnchor = getToneAnchorForHub(stdPyStr || treesStr || '');
       const charToneBtnHtml = charAnchor
-        ? `<button type="button" class="tp-pill-btn" id="tpBarToneBtn" style="background:#fffbeb; color:#92400e; border-color:#fde68a;" title="Click for tone memory story">🎵 ${esc(charAnchor)}</button>`
+        ? `<button type="button" class="tp-pill-btn" id="tpBarToneBtn" style="padding:1px 7px; font-size:12px; background:#fffbeb; color:#92400e; border-color:#fde68a;" title="Click for tone memory story">${esc(charAnchor)}</button>`
         : '';
-      const meaningBadge = prefillMeaning
-        ? `<span style="font-size:13px;font-weight:700;color:#1b5e20;background:#eef7f0;border:1px solid #c8e6c9;border-radius:8px;padding:2px 8px;">"${esc(prefillMeaning)}"</span>`
-        : '';
+      const displayPy2 = stdPyStr || compileHanziToPinyin(charHz) || '';
+      const metaParts2 = [esc(charHz), displayPy2 ? esc(displayPy2) : '', charToneBtnHtml].filter(Boolean).join(' / ');
       const breakdown = findCharBreakdownMnemonics(charHz, fullSentenceZh);
       const breakdownHtml = breakdown.length
         ? `<div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;">${breakdown.map((b) => {
             const bAnchor = getToneAnchorForHub(b.item.pinyin || b.item.trees || '');
+            const bMeta = [esc(b.item.hanzi), b.item.pinyin ? esc(b.item.pinyin) : '', bAnchor ? `<button type="button" class="tp-pill-btn tp-bd-tone" data-anchor="${esc(bAnchor)}" data-meaning="${esc(b.item.meaning || '')}" style="padding:0 6px;font-size:11px;background:#fffbeb;color:#92400e;border-color:#fde68a;">${esc(bAnchor)}</button>` : ''].filter(Boolean).join(' / ');
             return `<div style="font-size:12.5px;line-height:1.45;padding:4px 8px;background:#f8faf9;border:1px solid #e2e8f0;border-radius:8px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">
-              <button type="button" class="tp-pill-btn tp-bd-spk" data-hz="${esc(b.item.hanzi)}" style="padding:1px 6px;font-size:12px;font-weight:800;">🔊 ${esc(b.item.hanzi)}</button>
-              <span style="font-style:italic;font-weight:700;color:#1b5e20;">${esc(b.item.trees || '')}</span>
-              ${bAnchor ? `<button type="button" class="tp-pill-btn tp-bd-tone" data-anchor="${esc(bAnchor)}" data-meaning="${esc(b.item.meaning || '')}" style="padding:1px 6px;font-size:11px;background:#fffbeb;color:#92400e;border-color:#fde68a;">🎵 ${esc(bAnchor)}</button>` : ''}
-              <span><b>"${esc(b.item.meaning || '')}"</b> — ${renderSafeRich(b.item.mnemonic || '')}</span>
+              <button type="button" class="tp-pill-btn tp-bd-spk" data-hz="${esc(b.item.hanzi)}" style="padding:1px 5px;font-size:12px;">🔊</button>
+              <b>${esc(b.item.meaning || '')}</b> — <span style="font-style:italic;font-weight:700;color:#1b5e20;">${esc(b.item.trees || '')}</span>
+              <span style="color:#475569;">(${bMeta})</span>
+              <span>${renderSafeRich(b.item.mnemonic || '')}</span>
             </div>`;
           }).join('')}</div>`
         : (loadingMsg ? `<div class="tp-cmb-text" style="color:#1b5e20;">${esc(loadingMsg)}</div>` : '');
 
       bar.innerHTML = `
         <div class="tp-cmb-main">
-          <div class="tp-cmb-head">
-            <button type="button" class="tp-pill-btn" id="tpBarSpeakPhraseBtn" title="Listen (Taiwan Mandarin)" style="font-weight:800;">🔊 ${esc(charHz)}</button>
-            <span class="tp-cmb-tp">${esc(treesStr || '')}</span>
-            ${charToneBtnHtml}
-            ${meaningBadge}
+          <div class="tp-cmb-head" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="tp-pill-btn" id="tpBarSpeakPhraseBtn" title="Listen (Taiwan Mandarin)" style="padding:2px 7px; font-weight:800;">🔊</button>
+            ${prefillMeaning ? `<b style="font-size:14.5px; color:#111;">${esc(prefillMeaning)}</b><span style="color:#64748b;">—</span>` : ''}
+            <span class="tp-cmb-tp" style="font-style:italic; font-weight:800; color:#1b5e20;">${esc(treesStr || '')}</span>
+            <span style="font-size:13px; color:#475569;">(${metaParts2})</span>
           </div>
           ${breakdownHtml}
           ${buildPhonicsMicroTip(treesStr)}
@@ -1788,7 +1793,7 @@
     const genRes = await generateTrickFromCloud({
       hanzi: simpKey,
       trees: finalTrees,
-      pinyin: stdPyStr || '',
+      pinyin: stdPyStr || compileHanziToPinyin(charHz),
       meaning: prefillMeaning || '',
       exclude: []
     });
@@ -1815,6 +1820,18 @@
     const st = document.getElementById('tpSubStatus');
     st.style.display = 'none';
     modal.style.display = 'flex';
+  }
+
+  function compileHanziToPinyin(zh) {
+    if (!zh || typeof TreesSegmenter === 'undefined') return '';
+    const parts = [];
+    const dummy = document.createDocumentFragment();
+    const clean = zh.replace(/[^\u4e00-\u9fa5]/g, '');
+    if (!clean) return '';
+    TreesSegmenter.processChinese(clean, dummy, clean, 0, (ch, py) => {
+      parts.push(py);
+    });
+    return parts.join(' ');
   }
 
   function compileHanziToTrees(zh) {
