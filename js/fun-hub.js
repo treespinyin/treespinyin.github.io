@@ -1544,7 +1544,7 @@
     for (const base of WORKER_ENDPOINTS) {
       try {
         const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 10000);
+        const t = setTimeout(() => ctrl.abort(), 22000);
         const r = await fetch(`${base}/api/generate-trick`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1588,8 +1588,8 @@
     const match = total > 0 ? activeCharBarList[Math.max(0, Math.min(total - 1, activeCharBarIdx))] : null;
     const canRegen = activeCharBarRegenCount < 3;
     const regenLabel = canRegen
-      ? `🔄 再生成一条${activeCharBarRegenCount > 0 ? ` (${activeCharBarRegenCount}/3)` : ''}`
-      : '🔄 已达上限 (3/3)';
+      ? `🔄 Another${activeCharBarRegenCount > 0 ? ` (${activeCharBarRegenCount}/3)` : ''}`
+      : '🔄 Limit (3/3)';
 
     if (match) {
       activeCharBarSnapshot = {
@@ -1631,9 +1631,9 @@
         </div>
         <div class="tp-cmb-actions">
           ${navBtns}
-          <button type="button" class="tp-pill-btn ${voted ? 'voted' : ''}" id="tpBarLikeBtn" title="好记 (+1)">👍 好记 ${match.likes || 1}</button>
-          <button type="button" class="tp-pill-btn" id="tpBarDislikeBtn" title="牵强 (-1)">👎 牵强</button>
-          <button type="button" class="tp-pill-btn" id="tpBarRegenBtn" ${canRegen ? '' : 'disabled'} title="Generate a fresh mnemonic (max 3)">${regenLabel}</button>
+          <button type="button" class="tp-pill-btn ${voted ? 'voted' : ''}" id="tpBarLikeBtn" title="Great memory trick (+1)">👍 Great ${match.likes || 1}</button>
+          <button type="button" class="tp-pill-btn" id="tpBarDislikeBtn" title="Weak or awkward (-1)">👎 Weak</button>
+          <button type="button" class="tp-pill-btn" id="tpBarRegenBtn" ${canRegen ? '' : 'disabled'} title="Generate another mnemonic (max 3)">${regenLabel}</button>
           <button type="button" class="tp-pill-btn" id="tpBarCardBtn">🎨</button>
           <button type="button" class="tp-pill-btn" id="tpBarCloseBtn" title="Close">✕</button>
         </div>
@@ -1666,7 +1666,7 @@
         const res = await rateTrickInCloud(match.id, 'down');
         if (res && res.ok && !res.alreadyVoted) {
           match.likes = typeof res.likes === 'number' ? res.likes : ((match.likes || 1) - 1);
-          if (btn) btn.textContent = '👎 已反馈';
+          if (btn) btn.textContent = '👎 Noted';
         }
       });
       const regenBtn = bar.querySelector('#tpBarRegenBtn');
@@ -1677,7 +1677,7 @@
           if (plainOld && !activeCharBarExcluded.includes(plainOld)) activeCharBarExcluded.push(plainOld);
           activeCharBarRegenCount++;
           regenBtn.disabled = true;
-          regenBtn.textContent = '⏳ 生成中...';
+          regenBtn.textContent = '⏳ Generating...';
           const genRes = await generateTrickFromCloud({
             hanzi: normHanziKey(match.hanzi || charHz),
             trees: match.trees || treesStr || '',
