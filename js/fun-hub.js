@@ -1648,9 +1648,9 @@
         <div class="tp-cmb-actions">
           ${navBtns}
           <button type="button" class="tp-pill-btn ${voted ? 'voted' : ''}" id="tpBarLikeBtn" title="Great memory trick (+1)">👍 Great ${match.likes || 1}</button>
-          <button type="button" class="tp-pill-btn" id="tpBarDislikeBtn" title="Weak or awkward (-1)">👎 Weak</button>
-          <button type="button" class="tp-pill-btn" id="tpBarRegenBtn" ${canRegen ? '' : 'disabled'} title="Generate another mnemonic (max 3)">${regenLabel}</button>
-          <button type="button" class="tp-pill-btn" id="tpBarCardBtn">🎨</button>
+          <button type="button" class="tp-pill-btn" id="tpBarRegenBtn" ${canRegen ? '' : 'disabled'} title="Mark weak &amp; generate a new trick (max 3)">${regenLabel}</button>
+          <button type="button" class="tp-pill-btn primary" id="tpBarAddBtn" title="Write your own memory trick for everyone">✍️ Write</button>
+          <button type="button" class="tp-pill-btn" id="tpBarCardBtn" title="Share Card">🎨</button>
           <button type="button" class="tp-pill-btn" id="tpBarCloseBtn" title="Close">✕</button>
         </div>
       `;
@@ -1676,38 +1676,23 @@
           renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning);
         }
       });
-      bar.querySelector('#tpBarDislikeBtn').addEventListener('click', async () => {
-        const btn = bar.querySelector('#tpBarDislikeBtn');
-        if (btn) btn.disabled = true;
-        markTrickWeakLocally(match.id);
-        const plainOld = stripHtmlPlain(match.mnemonic);
-        if (plainOld && !activeCharBarExcluded.includes(plainOld)) activeCharBarExcluded.push(plainOld);
-        const res = await rateTrickInCloud(match.id, 'down');
-        if (res && res.ok && !res.alreadyVoted) {
-          match.likes = typeof res.likes === 'number' ? res.likes : ((match.likes || 1) - 1);
-        }
-        // 標記 Weak 後立即從目前候選移除，避免再出現
-        activeCharBarList = activeCharBarList.filter(it => it.id !== match.id);
-        if (activeCharBarList.length > 0) {
-          activeCharBarIdx = 0;
-          renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning);
-        } else if (btn) {
-          btn.textContent = '👎 Hidden';
-        }
-      });
       const regenBtn = bar.querySelector('#tpBarRegenBtn');
       if (regenBtn && canRegen) {
         regenBtn.addEventListener('click', async () => {
           const mySeq = activeCharBarSeq;
+          // 點擊 Another 即標記目前這句為 Weak（本地屏蔽 + 雲端降分淘汰）並立即生成新句
+          markTrickWeakLocally(match.id);
+          rateTrickInCloud(match.id, 'down');
           const plainOld = stripHtmlPlain(match.mnemonic);
           if (plainOld && !activeCharBarExcluded.includes(plainOld)) activeCharBarExcluded.push(plainOld);
+          activeCharBarList = activeCharBarList.filter(it => it.id !== match.id);
           activeCharBarRegenCount++;
           regenBtn.disabled = true;
           regenBtn.textContent = '⏳ Generating...';
           const genRes = await generateTrickFromCloud({
             hanzi: normHanziKey(match.hanzi || charHz),
             trees: match.trees || treesStr || '',
-            pinyin: match.pinyin || stdPyStr || '',
+            pinyin: match.pinyin || stdPyStr || compileHanziToPinyin(charHz),
             meaning: match.meaning || prefillMeaning || '',
             exclude: activeCharBarExcluded
           });
@@ -1721,6 +1706,7 @@
           }
         });
       }
+      bar.querySelector('#tpBarAddBtn').addEventListener('click', () => openSubmitMemeModal(match.hanzi || charHz, match.meaning || prefillMeaning || ''));
       bar.querySelector('#tpBarCardBtn').addEventListener('click', () => exportMnemonicMemeCard(match));
     } else {
       activeCharBarSnapshot = {
