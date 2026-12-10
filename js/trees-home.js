@@ -502,6 +502,19 @@
       else $('uiKeyBtn')?.click();
     });
     on('userInput', 'input', onInput);
+    on('userInput', 'keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+        e.preventDefault();
+        clearTimeout(liveTimer);
+        const raw = ($('userInput')?.value || '').trim();
+        if (!raw) return;
+        if (typeof runSmartAI === 'function') {
+          runSmartAI(raw);
+        } else {
+          runFromInput();
+        }
+      }
+    });
     on('uiLangBtn', 'click', () => setTimeout(applyTexts, 0));
 
     on('btnAskChatGPT', 'click', () => askCopyAndOpen('chatgpt'));
