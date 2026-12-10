@@ -158,13 +158,16 @@
       for (const url of urls) {
         try {
           const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 2500);
+          const timer = setTimeout(() => ctrl.abort(), 5000);
           const r = await fetch(url, { signal: ctrl.signal });
           clearTimeout(timer);
           if (r.ok) {
             const d = await r.json();
             const arr = Array.isArray(d) ? d : (Array.isArray(d && d.items) ? d.items : []);
-            arr.forEach(push);
+            if (arr.length > 0) {
+              arr.forEach(push);
+              break;
+            }
           }
         } catch (e) {}
       }
