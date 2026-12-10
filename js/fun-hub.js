@@ -1539,12 +1539,122 @@
     } catch (e) {}
   }
 
-  async function fetchTrickCacheFromCloud(hanzi) {
+  function getWebsiteUserGeminiKey() {
+    try {
+      const k = (typeof global.getActiveUserApiKey === 'function' ? global.getActiveUserApiKey() : '')
+        || localStorage.getItem('tp_v22_backup_key')
+        || localStorage.getItem('tp_test_gemini_key')
+        || '';
+      const clean = String(k).replace(/\s+/g, '');
+      return (clean.startsWith('AIza') || /^AQ\./i.test(clean)) ? clean : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  const deadByokModels = new Set();
+  async function getEvergreenByokModels(userKey) {
+    try {
+      if (typeof global.discoverAuthorizedModels === 'function') {
+        const list = await Promise.race([
+          global.discoverAuthorizedModels(userKey),
+          new Promise(r => setTimeout(() => r(null), 2000))
+        ]);
+        if (Array.isArray(list) && list.length > 0) {
+          const filtered = list.filter(m => !/gemma/i.test(m) && !deadByokModels.has(m));
+          if (filtered.length > 0) return filtered.slice(0, 3);
+        }
+      }
+      const cached = JSON.parse(localStorage.getItem('tp_v20_discovered_models') || 'null');
+      if (cached && cached.key === userKey && Array.isArray(cached.models) && cached.models.length > 0) {
+        const filtered = cached.models.filter(m => !/gemma/i.test(m) && !deadByokModels.has(m));
+        if (filtered.length > 0) return filtered.slice(0, 3);
+      }
+    } catch (e) {}
+    return ['gemini-flash-latest', 'gemini-flash-lite-latest'].filter(m => !deadByokModels.has(m));
+  }
+
+  async function generateTrickWithUserKey(payload, userKey) {
+    if (!userKey || !payload || !payload.hanzi) return null;
+    const hanzi = String(payload.hanzi).replace(/[^\u4e00-\u9fa5]/g, '').slice(0, 10);
+    if (!hanzi) return null;
+    const charCount = Array.from(hanzi).length || 1;
+    const meaning = String(payload.meaning || '').trim();
+    const exclude = Array.isArray(payload.exclude) ? payload.exclude : [];
+    const exTxt = exclude.length ? `\nAvoid repeating: ${exclude.slice(0, 4).join(' | ')}` : '';
+    const wordCap = charCount === 1 ? '4-6' : (charCount === 2 ? '5-8' : '6-10');
+    const prompt = `Write 1 ultra-short General American English Trees Pinyin memory sentence (${wordCap} words) for:
+Hanzi: ${hanzi} (${charCount} chars) | Pinyin: ${payload.pinyin || ''} | Trees Pinyin: ${payload.trees || ''} | Meaning: ${meaning}${exTxt}
+Rules:
+1. Reader seeing ONLY this sentence must immediately guess "${meaning}".
+2. 100% grammatical, natural everyday American English (verify after stripping brackets & parentheses). NEVER write phonetic codes like see(oo)er or (r)ds.
+3. Wrap ONLY the Mandarin sound cues in EXACTLY ${charCount} [...] blocks in left-to-right order (pronounced letters in **...**, silent letters in (...) so reading ONLY bold letters sounds like the Mandarin syllable; for q+ü like quan/qu use (O-lips) chee(se)..., never choo/chew). NEVER underline the English meaning word.
+Return ONLY JSON: {"marked":"...","english":"..."}`;
+    const models = await getEvergreenByokModels(userKey);
+    const temp = exclude.length ? 0.85 : 0.55;
+    for (const model of models) {
+      const ep = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(userKey)}`;
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 8500);
+        let r = await fetch(ep, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: { temperature: temp, maxOutputTokens: 200, thinkingConfig: { thinkingBudget: 0 } }
+          }),
+          signal: ctrl.signal
+        });
+        if (r.status === 400) {
+          r = await fetch(ep, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: [{ text: prompt }] }],
+              generationConfig: { temperature: temp, maxOutputTokens: 200, thinkingConfig: { thinkingLevel: 'minimal' } }
+            }),
+            signal: ctrl.signal
+          });
+        }
+        clearTimeout(t);
+        if (r.status === 404) { deadByokModels.add(model); continue; }
+        if (!r.ok) continue;
+        const d = await r.json().catch(() => null);
+        const raw = (d?.candidates?.[0]?.content?.parts || []).filter(p => !p.thought && typeof p.text === 'string').map(p => p.text).join('');
+        const jm = raw.match(/\{[\s\S]*\}/);
+        if (!jm) continue;
+        const parsed = JSON.parse(jm[0]);
+        const marked = String(parsed.marked || '').trim();
+        if (!marked || !marked.includes('[')) continue;
+        const html = esc(marked).replace(/\[([^\]]+)\]/g, (_, inner) => `<u>${inner.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')}</u>`);
+        return {
+          ok: true,
+          cached: false,
+          byok: true,
+          item: {
+            id: `byok_${Date.now().toString(36)}`,
+            hanzi,
+            trees: payload.trees || '',
+            pinyin: payload.pinyin || '',
+            meaning: String(parsed.english || meaning || hanzi).trim(),
+            hook: marked,
+            mnemonic: html,
+            author: 'My Gemini Key',
+            likes: 1
+          }
+        };
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  async function fetchTrickCacheFromCloud(hanzi, timeoutMs = 1500) {
     if (!hanzi) return [];
     for (const base of WORKER_ENDPOINTS) {
       try {
         const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 3500);
+        const t = setTimeout(() => ctrl.abort(), timeoutMs);
         const r = await fetch(`${base}/api/trick-cache?hanzi=${encodeURIComponent(hanzi)}`, { signal: ctrl.signal });
         clearTimeout(t);
         if (r.ok) {
@@ -1557,10 +1667,17 @@
   }
 
   async function generateTrickFromCloud(payload) {
+    const userKey = getWebsiteUserGeminiKey();
+    const isRegen = Array.isArray(payload && payload.exclude) && payload.exclude.length > 0;
+    // 用戶有自有 Gemini Key 且點擊「Another」或直連生成時，優先直連 Google 2.5 Flash（1 跳極速，不排公共池）
+    if (userKey && (isRegen || payload._directByok)) {
+      const byokRes = await generateTrickWithUserKey(payload, userKey);
+      if (byokRes && byokRes.item) return byokRes;
+    }
     for (const base of WORKER_ENDPOINTS) {
       try {
         const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 22000);
+        const t = setTimeout(() => ctrl.abort(), 16000);
         const r = await fetch(`${base}/api/generate-trick`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1573,6 +1690,10 @@
           if (d && d.ok && d.item) return d;
         }
       } catch (e) {}
+    }
+    if (userKey && !isRegen) {
+      const byokFallback = await generateTrickWithUserKey(payload, userKey);
+      if (byokFallback && byokFallback.item) return byokFallback;
     }
     return null;
   }
@@ -1795,28 +1916,35 @@
       return;
     }
 
-    // 第 ② 層：社群/AI 高分快取 (D1)
+    // 第 ② / ③ 層合併為單跳極速查詢：
+    // - 有自有 Key：1.2 秒快查 D1 社群快取，未命中立刻直連 Google 2.5 Flash
+    // - 無自有 Key：直接 1 跳請求 /api/generate-trick（後端自帶 D1 快取優先，省去多餘往返）
     renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning, '✨ Searching / generating Trees Pinyin memory trick...');
-    const cachedItems = (await fetchTrickCacheFromCloud(simpKey)).filter(it => !weakSet.has(String(it.id || '')));
-    if (mySeq !== activeCharBarSeq) return;
-    if (cachedItems.length > 0) {
-      activeCharBarList = cachedItems;
-      activeCharBarIdx = 0;
-      renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning);
-      return;
+    const userKey = getWebsiteUserGeminiKey();
+    if (userKey) {
+      const cachedItems = (await fetchTrickCacheFromCloud(simpKey, 1200)).filter(it => !weakSet.has(String(it.id || '')));
+      if (mySeq !== activeCharBarSeq) return;
+      if (cachedItems.length > 0) {
+        activeCharBarList = cachedItems;
+        activeCharBarIdx = 0;
+        renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning);
+        return;
+      }
     }
 
-    // 第 ③ 層：前兩層都未命中，調用 /api/generate-trick 實時生成並自動存庫全網複用
     const genRes = await generateTrickFromCloud({
       hanzi: simpKey,
       trees: finalTrees,
       pinyin: stdPyStr || compileHanziToPinyin(charHz),
       meaning: prefillMeaning || '',
-      exclude: []
+      exclude: [],
+      _directByok: !!userKey
     });
     if (mySeq !== activeCharBarSeq) return;
     if (genRes && genRes.item) {
-      activeCharBarList = Array.isArray(genRes.items) && genRes.items.length ? genRes.items : [genRes.item];
+      const items = (Array.isArray(genRes.items) && genRes.items.length ? genRes.items : [genRes.item])
+        .filter(it => !weakSet.has(String(it.id || '')));
+      activeCharBarList = items.length ? items : [genRes.item];
       activeCharBarIdx = 0;
       renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning);
     } else {

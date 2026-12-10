@@ -126,15 +126,27 @@ async function callSingleGeminiModel(modelName, fullPromptText, activeKey, signa
   });
 
   if (r.status === 400 && !isGemma) {
+    // Gemini 3.x+ 使用 thinkingLevel: 'minimal' 關閉深度思考，避免直接移除 thinkingConfig 反而觸發 10 秒慢思考
     r = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ role: 'user', parts }],
-        generationConfig: { temperature: 0.1, maxOutputTokens: maxTokens }
+        generationConfig: { temperature: 0.1, maxOutputTokens: maxTokens, thinkingConfig: { thinkingLevel: 'minimal' } }
       }),
       signal
     });
+    if (r.status === 400) {
+      r = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts }],
+          generationConfig: { temperature: 0.1, maxOutputTokens: maxTokens }
+        }),
+        signal
+      });
+    }
   }
 
   const d = await r.json();
@@ -329,15 +341,27 @@ async function streamSingleGeminiModel(modelName, fullPromptText, activeKey, sig
   });
 
   if (r.status === 400 && !isGemma) {
+    // Gemini 3.x+ 使用 thinkingLevel: 'minimal' 關閉深度思考，避免直接移除 thinkingConfig 反而觸發 10 秒慢思考
     r = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: fullPromptText }] }],
-        generationConfig: { temperature: 0.1, maxOutputTokens: 1500 }
+        generationConfig: { temperature: 0.1, maxOutputTokens: 1500, thinkingConfig: { thinkingLevel: 'minimal' } }
       }),
       signal
     });
+    if (r.status === 400) {
+      r = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: fullPromptText }] }],
+          generationConfig: { temperature: 0.1, maxOutputTokens: 1500 }
+        }),
+        signal
+      });
+    }
   }
 
   if (!r.ok) {
@@ -368,23 +392,26 @@ async function fetchFastAccurateAI(systemRules, userQuestion = '', cacheKeyForCl
   if (activeKey) {
     if (isGoogleGeminiKey(activeKey)) {
       if (modelsDiscoveredForKey !== activeKey) {
-        discoverAuthorizedModels(activeKey);
+        // 首次帶新 Key 先快速等待自動探測（最多 2.5s），確保直接命中最新有效模型（如 3.8-flash），絕不踩已下線舊版
+        await Promise.race([
+          discoverAuthorizedModels(activeKey),
+          new Promise(r => setTimeout(r, 2500))
+        ]);
       }
       const rawModels = dataUrl
         ? [
-            ...availableFastModels.filter(m => /flash-lite/i.test(m)),
-            ...availableFastModels.filter(m => !/gemma|flash-lite/i.test(m))
+            ...availableFastModels.filter(m => !/gemma|flash-lite/i.test(m)),
+            ...availableFastModels.filter(m => /flash-lite/i.test(m))
           ]
-        : (preferSmartModel
-          ? [
-              ...availableFastModels.filter(m => !/gemma|flash-lite/i.test(m)),
-              ...availableFastModels.filter(m => /flash-lite/i.test(m))
-            ]
-          : availableFastModels);
+        : [
+            ...availableFastModels.filter(m => !/gemma|flash-lite/i.test(m)),
+            ...availableFastModels.filter(m => /flash-lite/i.test(m)),
+            ...availableFastModels.filter(m => /gemma/i.test(m))
+          ];
       const modelsToTry = Array.from(new Set(rawModels.map(m => resolveModelForKey(m, activeKey)))).slice(0, 4);
 
       const isPdfData = !!(dataUrl && dataUrl.startsWith('data:application/pdf'));
-      const modelTimeoutMs = isPdfData ? 16000 : 9500;
+      const modelTimeoutMs = isPdfData ? 16000 : 7500;
       for (let i = 0; i < modelsToTry.length; i++) {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), modelTimeoutMs);

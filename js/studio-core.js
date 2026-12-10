@@ -50,19 +50,17 @@ function buildGoogleGenAiUrl(modelName, key, stream = false) {
   return `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:${action}key=${encodeURIComponent(cleanKey)}`;
 }
 
-// 1. 還原最穩最快的歷史成功順序：flash-lite 優先（1秒級極速 + 免費配額最高 + 零思考延遲）-> Full Flash 獨立配額備援
+// 1. 永久免維護模型清單：未探測前只用 Google 官方常青別名，探測後自動按版本號降序鎖定最新穩定 Full Flash -> Flash-Lite（換 3.x / 4.x / 5.x 永遠免改碼）
 let availableFastModels = [
-  'gemini-flash-lite-latest',
-  'gemini-2.5-flash-lite',
   'gemini-flash-latest',
-  'gemini-2.5-flash'
+  'gemini-flash-lite-latest'
 ];
 let modelsDiscoveredForKey = '';
 
-// 載入 24 小時內快取的模型清單（省去每次打開重複請求 /models 目錄）
+// 載入 12 小時內快取的模型清單（省去每次打開重複請求 /models 目錄）
 try {
-  const cachedModelMeta = JSON.parse(localStorage.getItem('tp_v18_discovered_models') || 'null');
-  if (cachedModelMeta && cachedModelMeta.key === backupKey && (Date.now() - cachedModelMeta.ts < 86400000) && Array.isArray(cachedModelMeta.models) && cachedModelMeta.models.length > 0) {
+  const cachedModelMeta = JSON.parse(localStorage.getItem('tp_v20_discovered_models') || 'null');
+  if (cachedModelMeta && cachedModelMeta.key === backupKey && (Date.now() - cachedModelMeta.ts < 43200000) && Array.isArray(cachedModelMeta.models) && cachedModelMeta.models.length > 0) {
     availableFastModels = cachedModelMeta.models;
     modelsDiscoveredForKey = backupKey;
   }
@@ -1064,20 +1062,20 @@ async function discoverAuthorizedModels(key) {
         return vB - vA;
       });
 
-    // 還原最穩最快的配額順序：Flash-Lite 優先（免費配額最大、1秒秒回）-> Full Flash -> 實際授權的 Gemma 27B
+    // 永久常青順序：最新版本 Full Flash（前 2 版）-> gemini-flash-latest -> 最新版本 Flash-Lite（前 2 版）-> gemini-flash-lite-latest -> Gemma 27B
     const sorted = [];
     const addUniq = (m) => { if (m && !sorted.includes(m)) sorted.push(m); };
-    if (validModels.includes('gemini-flash-lite-latest')) addUniq('gemini-flash-lite-latest');
-    versionedFlashLite.forEach(addUniq);
+    versionedFlash.slice(0, 2).forEach(addUniq);
     if (validModels.includes('gemini-flash-latest')) addUniq('gemini-flash-latest');
-    versionedFlash.forEach(addUniq);
-    versionedGemma.forEach(addUniq);
+    versionedFlashLite.slice(0, 2).forEach(addUniq);
+    if (validModels.includes('gemini-flash-lite-latest')) addUniq('gemini-flash-lite-latest');
+    versionedGemma.slice(0, 1).forEach(addUniq);
 
     if (sorted.length > 0) {
       availableFastModels = sorted;
       modelsDiscoveredForKey = cleanKey;
       try {
-        localStorage.setItem('tp_v18_discovered_models', JSON.stringify({
+        localStorage.setItem('tp_v20_discovered_models', JSON.stringify({
           key: cleanKey,
           ts: Date.now(),
           models: sorted
