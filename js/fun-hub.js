@@ -68,7 +68,7 @@
     return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  // 安全富文字渲染：轉義所有 HTML（防 XSS），清除任何殘留 * 號；<u> 僅畫連續底線代表一字，<b> 突出顏色代表發音字母，(...) 靜音字母淡化
+  // 安全富文字渲染：全網統一（連續底線=單個漢字；<b> 亮綠+深綠底線；雙詞中間靜音 (...) 淡字+淺綠底線相連；詞頭/詞尾 (...) 移出底線外）
   function renderSafeRich(str) {
     const decoded = String(str || '')
       .replace(/&amp;/g, '&')
@@ -76,16 +76,28 @@
       .replace(/&quot;/gi, '"')
       .replace(/\*{2,}([^*]+)\*{2,}/g, '<b>$1</b>')
       .replace(/\*/g, '');
-    return esc(decoded)
-      .replace(/&lt;u&gt;/gi, '<u style="text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:#16a34a;font-weight:400;color:inherit;">')
-      .replace(/&lt;\/u&gt;/gi, '</u>')
-      .replace(/&lt;b&gt;/gi, '<b style="font-weight:800;color:#16a34a;">')
-      .replace(/&lt;\/b&gt;/gi, '</b>')
-      .replace(/&lt;(\/?)i&gt;/gi, '<$1i>')
-      .replace(/(<u\b[^>]*>)([\s\S]*?)(<\/u>)/gi, (_, openU, inner, closeU) => {
-        const styledInner = inner.replace(/\(([^)]+)\)/g, '<span style="font-weight:400;opacity:0.62;">($1)</span>');
-        return openU + styledInner + closeU;
+    const html = esc(decoded)
+      .replace(/&lt;(\/?)(u|b|i)&gt;/gi, (_, slash, tag) => `<${slash}${tag.toLowerCase()}>`)
+      .replace(/<u>([\s\S]*?)<\/u>/gi, (_, inner) => {
+        let core = inner.trim();
+        let lead = '';
+        let trail = '';
+        const lm = core.match(/^(\([^)]+\))(?=\S)/);
+        if (lm) { lead = lm[1]; core = core.slice(lm[1].length); }
+        const tm = core.match(/(\([^)]+\))$/);
+        if (tm && core.length > tm[1].length) { trail = tm[1]; core = core.slice(0, -tm[1].length); }
+        if (!/<b>/i.test(core)) {
+          core = core.replace(/([^()]+)/g, (seg) => seg.trim() ? `<b>${seg}</b>` : seg);
+        }
+        const styled = core
+          .replace(/<b>([\s\S]*?)<\/b>/gi, '<b style="font-weight:800;color:#16a34a;border-bottom:2.5px solid #16a34a;padding-bottom:1px;">$1</b>')
+          .replace(/\(([^)]+)\)(\s*)/g, '<span style="font-weight:400;opacity:0.55;border-bottom:2.5px solid rgba(22,163,74,0.32);padding-bottom:1px;">($1)$2</span>')
+          .replace(/(<\/b>)(\s+)(<b\b)/gi, '$1<span style="border-bottom:2.5px solid rgba(22,163,74,0.38);padding-bottom:1px;">$2</span>$3');
+        const leadHtml = lead ? `<span style="font-weight:400;opacity:0.65;">${lead}</span>` : '';
+        const trailHtml = trail ? `<span style="font-weight:400;opacity:0.65;">${trail}</span>` : '';
+        return `${leadHtml}<span style="white-space:nowrap;">${styled}</span>${trailHtml}`;
       });
+    return html.replace(/<b>/gi, '<b style="font-weight:800;color:#16a34a;">');
   }
 
   function stripRichTags(str) {
@@ -1598,7 +1610,7 @@ Hanzi: ${hanzi} (${charCount} chars) | Pinyin: ${payload.pinyin || ''} | Trees P
 Rules:
 1. Reader seeing ONLY this sentence must immediately guess "${meaning}".
 2. 100% grammatical, natural everyday American English (verify after stripping brackets & parentheses). NEVER write phonetic codes like see(oo)er or (r)ds.
-3. STRICT UNDERLINE BOUNDARY: Wrap ONLY the Mandarin sound cues in EXACTLY ${charCount} [...] blocks in left-to-right order (pronounced letters in **...**, silent letters in (...) so reading ONLY bold letters sounds like the Mandarin syllable; for q+ü like quan/qu use (O-lips) chee(se)..., never choo/chew). NEVER put extra English grammar words (like "for", "a", "the", "of", "to", "in", "with", "and", "(O-lips)") or the English meaning word inside [...]. Every word inside [...] MUST contain **bold** sound letters.
+3. STRICT UNDERLINE BOUNDARY: Wrap ONLY the Mandarin sound cues in EXACTLY ${charCount} [...] blocks in left-to-right order (1 [...] block = 1 Chinese character; if 1 character needs a 2-word blend, put BOTH words inside ONE single [...] block like [**me**(et) **en**](d) for mian or [**chee**(se) **an**](d) for quan — NEVER split 1 character into 2 brackets!). Pronounced letters in **...**, silent letters in (...). NEVER put extra English grammar words (like "for", "a", "the", "of", "to", "in", "with", "and", "(O-lips)") or the English meaning word inside [...]. Every word inside [...] MUST contain **bold** sound letters.
 Return ONLY JSON: {"marked":"...","english":"..."}`;
     const cleanMarkedBrackets = (str) => String(str || '').replace(/\[([^\]]+)\]/g, (_, inner) => {
       let body = inner.trim().replace(/\*{3,}/g, '**');
@@ -1626,28 +1638,30 @@ Return ONLY JSON: {"marked":"...","english":"..."}`;
     const temp = exclude.length ? 0.85 : 0.55;
     for (const model of models) {
       const ep = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(userKey)}`;
+      const isLite = /flash-lite/i.test(model);
       const isLegacy25 = /gemini-2\.5-/i.test(model);
-      const primaryThink = isLegacy25 ? { thinkingBudget: 0 } : { thinkingLevel: 'minimal' };
-      const fallbackThink = isLegacy25 ? { thinkingLevel: 'minimal' } : { thinkingBudget: 0 };
+      const firstCfg = isLite
+        ? { temperature: temp, maxOutputTokens: 160 }
+        : { temperature: temp, maxOutputTokens: 160, thinkingConfig: isLegacy25 ? { thinkingBudget: 0 } : { thinkingLevel: 'minimal' } };
       try {
         const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 5500);
+        const t = setTimeout(() => ctrl.abort(), 7500);
         let r = await fetch(ep, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             contents: [{ role: 'user', parts: [{ text: prompt }] }],
-            generationConfig: { temperature: temp, maxOutputTokens: 160, thinkingConfig: primaryThink }
+            generationConfig: firstCfg
           }),
           signal: ctrl.signal
         });
-        if (r.status === 400) {
+        if (r.status === 400 && !isLite) {
           r = await fetch(ep, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               contents: [{ role: 'user', parts: [{ text: prompt }] }],
-              generationConfig: { temperature: temp, maxOutputTokens: 160, thinkingConfig: fallbackThink }
+              generationConfig: { temperature: temp, maxOutputTokens: 160 }
             }),
             signal: ctrl.signal
           });
