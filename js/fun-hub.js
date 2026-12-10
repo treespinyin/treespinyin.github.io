@@ -70,7 +70,11 @@
 
   // 安全富文字渲染：轉義所有 HTML（防 XSS），精準保留 Trees Pinyin 常用的 <b>粗體</b>、<i>斜體</i>、<u>底線</u> 與 (靜音括弧)
   function renderSafeRich(str) {
-    return esc(str)
+    const decoded = String(str || '')
+      .replace(/&amp;/g, '&')
+      .replace(/&#x27;|&#39;|&apos;/gi, "'")
+      .replace(/&quot;/gi, '"');
+    return esc(decoded)
       .replace(/&lt;(\/?)(u|b|i)&gt;/gi, (_, slash, tag) => `<${slash}${tag.toLowerCase()}>`);
   }
 
