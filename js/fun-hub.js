@@ -1596,6 +1596,43 @@
     return ['gemini-flash-latest', 'gemini-flash-lite-latest'].filter(m => !deadByokModels.has(m));
   }
 
+  let cachedWebSyllables403 = null;
+  async function getWebSyllables403() {
+    if (cachedWebSyllables403) return cachedWebSyllables403;
+    const urls = (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getURL)
+      ? [chrome.runtime.getURL('data/syllables_403.json')]
+      : ['data/syllables_403.json', '../data/syllables_403.json'];
+    for (const u of urls) {
+      try {
+        const r = await fetch(u);
+        if (r.ok) {
+          cachedWebSyllables403 = await r.json();
+          return cachedWebSyllables403;
+        }
+      } catch (e) {}
+    }
+    return {};
+  }
+
+  async function buildWebSyllableGuidance(hanzi, pinyin) {
+    const lex = await getWebSyllables403();
+    const chars = Array.from(String(hanzi || '').replace(/[^\u4e00-\u9fa5]/g, ''));
+    const rawSyls = String(pinyin || '').toLowerCase()
+      .replace(/[āáǎà]/g, 'a').replace(/[ēéěè]/g, 'e').replace(/[īíǐì]/g, 'i')
+      .replace(/[ōóǒò]/g, 'o').replace(/[ūúǔù]/g, 'u').replace(/[ǖǘǚǜü]/g, 'v')
+      .replace(/[0-5]/g, ' ').split(/[^a-z]+/).filter(Boolean);
+    const lines = [];
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      const syl = rawSyls[i] || '';
+      if (!syl) continue;
+      const key = syl.replace(/v/g, 'ü');
+      const info = lex[key] || lex[syl.replace(/v/g, 'u')];
+      if (info) lines.push(`- ${ch} (${key}): ${info}`);
+    }
+    return lines.length ? `\nMANDATORY 403-SYLLABLE LEXICON CANDIDATES (pick ONLY from these):\n${lines.join('\n')}` : '';
+  }
+
   async function generateTrickWithUserKey(payload, userKey) {
     if (!userKey || !payload || !payload.hanzi) return null;
     const hanzi = String(payload.hanzi).replace(/[^\u4e00-\u9fa5]/g, '').slice(0, 10);
@@ -1604,14 +1641,17 @@
     const meaning = String(payload.meaning || '').trim();
     const exclude = Array.isArray(payload.exclude) ? payload.exclude : [];
     const exTxt = exclude.length ? `\nAvoid repeating: ${exclude.slice(0, 4).join(' | ')}` : '';
-    const wordCap = charCount === 1 ? '4-6' : (charCount === 2 ? '5-8' : '6-10');
-    const prompt = `Write 1 ultra-short General American English Trees Pinyin memory sentence (${wordCap} words) for:
-Hanzi: ${hanzi} (${charCount} chars) | Pinyin: ${payload.pinyin || ''} | Trees Pinyin: ${payload.trees || ''} | Meaning: ${meaning}${exTxt}
-Rules:
-1. Reader seeing ONLY this sentence must immediately guess "${meaning}".
-2. 100% grammatical, natural everyday American English (verify after stripping brackets & parentheses). NEVER write phonetic codes like see(oo)er or (r)ds.
-3. STRICT UNDERLINE BOUNDARY: Wrap ONLY the Mandarin sound cues in EXACTLY ${charCount} [...] blocks in left-to-right order (1 [...] block = 1 Chinese character; if 1 character needs a 2-word blend, put BOTH words inside ONE single [...] block like [**me**(et) **en**](d) for mian or [**chee**(se) **an**](d) for quan — NEVER split 1 character into 2 brackets!). Pronounced letters in **...**, silent letters in (...). NEVER put extra English grammar words (like "for", "a", "the", "of", "to", "in", "with", "and", "(O-lips)") or the English meaning word inside [...]. Every word inside [...] MUST contain **bold** sound letters.
-Return ONLY JSON: {"marked":"...","english":"..."}`;
+    const wordCap = charCount === 1 ? '4-6' : (charCount === 2 ? '5-8' : (charCount === 3 ? '7-10' : '8-12'));
+    const lexGuide = await buildWebSyllableGuidance(hanzi, payload.pinyin || '');
+    const prompt = `You are the official Trees Pinyin Series mnemonic author. Write 1 ultra-short, vivid General American English memory sentence (${wordCap} words) for:
+Hanzi: ${hanzi} (${charCount} chars) | Pinyin: ${payload.pinyin || ''} | Trees Pinyin: ${payload.trees || ''} | Meaning: ${meaning}${lexGuide}${exTxt}
+STRICT RULES:
+1. SEMANTIC RECALL: A reader seeing ONLY this sentence must IMMEDIATELY guess the exact meaning "${meaning}". NEVER write "Sounds like..." fragments or isolated words.
+2. 100% NATIVE AMERICAN GRAMMAR: Removing [...], **...**, (O-lips), and (...) must yield 100% grammatical, everyday American English. NEVER invent fake words (like waner-defuser-gr, zeng(r)(h), zooer), NEVER use Trees Pinyin codes (see(oo)er, (r)ds, (y)j, er-oong) or Chinese characters.
+3. STRICT 403-LEXICON LOCK: For EACH Chinese character, pick one of its listed General American words/blends above (do NOT drop u/i medials; for q/j/x + ü use (O-lips) chee(se)/gee/see, NEVER choo/chew).
+4. EXACT UNDERLINES: Wrap ONLY the Mandarin sound cues in EXACTLY ${charCount} [...] blocks in left-to-right order (1 [...] = 1 Chinese character; a 2-word blend for ONE character MUST be inside ONE single [...] block like [**me**(et) **en**](d) or [**chee**(se) **an**](d)). Put ONLY spoken letters in **bold** and silent letters in (...). NEVER put extra grammar words ("for","a","the","of","to","in","with","and","(O-lips)") or the English meaning word inside [...].
+5. "english" JSON field MUST be a concise 1-4 word gloss (e.g. "Complete / Intact"), NEVER a full sentence!
+Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
     const cleanMarkedBrackets = (str) => String(str || '').replace(/\[([^\]]+)\]/g, (_, inner) => {
       let body = inner.trim().replace(/\*{3,}/g, '**');
       const toks = body.split(/\s+/).filter(Boolean);
@@ -1630,22 +1670,21 @@ Return ONLY JSON: {"marked":"...","english":"..."}`;
     });
     const discovered = await getEvergreenByokModels(userKey);
     const models = Array.from(new Set([
-      ...discovered.filter(m => /flash-lite/i.test(m)),
-      'gemini-flash-lite-latest',
       ...discovered.filter(m => !/flash-lite/i.test(m)),
-      'gemini-flash-latest'
+      'gemini-flash-latest',
+      ...discovered.filter(m => /flash-lite/i.test(m))
     ])).filter(m => !deadByokModels.has(m)).slice(0, 3);
-    const temp = exclude.length ? 0.85 : 0.55;
+    const temp = exclude.length ? 0.8 : 0.5;
     for (const model of models) {
       const ep = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(userKey)}`;
       const isLite = /flash-lite/i.test(model);
       const isLegacy25 = /gemini-2\.5-/i.test(model);
       const firstCfg = isLite
-        ? { temperature: temp, maxOutputTokens: 160 }
-        : { temperature: temp, maxOutputTokens: 160, thinkingConfig: isLegacy25 ? { thinkingBudget: 0 } : { thinkingLevel: 'minimal' } };
+        ? { temperature: temp, maxOutputTokens: 200 }
+        : { temperature: temp, maxOutputTokens: 200, thinkingConfig: isLegacy25 ? { thinkingBudget: 0 } : { thinkingLevel: 'minimal' } };
       try {
         const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 7500);
+        const t = setTimeout(() => ctrl.abort(), 8500);
         let r = await fetch(ep, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1661,7 +1700,7 @@ Return ONLY JSON: {"marked":"...","english":"..."}`;
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               contents: [{ role: 'user', parts: [{ text: prompt }] }],
-              generationConfig: { temperature: temp, maxOutputTokens: 160 }
+              generationConfig: { temperature: temp, maxOutputTokens: 200 }
             }),
             signal: ctrl.signal
           });
@@ -1675,7 +1714,17 @@ Return ONLY JSON: {"marked":"...","english":"..."}`;
         if (!jm) continue;
         const parsed = JSON.parse(jm[0]);
         const marked = cleanMarkedBrackets(String(parsed.marked || '').trim());
-        if (!marked || !marked.includes('[')) continue;
+        const bMatches = marked.match(/\[[^\]]+\]/g) || [];
+        const plainCheck = marked.replace(/\(O-lips\)/gi, '').replace(/[\[\]*()]/g, '').trim();
+        const isBad = !marked || bMatches.length !== charCount
+          || /\(oo\)|\(r\)|\(y\)|er-oong|uh-er|[\u4e00-\u9fa5]|\)\(|[a-z]+-[a-z]+-[a-z]+/i.test(marked)
+          || /^sounds?\s+like\b/i.test(plainCheck)
+          || plainCheck.split(/\s+/).filter(Boolean).length < 3;
+        if (isBad) continue;
+        const rawEng = String(parsed.english || '').trim();
+        const safeEng = (rawEng && rawEng.split(/\s+/).length <= 5 && rawEng.length <= 42)
+          ? rawEng
+          : (String(meaning || '').trim().slice(0, 42) || hanzi);
         const html = esc(marked)
           .replace(/\[([^\]]+)\]/g, (_, inner) => `<u>${inner.replace(/\*{2,}([^*]+)\*{2,}/g, '<b>$1</b>').replace(/\*/g, '')}</u>`)
           .replace(/\*{2,}([^*]+)\*{2,}/g, '<b>$1</b>')
@@ -1689,7 +1738,7 @@ Return ONLY JSON: {"marked":"...","english":"..."}`;
             hanzi,
             trees: payload.trees || '',
             pinyin: payload.pinyin || '',
-            meaning: String(parsed.english || meaning || hanzi).trim(),
+            meaning: safeEng,
             hook: marked,
             mnemonic: html,
             author: 'My Gemini Key',
