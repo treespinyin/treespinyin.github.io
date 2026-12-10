@@ -1522,6 +1522,22 @@
   let activeCharBarSeq = 0;
   let activeCharBarRegenCount = 0;
   let activeCharBarExcluded = [];
+  const WEAK_TRICKS_KEY = 'tp_weak_trick_ids_v1';
+
+  function getWeakTrickSet() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(WEAK_TRICKS_KEY) || '[]');
+      return new Set(Array.isArray(arr) ? arr : []);
+    } catch (e) { return new Set(); }
+  }
+  function markTrickWeakLocally(id) {
+    if (!id) return;
+    try {
+      const s = getWeakTrickSet();
+      s.add(String(id));
+      localStorage.setItem(WEAK_TRICKS_KEY, JSON.stringify(Array.from(s).slice(-500)));
+    } catch (e) {}
+  }
 
   async function fetchTrickCacheFromCloud(hanzi) {
     if (!hanzi) return [];
@@ -1663,10 +1679,20 @@
       bar.querySelector('#tpBarDislikeBtn').addEventListener('click', async () => {
         const btn = bar.querySelector('#tpBarDislikeBtn');
         if (btn) btn.disabled = true;
+        markTrickWeakLocally(match.id);
+        const plainOld = stripHtmlPlain(match.mnemonic);
+        if (plainOld && !activeCharBarExcluded.includes(plainOld)) activeCharBarExcluded.push(plainOld);
         const res = await rateTrickInCloud(match.id, 'down');
         if (res && res.ok && !res.alreadyVoted) {
           match.likes = typeof res.likes === 'number' ? res.likes : ((match.likes || 1) - 1);
-          if (btn) btn.textContent = '👎 Noted';
+        }
+        // 標記 Weak 後立即從目前候選移除，避免再出現
+        activeCharBarList = activeCharBarList.filter(it => it.id !== match.id);
+        if (activeCharBarList.length > 0) {
+          activeCharBarIdx = 0;
+          renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning);
+        } else if (btn) {
+          btn.textContent = '👎 Hidden';
         }
       });
       const regenBtn = bar.querySelector('#tpBarRegenBtn');
@@ -1774,8 +1800,9 @@
     const finalTrees = treesStr || compileHanziToTrees(charHz);
     const simpKey = normHanziKey(charHz);
 
-    // 第 ① 層：官方核心詞庫 JSON + 預置詞庫
-    activeCharBarList = findAllMnemonicsForChar(charHz, fullSentenceZh);
+    // 第 ① 層：官方核心詞庫 JSON + 預置詞庫（自動過濾已被標記 👎 Weak 的條目）
+    const weakSet = getWeakTrickSet();
+    activeCharBarList = findAllMnemonicsForChar(charHz, fullSentenceZh).filter(it => !weakSet.has(String(it.id || '')));
     activeCharBarIdx = 0;
     if (activeCharBarList.length > 0) {
       renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning);
@@ -1784,7 +1811,7 @@
 
     // 第 ② 層：社群/AI 高分快取 (D1)
     renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning, '✨ Searching / generating Trees Pinyin memory trick...');
-    const cachedItems = await fetchTrickCacheFromCloud(simpKey);
+    const cachedItems = (await fetchTrickCacheFromCloud(simpKey)).filter(it => !weakSet.has(String(it.id || '')));
     if (mySeq !== activeCharBarSeq) return;
     if (cachedItems.length > 0) {
       activeCharBarList = cachedItems;
