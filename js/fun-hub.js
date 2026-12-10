@@ -1515,12 +1515,77 @@
     return `<div style="font-size:12px; color:#166534; background:#f0fdf4; border-radius:6px; padding:3px 8px; margin-top:4px; display:inline-block;">🗣️ ${cues.join(' · ')}</div>`;
   }
 
-  function renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning = '') {
+  let activeCharBarSeq = 0;
+  let activeCharBarRegenCount = 0;
+  let activeCharBarExcluded = [];
+
+  async function fetchTrickCacheFromCloud(hanzi) {
+    if (!hanzi) return [];
+    for (const base of WORKER_ENDPOINTS) {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 3500);
+        const r = await fetch(`${base}/api/trick-cache?hanzi=${encodeURIComponent(hanzi)}`, { signal: ctrl.signal });
+        clearTimeout(t);
+        if (r.ok) {
+          const d = await r.json().catch(() => null);
+          if (d && Array.isArray(d.items)) return d.items;
+        }
+      } catch (e) {}
+    }
+    return [];
+  }
+
+  async function generateTrickFromCloud(payload) {
+    for (const base of WORKER_ENDPOINTS) {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 10000);
+        const r = await fetch(`${base}/api/generate-trick`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: ctrl.signal
+        });
+        clearTimeout(t);
+        if (r.ok) {
+          const d = await r.json().catch(() => null);
+          if (d && d.ok && d.item) return d;
+        }
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  async function rateTrickInCloud(id, vote) {
+    if (!id) return null;
+    for (const base of WORKER_ENDPOINTS) {
+      try {
+        const r = await fetch(`${base}/api/rate-trick`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, vote })
+        });
+        if (r.ok) return await r.json().catch(() => ({ ok: true }));
+      } catch (e) {}
+    }
+    return null;
+  }
+
+  function stripHtmlPlain(html) {
+    return String(html || '').replace(/<[^>]+>/g, '').trim();
+  }
+
+  function renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning = '', loadingMsg = '') {
     const bar = document.getElementById('tpCharMnemonicBar');
     if (!bar) return;
 
     const total = activeCharBarList.length;
     const match = total > 0 ? activeCharBarList[Math.max(0, Math.min(total - 1, activeCharBarIdx))] : null;
+    const canRegen = activeCharBarRegenCount < 3;
+    const regenLabel = canRegen
+      ? `🔄 再生成一条${activeCharBarRegenCount > 0 ? ` (${activeCharBarRegenCount}/3)` : ''}`
+      : '🔄 已达上限 (3/3)';
 
     if (match) {
       activeCharBarSnapshot = {
@@ -1548,7 +1613,7 @@
         <div class="tp-cmb-main">
           <div class="tp-cmb-head">
             <button type="button" class="tp-pill-btn" id="tpBarSpeakPhraseBtn" title="Listen phrase (Taiwan Mandarin)" style="font-weight:800;">🔊 ${esc(match.hanzi)}</button>
-            <span class="tp-cmb-tp">${esc(match.trees)}</span>
+            <span class="tp-cmb-tp">${esc(match.trees || treesStr || '')}</span>
             ${toneBtnHtml}
             ${rankBadge}
           </div>
@@ -1557,9 +1622,10 @@
         </div>
         <div class="tp-cmb-actions">
           ${navBtns}
-          <button type="button" class="tp-pill-btn ${voted ? 'voted' : ''}" id="tpBarLikeBtn">👍 ${match.likes || 1}</button>
-          <button type="button" class="tp-pill-btn" id="tpBarCardBtn">🎨 Share Card</button>
-          <button type="button" class="tp-pill-btn primary" id="tpBarAddBtn">+ Write Trick</button>
+          <button type="button" class="tp-pill-btn ${voted ? 'voted' : ''}" id="tpBarLikeBtn" title="好记 (+1)">👍 好记 ${match.likes || 1}</button>
+          <button type="button" class="tp-pill-btn" id="tpBarDislikeBtn" title="牵强 (-1)">👎 牵强</button>
+          <button type="button" class="tp-pill-btn" id="tpBarRegenBtn" ${canRegen ? '' : 'disabled'} title="Generate a fresh mnemonic (max 3)">${regenLabel}</button>
+          <button type="button" class="tp-pill-btn" id="tpBarCardBtn">🎨</button>
           <button type="button" class="tp-pill-btn" id="tpBarCloseBtn" title="Close">✕</button>
         </div>
       `;
@@ -1570,29 +1636,64 @@
       if (total > 1) {
         bar.querySelector('#tpBarPrevBtn').addEventListener('click', () => {
           activeCharBarIdx = (activeCharBarIdx - 1 + total) % total;
-          renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh);
+          renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning);
         });
         bar.querySelector('#tpBarNextBtn').addEventListener('click', () => {
           activeCharBarIdx = (activeCharBarIdx + 1) % total;
-          renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh);
+          renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning);
         });
       }
       bar.querySelector('#tpBarLikeBtn').addEventListener('click', async () => {
-        if (await voteMnemonic(match.id)) {
-          match.likes = (match.likes || 1) + 1;
+        const res = await rateTrickInCloud(match.id, 'up');
+        if (res && res.ok && !res.alreadyVoted) {
+          match.likes = typeof res.likes === 'number' ? res.likes : ((match.likes || 1) + 1);
           activeCharBarList.sort((a, b) => (b.likes || 0) - (a.likes || 0));
-          renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh);
+          renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning);
         }
       });
+      bar.querySelector('#tpBarDislikeBtn').addEventListener('click', async () => {
+        const btn = bar.querySelector('#tpBarDislikeBtn');
+        if (btn) btn.disabled = true;
+        const res = await rateTrickInCloud(match.id, 'down');
+        if (res && res.ok && !res.alreadyVoted) {
+          match.likes = typeof res.likes === 'number' ? res.likes : ((match.likes || 1) - 1);
+          if (btn) btn.textContent = '👎 已反馈';
+        }
+      });
+      const regenBtn = bar.querySelector('#tpBarRegenBtn');
+      if (regenBtn && canRegen) {
+        regenBtn.addEventListener('click', async () => {
+          const mySeq = activeCharBarSeq;
+          const plainOld = stripHtmlPlain(match.mnemonic);
+          if (plainOld && !activeCharBarExcluded.includes(plainOld)) activeCharBarExcluded.push(plainOld);
+          activeCharBarRegenCount++;
+          regenBtn.disabled = true;
+          regenBtn.textContent = '⏳ 生成中...';
+          const genRes = await generateTrickFromCloud({
+            hanzi: normHanziKey(match.hanzi || charHz),
+            trees: match.trees || treesStr || '',
+            pinyin: match.pinyin || stdPyStr || '',
+            meaning: match.meaning || prefillMeaning || '',
+            exclude: activeCharBarExcluded
+          });
+          if (mySeq !== activeCharBarSeq) return;
+          if (genRes && genRes.item) {
+            activeCharBarList.unshift(genRes.item);
+            activeCharBarIdx = 0;
+            renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning);
+          } else {
+            renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning);
+          }
+        });
+      }
       bar.querySelector('#tpBarCardBtn').addEventListener('click', () => exportMnemonicMemeCard(match));
-      bar.querySelector('#tpBarAddBtn').addEventListener('click', () => openSubmitMemeModal(match.hanzi, match.meaning));
     } else {
       activeCharBarSnapshot = {
         hanzi: charHz || '',
         trees: treesStr || '',
         author: 'New Word',
         meaning: prefillMeaning || '',
-        mnemonic: `No community trick for <b>${charHz}</b> yet — invent a funny English sound association!`,
+        mnemonic: loadingMsg || `No trick for <b>${charHz}</b> yet.`,
         likes: 0,
         isNew: true,
         rankText: ''
@@ -1606,7 +1707,7 @@
         : '';
       const breakdown = findCharBreakdownMnemonics(charHz, fullSentenceZh);
       const breakdownHtml = breakdown.length
-        ? `<div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;">${breakdown.map((b, idx) => {
+        ? `<div style="margin-top:6px;display:flex;flex-direction:column;gap:4px;">${breakdown.map((b) => {
             const bAnchor = getToneAnchorForHub(b.item.pinyin || b.item.trees || '');
             return `<div style="font-size:12.5px;line-height:1.45;padding:4px 8px;background:#f8faf9;border:1px solid #e2e8f0;border-radius:8px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">
               <button type="button" class="tp-pill-btn tp-bd-spk" data-hz="${esc(b.item.hanzi)}" style="padding:1px 6px;font-size:12px;font-weight:800;">🔊 ${esc(b.item.hanzi)}</button>
@@ -1615,7 +1716,7 @@
               <span><b>"${esc(b.item.meaning || '')}"</b> — ${renderSafeRich(b.item.mnemonic || '')}</span>
             </div>`;
           }).join('')}</div>`
-        : `<div class="tp-cmb-text">No community trick for <b>${esc(charHz)}</b> yet — invent a funny English sound association and get featured!</div>`;
+        : (loadingMsg ? `<div class="tp-cmb-text" style="color:#1b5e20;">${esc(loadingMsg)}</div>` : '');
 
       bar.innerHTML = `
         <div class="tp-cmb-main">
@@ -1652,15 +1753,53 @@
     bar.style.display = 'flex';
   }
 
-  function showCharBar(charHz, treesStr, stdPyStr, fullSentenceZh = '', prefillMeaning = '') {
+  async function showCharBar(charHz, treesStr, stdPyStr, fullSentenceZh = '', prefillMeaning = '') {
     if (!charHz || !/[\u4e00-\u9fa5]/.test(charHz)) return;
     ensureBottomBarAndSubmitModal();
-    loadJsonMnemonics();
+    await loadJsonMnemonics();
     syncCommunityFromCloud();
+
+    const mySeq = ++activeCharBarSeq;
+    activeCharBarRegenCount = 0;
+    activeCharBarExcluded = [];
     const finalTrees = treesStr || compileHanziToTrees(charHz);
+    const simpKey = normHanziKey(charHz);
+
+    // 第 ① 層：官方核心詞庫 JSON + 預置詞庫
     activeCharBarList = findAllMnemonicsForChar(charHz, fullSentenceZh);
     activeCharBarIdx = 0;
-    renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning);
+    if (activeCharBarList.length > 0) {
+      renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning);
+      return;
+    }
+
+    // 第 ② 層：社群/AI 高分快取 (D1)
+    renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning, '✨ Searching / generating Trees Pinyin memory trick...');
+    const cachedItems = await fetchTrickCacheFromCloud(simpKey);
+    if (mySeq !== activeCharBarSeq) return;
+    if (cachedItems.length > 0) {
+      activeCharBarList = cachedItems;
+      activeCharBarIdx = 0;
+      renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning);
+      return;
+    }
+
+    // 第 ③ 層：前兩層都未命中，調用 /api/generate-trick 實時生成並自動存庫全網複用
+    const genRes = await generateTrickFromCloud({
+      hanzi: simpKey,
+      trees: finalTrees,
+      pinyin: stdPyStr || '',
+      meaning: prefillMeaning || '',
+      exclude: []
+    });
+    if (mySeq !== activeCharBarSeq) return;
+    if (genRes && genRes.item) {
+      activeCharBarList = Array.isArray(genRes.items) && genRes.items.length ? genRes.items : [genRes.item];
+      activeCharBarIdx = 0;
+      renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning);
+    } else {
+      renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning, '');
+    }
   }
 
   function openSubmitMemeModal(prefillHanzi = '', prefillMeaning = '') {

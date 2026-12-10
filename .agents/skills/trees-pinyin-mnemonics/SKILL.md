@@ -1,0 +1,49 @@
+---
+name: trees-pinyin-mnemonics
+description: Author, review, and format Mandarin Chinese mnemonic sentences and vocabulary entries following the Trees Pinyin Series standard (Strict published edition + Easy General American short-sentence edition, Basic Reference v2 phonetics, semantic-association rules, continuous underline + bold + silent-parentheses formatting, and Cloudflare JSON schema).
+---
+
+# Trees Pinyin Mnemonic Writing & Formatting Style Guide
+
+## 1. Semantic & Memory Association Rules (语义强关联与画面感 — 最高优先级)
+Every mnemonic sentence MUST lock the Chinese meaning and Mandarin sound together in one vivid scene:
+- **Must directly convey the exact Chinese/English meaning**: The reader should immediately recall the meaning of the Chinese word from the sentence itself—never write cryptic filler or unrelated scenes just to force a pun.
+- **Vivid, logical, and natural**: Create a concrete everyday image or mini-story. Never contradict the meaning or common sense (e.g., for 迟到 "be late", never write "arrives down to the last second"; for 露一手 "show off skills", never write "Stay low" without contrast; for 试戴 "try on accessory", never use "shirt").
+- **100% grammatical, idiomatic English**: Complete sentences or punchy natural phrases only—no broken fragments or awkward word salad.
+- **Keep it ultra-short & catchy**:
+  - 1-char: 4–6 English words (max 7)
+  - 2-char: 5–8 English words (max 9)
+  - 3-char: 7–10 English words (max 12)
+  - 4+ char idioms/phrases: 8–12 English words (hard cap 12)
+- **Exact syllable order**: Sound cues must appear in the exact left-to-right order of the Chinese characters (1 continuous underline = 1 Chinese character).
+
+## 2. Two-Edition Strategy (Strict vs Easy)
+- **Strict Edition (`strict` — Book / Publication Standard)**:
+  - Strictly follows Trees Pinyin Basic Reference v2.
+  - Preserves flat vs. retroflex (`z/c/s` vs `zh/ch/sh`), front vs. back nasals (`-n` vs `-ng`), voiced retroflex `(r)th-` for Mandarin `r-`, and `(O-lips)` for Mandarin `ü` (`ee(oo)`).
+- **Easy Edition (`easy` — Website / Flashcard / Extension Standard)**:
+  - Optimized for instant recall using General American (美语) everyday whole words.
+  - Priority per syllable:
+    1. Single everyday General American whole word (`on` for `an`, `fun` for `fen`, `done` for `dan`, `buy/bye` for `bai`, `how` for `hao`).
+    2. Relaxed whole word relaxing ONLY flat/retroflex or `-n/-ng` while keeping core vowels & medials intact (`sun` for `shan`, `song` for `shang`, `sung` for `sheng`, `zoo` for `zhu`, `jaw` for `zao`, `run` for `ren`, `John` for `zhang`, `Kong` for `kong`, `chai` for `cai`, `chi` for `qi`, `ching` for `qing`, `fon(d)` for `fang`).
+    3. Clean single clipped word with silent letters in parentheses (`ba(r)`, `don'(t)`, `(i)guan(a)`).
+    4. Smooth 2-word blend ONLY when General American lacks a single-word match (e.g., `zui`, `chuan`, `duan`).
+  - **Anti-drift rule**: NEVER drop `u/i` medials or distort core vowels (NEVER use `gone` for `guan/gong`, `done` for `duan`, `she` for `shi`, `fan` for `fang`, `low` for `luo`, `lean` for `lian`, `young` for `yong`, `wrong` for `wang/rong`).
+
+## 3. Core Phonetic Rules & Pitfall Blacklist (Basic Reference v2)
+- **Palatal `j` (`(y)j`)**: `Gee`, `ja(r)`, `jeer`, `jing(le)` — write `(y)j` in Trees Pinyin only; NEVER add `(y)` inside English sentences.
+- **Voiced retroflex `r-` (`(r)th-`)**: `(ca)r(e) then`, `(Summe)r the`, `(mo)r(e) than`, `(fa)rth(er)`, `though`, `r(ight) then`. In Strict mode, NEVER use `run` for `rén/rè/rán/rùn`, NEVER use voiceless `Earth` for `rì`.
+- **Retroflex `sh` (`(r)s`)**: `(fi)sh`, `(wa)sh`, `(di)sh`, `(pu)sh`, `shi(rt)`. Except `shi(rt)`, never underline `i`. NEVER use `she` for `shì`.
+- **Flat `z/c/s` vs Retroflex `zh`**: Flat `ds/ts/s` uses `(han)ds`, `(foo)ds`, `(frien)ds`, `(hi)ts`, `(for)ce` — NEVER mix rhotic `(bir)ds/(wor)ds` for flat `z-`. Retroflex `(r)ds` uses `(wo)rds`, `(ca)rds`, `(bi)rds`.
+- **`-ong` (`-er-oong`)**: `don'(t)`, `won'(t)`, `lone`, `drone`, `home`. NEVER use `won(der)` or `song` for `-ong`.
+- **`-an / -ang`**: Open-mouth pronunciation closer to `on` / `song` (except `yan / ian / üan` -> `yen`).
+- **Rounded `ü` (`ee(oo)`)**: Mark `(O-lips)` before cue (e.g., `(O-lips) see`, `(O-lips) yen`). Never misuse `yuan` when English `yen` (craving) is meant.
+- **Non-rhotic `er / ar`**: Soft British-style `her`, `ba(r)`, `fa(r)`, `ce(rise)`, `(hol)der` (except standalone 二/儿).
+- **Blacklist (Strict)**: `wrong` (`wang`), `George/geologist` (`jiu`), `she` (`shi`), `sir` (`se/ci`), `run` (`ren/re/ran/run`), `Earth` (`ri`), `mode` (`ma`), `do(zen)` (`da`), `look` (`lu`), `yearn` (`jun/yun`), `mer(maid)/mer(ely)` (`me`), `dan(gle)/tan(go)` (`dan/tan`), `zooer` (use `zoo(m)er`), `soonly`, `Who a(re) + V-ing` without plural noun, `preposition + it's`.
+
+## 4. Visual Formatting (1:1 Book Parity)
+- **Card Header**: `<b>{English}</b> — <b><i>{Trees Pinyin}</i></b> <span class="tp-meta">({Hanzi} / {Pinyin} / {Tones})</span>`
+- **Mnemonic Markup**:
+  - Continuous underline = 1 Chinese character: `[...]` -> `<u>...</u>`
+  - Pronounced letters: bold + underline (`[**word**]` -> `<u><b>word</b></u>`)
+  - Silent letters in `(...)`: plain outside beat (`<u><b>E</b></u>(ve)`), unbolded + underlined inside beat (`<u><b>zoo</b>(m)<b>er</b></u>`).
