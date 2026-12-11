@@ -1752,7 +1752,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
 
   async function fetchTrickCacheFromCloud(hanzi, timeoutMs = 1500) {
     if (!hanzi) return [];
-    for (const base of WORKER_ENDPOINTS) {
+    for (const base of API_BASES) {
       try {
         const ctrl = new AbortController();
         const t = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -1775,7 +1775,9 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
       const byokRes = await generateTrickWithUserKey(payload, userKey);
       if (byokRes && byokRes.item) return byokRes;
     }
-    for (const base of WORKER_ENDPOINTS) {
+    let lastError = '';
+    let quotaExceeded = false;
+    for (const base of API_BASES) {
       try {
         const ctrl = new AbortController();
         const t = setTimeout(() => ctrl.abort(), 16000);
@@ -1786,9 +1788,14 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
           signal: ctrl.signal
         });
         clearTimeout(t);
-        if (r.ok) {
-          const d = await r.json().catch(() => null);
-          if (d && d.ok && d.item) return d;
+        const d = await r.json().catch(() => null);
+        if (r.ok && d && d.ok && d.item) return d;
+        if (d && d.error) {
+          lastError = String(d.error);
+          if (/quota|rate[- ]?limit|429|RESOURCE_EXHAUSTED/i.test(lastError) || r.status === 429) {
+            quotaExceeded = true;
+            break;
+          }
         }
       } catch (e) {}
     }
@@ -1796,12 +1803,12 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
       const byokFallback = await generateTrickWithUserKey(payload, userKey);
       if (byokFallback && byokFallback.item) return byokFallback;
     }
-    return null;
+    return lastError ? { ok: false, error: lastError, quotaExceeded } : null;
   }
 
   async function rateTrickInCloud(id, vote) {
     if (!id) return null;
-    for (const base of WORKER_ENDPOINTS) {
+    for (const base of API_BASES) {
       try {
         const r = await fetch(`${base}/api/rate-trick`, {
           method: 'POST',
@@ -1924,7 +1931,10 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
             activeCharBarIdx = 0;
             renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning);
           } else {
-            renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning);
+            const errMsg = genRes && genRes.quotaExceeded
+              ? '⚠️ Free public AI quota reached for today — add your own Gemini API key in Settings, or click + Write Trick.'
+              : '⚠️ AI trick unavailable right now — click + Write Trick to add your own.';
+            renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning, errMsg);
           }
         });
       }
@@ -2033,14 +2043,17 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
       }
     }
 
-    const genRes = await generateTrickFromCloud({
-      hanzi: simpKey,
-      trees: finalTrees,
-      pinyin: stdPyStr || compileHanziToPinyin(charHz),
-      meaning: prefillMeaning || '',
-      exclude: [],
-      _directByok: !!userKey
-    });
+    let genRes = null;
+    try {
+      genRes = await generateTrickFromCloud({
+        hanzi: simpKey,
+        trees: finalTrees,
+        pinyin: stdPyStr || compileHanziToPinyin(charHz),
+        meaning: prefillMeaning || '',
+        exclude: [],
+        _directByok: !!userKey
+      });
+    } catch (e) {}
     if (mySeq !== activeCharBarSeq) return;
     if (genRes && genRes.item) {
       const items = (Array.isArray(genRes.items) && genRes.items.length ? genRes.items : [genRes.item])
@@ -2049,7 +2062,10 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
       activeCharBarIdx = 0;
       renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning);
     } else {
-      renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning, '');
+      const errMsg = genRes && genRes.quotaExceeded
+        ? '⚠️ Free public AI quota reached for today — add your own Gemini API key in Settings, or click + Write Trick.'
+        : '⚠️ AI trick unavailable right now — click + Write Trick to add your own.';
+      renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning, errMsg);
     }
   }
 
