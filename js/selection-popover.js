@@ -20,6 +20,45 @@
     return '';
   }
 
+  let funHubLoadPromise = null;
+  function loadScriptOnce(src, attr) {
+    return new Promise((resolve) => {
+      const existing = document.querySelector(`script[${attr}]`);
+      if (existing) { resolve(); return; }
+      const sc = document.createElement('script');
+      sc.src = src;
+      sc.async = false;
+      sc.setAttribute(attr, '1');
+      sc.onload = () => resolve();
+      sc.onerror = () => resolve();
+      (document.head || document.documentElement).appendChild(sc);
+    });
+  }
+
+  function ensureFunHubLoaded() {
+    if (global.TreesFunHub && typeof global.TreesFunHub.showCharBar === 'function') {
+      return Promise.resolve(true);
+    }
+    if (funHubLoadPromise) return funHubLoadPromise;
+    const base = getBasePath();
+    funHubLoadPromise = (async () => {
+      if (!global.TreesTextUtils) {
+        await loadScriptOnce(`${base}js/text-utils.js`, 'data-tp-auto-text-utils');
+      }
+      if (!global.TreesFunData) {
+        await loadScriptOnce(`${base}js/fun-data.js`, 'data-tp-auto-fun-data');
+      }
+      if (!global.TreesFunHub) {
+        await loadScriptOnce(`${base}js/fun-hub.js?v=20261210h`, 'data-tp-auto-fun-hub');
+      }
+      if (global.TreesFunHub && typeof global.TreesFunHub.init === 'function') {
+        global.TreesFunHub.init();
+      }
+      return !!(global.TreesFunHub && typeof global.TreesFunHub.showCharBar === 'function');
+    })();
+    return funHubLoadPromise;
+  }
+
   function ensureBilingualAlignLoaded() {
     if (global.TreesBilingualAlign) return;
     if (document.querySelector('script[data-tp-bilingual-align]')) return;
@@ -109,8 +148,9 @@
           <span class="tp-cell-py" style="font-size:11px; color:#64748b;">${esc(symPy || numPy)}</span>
           <span class="tp-cell-hz" style="font-size:20px; font-weight:700; color:#111;">${esc(ch)}</span>
         `;
-        col.addEventListener('click', () => {
+        col.addEventListener('click', async () => {
           speakTw(ch);
+          await ensureFunHubLoaded();
           if (global.TreesFunHub && typeof global.TreesFunHub.showCharBar === 'function') {
             global.TreesFunHub.showCharBar(ch, tp, symPy || numPy, zh);
           }
@@ -189,6 +229,7 @@
     if (e) { e.preventDefault(); e.stopPropagation(); }
     if (!selectedText) return;
     ensureUI();
+    ensureFunHubLoaded();
     iconBtn.style.display = 'none';
     const mySeq = ++activeSeq;
     const base = getBasePath();

@@ -199,13 +199,15 @@
     if (jsonFetched) return jsonCache;
     if (jsonFetchPromise) return jsonFetchPromise;
     jsonFetchPromise = (async () => {
+      const isSubPage = typeof location !== 'undefined' && /\/(sounds|mnemonics|classics|stories)\//.test(location.pathname || '');
+      const localPaths = isSubPage ? ['../data/mnemonics.json', 'data/mnemonics.json'] : ['data/mnemonics.json', '../data/mnemonics.json'];
       const urls = (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getURL)
         ? ['https://media.treespinyin.com/mnemonics/mnemonics.json', chrome.runtime.getURL('data/mnemonics.json')]
-        : ['https://media.treespinyin.com/mnemonics/mnemonics.json', 'data/mnemonics.json', '../data/mnemonics.json'];
+        : ['https://media.treespinyin.com/mnemonics/mnemonics.json', ...localPaths];
       for (const url of urls) {
         try {
           const ctrl = new AbortController();
-          const timer = setTimeout(() => ctrl.abort(), 3000);
+          const timer = setTimeout(() => ctrl.abort(), 8000);
           const r = await fetch(url, { signal: ctrl.signal });
           clearTimeout(timer);
           if (r.ok) {
@@ -2006,6 +2008,17 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
     bar.style.display = 'flex';
   }
 
+  function mergeIntoCommunityCache(items) {
+    if (!Array.isArray(items) || !items.length) return;
+    const seen = new Set(communityCache.map(it => it && it.id).filter(Boolean));
+    for (const it of items) {
+      if (it && it.id && !seen.has(it.id)) {
+        communityCache.push(it);
+        seen.add(it.id);
+      }
+    }
+  }
+
   async function showCharBar(charHz, treesStr, stdPyStr, fullSentenceZh = '', prefillMeaning = '') {
     if (!charHz || !/[\u4e00-\u9fa5]/.test(charHz)) return;
     ensureBottomBarAndSubmitModal();
@@ -2018,7 +2031,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
     const finalTrees = treesStr || compileHanziToTrees(charHz);
     const simpKey = normHanziKey(charHz);
 
-    // 第 ① 層：官方核心詞庫 JSON + 預置詞庫（自動過濾已被標記 👎 Weak 的條目）
+    // 第 ① 層：官方核心詞庫 JSON + 預置詞庫 + 已預載 D1 社群快取（自動過濾已被標記 👎 Weak 的條目）
     const weakSet = getWeakTrickSet();
     activeCharBarList = findAllMnemonicsForChar(charHz, fullSentenceZh).filter(it => !weakSet.has(String(it.id || '')));
     activeCharBarIdx = 0;
@@ -2027,22 +2040,20 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
       return;
     }
 
-    // 第 ② / ③ 層合併為單跳極速查詢：
-    // - 有自有 Key：1.2 秒快查 D1 社群快取，未命中立刻直連 Google 2.5 Flash
-    // - 無自有 Key：直接 1 跳請求 /api/generate-trick（後端自帶 D1 快取優先，省去多餘往返）
+    // 第 ② 層（全站統一）：無論是否配置自有 Key，一律先秒查 D1 雲端快取（不耗 AI 配額，約 0.15s）
     renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning, '✨ Searching / generating Trees Pinyin memory trick...');
     const userKey = getWebsiteUserGeminiKey();
-    if (userKey) {
-      const cachedItems = (await fetchTrickCacheFromCloud(simpKey, 500)).filter(it => !weakSet.has(String(it.id || '')));
-      if (mySeq !== activeCharBarSeq) return;
-      if (cachedItems.length > 0) {
-        activeCharBarList = cachedItems;
-        activeCharBarIdx = 0;
-        renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning);
-        return;
-      }
+    const cachedItems = (await fetchTrickCacheFromCloud(simpKey, 1800)).filter(it => !weakSet.has(String(it.id || '')));
+    if (mySeq !== activeCharBarSeq) return;
+    if (cachedItems.length > 0) {
+      mergeIntoCommunityCache(cachedItems);
+      activeCharBarList = cachedItems;
+      activeCharBarIdx = 0;
+      renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning);
+      return;
     }
 
+    // 第 ③ 層：D1 未命中時才觸發 AI 即時生成（有自有 Key 走直連，無 Key 走公共池）
     let genRes = null;
     try {
       genRes = await generateTrickFromCloud({
@@ -2058,7 +2069,9 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
     if (genRes && genRes.item) {
       const items = (Array.isArray(genRes.items) && genRes.items.length ? genRes.items : [genRes.item])
         .filter(it => !weakSet.has(String(it.id || '')));
-      activeCharBarList = items.length ? items : [genRes.item];
+      const finalItems = items.length ? items : [genRes.item];
+      mergeIntoCommunityCache(finalItems);
+      activeCharBarList = finalItems;
       activeCharBarIdx = 0;
       renderCharBarAtIndex(charHz, finalTrees, stdPyStr, fullSentenceZh, prefillMeaning);
     } else {
@@ -3233,6 +3246,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
     injectFunStyles();
     ensureBottomBarAndSubmitModal();
     loadJsonMnemonics();
+    syncCommunityFromCloud();
     if (!escKeyBound) {
       escKeyBound = true;
       document.addEventListener('keydown', (e) => {
