@@ -184,67 +184,87 @@
   }
 
   function matchVocabByCandidates(list, candidates) {
-    if (!list || !list.length || !candidates.length) return null;
-    // 1. 精確匹配任一英文釋義分段（如 "alley", "think", "china"）
+    if (!list || !list.length || !candidates.length) return [];
+    // 嚴格精確匹配英文釋義分段（杜絕把 produce 錯配成 "Photogenic / Produce great photos" 出片）
+    const hits = [];
+    const seenHz = new Set();
     for (const cand of candidates) {
-      const exact = list.find(it => it.meaningParts.some(p => p === cand));
-      if (exact) return exact;
+      for (const it of list) {
+        if (it.meaningParts.some(p => p === cand)) {
+          const k = toSimpStr(it.hanzi);
+          if (!seenHz.has(k)) {
+            seenHz.add(k);
+            hits.push(it);
+          }
+        }
+      }
     }
-    // 2. 完整單詞命中簡短釋義（<= 3 個詞）
-    for (const cand of candidates) {
-      if (cand.length < 3) continue;
-      const re = new RegExp(`\\b${cand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
-      const hit = list.find(it => it.meaningParts.some(p => p.split(/\s+/).length <= 3 && re.test(p)));
-      if (hit) return hit;
-    }
-    return null;
+    return hits;
   }
 
   const STOP_EN = new Set(['the','a','an','to','of','in','on','at','is','are','was','were','be','and','or','it','for','with','by','as','that','this','from','into','its']);
   const ZH_PARTICLES = new Set(['的','地','得','了','着','著','过','過','们','們','吗','嗎','呢','吧','啊','之','和','与','與','及']);
 
-  async function translateEnToZhCandidates(word) {
-    const clean = String(word || '').trim().toLowerCase();
-    if (!clean) return { primary: '', candidates: [] };
-    if (transCache.has(clean)) return transCache.get(clean);
-
+  async function fetchGoogleDictSingle(clean, tl) {
     try {
-      const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-CN&dt=t&dt=bd&q=${encodeURIComponent(clean)}`);
-      if (r.ok) {
-        const d = await r.json();
-        const raw = (Array.isArray(d) && Array.isArray(d[0]))
-          ? d[0].map(x => (x && x[0]) ? x[0] : '').join('').trim()
-          : '';
-        const primary = raw.replace(/[^\u4e00-\u9fa5]/g, '');
-        const set = new Set();
-        if (primary) set.add(primary);
-        if (Array.isArray(d) && Array.isArray(d[1])) {
-          for (const posBlock of d[1]) {
-            if (Array.isArray(posBlock) && Array.isArray(posBlock[1])) {
-              for (const syn of posBlock[1].slice(0, 8)) {
-                const s = String(syn || '').replace(/[^\u4e00-\u9fa5]/g, '');
-                if (s) set.add(s);
-              }
+      const r = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(tl)}&dt=t&dt=bd&q=${encodeURIComponent(clean)}`);
+      if (!r.ok) return { primary: '', candidates: [] };
+      const d = await r.json();
+      const raw = (Array.isArray(d) && Array.isArray(d[0]))
+        ? d[0].map(x => (x && x[0]) ? x[0] : '').join('').trim()
+        : '';
+      const primary = raw.replace(/[^\u4e00-\u9fa5]/g, '');
+      const set = new Set();
+      if (primary) set.add(primary);
+      if (Array.isArray(d) && Array.isArray(d[1])) {
+        for (const posBlock of d[1]) {
+          if (Array.isArray(posBlock) && Array.isArray(posBlock[1])) {
+            for (const syn of posBlock[1].slice(0, 8)) {
+              const s = String(syn || '').replace(/[^\u4e00-\u9fa5]/g, '');
+              if (s) set.add(s);
             }
           }
         }
-        const res = { primary, candidates: Array.from(set).slice(0, 12) };
-        if (res.candidates.length) { transCache.set(clean, res); return res; }
       }
-    } catch (e) {}
+      return { primary, candidates: Array.from(set).slice(0, 12) };
+    } catch (e) {
+      return { primary: '', candidates: [] };
+    }
+  }
+
+  async function translateEnToZhCandidates(word) {
+    const clean = String(word || '').trim().toLowerCase();
+    if (!clean) return { primary: '', twPrimary: '', candidates: [] };
+    if (transCache.has(clean)) return transCache.get(clean);
+
+    // 並行查詢簡體 (zh-CN) 與台灣繁體 (zh-TW) 詞典，兼顧兩岸常用譯詞差異（如 软件 / 軟體、出租车 / 計程車）
+    const [cnRes, twRes] = await Promise.all([
+      fetchGoogleDictSingle(clean, 'zh-CN'),
+      fetchGoogleDictSingle(clean, 'zh-TW')
+    ]);
+    const allCands = Array.from(new Set([...(cnRes.candidates || []), ...(twRes.candidates || [])])).slice(0, 14);
+    if (allCands.length) {
+      const res = {
+        primary: cnRes.primary || twRes.primary || '',
+        twPrimary: twRes.primary || '',
+        candidates: allCands
+      };
+      transCache.set(clean, res);
+      return res;
+    }
 
     if (typeof global.translateFast === 'function') {
       try {
         const r = await global.translateFast(clean, 'en', 'zh');
         const zh = String(r || '').replace(/[^\u4e00-\u9fa5]/g, '');
         if (zh) {
-          const res = { primary: zh, candidates: [zh] };
+          const res = { primary: zh, twPrimary: '', candidates: [zh] };
           transCache.set(clean, res);
           return res;
         }
       } catch (e) {}
     }
-    return { primary: '', candidates: [] };
+    return { primary: '', twPrimary: '', candidates: [] };
   }
 
   function toSimpStr(s) {
@@ -361,52 +381,66 @@
     const isContentEn = !STOP_EN.has(candidates[0]);
     const sentenceBlock = activeEl && activeEl.closest ? activeEl.closest('.sentence-block') : null;
 
-    // 1. 查詢 Cloudflare 核心詞庫 + 免費多義詞典，收集候選中文實詞
+    // 1. 查詢 Cloudflare 核心詞庫（僅精確匹配）+ 並行查詢簡體/台灣繁體谷歌詞典
     const vocab = await loadCoreVocab();
-    const hit = matchVocabByCandidates(vocab, candidates);
-    const queryWord = candidates[1] || candidates[0];
-    let dictRes = { primary: '', candidates: [] };
-    if (!hit || (sentenceBlock && isContentEn)) {
-      dictRes = await translateEnToZhCandidates(queryWord);
-      if (!dictRes.primary && queryWord !== candidates[0]) {
-        dictRes = await translateEnToZhCandidates(candidates[0]);
-      }
+    const exactHits = matchVocabByCandidates(vocab, candidates);
+    const queryWord = candidates[0];
+    let dictRes = await translateEnToZhCandidates(queryWord);
+    if (!dictRes.primary && candidates[1] && candidates[1] !== queryWord) {
+      dictRes = await translateEnToZhCandidates(candidates[1]);
     }
 
-    // 2. 高置信度實詞比對：若在當前句子的同一分句裡精確命中實詞中文，高亮該中文詞組並以它為主顯示記憶條；對不上則絕不亂亮！
+    // 2. 整理最多 3 個最常用中文義項（句中命中詞優先 -> 詞庫精確命中/簡體谷歌常用詞 -> 台灣繁體不同詞彙如 計程車/軟體）
+    const senses = [];
+    const seenSimp = new Set();
+    const pushSense = (zh, tag = '') => {
+      const cleanZh = String(zh || '').replace(/[^\u4e00-\u9fa5]/g, '');
+      if (!cleanZh || cleanZh.length > 6 || senses.length >= 3) return;
+      const sk = toSimpStr(cleanZh);
+      if (seenSimp.has(sk)) return;
+      seenSimp.add(sk);
+      senses.push({ zh: cleanZh, tag });
+    };
+
+    let exactInSent = null;
     if (sentenceBlock && isContentEn) {
-      const searchList = [];
-      if (hit && hit.hanzi) searchList.push(hit.hanzi);
-      searchList.push(...(dictRes.candidates || []));
-      const exactInSent = findExactZhColsInBlock(sentenceBlock, searchList);
+      const searchList = [
+        ...exactHits.map(h => h.hanzi),
+        ...(dictRes.candidates || [])
+      ];
+      exactInSent = findExactZhColsInBlock(sentenceBlock, searchList);
       if (exactInSent && exactInSent.cols.length) {
         exactInSent.cols.forEach(c => c.classList.add('tp-word-active'));
-        const treesStr = exactInSent.cols.map(c => (c.querySelector('.tp-cell-trees') || {}).textContent || '').filter(Boolean).join(' ');
-        const pyStr = exactInSent.cols.map(c => (c.querySelector('.tp-cell-py') || {}).textContent || '').filter(Boolean).join(' ');
-        speakZhClean(exactInSent.word);
-        if (global.TreesFunHub && typeof global.TreesFunHub.showCharBar === 'function') {
-          global.TreesFunHub.showCharBar(exactInSent.word, treesStr, pyStr, '', cleanWord);
-        }
-        return;
+        pushSense(exactInSent.word, 'in line');
       }
     }
 
-    // 3. 句中無精確對應（例如古詩文學意譯）：不亂亮任何漢字，直接用詞庫/詞典中文朗讀並乾淨顯示記憶條
-    if (hit) {
-      const phon = hit.trees ? { trees: hit.trees, py: hit.pinyin } : compileZhToPhonetics(hit.hanzi);
-      speakZhClean(hit.hanzi);
-      if (global.TreesFunHub && typeof global.TreesFunHub.showCharBar === 'function') {
-        global.TreesFunHub.showCharBar(hit.hanzi, phon.trees, phon.py, '', cleanWord);
-      }
-      return;
+    if (dictRes.primary) pushSense(dictRes.primary, '');
+    if (dictRes.twPrimary && toSimpStr(dictRes.twPrimary) !== toSimpStr(dictRes.primary)) {
+      pushSense(dictRes.twPrimary, 'TW');
+    }
+    for (const h of exactHits) pushSense(h.hanzi, '');
+    for (const c of (dictRes.candidates || [])) {
+      if (c.length === 1 && ZH_PARTICLES.has(c)) continue;
+      pushSense(c, '');
     }
 
-    const zh = dictRes.primary || '';
-    if (!zh) return;
-    const phon = compileZhToPhonetics(zh);
-    speakZhClean(zh);
+    if (!senses.length) return;
+
+    const first = senses[0];
+    let treesStr = '';
+    let pyStr = '';
+    if (exactInSent && first.zh === exactInSent.word) {
+      treesStr = exactInSent.cols.map(c => (c.querySelector('.tp-cell-trees') || {}).textContent || '').filter(Boolean).join(' ');
+      pyStr = exactInSent.cols.map(c => (c.querySelector('.tp-cell-py') || {}).textContent || '').filter(Boolean).join(' ');
+    } else {
+      const phon = compileZhToPhonetics(first.zh);
+      treesStr = phon.trees;
+      pyStr = phon.py;
+    }
+    speakZhClean(first.zh);
     if (global.TreesFunHub && typeof global.TreesFunHub.showCharBar === 'function') {
-      global.TreesFunHub.showCharBar(zh, phon.trees, phon.py, '', cleanWord);
+      global.TreesFunHub.showCharBar(first.zh, treesStr, pyStr, '', cleanWord, senses);
     }
   }
 

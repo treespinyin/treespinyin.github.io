@@ -1827,6 +1827,21 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
     return String(html || '').replace(/<[^>]+>/g, '').trim();
   }
 
+  let activeCharBarSenses = [];
+  function buildSensePillsHtml(currentHz) {
+    if (!Array.isArray(activeCharBarSenses) || activeCharBarSenses.length <= 1) return '';
+    const curKey = normHanziKey(currentHz);
+    const pills = activeCharBarSenses.slice(0, 3).map((s, idx) => {
+      const isCur = normHanziKey(s.zh) === curKey;
+      const tag = s.tag ? ` <span style="opacity:0.72;font-size:10.5px;">· ${esc(s.tag)}</span>` : '';
+      const st = isCur
+        ? 'border:1.5px solid #16a34a;background:#dcfce7;color:#14532d;font-weight:800;'
+        : 'border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-weight:600;';
+      return `<button type="button" class="tp-sense-pill" data-sidx="${idx}" style="${st}border-radius:999px;padding:1px 9px;font-size:12px;cursor:pointer;">${esc(s.zh)}${tag}</button>`;
+    }).join('');
+    return `<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:4px;"><span style="font-size:11.5px;color:#64748b;font-weight:600;">Senses:</span>${pills}</div>`;
+  }
+
   function renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning = '', loadingMsg = '') {
     const bar = document.getElementById('tpCharMnemonicBar');
     if (!bar) return;
@@ -1837,6 +1852,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
     const regenLabel = canRegen
       ? `🔄 Another${activeCharBarRegenCount > 0 ? ` (${activeCharBarRegenCount}/3)` : ''}`
       : '🔄 Limit (3/3)';
+    const sensePillsHtml = buildSensePillsHtml(charHz);
 
     if (match) {
       activeCharBarSnapshot = {
@@ -1865,6 +1881,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
       const metaParts = [esc(match.hanzi), displayPy ? esc(displayPy) : '', toneBtnHtml].filter(Boolean).join(' / ');
       bar.innerHTML = `
         <div class="tp-cmb-main">
+          ${sensePillsHtml}
           <div class="tp-cmb-head" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <button type="button" class="tp-pill-btn" id="tpBarSpeakPhraseBtn" title="Listen (Taiwan Mandarin)" style="padding:2px 7px; font-weight:800;">🔊</button>
             ${displayEn ? `<b style="font-size:14.5px; color:#111;">${esc(displayEn)}</b>` : ''}
@@ -1975,6 +1992,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
 
       bar.innerHTML = `
         <div class="tp-cmb-main">
+          ${sensePillsHtml}
           <div class="tp-cmb-head" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
             <button type="button" class="tp-pill-btn" id="tpBarSpeakPhraseBtn" title="Listen (Taiwan Mandarin)" style="padding:2px 7px; font-weight:800;">🔊</button>
             ${prefillMeaning ? `<b style="font-size:14.5px; color:#111;">${esc(prefillMeaning)}</b><span style="color:#64748b;">—</span>` : ''}
@@ -1985,7 +2003,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
           ${buildPhonicsMicroTip(treesStr)}
         </div>
         <div class="tp-cmb-actions">
-          <button type="button" class="tp-pill-btn primary" id="tpBarAddBtn">+ Write Trick</button>
+          <button type="button" class="tp-pill-btn primary" id="tpBarAddBtn">✍️ Write</button>
           <button type="button" class="tp-pill-btn" id="tpBarCloseBtn" title="Close">✕</button>
         </div>
       `;
@@ -2001,6 +2019,16 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
       if (tBtn2) tBtn2.addEventListener('click', () => openHubToneModal(charAnchor, prefillMeaning));
       bar.querySelector('#tpBarAddBtn').addEventListener('click', () => openSubmitMemeModal(charHz, prefillMeaning || ''));
     }
+
+    bar.querySelectorAll('.tp-sense-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-sidx'), 10);
+        const target = activeCharBarSenses[idx];
+        if (!target || !target.zh) return;
+        speakZh(target.zh);
+        showCharBar(target.zh, compileHanziToTrees(target.zh), compileHanziToPinyin(target.zh), '', prefillMeaning, activeCharBarSenses);
+      });
+    });
 
     bar.querySelector('#tpBarCloseBtn').addEventListener('click', () => {
       bar.style.display = 'none';
@@ -2019,7 +2047,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
     }
   }
 
-  async function showCharBar(charHz, treesStr, stdPyStr, fullSentenceZh = '', prefillMeaning = '') {
+  async function showCharBar(charHz, treesStr, stdPyStr, fullSentenceZh = '', prefillMeaning = '', senseOptions = null) {
     if (!charHz || !/[\u4e00-\u9fa5]/.test(charHz)) return;
     ensureBottomBarAndSubmitModal();
     await loadJsonMnemonics();
@@ -2028,6 +2056,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
     const mySeq = ++activeCharBarSeq;
     activeCharBarRegenCount = 0;
     activeCharBarExcluded = [];
+    activeCharBarSenses = Array.isArray(senseOptions) ? senseOptions.slice(0, 3) : [];
     const finalTrees = treesStr || compileHanziToTrees(charHz);
     const simpKey = normHanziKey(charHz);
 
