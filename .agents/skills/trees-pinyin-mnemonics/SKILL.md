@@ -23,22 +23,25 @@ Every mnemonic sentence MUST lock the Chinese meaning and Mandarin sound togethe
 - **Easy Edition (`easy` — Website / Flashcard / Extension Standard)**:
   - Optimized for instant recall using General American (美语) everyday whole words.
   - Priority per syllable:
-    1. Single everyday General American whole word (`on` for `an`, `fun` for `fen`, `done` for `dan`, `buy/bye` for `bai`, `how` for `hao`).
-    2. Relaxed whole word relaxing ONLY flat/retroflex or `-n/-ng` while keeping core vowels & medials intact (`sun` for `shan`, `song` for `shang`, `sung` for `sheng`, `zoo` for `zhu`, `jaw` for `zao`, `run` for `ren`, `John` for `zhang`, `Kong` for `kong`, `chai` for `cai`, `chi` for `qi`, `ching` for `qing`, `fon(d)` for `fang`).
+    1. Single everyday General American whole word (`on` for `an`, `fun` for `fen`, `don/dawn` for `dan`, `buy/bye` for `bai`, `how` for `hao`).
+    2. Relaxed whole word relaxing ONLY flat/retroflex or `-n/-ng` while keeping core vowels & medials intact (`sun` for `shan`, `song` for `shang`, `sung` for `sheng`, `zoo` for `zhu`, `John` for `zhang`, `Kong` for `kong`, `chai` for `cai`, `chi` for `qi`, `ching` for `qing`, `fon(d)` for `fang`).
     3. Clean single clipped word with silent letters in parentheses (`ba(r)`, `don'(t)`, `(i)guan(a)`).
     4. Smooth 2-word blend ONLY when General American lacks a single-word match (e.g., `zui`, `chuan`, `duan`).
-  - **Anti-drift rule**: NEVER drop `u/i` medials or distort core vowels (NEVER use `gone` for `guan/gong`, `done` for `duan`, `she` for `shi`, `fan` for `fang`, `low` for `luo`, `lean` for `lian`, `young` for `yong`, `wrong` for `wang/rong`).
+  - **Pronunciation Standard (General American English)**: ALL English memory words and sound cues MUST be read with **standard General American (US) pronunciation** (and front-matter/guides must explicitly emphasize General American pronunciation). For `er` inside Trees Pinyin phonetic spellings: standalone `二 / 儿` (`(uh)-er`, `uh-er4`) uses **American rhotic `er`**, whereas `er` combined with other letters (e.g., `her2`, `mer-n2`, `der-oong`) uses **soft non-rhotic British `er`** (like British `her`).
+  - **Anti-drift rule**: NEVER drop `u/i` medials or distort core vowels (NEVER use `gone` for `guan/gong`, `done` for `duan`, `do(es)` for `duan`, `g(o) on` for `guang`, `j(ust) one` for `zhuan`, `so(re)/so(ft)/so(rry)` for `suo`, `no` for `nuo`, `ran` for `ruan`, `jan(itor)` for `jian`, `she` for `shi`, `fan` for `fang`, `low` for `luo`, `lean` for `lian`, `young` for `yong`, `wrong` for `wang/rong`, `fu(ll)` for `fu`).
 
 ## 3. Core Phonetic Rules & Pitfall Blacklist (Basic Reference v2)
+- **`ao` (`aw`) Official Explanation**: *Spelled `aw` for consistency, but pronounced like the `ou` in `out` (gliding from an open `ah` to a rounded `oo`, not a flat `saw`).* NEVER use `/oʊ/` or `/ɔː/`/`/ɑː/` words (`mow`, `law`, `mall`, `saw`, `jaw`, `ball`, `paw`, `Go(d)`, standalone `low`) for `-ao` — always use true General American `/aʊ/` (`mou(se)`, `(al)low`, `sou(nd)`, `jow(l)`, `bou(nce)`, `gow(n)`, `pow(er)`).
+- **`-un` (`oon`)**: ALWAYS use true `/uːn/` cues (`(wat)ch (s)oon`, `(ri)ch (s)oon`, `who (s)oon`, `g(o) (s)oon`, `(i)t's (s)oon`, `June`, `dune`, `tune`, `loon`, `rune`, `soon`). NEVER use `ch one`, `ch(ew) on`, `who won`, `h(e) won`, `g(ood) one`, `t's won`, `zone`, or `run`.
 - **Palatal `j` (`(y)j`)**: `Gee`, `ja(r)`, `jeer`, `jing(le)` — write `(y)j` in Trees Pinyin only; NEVER add `(y)` inside English sentences.
-- **Voiced retroflex `r-` (`(r)th-`)**: `(ca)r(e) then`, `(Summe)r the`, `(mo)r(e) than`, `(fa)rth(er)`, `though`, `r(ight) then`. In Strict mode, NEVER use `run` for `rén/rè/rán/rùn`, NEVER use voiceless `Earth` for `rì`.
+- **Voiced retroflex `r-` (`(r)th-`)**: `(ca)r(e) then`, `(Summe)r the`, `(mo)r(e) than`, `(fa)rth(er)`, `though`, `r(ight) then`. NEVER use `run` for `rén/rè/rán/rùn`, NEVER use voiceless `Earth` for `rì`.
 - **Retroflex `sh` (`(r)s`)**: `(fi)sh`, `(wa)sh`, `(di)sh`, `(pu)sh`, `shi(rt)`. Except `shi(rt)`, never underline `i`. NEVER use `she` for `shì`.
 - **Flat `z/c/s` vs Retroflex `zh`**: Flat `ds/ts/s` uses `(han)ds`, `(foo)ds`, `(frien)ds`, `(hi)ts`, `(for)ce` — NEVER mix rhotic `(bir)ds/(wor)ds` for flat `z-`. Retroflex `(r)ds` uses `(wo)rds`, `(ca)rds`, `(bi)rds`.
 - **`-ong` (`-er-oong`)**: `don'(t)`, `won'(t)`, `lone`, `drone`, `home`. NEVER use `won(der)` or `song` for `-ong`.
-- **`-an / -ang`**: Open-mouth pronunciation closer to `on` / `song` (except `yan / ian / üan` -> `yen`).
-- **Rounded `ü` (`ee(oo)`)**: Mark `(O-lips)` before cue (e.g., `(O-lips) see`, `(O-lips) yen`). Never misuse `yuan` when English `yen` (craving) is meant.
+- **`-an / -ang`**: Open-mouth General American `/ɑn/` closer to `on / bon(d) / fon(d) / mon(ster) / ton(ic) / (sa)lon / hon(est) / pon(d) / con(cert)` (avoid flat `/æ/` `ban/man/fan/tan/lan/pan/can`; `yan / ian / üan` -> `yen`).
+- **Rounded `ü` (`ee(oo)`)**: ALWAYS mark `(O-lips)` immediately before the cue (e.g., `(O-lips) see`, `(O-lips) yen`, `(O-lips) chee(se) yen` for `quan` — NEVER `choo/chew`). Never use the pinyin word `yuan` inside English sentences.
 - **Non-rhotic `er / ar`**: Soft British-style `her`, `ba(r)`, `fa(r)`, `ce(rise)`, `(hol)der` (except standalone 二/儿).
-- **Blacklist (Strict)**: `wrong` (`wang`), `George/geologist` (`jiu`), `she` (`shi`), `sir` (`se/ci`), `run` (`ren/re/ran/run`), `Earth` (`ri`), `mode` (`ma`), `do(zen)` (`da`), `look` (`lu`), `yearn` (`jun/yun`), `mer(maid)/mer(ely)` (`me`), `dan(gle)/tan(go)` (`dan/tan`), `zooer` (use `zoo(m)er`), `soonly`, `Who a(re) + V-ing` without plural noun, `preposition + it's`.
+- **Blacklist**: `wrong` (`wang/rong`), `George/geologist` (`jiu`), `she` (`shi`), `sir` (`se/ci`), `run` (`ren/re/ran/run`), `Earth` (`ri`), `mode` (`ma`), `do(zen)` (`da`), `look` (`lu`), `fu(ll)` (`fu`), `song` (`song`), `The` (`zhe`), `jan(itor)` (`jian`), `yearn` (`jun/yun`), `mer(maid)/mer(ely)` (`me`), `dan(gle)/tan(go)` (`dan/tan`), `zooer` (use `zoo(m)er`), `soonly`, `Who a(re) + V-ing` without plural noun, `preposition + it's`.
 
 ## 4. Visual Formatting (1:1 Book Parity)
 - **Card Header**: `<b>{English}</b> — <b><i>{Trees Pinyin}</i></b> <span class="tp-meta">({Hanzi} / {Pinyin} / {Tones})</span>`
