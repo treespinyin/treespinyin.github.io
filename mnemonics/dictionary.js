@@ -22,7 +22,7 @@
     toneChains: null,
     currentEntry: null,
     currentEdition: 'easy',
-    scriptMode: 'simp', // 'simp' | 'trad'
+    scriptMode: 'trad', // default Traditional; 'simp' when topbar selects 简体中文
     votes: loadVotes()
   };
 
@@ -419,8 +419,10 @@
 
     elDetailEn.textContent = entry.en;
     elDetailTp.textContent = entry.tp;
-    const zhDisplay = entry.zh_trad ? `${entry.zh} / 繁體 ${entry.zh_trad}` : entry.zh;
-    elDetailMeta.textContent = `(${zhDisplay} / ${entry.py})`;
+    const dispDetailZh = state.scriptMode === 'trad'
+      ? (entry.zh_trad || (window.TreesTextUtils ? window.TreesTextUtils.toTraditional(entry.zh) : entry.zh))
+      : entry.zh;
+    elDetailMeta.textContent = `(${dispDetailZh} / ${entry.py})`;
 
     if (entry.tones) {
       elDetailToneBtn.style.display = 'inline-flex';
@@ -724,16 +726,16 @@
     }
   });
 
-  // Sync with global topbar language/script selector (English / 简体中文 / 繁體中文)
+  // Sync with global topbar language/script selector (Default: Traditional; 简体中文 -> Simplified)
   window.addEventListener('tp-lang-change', (ev) => {
     const lang = ev && ev.detail && ev.detail.lang;
-    const nextScript = lang === 'zh-TW' ? 'trad' : 'simp';
+    const nextScript = lang === 'zh-CN' ? 'simp' : 'trad';
     if (elSearch) {
       elSearch.placeholder = lang === 'zh-TW'
         ? '搜尋英文、漢字/繁體、拼音 (如 xie) 或 Trees Pinyin…'
         : (lang === 'zh-CN'
           ? '搜索英文、汉字/繁體、拼音 (如 xie) 或 Trees Pinyin…'
-          : 'Search English, 汉字/繁體, Pinyin (e.g. xie), or Trees Pinyin...');
+          : 'Search English, 漢字/繁體, Pinyin (e.g. xie), or Trees Pinyin...');
     }
     if (state.scriptMode !== nextScript) {
       state.scriptMode = nextScript;
@@ -743,8 +745,8 @@
 
   // Boot
   async function init() {
-    if (window.TreesSiteNav && window.TreesSiteNav.getLang() === 'zh-TW') {
-      state.scriptMode = 'trad';
+    if (window.TreesSiteNav) {
+      state.scriptMode = window.TreesSiteNav.getScriptMode();
     }
     try {
       const res = await fetch(`${DATA_BASE}/manifest.json`);

@@ -15,7 +15,7 @@
     showTp: true,
     showPy: true,
     showEn: true,
-    scriptMode: 'simp', // 'simp' | 'trad'
+    scriptMode: 'trad', // default Traditional; 'simp' when topbar selects 简体中文
     speed: 1.0, // 1.0 | 0.75
     // Quiz Mode
     quizMode: false,
@@ -43,7 +43,6 @@
   const elToggleTpBtn = $('toggleTpBtn');
   const elTogglePyBtn = $('togglePyBtn');
   const elToggleEnBtn = $('toggleEnBtn');
-  const elToggleScriptBtn = $('toggleScriptBtn');
   const elQuizBanner = $('quizBanner');
   const elQuizReplayBtn = $('quizReplayBtn');
   const elQuizPrompt = $('quizPrompt');
@@ -618,8 +617,6 @@
     elToggleTpBtn.classList.toggle('on', state.showTp);
     elTogglePyBtn.classList.toggle('on', state.showPy);
     elToggleEnBtn.classList.toggle('on', state.showEn);
-    elToggleScriptBtn.textContent = state.scriptMode === 'trad' ? '繁體 (TW)' : '简体 (CN)';
-    elToggleScriptBtn.classList.toggle('on', state.scriptMode === 'trad');
     elSpeedBtn.textContent = state.speed === 0.75 ? '🐢 0.75x Slow' : '⚡ 1.0x Normal';
     elSpeedBtn.classList.toggle('on', state.speed === 0.75);
   }
@@ -693,16 +690,6 @@
     state.showEn = !state.showEn;
     syncVisibilityClasses();
   });
-  elToggleScriptBtn.addEventListener('click', () => {
-    state.scriptMode = state.scriptMode === 'simp' ? 'trad' : 'simp';
-    syncVisibilityClasses();
-    renderTopicBar();
-    renderCards();
-    if (state.activeTopic) {
-      const meta = (state.catalog.topics || []).find((t) => t.id === state.activeTopicId);
-      if (meta) elTopicBadge.textContent = `· ${meta.icon || ''} ${meta.titleEn} (${displayZh(meta.titleZh || '')})`;
-    }
-  });
 
   elCardsGrid.addEventListener('click', (ev) => {
     const cardEl = ev.target.closest('.kid-card');
@@ -768,10 +755,10 @@
     if (ev.key === 'Escape' && elWordModal.classList.contains('open')) closeMemoryModal();
   });
 
-  // Sync with global topbar language/script selector (English / 简体中文 / 繁體中文)
+  // Sync with global topbar language/script selector (Default: Traditional; 简体中文 -> Simplified)
   window.addEventListener('tp-lang-change', (ev) => {
     const lang = ev && ev.detail && ev.detail.lang;
-    const nextScript = lang === 'zh-TW' ? 'trad' : 'simp';
+    const nextScript = lang === 'zh-CN' ? 'simp' : 'trad';
     if (state.scriptMode !== nextScript) {
       state.scriptMode = nextScript;
       syncVisibilityClasses();
@@ -787,8 +774,8 @@
 
   // Boot
   async function init() {
-    if (window.TreesSiteNav && window.TreesSiteNav.getLang() === 'zh-TW') {
-      state.scriptMode = 'trad';
+    if (window.TreesSiteNav) {
+      state.scriptMode = window.TreesSiteNav.getScriptMode();
     }
     try {
       const r = await fetch(CATALOG_URL, { cache: 'no-store' });

@@ -34,7 +34,8 @@
 
   function getScriptMode(lang) {
     const l = lang || getLang();
-    return l === 'zh-TW' ? 'trad' : 'simp';
+    // Default across the entire site is Traditional Chinese ('trad'); switch to Simplified ('simp') only when 'zh-CN' is chosen
+    return l === 'zh-CN' ? 'simp' : 'trad';
   }
 
   function applyDomI18n(lang) {
@@ -81,20 +82,21 @@
           legacyBtn.click();
         }
       }
-      // Sync script toggle on homepage or classics if available
-      const scriptSelect = document.getElementById('scriptSelect') || document.getElementById('classicsScriptSelect');
-      if (scriptSelect && (lang === 'zh-CN' || lang === 'zh-TW')) {
-        const targetVal = lang === 'zh-TW' ? 'trad' : 'simp';
-        if (scriptSelect.value !== targetVal) {
-          scriptSelect.value = targetVal;
-          scriptSelect.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-      }
-      const tradBtn = document.getElementById('tradToggleBtn') || document.getElementById('uiTradBtn');
-      if (tradBtn && (lang === 'zh-CN' || lang === 'zh-TW')) {
-        const isTradActive = tradBtn.classList.contains('active') || /繁/.test(tradBtn.textContent || '');
-        if ((lang === 'zh-TW' && !isTradActive) || (lang === 'zh-CN' && isTradActive)) {
-          tradBtn.click();
+      // Sync script toggle on homepage or classics (#chkTrad / #chkSimp / switchScriptMode)
+      const targetScript = getScriptMode(lang);
+      if (typeof global.switchScriptMode === 'function') {
+        global.switchScriptMode(targetScript);
+      } else {
+        const chkTrad = document.getElementById('chkTrad');
+        const chkSimp = document.getElementById('chkSimp');
+        if (targetScript === 'simp' && chkSimp && !chkSimp.checked) {
+          chkSimp.checked = true;
+          if (chkTrad) chkTrad.checked = false;
+          chkSimp.dispatchEvent(new Event('change', { bubbles: true }));
+        } else if (targetScript === 'trad' && chkTrad && !chkTrad.checked) {
+          chkTrad.checked = true;
+          if (chkSimp) chkSimp.checked = false;
+          chkTrad.dispatchEvent(new Event('change', { bubbles: true }));
         }
       }
     } catch {}
