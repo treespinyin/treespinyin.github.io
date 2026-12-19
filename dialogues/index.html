@@ -473,12 +473,53 @@
     }
 
     .bubble-en {
-      margin-top: 9px;
-      padding-top: 8px;
-      border-top: 1px dashed rgba(27, 94, 32, 0.18);
-      font-size: 14px;
-      color: #334155;
-      line-height: 1.45;
+      margin-bottom: 9px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(27, 94, 32, 0.22);
+      font-size: 15px;
+      font-weight: 600;
+      color: #0f172a;
+      line-height: 1.55;
+    }
+    .en-word-btn {
+      display: inline;
+      padding: 1px 2px;
+      margin: 0;
+      border: none;
+      border-radius: 5px;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      transition: background 0.12s, color 0.12s;
+    }
+    .en-word-btn:hover {
+      background: rgba(22, 163, 74, 0.16);
+      color: #14532d;
+      text-decoration: underline;
+      text-decoration-color: #16a34a;
+      text-underline-offset: 2px;
+    }
+    .wm-senses {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .wm-sense-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #c5d6c9;
+      background: #f8fbf9;
+      color: #243b2c;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wm-sense-pill.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
     }
 
     /* Visibility Toggles */
@@ -734,6 +775,7 @@
           </div>
         </div>
       </div>
+      <div id="wmSenses" class="wm-senses" style="display:none;"></div>
       <div id="wmTrick" class="wm-trick tp-trick"></div>
       <div id="wmToneStory" class="tone-story-box"></div>
       <div id="wmChars" class="wm-chars">
@@ -752,6 +794,6 @@
   <script src="../js/pinyin-pro.js"></script>
   <script src="../js/text-utils.js?v=20261218a"></script>
   <script src="../js/compiler.js"></script>
-  <script src="./dialogues.js?v=20261219a"></script>
+  <script src="./dialogues.js?v=20261219b"></script>
 </body>
 </html>

@@ -1,0 +1,862 @@
+{
+  "bookId": "daily-topics-vol-5",
+  "titleEn": "Daily Topics Vol. 5: Modern Life & Deep Talk",
+  "titleZh": "日常主题第 5 册：现代生活与深度社交",
+  "dialogues": [
+    {
+      "id": "batch-41",
+      "category": "Topic 41",
+      "level": "Intermediate–Advanced",
+      "titleEn": "Body, Expressions & Gestures",
+      "titleZh": "身体细节表情与肢体动作",
+      "scenarioEn": "Topic 41: Body, Expressions & Gestures (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 五官保养",
+          "zh": "额头和皮肤都要涂防晒，嘴唇也涂点润唇膏——顺便我该刮胡子了！",
+          "en": "Apply sunscreen to your forehead and skin, and balm to your lips—my beard needs a trim too!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 运动护具",
+          "zh": "跑步前先活动腰、手腕、膝盖和脚踝，千万别扭伤脚踝！",
+          "en": "Warm up your waist, wrists, knees, and ankles first—don't twist an ankle while running!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 身体不适",
+          "zh": "我喉咙发干、胸口有点闷，还一直发抖打喷嚏——可能着凉了！",
+          "en": "My throat is dry, my chest feels tight, and I keep shivering and sneezing—maybe I caught a cold!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 击掌加油",
+          "zh": "摊开手掌击个掌，或者碰个拳头——对了记得剪指甲！",
+          "en": "Open your palm for a high-five or bump fists—and remember to trim those fingernails!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 微笑大笑",
+          "zh": "她先冲我们微微微笑，听完笑话直接大笑起来，笑得都脸红了！",
+          "en": "She greeted us with a gentle smile, then burst out laughing out loud at the joke—even blushing!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 皱眉眨眼",
+          "zh": "别皱眉也别瞪眼——他挑了下眉毛对你眨眼，只是开玩笑呢！",
+          "en": "Don't frown or glare—he raised an eyebrow and winked at you just to tease!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 嘟嘴叹气",
+          "zh": "小朋友为了吃冰淇淋嘟嘴叹气，还调皮地吐了吐舌头——太可爱了！",
+          "en": "The kid pouted for ice cream, sighed softly, and stuck out his tongue—so adorable!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 困倦与感动",
+          "zh": "吃太快先打嗝，接着又犯困打哈欠——可电影结局还是让我流泪了！",
+          "en": "After eating too fast I got hiccups, then started yawning—yet the movie ending still made me shed tears!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 点头摇头",
+          "zh": "同意就点头，不同意就摇头——别光耸肩呀！",
+          "en": "If you agree, nod; if not, shake your head—don't just shrug!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 见面告别",
+          "zh": "见面时热情握手，临走时紧紧拥抱，火车开动还一直挥手告别！",
+          "en": "We shook hands when we met, shared a warm hug, and waved goodbye as the train pulled away!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 招手指路",
+          "zh": "快向那边招手叫出租车——不用喊，直接指一下路口就行！",
+          "en": "Beckon to the taxi over there—no need to shout, just point to the corner!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 舒展姿势",
+          "zh": "坐了一整天起来伸懒腰吧——弯腰、蹲下或者踮脚拿高处的东西都轻松多了！",
+          "en": "After sitting all day, stand up and stretch—bend over, squat down, or tiptoe to reach the top shelf!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-42",
+      "category": "Topic 42",
+      "level": "Intermediate–Advanced",
+      "titleEn": "Home, Renovation & Community",
+      "titleZh": "居家装修与社区物业",
+      "scenarioEn": "Topic 42: Home, Renovation & Community (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 新房装修",
+          "zh": "我们刚装修完——客厅铺了地板，卫生间贴了瓷砖，卧室还贴了新墙纸！",
+          "en": "We just finished renovating—wooden floors in the living room, ceramic tiles in the bathroom, and fresh wallpaper!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 软装家具",
+          "zh": "这套沙发和地毯真温馨——再配上遮光窗帘、衣柜、书架和护脊床垫！",
+          "en": "This sofa and carpet look so cozy—let's also add blackout curtains, a wardrobe, a bookshelf, and a firm mattress!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 采光隔音",
+          "zh": "这套房子采光特别好，隔音也很棒——晚上特别安静！",
+          "en": "This apartment has awesome natural lighting and great soundproofing—super quiet at night!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 通风防霉",
+          "zh": "每天早上记得给卫生间通风，不然梅雨天墙角容易发霉！",
+          "en": "Remember to ventilate the bathroom every morning so walls don't get moldy in rainy weather!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 收纳断舍离",
+          "zh": "周末来一场断舍离吧！把衣柜重新收纳一下，擦掉灰尘再倒垃圾桶。",
+          "en": "Weekend declutter time! Organize the closet, wipe off the dust, and empty the trash can.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 居家工具",
+          "zh": "递给我一下螺丝刀——把晾衣架拧紧，再把台灯插到插线板上！",
+          "en": "Pass me the screwdriver—let's tighten the drying rack and plug the lamp into the power strip!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 小区安保",
+          "zh": "我们小区的保安特别热心，每个单元门口都有智能门禁。",
+          "en": "Our residential compound has friendly security guards and smart access control at every gate.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 门锁报修",
+          "zh": "智能门锁快没电了——赶紧在小程序上找物业报修吧！",
+          "en": "The smart door lock is low on battery—let's report a repair to property management on the app!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 快递柜取件",
+          "zh": "我上班时快递到了，快递员直接放楼下快递柜里了。",
+          "en": "My package arrived while I was at work, so the courier dropped it in the parcel locker downstairs.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 邻里互助",
+          "zh": "我们邻里关系特别融洽——刚搬来时邻居还借了我们一把螺丝刀！",
+          "en": "Our neighbors are super kind—they even lent us a screwdriver when we first moved in!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 贴心物业",
+          "zh": "物业每天早上都把小区打扫得干干净净，住在这儿真舒心！",
+          "en": "Property management cleans the compound every morning—living here feels so comfortable!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 冲刺两千词",
+          "zh": "把小家收拾得舒舒服服——距离 2,000 词里程碑只差最后 30 词啦！",
+          "en": "Home is cozy and organized—only 30 more words until our 2,000-word milestone!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-43",
+      "category": "Topic 43",
+      "level": "Intermediate–Advanced",
+      "titleEn": "Pets & Gardening",
+      "titleZh": "宠物饲养与花草园艺",
+      "scenarioEn": "Topic 43: Pets & Gardening (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 领养毛孩子",
+          "zh": "我们决定养宠物，领养了一只流浪猫——猫粮和猫砂都已经买好啦！",
+          "en": "We decided to keep a pet and adopt a stray cat—we already bought cat food and cat litter!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 文明遛狗",
+          "zh": "出门前先给他戴好项圈、系上牵引绳——他开心得一直摇尾巴！",
+          "en": "Put on his collar and leash before going out—he's wagging his tail so excitedly!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 喂食驱虫",
+          "zh": "记得按时喂食狗粮、每个月定期驱虫，春天掉毛季多帮他梳梳毛。",
+          "en": "Remember to feed him dog food on time, deworm monthly, and brush him when he sheds fur in spring.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 互动陪伴",
+          "zh": "轻轻帮他挠痒——要是喜欢安静点的宠物，养金鱼和乌龟也很治愈！",
+          "en": "Scratch his itch behind the ears—and if you prefer quiet pets, goldfish and turtles are super relaxing too!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 爱上园艺",
+          "zh": "我今年彻底爱上了园艺——在阳台上种花、摆满了各种盆栽！",
+          "en": "I fell in love with gardening this year—growing flowers and potted plants on the balcony!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 浇水施肥",
+          "zh": "每天早上给花浇水，每个月施一次肥，再定期修剪枯枝。",
+          "en": "Water the plants every morning, fertilize once a month, and prune dry branches regularly.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 泥土除草",
+          "zh": "这片泥土特别松软——咱们一起除草，把杂草清干净让花好好长！",
+          "en": "The soil is nice and loose—let's pull the weeds together so the flowers have plenty of room!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 发芽开花",
+          "zh": "快看！种子上周刚发芽，现在都要开花了——剪几枝插进花瓶里吧！",
+          "en": "Look! The seeds sprouted last week and are already starting to bloom—let's put a few in the vase!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 多肉与盆景",
+          "zh": "多肉特别好养，而一盆老盆景则需要好几年的耐心修剪。",
+          "en": "Succulents are super easy to care for, while an old bonsai takes years of patient pruning.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 别忘浇水",
+          "zh": "出差旅游前别忘给盆栽浇水，不然叶子很快就会枯萎！",
+          "en": "Don't forget to water the potted plants before traveling, or the leaves will wither!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 治愈日常",
+          "zh": "身边有毛孩子相伴、阳台有鲜花盛开，每一天都暖洋洋的！",
+          "en": "With a pet by your side and blooming flowers on the balcony, every single day feels warm!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 两千词大满贯",
+          "zh": "恭喜！就像种子发芽开花一样，我们的 Trees Pinyin 总词汇库正式达成 2,000 词史诗里程碑！",
+          "en": "Congratulations! Just like seeds sprouting and blooming, our Trees Pinyin lexicon has officially reached 2,000 words!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-44",
+      "category": "Topic 44",
+      "level": "Intermediate–Advanced",
+      "titleEn": "Photography & Short Video",
+      "titleZh": "摄影拍照与短视频创作",
+      "scenarioEn": "Topic 44: Photography & Short Video (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 抓拍与摆拍",
+          "zh": "抓拍比摆拍自然多了——她大笑那一刻赶紧按快门！",
+          "en": "Candid shots look way more natural than staged poses—just press the shutter fast when she laughs!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 光线与逆光",
+          "zh": "这里下午的光线太出片了——稍微侧身拍逆光加背景虚化！",
+          "en": "The afternoon lighting here is so photogenic—turn slightly for dreamy backlighting and soft background blur!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 对焦与曝光",
+          "zh": "先点屏幕对焦在人脸上，再稍微拉低一点曝光，天空就清晰了。",
+          "en": "Tap to focus on the face and lower the exposure a touch so the sky stays crystal clear.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 广角与特写",
+          "zh": "拍山景用广角镜头，再切一个咖啡的特写画面！",
+          "en": "Use the wide-angle lens for the mountain view, then switch to a close-up shot of the coffee!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 夜景装备",
+          "zh": "拍夜景先架好三脚架——关掉闪光灯，开高清模式拍！",
+          "en": "Set up the tripod for night shots—turn off the flash and shoot in HD!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 写脚本拍素材",
+          "zh": "先写好脚本，拍这条短视频时才知道要录哪些素材！",
+          "en": "Write a clear script first so we know exactly what raw footage to shoot for this short video!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 剪辑转场",
+          "zh": "这段剪辑太丝滑了——特别是那个打响指转场和超带感的配乐！",
+          "en": "This video editing is so slick—especially that finger-snap transition and upbeat soundtrack!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 配音与封面",
+          "zh": "加上配音、再做一张吸睛的封面，咱们就可以发布了！",
+          "en": "Once we add the voice-over and design an eye-catching thumbnail, we're ready to publish!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 花絮彩蛋",
+          "zh": "别把花絮剪掉——观众最爱看片尾搞笑的幕后花絮了！",
+          "en": "Don't cut out the bloopers—viewers always love watching funny behind-the-scenes clips at the end!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 收藏转发",
+          "zh": "这篇旅游攻略太实用了——我立刻收藏并转发到群里了！",
+          "en": "This travel guide is super helpful—I bookmarked it and shared it straight to our group chat!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 弹幕互动",
+          "zh": "打开弹幕看吧——看大家实时吐槽笑点翻倍！",
+          "en": "Turn on the bullet comments—reading everyone's hilarious reactions makes the video twice as fun!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 爆款涨粉",
+          "zh": "那位博主的新视频一夜之间成了爆款，直接涨粉好几万！",
+          "en": "That blogger's new reel became a viral hit overnight and gained tens of thousands of followers!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-45",
+      "category": "Topic 45",
+      "level": "Intermediate–Advanced",
+      "titleEn": "Skincare, Beauty & Personal Care",
+      "titleZh": "美容护肤与个人护理",
+      "scenarioEn": "Topic 45: Skincare, Beauty & Personal Care (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 晚间护肤",
+          "zh": "睡前先卸妆、用洗面奶洗净，再涂精华和面霜！",
+          "en": "Before bed, remove makeup first, wash with facial cleanser, then apply serum and face cream!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 急救面膜",
+          "zh": "冬天空气太干燥了——敷片面膜好好补水保湿吧！",
+          "en": "Winter air is so dry—put on a sheet mask to hydrate and moisturize your skin!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 防晒随身",
+          "zh": "出门千万别忘涂防晒霜——包里记得常备润唇膏和护手霜！",
+          "en": "Never skip sunscreen outdoors—and always keep lip balm and hand cream in your bag!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 肤况烦恼",
+          "zh": "熬夜让我长了黑眼圈、脸出油还长痘——得清洁毛孔认真护肤了！",
+          "en": "Staying up late gave me dark circles, oily skin, and a breakout—time to clean my pores and focus on skincare!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 精致出门",
+          "zh": "涂一层清透粉底、抹上口红、再喷点香水——出门啦！",
+          "en": "A light layer of foundation, a swipe of lipstick, and a spritz of perfume—ready to go!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 闺蜜美甲",
+          "zh": "周六要不要一起去做美甲、再去美容院放松一下？",
+          "en": "Want to get a manicure and visit the beauty salon together this Saturday?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 换个发型",
+          "zh": "我打算去剪头发——顺便烫发染发，回头得多用护发素保养！",
+          "en": "I'm going to get a haircut—maybe perm and dye my hair, so I'll need extra hair conditioner!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 清晨个护",
+          "zh": "早上剃须再漱口，整个人瞬间神清气爽去开早会！",
+          "en": "After shaving and rinsing my mouth, I feel totally refreshed for the morning meeting!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 肩颈按摩",
+          "zh": "我肩膀僵得厉害——下班去按个摩放松一下吧！",
+          "en": "My shoulders are super stiff—let's book a massage after work!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 足疗汗蒸",
+          "zh": "冬天最舒服的莫过于做完足疗再去汗蒸出一身汗！",
+          "en": "In winter, nothing beats a warm foot massage followed by a relaxing sauna!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 科学保养",
+          "zh": "科学护肤其实不复杂——白天防晒霜，晚上认真清洁保湿！",
+          "en": "Good skincare isn't complicated—sunscreen by day, cleansing and moisturizing by night!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 爱惜自己",
+          "zh": "好好护肤、偶尔按摩汗蒸犒劳自己，每一周都更有元气！",
+          "en": "Taking care of your skin and relaxing with a massage makes every week feel brighter!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-46",
+      "category": "Topic 46",
+      "level": "Intermediate–Advanced",
+      "titleEn": "Etiquette, Customs & Hospitality",
+      "titleZh": "中国礼节习俗与人情往来",
+      "scenarioEn": "Topic 46: Etiquette, Customs & Hospitality (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 婚礼随礼",
+          "zh": "收到婚礼请柬啦！伴郎和伴娘一起随礼、发喜糖再敬酒！",
+          "en": "I received the wedding invitation card! As best man and bridesmaid, we'll give a cash gift, hand out wedding candy, and propose a toast!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 满月周岁",
+          "zh": "上次来贺喜宝宝满月，一转眼都过周岁啦！",
+          "en": "First we came to congratulate them on the baby's one-month celebration, and now it's already his first birthday!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 除夕年俗",
+          "zh": "除夕我们贴春联、守岁、放烟花，长辈还给晚辈发压岁钱！",
+          "en": "We put up Spring Festival couplets, stayed up on New Year's Eve, set off fireworks, and gave lucky money to the kids!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 乔迁剪彩",
+          "zh": "恭喜乔迁新居，也祝新店剪彩大吉——一切吉祥吉利！",
+          "en": "Congrats on your housewarming and your new shop's ribbon-cutting—wishing you lucky and auspicious days ahead!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 清明扫墓",
+          "zh": "每年清明节我们全家都会去扫墓，缅怀爷爷奶奶。",
+          "en": "Every Qingming Festival our whole family goes to sweep tombs and remember our grandparents.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 送礼回礼",
+          "zh": "去朋友家做客或串门记得带份伴手礼——送礼之后有来有往也要回礼！",
+          "en": "When visiting as a guest or dropping by, bring a small hostess gift—and don't forget to reciprocate later!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 热情招待",
+          "zh": "太感谢您的热情招待了——每一道菜都特别讲究！",
+          "en": "Thank you so much for hosting us—every dish was so thoughtfully prepared!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 礼貌与忌讳",
+          "zh": "了解当地的规矩和忌讳，就能做到有礼貌、绝不失礼！",
+          "en": "Learn local rules and taboos so you stay polite and never accidentally seem impolite!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 人情世故",
+          "zh": "懂一点人情和人情世故，会让你在中国交到很多真心朋友。",
+          "en": "Understanding social favors and social savvy helps you build warm, lasting friendships in China.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 告辞留步",
+          "zh": "时间不早了我先告辞啦——您请留步，多多保重！",
+          "en": "It's getting late, I should take my leave—please don't see me out, take care!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 节哀慰问",
+          "zh": "请节哀——我们全队特意过来慰问，有需要随时开口。",
+          "en": "My deepest condolences—our whole team came to express sympathy and stand by you.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 平安福气",
+          "zh": "祝你们全家平安有福气、事事吉祥——恭喜总词库正式跨越 2,100 词大关！",
+          "en": "Wishing your whole family peace, good fortune, and auspicious joy—welcome to 2,100 words!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-47",
+      "category": "Topic 47",
+      "level": "Intermediate–Advanced",
+      "titleEn": "Spoken, Responses & Social Phrases",
+      "titleZh": "地道口语接话与万能社交整句",
+      "scenarioEn": "Topic 47: Spoken, Responses & Social Phrases (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 街头偶遇",
+          "zh": "真巧呀！怪不得我刚才在楼下看见你的车了！",
+          "en": "What a coincidence! No wonder I saw your car downstairs!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 深度共鸣",
+          "zh": "你说得对！可不是嘛——周五晚上的交通简直太堵了！",
+          "en": "You're right! Tell me about it—Beijing traffic on Friday nights is really something!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 一言难尽",
+          "zh": "那个项目后来怎么样了？哎，说来话长、一言难尽，算了吧！",
+          "en": "How did that project go? Ugh, it's a long story—hard to explain in a few words, forget it!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 佛系心态",
+          "zh": "周末去不去？看情况吧，不一定——顺其自然，走一步看一步！",
+          "en": "Are you going this weekend? It depends, not necessarily—let's go with the flow and take it one step at a time!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 初次会面",
+          "zh": "久仰大名！幸会幸会——快请进，请坐！",
+          "en": "I've heard so much about you! Pleased to meet you—please come in and have a seat!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 中式谦虚",
+          "zh": "你中文说得太棒了！哪里哪里，过奖了——真的不敢当！",
+          "en": "Your Mandarin is amazing! Not at all, you flatter me—I don't deserve such praise!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 露一手谦辞",
+          "zh": "我随便做了两道家常菜——见笑了，大家慢用！",
+          "en": "I cooked two home-style dishes—sorry for my clumsy effort, please enjoy your meal!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 礼貌致谢",
+          "zh": "这件事麻烦您了！别客气，举手之劳而已！",
+          "en": "Sorry to trouble you with this! Don't mention it, it was nothing!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 拍胸脯答应",
+          "zh": "放心吧，包在我身上！周五前保证帮你搞定！",
+          "en": "Don't worry, leave it to me! I'll get it done before Friday!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 敲定约会",
+          "zh": "周六晚上七点地铁口见？说好了！一言为定，不见不散！",
+          "en": "Saturday at seven by the subway exit? Deal! It's a deal—be there or be square!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 轻松化解",
+          "zh": "我说话比较直，你别介意啊！没事，你说得对！",
+          "en": "Sorry I'm so direct, please don't mind it! Not at all, you're right!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 暖心探病",
+          "zh": "听说你感冒了——好好休息，祝你早日康复，多多保重！",
+          "en": "Heard you caught a cold—rest well and get well soon! Take care!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-48",
+      "category": "Topic 48",
+      "level": "Intermediate–Advanced",
+      "titleEn": "Customs, Immigration & Study Abroad",
+      "titleZh": "出入境海关与留学办事",
+      "scenarioEn": "Topic 48: Customs, Immigration & Study Abroad (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 出境入境",
+          "zh": "出境和入境都要顺利过边检——千万别在行李里装违禁品！",
+          "en": "Pass border inspection cleanly when exiting or entering the country—and make sure no prohibited items are in your bag!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 海关申报",
+          "zh": "如果带了超额现金或礼品，过海关时主动申报就一切顺利！",
+          "en": "If you carry extra cash or gifts, declare them honestly at customs so everything goes smoothly!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 直飞与经停",
+          "zh": "我订了直飞没选经停——记得称一下箱子别超重！",
+          "en": "I booked a direct flight instead of a layover—just watch out that your suitcase isn't overweight!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 免税退税",
+          "zh": "办完手续逛逛免税店、顺便办退税，再换汇拿点零钱！",
+          "en": "After checking in, hit the duty-free shop, claim your tax refund, and exchange a little currency!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 落地必备",
+          "zh": "落地赶紧买张电话卡、插上转接头——接下来最难的就是倒时差！",
+          "en": "Grab a local SIM card and a power adapter right away—now the hardest part is adjusting to jet lag!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 各种签证",
+          "zh": "短期旅游可以办落地签或过境签，长期上班则必须办工作签！",
+          "en": "Tourists can use visa on arrival or a transit visa, while working abroad requires a work visa!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 续签居留",
+          "zh": "签证续签和居留证记得提前至少一个月去办理！",
+          "en": "Remember to renew your visa and residence permit at least one month before they expire!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 公证认证",
+          "zh": "提交涉外成绩单前，记得先办好公证和认证！",
+          "en": "Before submitting your transcript abroad, make sure it is notarized and authenticated!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 新生报到",
+          "zh": "恭喜拿到录取通知书！下周带好护照去学校报到吧！",
+          "en": "Congrats on your admission letter! Bring your passport to register on campus next week!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 学分与补考",
+          "zh": "认真攒够学分千万别挂科——万一没过还可以参加补考！",
+          "en": "Earn all your academic credits and try not to fail a course—though if you do, there's a make-up exam!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 论文答辩",
+          "zh": "写完毕业论文、顺利通过答辩，就正式圆满毕业啦！",
+          "en": "Once you finish your graduation thesis and ace the thesis defense, you're officially ready to graduate!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 跨越七百句",
+          "zh": "从海关入境到论文答辩，我们的总对话库正式突破 700 句大关！",
+          "en": "From customs to graduation defense, our master dialogue bank has officially surpassed 700 sentences!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-49",
+      "category": "Topic 49",
+      "level": "Intermediate–Advanced",
+      "titleEn": "Psychology, Intimate & Relationships",
+      "titleZh": "现代心理情绪与亲密关系深聊",
+      "scenarioEn": "Topic 49: Psychology, Intimate & Relationships (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 拒绝内耗",
+          "zh": "别再内耗和拖延了——一点点自律就能带来满满的成就感！",
+          "en": "Stop mental burnout and procrastination—a little self-discipline gives you a huge sense of accomplishment!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 松弛与仪式感",
+          "zh": "生活既需要松弛感，也需要一点仪式感——哪怕独处也很有幸福感！",
+          "en": "Life needs both effortless ease and a bit of ritual—even quiet solitude brings real happiness!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 情绪价值",
+          "zh": "真正的好朋友会给你情绪价值和安全感——绝不会让你自卑或焦虑！",
+          "en": "True friends give you emotional value and security—never making you feel inferior or anxious!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 及时解压",
+          "zh": "如果觉得抑郁、麻木甚至快崩溃了，一定要找健康的方式发泄解压！",
+          "en": "If you feel depressed, numb, or close to breaking down, find healthy ways to vent and decompress!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 倾听与共情",
+          "zh": "每次我向她倾诉，她都会带着共情认真倾听，从不敷衍。",
+          "en": "Whenever I confide in her, she listens attentively with deep empathy and never brushes me off.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 社交边界",
+          "zh": "主动破冰很好，但保持清晰的边界感才让人相处最舒服！",
+          "en": "Breaking the ice is great, but having a clear sense of personal boundaries keeps friendships comfortable!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 接纳脆弱",
+          "zh": "敏感和脆弱都不是缺点——学会温柔地与自己和解吧！",
+          "en": "Being sensitive or vulnerable isn't a flaw—learn to reconcile with yourself!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 放下固执",
+          "zh": "别太固执了——彼此多一点谅解，就很容易和解。",
+          "en": "Don't be too stubborn—mutual understanding makes it so much easier to reconcile.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 暗恋表白",
+          "zh": "暗恋和暧昧了好几个月，他总算鼓起勇气表白了！",
+          "en": "After months of a secret crush and ambiguous flirting, he finally gathered the courage to confess his love!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 磨合与异地",
+          "zh": "每对情侣都需要磨合——尤其是异地恋，千万别动不动就冷战！",
+          "en": "Every couple needs time to adjust to each other—especially in a long-distance relationship, never use the silent treatment!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 警惕红线",
+          "zh": "过度的嫉妒、控制欲或者背叛，都会慢慢毁掉一段感情。",
+          "en": "Too much jealousy, a controlling streak, or betrayal will slowly destroy any relationship.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 分手与复合",
+          "zh": "分手和失恋固然难过，无论将来复合还是重新出发，都要爱自己——恭喜总库正式迈入 2,200 词！",
+          "en": "Going through a breakup hurts, whether you eventually get back together or move on—welcome to 2,200 words!",
+          "audioUrl": ""
+        }
+      ]
+    }
+  ]
+}

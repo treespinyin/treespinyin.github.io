@@ -1,0 +1,1132 @@
+{
+  "bookId": "daily-topics-vol-1",
+  "titleEn": "Daily Topics Vol. 1: Everyday Essentials",
+  "titleZh": "日常主题第 1 册：生活高频基础",
+  "dialogues": [
+    {
+      "id": "batch-01",
+      "category": "Topic 01",
+      "level": "Beginner–Intermediate",
+      "titleEn": "Shopping & Payment",
+      "titleZh": "购物与支付",
+      "scenarioEn": "Topic 01: Shopping & Payment (15 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 进店询价",
+          "zh": "请问，这个多少钱？",
+          "en": "Excuse me, how much is this?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 进店询价",
+          "zh": "我看看，谢谢。",
+          "en": "Just looking, thanks.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 进店询价",
+          "zh": "有别的颜色吗？",
+          "en": "Do you have other colors?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 进店询价",
+          "zh": "有黑的、白的吗？",
+          "en": "Do you have black or white?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 进店询价",
+          "zh": "有大一点的 / 小一点的吗？",
+          "en": "Do you have a bigger / smaller size?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 试穿挑号",
+          "zh": "我可以试穿吗？",
+          "en": "Can I try it on?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 试穿挑号",
+          "zh": "试衣间在哪里？",
+          "en": "Where is the fitting room?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 试穿挑号",
+          "zh": "这衣服合适吗？",
+          "en": "Does this shirt/clothes fit?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 试穿挑号",
+          "zh": "太贵了，可以便宜一点吗？",
+          "en": "It's too expensive. Can it be a bit cheaper?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 试穿挑号",
+          "zh": "这个打折吗？",
+          "en": "Is this on sale?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 结账支付",
+          "zh": "我要这个。一共多少钱？",
+          "en": "I'll take this. How much in total?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 结账支付",
+          "zh": "可以微信支付 / 支付宝吗？",
+          "en": "Can I pay with WeChat Pay / Alipay?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 结账支付",
+          "zh": "可以刷卡吗？",
+          "en": "Can I pay by card?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 结账支付",
+          "zh": "我付现金。你有零钱吗？",
+          "en": "I'll pay in cash. Do you have small change?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 装袋小票",
+          "zh": "请给我一个袋子和小票。",
+          "en": "Please give me a bag and the receipt.",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-02",
+      "category": "Topic 02",
+      "level": "Beginner–Intermediate",
+      "titleEn": "Transport & Directions",
+      "titleZh": "交通与打车问路",
+      "scenarioEn": "Topic 02: Transport & Directions (15 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 问路指路",
+          "zh": "请问，地铁在哪里？",
+          "en": "Excuse me, where is the subway?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 问路指路",
+          "zh": "直走，在左边 / 右边。",
+          "en": "Go straight, then it's on the left / right.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 问路指路",
+          "zh": "在超市对面。",
+          "en": "It's across from the supermarket.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 问路指路",
+          "zh": "入口 / 出口在哪里？",
+          "en": "Where is the entrance / exit?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 问路指路",
+          "zh": "看地图 / 导航。",
+          "en": "Look at the map / navigation.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 打车乘车",
+          "zh": "我要打车去机场。",
+          "en": "I want to hail a taxi to the airport.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 打车乘车",
+          "zh": "司机，请去这个地址。",
+          "en": "Driver, please go to this address.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 打车乘车",
+          "zh": "请在前面路口停车。",
+          "en": "Please stop at the intersection ahead.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 打车乘车",
+          "zh": "堵车吗？",
+          "en": "Is there a traffic jam?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 打车乘车",
+          "zh": "请开慢一点 / 快一点。",
+          "en": "Please drive a bit slower / faster.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 打车乘车",
+          "zh": "到了！在这里下车。",
+          "en": "We've arrived! Let's get off here.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 高铁机场",
+          "zh": "哪里可以买车票 / 机票？",
+          "en": "Where can I buy a train / plane ticket?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 高铁机场",
+          "zh": "坐高铁去北京。",
+          "en": "Take the high-speed rail to Beijing.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 高铁机场",
+          "zh": "我们什么时候出发？",
+          "en": "When do we depart?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 高铁机场",
+          "zh": "等一下，上车！",
+          "en": "Wait a moment, get on the car!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-03",
+      "category": "Topic 03",
+      "level": "Beginner–Intermediate",
+      "titleEn": "Time, Date & Weather",
+      "titleZh": "时间日期与天气",
+      "scenarioEn": "Topic 03: Time, Date & Weather (15 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 问时间",
+          "zh": "现在几点？",
+          "en": "What time is it now?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 问时间",
+          "zh": "现在三点半。",
+          "en": "It's half past three now.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 问时间",
+          "zh": "我们几点出发？",
+          "en": "What time do we set off?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 问时间",
+          "zh": "还有五分钟。",
+          "en": "There are still five minutes.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 日期星期",
+          "zh": "今天几号？",
+          "en": "What's the date today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 日期星期",
+          "zh": "今天星期几？",
+          "en": "What day of the week is it today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 日期星期",
+          "zh": "明天是我的生日！",
+          "en": "Tomorrow is my birthday!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 日期星期",
+          "zh": "周末你去哪儿？",
+          "en": "Where are you going this weekend?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 天气",
+          "zh": "今天天气怎么样？",
+          "en": "How's the weather today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 天气",
+          "zh": "今天很冷 / 很热。",
+          "en": "It's very cold / hot today.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 天气",
+          "zh": "今天二十五度。",
+          "en": "It's 25 degrees today.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 天气",
+          "zh": "今天比昨天冷。",
+          "en": "It's colder today than yesterday.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 天气",
+          "zh": "明天下雨，你有雨伞吗？",
+          "en": "It'll rain tomorrow—do you have an umbrella?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 天气",
+          "zh": "北京秋天很凉快。",
+          "en": "Autumn in Beijing is very cool.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 天气",
+          "zh": "我也是！",
+          "en": "Me too!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-04",
+      "category": "Topic 04",
+      "level": "Beginner–Intermediate",
+      "titleEn": "Hotel, Daily & Stay",
+      "titleZh": "酒店住宿与日常起居",
+      "scenarioEn": "Topic 04: Hotel, Daily & Stay (15 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 办理入住",
+          "zh": "请问，我要入住。",
+          "en": "Excuse me, I'd like to check in.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 办理入住",
+          "zh": "我预订了一个房间。",
+          "en": "I booked a room.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 办理入住",
+          "zh": "这是您的护照和房卡。",
+          "en": "Here is your passport and room keycard.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 办理入住",
+          "zh": "电梯在前面右边。",
+          "en": "The elevator is ahead on the right.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 办理入住",
+          "zh": "我的房间在楼上吗？",
+          "en": "Is my room upstairs?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 客房服务",
+          "zh": "请问，可以帮忙吗？",
+          "en": "Excuse me, could you help?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 客房服务",
+          "zh": "房间没有热水。",
+          "en": "There is no hot water in the room.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 客房服务",
+          "zh": "这里太吵了，可以换房间吗？",
+          "en": "It's too noisy here—can I change rooms?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 客房服务",
+          "zh": "请打扫房间，谢谢！",
+          "en": "Please clean the room, thank you!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 客房服务",
+          "zh": "这个房间很干净，很舒服。",
+          "en": "This room is very clean and comfortable.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 日常起居",
+          "zh": "请开灯，我要看电视。",
+          "en": "Please turn on the light—I want to watch TV.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 日常起居",
+          "zh": "请问，早饭几点？",
+          "en": "Excuse me, what time is breakfast?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 日常起居",
+          "zh": "我累了，洗澡以后睡。",
+          "en": "I'm tired—I'll sleep after a shower.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 日常起居",
+          "zh": "早安！ / 晚安！",
+          "en": "Good morning! / Good night!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 退房离店",
+          "zh": "明天上午十点退房。",
+          "en": "Check out at 10 a.m. tomorrow.",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-05",
+      "category": "Topic 05",
+      "level": "Beginner–Intermediate",
+      "titleEn": "Dining & Ordering",
+      "titleZh": "餐厅点餐深化",
+      "scenarioEn": "Topic 05: Dining & Ordering (15 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 进店入座",
+          "zh": "请问，有位子 / 包间吗？",
+          "en": "Excuse me, do you have a seat / private room?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 进店入座",
+          "zh": "我们两位，请看菜单。",
+          "en": "Two of us—please look at the menu.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 点菜主食",
+          "zh": "我们点菜吧！有什么特色？",
+          "en": "Let's order! What's the house specialty?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 点菜主食",
+          "zh": "我要一碗米饭和面条。",
+          "en": "I'd like one bowl of rice and noodles.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 点菜主食",
+          "zh": "来一个炒饭、豆腐和青菜。",
+          "en": "One fried rice, tofu, and greens.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 点菜主食",
+          "zh": "有鸡肉、猪肉、鱼吗？",
+          "en": "Do you have chicken, pork, or fish?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 点菜主食",
+          "zh": "我吃素食，不要肉。",
+          "en": "I'm vegetarian—no meat, please.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 饮品口味",
+          "zh": "您喝什么？绿茶 / 奶茶？",
+          "en": "What would you like to drink? Green tea or milk tea?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 饮品口味",
+          "zh": "一杯啤酒和一杯冰水。",
+          "en": "One cold beer and one glass of ice water.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 饮品口味",
+          "zh": "请不要辣 / 不辣！",
+          "en": "Not spicy, please!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 饮品口味",
+          "zh": "这个汤很好喝！不苦，不太甜。",
+          "en": "This soup is delicious! Not bitter, not too sweet.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 用餐服务",
+          "zh": "我饿了！请来叉子和盘子。",
+          "en": "I'm hungry! Please bring a fork and a plate.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 用餐服务",
+          "zh": "请问，请加水 / 加菜。",
+          "en": "Excuse me, please add water / order more food.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 打包买单",
+          "zh": "我饱了！请打包。",
+          "en": "I'm full! Please pack this to go.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 打包买单",
+          "zh": "买单！有小费吗？",
+          "en": "Check please! Do we leave a tip?",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-06",
+      "category": "Topic 06",
+      "level": "Beginner–Intermediate",
+      "titleEn": "Verbs & Emotions",
+      "titleZh": "高频日常动词与情绪形容词",
+      "scenarioEn": "Topic 06: Verbs & Emotions (15 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 情绪表达",
+          "zh": "你今天开心吗？我特别高兴！",
+          "en": "Are you happy today? I'm especially glad!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 情绪表达",
+          "zh": "不要担心，放心吧！",
+          "en": "Don't worry—rest assured!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 情绪表达",
+          "zh": "不要难过，不要哭！",
+          "en": "Don't be sad, don't cry!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 情绪表达",
+          "zh": "为什么生气？不要害怕！",
+          "en": "Why are you angry? Don't be scared!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 情绪表达",
+          "zh": "我很满意，一点也不无聊！",
+          "en": "I'm very satisfied—no boredom at all!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 沟通认知",
+          "zh": "你知道吗？知道，我明白！",
+          "en": "Do you know? Yes, I understand!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 沟通认知",
+          "zh": "你记得吗？对不起，我忘记了！",
+          "en": "Do you remember? Sorry, I forgot!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 沟通认知",
+          "zh": "相信我，很容易，很简单！",
+          "en": "Believe me—it's very easy and simple!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 沟通认知",
+          "zh": "我可以问吗？请回答！",
+          "en": "May I ask a question? Please answer!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 社交节奏",
+          "zh": "认识你很高兴！",
+          "en": "Very glad to meet you!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 社交节奏",
+          "zh": "明天我们几点见面聊天？",
+          "en": "What time do we meet and chat tomorrow?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 社交节奏",
+          "zh": "我们几点开始，几点结束？",
+          "en": "What time do we start and finish?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 社交节奏",
+          "zh": "今天我太忙了，我需要帮忙！",
+          "en": "I'm too busy today—I need help!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 日常动作",
+          "zh": "请关门 / 拉门，带书来。",
+          "en": "Please close / pull the door and bring the book.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 日常动作",
+          "zh": "听！读书，笑，玩！",
+          "en": "Listen! Read a book, laugh, and play!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-07",
+      "category": "Topic 07",
+      "level": "Beginner–Intermediate",
+      "titleEn": "Emergencies & Medical",
+      "titleZh": "紧急求助与看病深化",
+      "scenarioEn": "Topic 07: Emergencies & Medical (15 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 紧急求助",
+          "zh": "救命！请帮我！",
+          "en": "Help! Please help me!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 紧急求助",
+          "zh": "请报警 / 叫救护车！快点！",
+          "en": "Please call the police / an ambulance! Hurry up!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 紧急求助",
+          "zh": "小心！这里很危险！",
+          "en": "Watch out! It's very dangerous here!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 紧急求助",
+          "zh": "警察！有小偷，我的钱包丢了！",
+          "en": "Police! There's a thief—my wallet is lost!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 紧急求助",
+          "zh": "请问，我迷路了，医院在哪里？",
+          "en": "Excuse me, I'm lost—where is the hospital?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 挂号就医",
+          "zh": "我生病了，我要看病。",
+          "en": "I'm sick—I want to see a doctor.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 挂号就医",
+          "zh": "请问，在哪里挂号？我带了护照和保险。",
+          "en": "Excuse me, where do I register? I brought my passport and insurance.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 挂号就医",
+          "zh": "护士，请给病人量体温。",
+          "en": "Nurse, please take the patient's temperature.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 描述症状",
+          "zh": "我发烧，头疼。",
+          "en": "I have a fever and a headache.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 描述症状",
+          "zh": "我肚子疼，牙疼。",
+          "en": "I have a stomachache and a toothache.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 描述症状",
+          "zh": "我的腿受伤了，流血了！",
+          "en": "My leg is injured and bleeding!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 描述症状",
+          "zh": "我的眼睛、鼻子、耳朵和胃不舒服。",
+          "en": "My eyes, nose, ears, and stomach feel uncomfortable.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 买药康复",
+          "zh": "附近有药店吗？我需要药。",
+          "en": "Is there a pharmacy nearby? I need medicine.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 买药康复",
+          "zh": "要打针吗？吃药吗？我有过敏。",
+          "en": "Do I need a shot or medicine? I have allergies.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 买药康复",
+          "zh": "多喝热水，休息，身体好！",
+          "en": "Drink more hot water, rest well, and stay healthy!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-08",
+      "category": "Topic 08",
+      "level": "Beginner–Intermediate",
+      "titleEn": "Social, Work & Hobbies",
+      "titleZh": "社交深聊工作与兴趣",
+      "scenarioEn": "Topic 08: Social, Work & Hobbies (15 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 职场学习",
+          "zh": "你做什么工作？我在公司上班。",
+          "en": "What do you do for work? I work at a company.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 职场学习",
+          "zh": "你每天几点下班？今天我要加班。",
+          "en": "What time do you get off work? Today I have to work overtime.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 职场学习",
+          "zh": "老板在开会，我看电脑，很忙。",
+          "en": "The boss is in a meeting—I'm looking at my computer, very busy.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 职场学习",
+          "zh": "你是大学学生吗？我是老师。",
+          "en": "Are you a university student? I'm a teacher.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 职场学习",
+          "zh": "我和同学学中文，我也说英文！",
+          "en": "I'm learning Chinese with my classmates—I also speak English!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 兴趣爱好",
+          "zh": "你有什么爱好？我喜欢看电影、听音乐。",
+          "en": "What are your hobbies? I love watching movies and listening to music.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 兴趣爱好",
+          "zh": "我喜欢看书、做饭、玩游戏。",
+          "en": "I like reading, cooking, and playing games.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 兴趣爱好",
+          "zh": "你喜欢运动吗？我们去跑步、游泳、爬山！",
+          "en": "Do you like exercising? Let's go jogging, swimming, or hiking!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 兴趣爱好",
+          "zh": "周末我健身、跳舞。",
+          "en": "I work out and dance on weekends.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 兴趣爱好",
+          "zh": "你有猫和狗吗？我有猫和狗！",
+          "en": "Do you have a cat and a dog? I have a cat and a dog!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 社交深聊",
+          "zh": "你的家乡在哪里？那个城市文化很好！",
+          "en": "Where is your hometown? That city has great culture!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 社交深聊",
+          "zh": "我的家庭有两个孩子，生活很幸福。",
+          "en": "My family has two kids—life is very happy.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 社交深聊",
+          "zh": "放假你有什么计划？",
+          "en": "Do you have plans for the vacation?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 社交深聊",
+          "zh": "我介绍朋友，微信多联系！",
+          "en": "Let me introduce my friend—let's keep in contact on WeChat!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 社交深聊",
+          "zh": "聚会干杯！祝你好运，有很多机会！",
+          "en": "Cheers to our gathering! Wishing you good luck and great opportunities!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-09",
+      "category": "Topic 09",
+      "level": "Beginner–Intermediate",
+      "titleEn": "Tech, Modern & Life",
+      "titleZh": "手机网络与现代生活",
+      "scenarioEn": "Topic 09: Tech, Modern & Life (15 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 网络电量",
+          "zh": "请问，网络密码是什么？",
+          "en": "Excuse me, what is the internet password?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 网络电量",
+          "zh": "这里没有信号，也没有流量。",
+          "en": "There is no signal here, and no mobile data.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 网络电量",
+          "zh": "我的手机没电了，有充电宝、数据线吗？",
+          "en": "My phone is out of battery—do you have a power bank or data cable?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 网络电量",
+          "zh": "这里可以充电吗？",
+          "en": "Can I charge my phone here?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 网络电量",
+          "zh": "请开机 / 关机，请静音。",
+          "en": "Please turn on / power off the phone, or put it on silent.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 扫码操作",
+          "zh": "请扫码支付！这是二维码。",
+          "en": "Please scan the QR code to pay! Here's the QR code.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 扫码操作",
+          "zh": "请下载、更新，登录账号。",
+          "en": "Please download and update, then log in to your account.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 扫码操作",
+          "zh": "请帮我搜索、翻译！",
+          "en": "Please help me search and translate!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 微信社交",
+          "zh": "我在微信发消息和语音！",
+          "en": "I sent you a message and a voice message on WeChat!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 微信社交",
+          "zh": "自拍、看相册、截屏！",
+          "en": "Take a selfie, check the photo album, and take a screenshot!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 微信社交",
+          "zh": "请给朋友圈点赞、评论！",
+          "en": "Please like and comment on my Moments!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 微信社交",
+          "zh": "不喜欢吗？拉黑！",
+          "en": "Don't like it? Block them!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 外卖网购",
+          "zh": "今天晚上我们点外卖吧！",
+          "en": "Let's order takeout tonight!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 外卖网购",
+          "zh": "网购很快：下单、包邮、今天发货！",
+          "en": "Online shopping is so fast—place an order, free shipping, shipped today!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 外卖网购",
+          "zh": "我要寄快递！请给好评，不要差评！",
+          "en": "I'm sending a package—please give a good review, not a bad review!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-10",
+      "category": "Topic 10",
+      "level": "Beginner–Intermediate",
+      "titleEn": "Family & Compliments",
+      "titleZh": "家人称呼职业与夸奖寒暄",
+      "scenarioEn": "Topic 10: Family & Compliments (10 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 家人称呼",
+          "zh": "这是我的爸爸、妈妈、爷爷和奶奶！",
+          "en": "This is my dad, mom, grandpa, and grandma!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 家人称呼",
+          "zh": "阿姨，欢迎来我家！",
+          "en": "Auntie, welcome to our home!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 职场称呼",
+          "zh": "这是我的名片，我是经理 / 工程师。",
+          "en": "Here is my business card—I'm the manager / engineer.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 职场称呼",
+          "zh": "那位厨师和歌手是我们的客户！",
+          "en": "That chef and singer are our VIP clients!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 夸奖社交",
+          "zh": "你真棒，太厉害了，也很幽默！",
+          "en": "You're truly awesome and so humorous!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 夸奖社交",
+          "zh": "她很温柔，他们在恋爱！",
+          "en": "She is very gentle—they're in love!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 夸奖社交",
+          "zh": "今天我请客，不要客气！",
+          "en": "Today is my treat—don't be so polite!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 地道寒暄",
+          "zh": "好久不见！",
+          "en": "Long time no see!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 地道寒暄",
+          "zh": "辛苦了！",
+          "en": "Thanks for your hard work!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 地道寒暄",
+          "zh": "慢走，再见！",
+          "en": "Take care walking home—goodbye!",
+          "audioUrl": ""
+        }
+      ]
+    }
+  ]
+}

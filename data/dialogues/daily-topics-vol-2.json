@@ -1,0 +1,957 @@
+{
+  "bookId": "daily-topics-vol-2",
+  "titleEn": "Daily Topics Vol. 2: Travel, Work & Living",
+  "titleZh": "日常主题第 2 册：出行职场与居家",
+  "dialogues": [
+    {
+      "id": "batch-11",
+      "category": "Topic 11",
+      "level": "Intermediate",
+      "titleEn": "Transport & Advanced",
+      "titleZh": "交通机场与路况进阶",
+      "scenarioEn": "Topic 11: Transport & Advanced (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 机场值机",
+          "zh": "请问，在哪里值机、托运行李？",
+          "en": "Excuse me, where do I check in and check my luggage?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 机场值机",
+          "zh": "这是您的登机牌，过安检前面是登机口。",
+          "en": "Here is your boarding pass—the boarding gate is ahead after security check.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 机场值机",
+          "zh": "飞机晚点了吗？我要转机 / 退票。",
+          "en": "Is the flight delayed? I need to transfer flights / refund the ticket.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 机场值机",
+          "zh": "我要单程票，我的座位和站台在哪里？",
+          "en": "One-way ticket, please—where is my seat and platform?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 城市出行",
+          "zh": "我们坐出租车去火车站，或骑车！",
+          "en": "Let's take a taxi to the train station, or ride a bike!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 城市出行",
+          "zh": "很近，我们可以步行！",
+          "en": "It's very close—we can go on foot!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 城市出行",
+          "zh": "车费多少钱？上高速有过路费吗？",
+          "en": "How much is the fare? Is there a road toll on the highway?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 路况转向",
+          "zh": "请看路线，过隧道不要绕路！",
+          "en": "Check the route—don't take a detour through the tunnel!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 路况转向",
+          "zh": "前面拐弯：左转、右转，还是掉头？",
+          "en": "Turn a corner ahead—turn left, turn right, or make a U-turn!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 路况转向",
+          "zh": "看红绿灯，走斑马线过马路！",
+          "en": "Watch the traffic light and cross the street on the crosswalk!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 路况转向",
+          "zh": "请走人行道！附近有停车场吗？",
+          "en": "Please walk on the sidewalk—is there a parking lot nearby?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 路况转向",
+          "zh": "去加油站加油！加油！",
+          "en": "Go to the gas station to refuel—come on!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-12",
+      "category": "Topic 12",
+      "level": "Intermediate",
+      "titleEn": "Shopping & Colors",
+      "titleZh": "购物砍价与颜色售后进阶",
+      "scenarioEn": "Topic 12: Shopping & Colors (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 尺码试穿",
+          "zh": "请问，这是什么尺码？可以试戴吗？",
+          "en": "Excuse me, what size is this? Can I try it on (accessory)?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 尺码试穿",
+          "zh": "这个很合身，那个太紧了，我喜欢宽松的！",
+          "en": "This fits well—that one is too tight, I prefer loose!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 颜色挑选",
+          "zh": "有蓝色、绿色、黄色、粉色、灰的吗？",
+          "en": "Do you have blue, green, yellow, pink, or gray?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 颜色挑选",
+          "zh": "我喜欢黑色和白色，红的也很美！",
+          "en": "I like black and white—red is also very pretty!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 砍价促销",
+          "zh": "太贵了！可以便宜点吗？",
+          "en": "Too expensive! Can you make it a bit cheaper?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 砍价促销",
+          "zh": "今天有特价、满减，会员还可以免税！",
+          "en": "Today has special sales, spend-and-save, and members get duty-free!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 品质品牌",
+          "zh": "这是什么品牌？是质量好的正品，不是假货吗？",
+          "en": "What brand is this? Is it authentic with good quality, not fake?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 结账售后",
+          "zh": "请去收银台付钱，给您找钱和收据。",
+          "en": "Please pay at the cashier counter—here is your change and receipt.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 结账售后",
+          "zh": "请问，可以退货 / 换货吗？",
+          "en": "Excuse me, can I return or exchange this?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 结账售后",
+          "zh": "我要退款，谢谢！",
+          "en": "I'd like a refund, thank you!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 结账售后",
+          "zh": "这个手机有保修吗？",
+          "en": "Does this phone have a warranty?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 结账售后",
+          "zh": "收好收据，保修、退货都需要！",
+          "en": "Keep the receipt for warranty or returns!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-13",
+      "category": "Topic 13",
+      "level": "Intermediate",
+      "titleEn": "Sightseeing & Culture",
+      "titleZh": "旅游观光与文化体验",
+      "scenarioEn": "Topic 13: Sightseeing & Culture (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 景点推荐",
+          "zh": "这附近有什么有名的景点？",
+          "en": "What famous scenic spots are nearby?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 景点推荐",
+          "zh": "我推荐去那个古镇，风景特别漂亮，很值得去！",
+          "en": "I recommend that ancient town—the scenery is super pretty, totally worth going!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 预约检票",
+          "zh": "博物馆今天开放吗？需要提前预约吗？",
+          "en": "Is the museum open today? Do I need to reserve in advance?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 预约检票",
+          "zh": "开放，下午五点关门，入口处检票就可以进。",
+          "en": "Yes, it closes at 5 PM—just have your ticket checked at the entrance.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 导览游览",
+          "zh": "我们是自由行，这里有英文讲解吗？",
+          "en": "We're doing independent travel—is there an English guided explanation here?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 导览游览",
+          "zh": "有的！听完讲解，我们再去寺庙和公园逛逛。",
+          "en": "Yes! After the tour commentary, let's stroll over to the temple and the park.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 拍照打卡",
+          "zh": "哇，山顶看日出太美了！我们拍张合影打卡吧！",
+          "en": "Wow, watching the sunrise from the mountaintop is gorgeous! Let's snap a group photo to check in!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 拍照打卡",
+          "zh": "下午去海滩看日落，晚上再看城市夜景！",
+          "en": "Let's go to the beach for sunset this afternoon, and see the city night view tonight!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 夜市文化",
+          "zh": "晚上的夜市真热闹，好多地道小吃！",
+          "en": "The night market is so lively tonight, with tons of authentic street snacks!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 夜市文化",
+          "zh": "吃完去广场旁边的老茶馆坐坐，感受一下传统文化。",
+          "en": "After eating, let's sit at the old teahouse by the plaza and experience traditional culture.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 特产纪念",
+          "zh": "这里有什么当地特产？我想买点纪念品带回家。",
+          "en": "What local specialties do you have here? I want to buy some souvenirs to bring home.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 完美收官",
+          "zh": "这趟旅行太好玩了，下次还要再来！",
+          "en": "This trip was so fun—I definitely want to come back next time!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-14",
+      "category": "Topic 14",
+      "level": "Intermediate",
+      "titleEn": "Housing, Banking & Errands",
+      "titleZh": "租房银行与日常办事",
+      "scenarioEn": "Topic 14: Housing, Banking & Errands (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 租房签约",
+          "zh": "我想在这附近租房，请问房租多少钱？需要押金吗？",
+          "en": "I want to rent an apartment nearby—how much is the rent, and is a deposit required?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 租房签约",
+          "zh": "房东说可以先看房再签合同，家具都很全。",
+          "en": "The landlord says you can view the place before signing the contract; the furniture is all included.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 看房居家",
+          "zh": "客厅和阳台很亮，厨房也干净，邻居安静吗？",
+          "en": "The living room and balcony are bright, and the kitchen is clean—are the neighbors quiet?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 居家维修",
+          "zh": "很安静！不过昨天洗手间有点漏水，房东已经找人修理了。",
+          "en": "Very quiet! The bathroom had a slight water leak yesterday, and the landlord already called someone to repair it.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 居家维修",
+          "zh": "糟糕，刚才突然停电了！我去楼下问问。",
+          "en": "Oh no, there was just a sudden power outage! I'll go downstairs and ask.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 银行换汇",
+          "zh": "请问银行的换汇窗口在哪儿？今天的汇率是多少？",
+          "en": "Excuse me, where is the bank's exchange window? What's today's exchange rate?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 银行存取",
+          "zh": "我想取钱、存钱，顺便给房东转账，有手续费吗？",
+          "en": "I'd like to withdraw and deposit cash, and transfer money to my landlord—is there a service fee?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 银行办事",
+          "zh": "没有手续费，请把护照复印一下，在这里签字。",
+          "en": "No service fee—please photocopy your passport and sign right here.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 理发洗衣",
+          "zh": "你好，我想理发：先洗头，两边剪短一点，最后吹干。",
+          "en": "Hi, I'd like a haircut: wash my hair first, cut it a bit short on the sides, then blow-dry it.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 理发洗衣",
+          "zh": "这件外套需要干洗，后天可以来拿吗？",
+          "en": "This coat needs dry-cleaning—can I pick it up the day after tomorrow?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "5. 健身作息",
+          "zh": "我最近天天去健身房练瑜伽和拉伸，出汗特别舒服，还能减肥！",
+          "en": "Lately I go to the gym every day for yoga and stretching—sweating feels great, and it helps me lose weight!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "5. 健身作息",
+          "zh": "以后别熬夜了，晚饭后去公园散步，然后早睡！",
+          "en": "Stop staying up late—go for a walk in the park after dinner, then go to bed early!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-15",
+      "category": "Topic 15",
+      "level": "Intermediate",
+      "titleEn": "Business & Office",
+      "titleZh": "商务职场与沟通进阶",
+      "scenarioEn": "Topic 15: Business & Office (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 办公日常",
+          "zh": "你好，我在办公室整理新项目的报告，待会儿发你邮件。",
+          "en": "Hi, I'm organizing the new project report in the office—I'll email it to you shortly.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 办公日常",
+          "zh": "好的，请把这份文件也打印一份，我们下午开会讨论。",
+          "en": "Great, please print a copy of this document too so we can discuss it at this afternoon's meeting.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 出差面试",
+          "zh": "我下周要出差，顺便去和客户谈合作。",
+          "en": "I'm going on a business trip next week to talk cooperation with a client.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 出差面试",
+          "zh": "昨天的新人面试怎么样？对方对工资满意吗？",
+          "en": "How was yesterday's interview? Was the candidate happy with the salary?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 报价预算",
+          "zh": "客户问我们的产品什么时候能出报价，他们有预算限制。",
+          "en": "The client asked when we can give a quote for our product—they have a budget limit.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 市场目标",
+          "zh": "这个市场潜力很大，我们的方案和目标非常清楚，一定能成功！",
+          "en": "This market has huge potential—our proposal and goal are crystal clear, we'll definitely succeed!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 沟通协商",
+          "zh": "就算遇到失败也没关系，多沟通、多商量就行。",
+          "en": "Even if we hit a failure, it's fine—just communicate and talk it over more.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 沟通协商",
+          "zh": "我完全同意你的建议，现在就确认时间并安排下去。",
+          "en": "I totally agree with your suggestion—let's confirm the time and arrange it right now.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 决策负责",
+          "zh": "大家一起决定吧，这个部分由我来负责，保证提高效率！",
+          "en": "Let's decide together—I'll be in charge of this part and guarantee higher efficiency!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 反馈修改",
+          "zh": "收到你的反馈了，我马上按你的要求修改。",
+          "en": "Got your feedback—I'll revise it per your request right away.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 职场礼仪",
+          "zh": "非常抱歉，刚才没回复你，我来解释一下原因。",
+          "en": "So sorry I didn't reply earlier—let me explain why.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 职场礼仪",
+          "zh": "没关系，非常感谢你的帮忙！",
+          "en": "No problem, thank you so much for your help!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-16",
+      "category": "Topic 16",
+      "level": "Intermediate",
+      "titleEn": "Connectors & Adverbs",
+      "titleZh": "高频连接词副词与万能表达",
+      "scenarioEn": "Topic 16: Connectors & Adverbs (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 因果转折",
+          "zh": "因为今天下雨，所以我们改坐地铁吧！",
+          "en": "Because it's raining today, so let's take the subway instead!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 因果转折",
+          "zh": "虽然有点远，但是坐地铁很快，而且不堵车。",
+          "en": "Although it's a bit far, but the subway is super fast and has no traffic!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 条件选择",
+          "zh": "如果你累了，我们可以先喝咖啡，或者直接回酒店。",
+          "en": "If you're tired, we can grab coffee first or head straight back to the hotel.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 条件选择",
+          "zh": "不过我还想买纪念品，买完然后再去吃晚饭！",
+          "en": "However, I still want to buy souvenirs, and then go for dinner!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 时间频率",
+          "zh": "我刚才已经下单了，快递马上就到！",
+          "en": "I already placed the order just now—the delivery will be here right away!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 时间频率",
+          "zh": "等了这么久，终于到了！刚才还突然停电了一下。",
+          "en": "After waiting so long, it's finally here! There was even a sudden power outage just now.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 时间频率",
+          "zh": "我经常去健身房，一直坚持跑步，偶尔练练瑜伽。",
+          "en": "I often go to the gym—I've always kept up running and occasionally do yoga.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 语气判断",
+          "zh": "其实中文没那么难，只要多练，你一定能说好！",
+          "en": "Actually, Mandarin isn't that hard—with practice, you'll definitely speak it well!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 语气判断",
+          "zh": "原来是这样！明天大概会晴天，我们可能去爬山，必须早睡。",
+          "en": "So that's how it is! Tomorrow will probably be sunny—we might go hiking, so we must go to bed early.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 语气判断",
+          "zh": "当然没问题！我几乎完全准备好了，明天肯定准时到！",
+          "en": "Of course, no problem! I'm almost completely ready and will for sure be on time tomorrow!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 万能口语",
+          "zh": "午饭你想吃什么？我随便，顺便帮我带杯咖啡吧。",
+          "en": "What do you want for lunch? Whatever you like—and by the way, grab me a coffee!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 万能口语",
+          "zh": "这家味道一般，但价格差不多，明天换一家？——太好了！",
+          "en": "This place tastes so-so, though the price is about the same—try another tomorrow? — Awesome!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-17",
+      "category": "Topic 17",
+      "level": "Intermediate",
+      "titleEn": "Festivals & Nature",
+      "titleZh": "传统节日与自然动物",
+      "scenarioEn": "Topic 17: Festivals & Nature (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 春节庆典",
+          "zh": "春节快到了！家家都挂起了红灯笼，晚上还有烟花！",
+          "en": "Spring Festival is almost here! Every home hangs red lanterns, and there are fireworks at night!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 春节庆典",
+          "zh": "明天大家一起去拜年、发红包，看热闹的舞狮！",
+          "en": "Tomorrow let's go pay New Year visits, hand out red envelopes, and watch the lively lion dance!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 中秋团圆",
+          "zh": "中秋节的月亮又大又圆，全家人团圆吃月饼！",
+          "en": "The Mid-Autumn Festival moon is huge and round—the whole family reunites to eat mooncakes!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 美食庆祝",
+          "zh": "过节真开心！我们吃汤圆、吃粽子，一起庆祝吧！",
+          "en": "Holidays are so joyful! Let's eat tangyuan and zongzi and celebrate together!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 祝福礼物",
+          "zh": "这份礼物送给你，祝福你新年顺顺利利！",
+          "en": "This gift is for you—wishing you a smooth and lucky New Year!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 星空许愿",
+          "zh": "谢谢！看到满天星星，我想闭上眼睛许愿！",
+          "en": "Thank you! Seeing a sky full of stars, I want to close my eyes and make a wish!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 动物园游",
+          "zh": "周末我们去动物园看大熊猫吧！",
+          "en": "Let's go to the zoo this weekend to see the giant pandas!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 动物园游",
+          "zh": "好呀！那里还有老虎、大象和可爱的小兔子！",
+          "en": "Great! They also have tigers, elephants, and cute little rabbits!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 宠物爱好",
+          "zh": "你家养宠物吗？我喜欢小鸟，也很喜欢骑马。",
+          "en": "Do you keep a pet? I love little birds, and I also love riding horses.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 天空彩虹",
+          "zh": "今天的天空真蓝，飘着白云，雨后还出现了彩虹！",
+          "en": "Today's sky is so blue with floating white clouds, and a rainbow appeared after the rain!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 森林花草",
+          "zh": "这片森林里到处是高大的树、绿色的草和漂亮的花！",
+          "en": "This forest is full of tall trees, green grass, and pretty flowers!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 拥抱自然",
+          "zh": "走在大自然里，心情瞬间变好了！",
+          "en": "Walking out in nature lifts your mood instantly!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-18",
+      "category": "Topic 18",
+      "level": "Intermediate",
+      "titleEn": "Campus & Study Abroad",
+      "titleZh": "校园留学与课堂学习",
+      "scenarioEn": "Topic 18: Campus & Study Abroad (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 初到校园",
+          "zh": "我是来中国留学的留学生，这个校园真漂亮！",
+          "en": "I'm an international student here to study abroad in China—this campus is so pretty!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 校园设施",
+          "zh": "欢迎你！左边是图书馆和食堂，后面是宿舍和操场。",
+          "en": "Welcome! On the left are the library and cafeteria; behind are the dormitory and sports field.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 室友教授",
+          "zh": "我的室友非常友好，我们明天一起去见教授。",
+          "en": "My roommate is super friendly—tomorrow we're going to meet the professor together.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 专业选课",
+          "zh": "你学什么专业？这学期选课选了哪几门课程？",
+          "en": "What's your major? Which courses did you pick during course selection this semester?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 上课作业",
+          "zh": "马上要上课了！我带了笔记本，下课后我们一起写作业吧。",
+          "en": "Class is about to start! I brought my notes—let's do homework together after class ends.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 预习复习",
+          "zh": "老师说课前要预习，课后要多复习、多练习。",
+          "en": "The teacher said to preview before class, and review and practice more afterward.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 课堂提问",
+          "zh": "课堂上可以随时向教授提问吗？",
+          "en": "Can we ask the professor questions anytime during class?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 考试论文",
+          "zh": "当然可以！下周就要考试了，我还得交一篇论文。",
+          "en": "Of course! Next week is the exam, and I also have to submit a paper.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 分数成绩",
+          "zh": "别紧张，你平时那么努力，分数和成绩肯定不止及格！",
+          "en": "Don't be nervous—you work so hard, your scores and grades will definitely be way above passing!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 录取签证",
+          "zh": "恭喜你被这所大学录取了！你的签证办好了吗？",
+          "en": "Congrats on being admitted to this university! Is your visa all set?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 申请奖学",
+          "zh": "办好了！我还申请到了奖学金，省了不少学费！",
+          "en": "All set! I even applied for and won a scholarship, saving a lot on tuition!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 毕业实习",
+          "zh": "太棒了！今年夏天毕业前，我想先找一份实习。",
+          "en": "Awesome! Before graduating this summer, I want to find an internship first.",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-19",
+      "category": "Topic 19",
+      "level": "Intermediate",
+      "titleEn": "Clothing & Appearance",
+      "titleZh": "衣物外貌与随身穿搭",
+      "scenarioEn": "Topic 19: Clothing & Appearance (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 秋冬穿搭",
+          "zh": "今天降温了，出门记得穿外套、戴帽子和围巾！",
+          "en": "It got chilly today—remember to wear a coat, hat, and scarf when going out!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 秋冬穿搭",
+          "zh": "好的！我还带了手套，换上了暖和的袜子和鞋子。",
+          "en": "Got it! I also brought gloves and put on warm socks and shoes.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 时尚夸奖",
+          "zh": "你今天这件白衬衫配这条裤子，特别时尚！",
+          "en": "Your white shirt with those pants today looks super stylish!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 时尚夸奖",
+          "zh": "谢谢！你这条新裙子配上项链和耳环也超美！",
+          "en": "Thanks! Your new dress with that necklace and earrings is gorgeous too!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 随身物品",
+          "zh": "请问，你看到我的眼镜和手表放哪儿了吗？",
+          "en": "Excuse me, did you see where I put my glasses and watch?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 随身物品",
+          "zh": "就在你背包旁边！别忘了行李箱和手上的戒指。",
+          "en": "Right next to your backpack! Don't forget your suitcase and the ring on your hand.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 外貌体型",
+          "zh": "那个年轻小伙子真帅，又高又瘦！",
+          "en": "That young guy is so handsome—tall and slim!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 外貌体型",
+          "zh": "我最近吃太多变胖了，站他旁边显得有点矮哈哈！",
+          "en": "I ate too much lately and got chubby, and I look a bit short next to him haha!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 发型讨论",
+          "zh": "你觉得我留长发好看，还是剪短发好看？",
+          "en": "Do you think I look better with long hair or short hair?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 发型讨论",
+          "zh": "你头发这么顺，长发短发都好看！",
+          "en": "Your hair is so smooth—both long and short look great!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 身体部位",
+          "zh": "医生，我牙齿有点疼，张开嘴巴给您看看。",
+          "en": "Doctor, my teeth hurt a bit—let me open my mouth for you to check.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 身体部位",
+          "zh": "昨晚运动太猛，今天脖子、肩膀、手臂、手指和脚都酸了！",
+          "en": "Worked out too hard last night—today my neck, shoulders, arms, fingers, and feet are all sore!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-20",
+      "category": "Topic 20",
+      "level": "Intermediate",
+      "titleEn": "Groceries & Home Essentials",
+      "titleZh": "超市生鲜与居家电器日用",
+      "scenarioEn": "Topic 20: Groceries & Home Essentials (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 超市水果",
+          "zh": "这家超市的水果真新鲜！我买了苹果、香蕉和西瓜。",
+          "en": "The fruit at this supermarket is so fresh! I bought apples, bananas, and watermelon.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 超市水果",
+          "zh": "我挑了草莓、葡萄、橙子和桃子，再拿两个芒果和柠檬！",
+          "en": "I picked strawberries, grapes, oranges, and peaches, plus two mangoes and lemons!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 生鲜乳品",
+          "zh": "今晚在家做饭，我们买点绿色蔬菜和海鲜吧！",
+          "en": "Let's cook at home tonight—let's buy some green vegetables and seafood!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 生鲜乳品",
+          "zh": "顺便拿两盒牛奶、酸奶和一袋面包当早饭。",
+          "en": "Grab two cartons of milk, yogurt, and a bag of bread for breakfast too.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 零食冰鲜",
+          "zh": "零食区还有饼干、巧克力和冰淇淋，买完赶紧放冰箱！",
+          "en": "The snack aisle has cookies, chocolate, and ice cream—put them in the fridge right away!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 厨房电器",
+          "zh": "饭菜凉了放微波炉热一下，面包可以放烤箱烤。",
+          "en": "If the food gets cold, warm it in the microwave; bread can be toasted in the oven.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 清洁家电",
+          "zh": "衣服放进洗衣机了，顺便用吸尘器打扫一下客厅。",
+          "en": "Clothes are in the washing machine—I'll vacuum the living room with the vacuum cleaner too.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 客厅家电",
+          "zh": "请问台灯的开关在哪儿？电视遥控器找不到了！",
+          "en": "Where is the desk lamp's switch? I can't find the TV remote control!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 梳洗整理",
+          "zh": "洗完澡用吹风机把头发吹干，别忘了照照镜子用梳子梳头！",
+          "en": "Blow-dry your hair with the hairdryer after showering, and check the mirror and use a comb!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 洗漱日用",
+          "zh": "浴室里洗发水、沐浴露和香皂快用完了，记一下买新的。",
+          "en": "Shampoo, body wash, and soap in the bathroom are almost out—make a note to buy more.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 洗漱日用",
+          "zh": "好，我也需要换新牙刷，再买一支牙膏！",
+          "en": "Sure, I also need a new toothbrush and a tube of toothpaste!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 居家补货",
+          "zh": "最后别忘了买两包纸巾和一卷垃圾袋！",
+          "en": "Lastly, don't forget two packs of tissues and a roll of trash bags!",
+          "audioUrl": ""
+        }
+      ]
+    }
+  ]
+}

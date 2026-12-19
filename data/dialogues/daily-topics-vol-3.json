@@ -1,0 +1,957 @@
+{
+  "bookId": "daily-topics-vol-3",
+  "titleEn": "Daily Topics Vol. 3: Lifestyle, Tech & Culture",
+  "titleZh": "日常主题第 3 册：科技娱乐与文化",
+  "dialogues": [
+    {
+      "id": "batch-21",
+      "category": "Topic 21",
+      "level": "Intermediate",
+      "titleEn": "Opposites & Actions",
+      "titleZh": "核心反义形容词与高频动作",
+      "scenarioEn": "Topic 21: Opposites & Actions (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 轻重干湿",
+          "zh": "这个箱子太重了！那个小的比较轻，我来拿吧。",
+          "en": "This suitcase is too heavy! That small one is lighter—let me carry it.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 轻重干湿",
+          "zh": "外面下雨，鞋子全湿了！快换双干袜子。",
+          "en": "It's raining outside, my shoes are all wet! Quickly change into dry socks.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 脏净明暗",
+          "zh": "桌子有点脏，你帮我擦一下，我来扫地。",
+          "en": "The table is a bit dirty—can you wipe it while I sweep the floor?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 脏净明暗",
+          "zh": "房间里太暗了，开灯就亮多了！",
+          "en": "It's too dark in the room—turn on the light and it's much brighter!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 软硬厚薄",
+          "zh": "这张床很软，不过那个枕头有点硬。",
+          "en": "This bed is really soft, though that pillow is a bit hard.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 软硬厚薄",
+          "zh": "冰箱已经空了，今天这件外套穿起来太厚，换件薄的吧。",
+          "en": "The fridge is empty; also this coat is too thick today, let's switch to a thin one.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 深浅宽窄",
+          "zh": "这个泳池那边很深，这边比较浅，安全很多。",
+          "en": "That side of the pool is very deep, while this side is shallow and much safer.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 深浅宽窄",
+          "zh": "这条路太窄了，前面大马路很宽；那根线太细也太短。",
+          "en": "This lane is too narrow, the main road ahead is wide; that wire is too thin and too short.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 手部动作",
+          "zh": "门要往里推！对了，能借我一下剪刀吗？我要切水果。",
+          "en": "Push the door inward! By the way, can I borrow your scissors? I need to cut fruit.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 手部动作",
+          "zh": "地上有垃圾别乱扔，赶紧捡起来放进垃圾袋！",
+          "en": "Don't throw trash on the ground—pick it up and put it in the trash bag!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 起居姿态",
+          "zh": "有人在敲门！快站起来开门，别一直躺着了。",
+          "en": "Someone is knocking at the door! Stand up and open it, stop lying around.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 运动亲密",
+          "zh": "孩子们在操场上又跑又跳、踢球，小鸟在天上飞，真想过去抱一抱、亲一口！",
+          "en": "The kids are running, jumping, and kicking a ball on the field while birds fly overhead—makes me want to go give them a hug and a kiss!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-22",
+      "category": "Topic 22",
+      "level": "Intermediate",
+      "titleEn": "Entertainment & Gaming",
+      "titleZh": "休闲娱乐与游戏社交",
+      "scenarioEn": "Topic 22: Entertainment & Gaming (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 电影演出",
+          "zh": "周末去电影院看那部新喜剧吧！有英文字幕。",
+          "en": "Let's go to the movie theater this weekend to see that new comedy! It has English subtitles.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 电影演出",
+          "zh": "好呀！听说导演很厉害，男女演员都是大明星！",
+          "en": "Great! I heard the director is amazing and the actors are all huge celebrities!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 电影演出",
+          "zh": "你抢到那场演唱会的票了吗？听说舞台超震撼！",
+          "en": "Did you get tickets to that concert? I heard the stage is mind-blowing!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 电影演出",
+          "zh": "抢到了！最后全场观众一起站起来鼓掌！",
+          "en": "I got them! At the end the whole audience stood up to applaud!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 音乐创作",
+          "zh": "这首歌曲的歌词写得真好，我还会用钢琴弹呢！",
+          "en": "The lyrics to this song are so good—I can even play it on the piano!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 音乐创作",
+          "zh": "你平时还喜欢干嘛？我喜欢画画、摄影，也爱看小说和漫画。",
+          "en": "What else do you like doing? I love drawing and photography, plus reading novels and comics.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 网红打卡",
+          "zh": "那家咖啡馆最近特别火，好多网红都去打卡！",
+          "en": "That café is super popular lately—tons of influencers go there to check in!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 游戏竞技",
+          "zh": "你也是老玩家呀！今晚一起组队打游戏升级、通关吧！",
+          "en": "You're a veteran gamer too! Let's team up tonight to level up and beat the game!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 游戏竞技",
+          "zh": "有你这么靠谱的队友，不管对手多强，这场比赛我们肯定拿冠军！",
+          "en": "With a reliable teammate like you, no matter how strong the opponent, we'll definitely win champion in this match!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 聚会休闲",
+          "zh": "赢了比赛晚上去聚餐，吃完再去酒吧喝一杯庆祝！",
+          "en": "After winning, let's have a dinner party, then grab a drink at a bar to celebrate!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 聚会休闲",
+          "zh": "周末天气好，我们去公园野餐，或者去山里露营、钓鱼吧！",
+          "en": "Weather's great this weekend—let's have a picnic in the park, or go camping and fishing in the mountains!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 聚会休闲",
+          "zh": "如果下雨就在家下棋、打牌，或者凑一桌打麻将！",
+          "en": "If it rains, we can stay home to play chess, play cards, or get a table together for mahjong!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-23",
+      "category": "Topic 23",
+      "level": "Intermediate",
+      "titleEn": "Emotions & Relationships",
+      "titleZh": "情绪心理与人际进阶",
+      "scenarioEn": "Topic 23: Emotions & Relationships (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 情绪表达",
+          "zh": "收到录取通知我太兴奋了，爸妈也为我感到特别骄傲！",
+          "en": "I'm so excited to get the admission letter—my parents are super proud of me too!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 情绪表达",
+          "zh": "真羡慕你！不过别给自己太大压力，考完好好放松一下。",
+          "en": "I really admire you! Don't put too much pressure on yourself though—relax well after exams.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 情绪表达",
+          "zh": "谢谢你的关心和鼓励，听你这么说我真的很感动！",
+          "en": "Thanks for your care and encouragement—hearing you say that really moved me!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 情绪表达",
+          "zh": "刚出国的时候我也很孤独，特别想念家人。",
+          "en": "When I first went abroad I felt lonely too and missed my family so much.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 情绪表达",
+          "zh": "这次比赛没拿冠军有点失望，但我从不后悔参加！",
+          "en": "A bit disappointed we didn't win champion this time, but I never regret joining!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 性格赞美",
+          "zh": "别害羞，要自信一点！你那么聪明、勇敢又努力！",
+          "en": "Don't be shy, be more confident! You're so smart, brave, and hardworking!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 性格赞美",
+          "zh": "我特别欣赏她：做事认真又细心，待人诚实、善良又大方。",
+          "en": "I really admire her: serious and careful at work, and honest, kind-hearted, and generous with people.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 性格赞美",
+          "zh": "而且她心态特别乐观，教别人中文也非常有耐心！",
+          "en": "Plus she's super optimistic and so patient teaching others Mandarin!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 人际关系",
+          "zh": "朋友之间最重要的是互相信任、尊重、理解和支持。",
+          "en": "What matters most between friends is mutual trust, respect, understanding, and support.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 人际关系",
+          "zh": "昨天我们不小心吵架了，今天我主动去道歉，她马上就原谅我了。",
+          "en": "We accidentally argued yesterday; I went to apologize today, and she forgave me right away.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 人际关系",
+          "zh": "她难过的时候，我在旁边一直安慰她、照顾她。",
+          "en": "When she was sad, I stayed by her side to comfort and take care of her.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 幸福收官",
+          "zh": "告诉你好消息——我们决定明年春天结婚啦！",
+          "en": "Good news—we decided to get married next spring!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-24",
+      "category": "Topic 24",
+      "level": "Intermediate",
+      "titleEn": "Topic 24",
+      "titleZh": "科技AI与数字职场",
+      "scenarioEn": "Topic 24: Topic 24 (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. AI 前沿",
+          "zh": "现在人工智能和大模型发展太快了，真是科技创新的新时代！",
+          "en": "AI and large models are advancing so fast—truly a new era of tech innovation!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. AI 前沿",
+          "zh": "对呀！不管是算法、芯片还是机器人，每天都有新突破。",
+          "en": "Right! Whether it's algorithms, chips, or robots, there's a new breakthrough every day.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. AI 实操",
+          "zh": "用 AI 写文案时，提示词写得越清楚，结果越好！",
+          "en": "When writing with AI, the clearer your prompt, the better the result!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 编程建站",
+          "zh": "我在学编程和写代码，最近还自己做了一个小网站。",
+          "en": "I'm learning programming and writing code—I even built a small website recently.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 故障排查",
+          "zh": "电脑卡住了！是软件问题还是硬件问题？",
+          "en": "My computer froze! Is it a software issue or a hardware issue?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 故障排查",
+          "zh": "可能是系统需要重启，先别急，把数据保护好！",
+          "en": "Maybe the system needs a restart—don't panic, keep your data safe first!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 远程协作",
+          "zh": "我们团队现在都是远程线上办公，开会直接共享文档。",
+          "en": "Our team works remotely online now, and we share docs directly in meetings.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 会议外设",
+          "zh": "戴上耳机、把 PPT 投屏到大屏幕上，大家都能看清！",
+          "en": "Put on your headphones and screen-cast the slides to the big screen so everyone can see clearly!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 会议外设",
+          "zh": "我的无线键盘和鼠标没电了，借我充一下电！",
+          "en": "My wireless keyboard and mouse are out of battery—let me charge them!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 文件操作",
+          "zh": "把这段文字复制一下，粘贴到新文件里，不要不小心删除了！",
+          "en": "Copy this paragraph and paste it into a new file—don't accidentally delete it!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "4. 云端备份",
+          "zh": "放心，我写完立刻保存，还会自动备份到云端！",
+          "en": "Don't worry, I save right away and automatically back up to the cloud!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 安全隐私",
+          "zh": "太棒了，现在网络安全和个人隐私真的太重要了！",
+          "en": "Awesome—cyber security and personal privacy are so important nowadays!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-25",
+      "category": "Topic 25",
+      "level": "Intermediate",
+      "titleEn": "Cities, Landmarks & Dishes",
+      "titleZh": "中国城市地理与名菜",
+      "scenarioEn": "Topic 25: Cities, Landmarks & Dishes (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 华东打卡",
+          "zh": "你去过上海吗？晚上去外滩看夜景特别震撼！",
+          "en": "Have you been to Shanghai? Seeing the night view at the Bund is breathtaking!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 华东打卡",
+          "zh": "去过！我还去杭州逛了西湖，又去苏州和南京玩了几天。",
+          "en": "Yes! I also visited West Lake in Hangzhou, and spent a few days in Suzhou and Nanjing.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 华南早茶",
+          "zh": "华南这边我最喜欢广州、深圳和香港，早茶点心太好吃了！",
+          "en": "Down south I love Guangzhou, Shenzhen, and Hong Kong—the dim sum is incredible!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 川渝火锅",
+          "zh": "我下个月想去成都看熊猫，再去重庆吃正宗麻辣火锅！",
+          "en": "Next month I want to see pandas in Chengdu, then eat authentic spicy hot pot in Chongqing!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 西安古都",
+          "zh": "去西安一定要看兵马俑，顺便吃个热乎乎的肉夹馍！",
+          "en": "In Xi'an you must see the Terracotta Warriors and grab a piping-hot roujiamo!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 山水风光",
+          "zh": "我还想去云南、桂林和西藏看山看水，冬天再去海南晒太阳！",
+          "en": "I also want to see the landscapes of Yunnan, Guilin, and Tibet, and soak up the sun in Hainan in winter!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 海滨夜市",
+          "zh": "夏天去青岛喝啤酒看海，或者去台湾逛夜市也很棒！",
+          "en": "Drinking beer by the sea in Qingdao in summer, or hitting night markets in Taiwan, is awesome too!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 壮丽山河",
+          "zh": "中国的长江、黄河和泰山都太壮观了！",
+          "en": "China's Yangtze River, Yellow River, and Mount Tai are all so magnificent!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 经典名菜",
+          "zh": "中午想吃什么？我们来一笼小笼包、一份宫保鸡丁和红烧肉吧！",
+          "en": "What do you want for lunch? Let's order soup dumplings, Kung Pao Chicken, and braised pork belly!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 夜市撸串",
+          "zh": "再来一碗现拉的拉面，晚上去夜市撸串吃烧烤！",
+          "en": "Plus a bowl of freshly pulled lamian, and tonight let's hit the night market for BBQ skewers!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 挑战小吃",
+          "zh": "你敢试试臭豆腐吗？闻着臭，吃起来特别香！",
+          "en": "Dare to try stinky tofu? Smells pungent, tastes super savory!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 国民早餐",
+          "zh": "明天早上我想吃街头煎饼，配一根油条和一杯热豆浆！",
+          "en": "Tomorrow morning I want street jianbing with a fried dough stick and hot soy milk!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-26",
+      "category": "Topic 26",
+      "level": "Intermediate",
+      "titleEn": "Business, Finance & Society",
+      "titleZh": "商业理财与社会热点",
+      "scenarioEn": "Topic 26: Business, Finance & Society (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 宏观经济",
+          "zh": "今年经济怎么样？",
+          "en": "How is the economy this year?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 创业融资",
+          "zh": "他辞职创业了，刚拿到第一笔融资。",
+          "en": "He quit his job to start a business and just got his first round of fundraising.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 股票理财",
+          "zh": "我买了一点股票和基金，平时也在学理财。",
+          "en": "I bought some stocks and mutual funds, and I'm also learning wealth management.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 成本盈利",
+          "zh": "控制成本才能提高盈利。",
+          "en": "Controlling costs is the only way to increase profits.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 收入存款",
+          "zh": "每个月把一部分收入放进存款，减少不必要的支出。",
+          "en": "Put part of your income into savings every month and cut unnecessary expenses.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 房价贷款",
+          "zh": "最近房价稳了，买房贷款的利息也降了一点。",
+          "en": "Housing prices stabilized and mortgage loan interest rates dropped a bit recently.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 电商竞争",
+          "zh": "现在电商竞争很激烈，供应链效率非常关键。",
+          "en": "E-commerce competition is fierce now, and supply chain efficiency is crucial.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 进口税收",
+          "zh": "这款进口商品需要交税收吗？",
+          "en": "Does this imported product require paying tax?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 绿色转型",
+          "zh": "大家现在都很关注环保、新能源和电动车。",
+          "en": "Everyone cares a lot about environmental protection, new energy, and electric vehicles now.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 民生热点",
+          "zh": "教育、医疗、养老和就业是社会最关心的话题。",
+          "en": "Education, healthcare, elderly care, and employment are the topics society cares about most.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 新闻防诈",
+          "zh": "看新闻和媒体报道，一定要小心电信诈骗！",
+          "en": "When reading news and media reports, definitely watch out for telecom scams!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 法治公益",
+          "zh": "法律保护每个人的权益，我们也应该多支持公益。",
+          "en": "The law protects everyone's rights, and we should also support public welfare more.",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-27",
+      "category": "Topic 27",
+      "level": "Intermediate",
+      "titleEn": "Healthcare, Wellness & Fitness",
+      "titleZh": "医疗健康与运动健身",
+      "scenarioEn": "Topic 27: Healthcare, Wellness & Fitness (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 年度体检",
+          "zh": "为了保持健康，我每年都会去做一次体检。",
+          "en": "To stay healthy, I go for a physical exam every year.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 处方疫苗",
+          "zh": "医生开了处方，还建议我下周打一针疫苗。",
+          "en": "The doctor wrote a prescription and also recommended I get a vaccine shot next week.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 急救康复",
+          "zh": "幸好急救及时，他住院观察了几天，现在正在康复。",
+          "en": "Luckily first aid arrived in time; he was hospitalized for a few days and is recovering now.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 失眠血压",
+          "zh": "我最近老失眠，血压也有点高，而且昨天开始牙痛。",
+          "en": "I've been having insomnia lately, my blood pressure is a bit high, and I got a toothache yesterday.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 中医针灸",
+          "zh": "你可以试试看中医，做几次针灸调理一下。",
+          "en": "You could try Traditional Chinese Medicine and get a few acupuncture sessions.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 心脑呼吸",
+          "zh": "深呼吸能让心脏放松，也能让大脑更清醒。",
+          "en": "Deep breathing relaxes your heart and keeps your brain clearer.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 营养蛋白",
+          "zh": "多补充蛋白质和维生素，对肌肉、骨头和消化都好。",
+          "en": "Getting enough protein and vitamins is great for your muscles, bones, and digestion.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 健康饮食",
+          "zh": "健康的饮食和均衡的营养比什么都重要。",
+          "en": "A healthy diet and balanced nutrition matter more than anything.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 热身深蹲",
+          "zh": "锻炼前一定要先热身，再做几组深蹲。",
+          "en": "Always warm up before working out, then do a few sets of squats.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 骑行马拉松",
+          "zh": "周末我喜欢去骑行，今年还打算跑一次马拉松！",
+          "en": "I love cycling on weekends, and I'm even planning to run a marathon this year!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 球类运动",
+          "zh": "你平时打篮球、踢足球，还是打网球、羽毛球和乒乓球？",
+          "en": "Do you usually play basketball, soccer, or tennis, badminton, and ping-pong?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 滑雪教练",
+          "zh": "冬天我们去滑雪吧，可以找个专业教练带我们。",
+          "en": "Let's go skiing this winter—we can hire a professional coach to guide us.",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-28",
+      "category": "Topic 28",
+      "level": "Intermediate",
+      "titleEn": "History, Culture & Idioms",
+      "titleZh": "中国历史文化与高频成语俗语",
+      "scenarioEn": "Topic 28: History, Culture & Idioms (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 朝代丝路",
+          "zh": "从汉朝到唐朝、宋朝，丝绸之路和指南针改变了世界！",
+          "en": "From the Han Dynasty to the Tang and Song Dynasties, the Silk Road and compass changed the world!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 先贤智慧",
+          "zh": "孔子和老子都留下了永恒的智慧，比如阴阳平衡和风水。",
+          "en": "Both Confucius and Laozi taught timeless wisdom, like the balance of Yin and Yang and Feng Shui.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 国粹美学",
+          "zh": "我喜欢功夫、太极、书法、茶道和京剧，旗袍、汉服和瓷器也美极了！",
+          "en": "I love Kung Fu, Tai Chi, calligraphy, tea ceremony, and Peking Opera—and Qipao, Hanfu, and porcelain are stunning!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 缘分生肖",
+          "zh": "遇见你真是缘分！对了，你的十二生肖属什么？",
+          "en": "Meeting you is fate! By the way, what is your Chinese Zodiac sign?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 旅游入俗",
+          "zh": "节假日人山人海，出门要入乡随俗，真是百闻不如一见！",
+          "en": "Holidays are a sea of people, so when in Rome do as the Romans do—it's truly seeing is believing!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 情感生活",
+          "zh": "他们一见钟情、一心一意，真是独一无二的一对！",
+          "en": "They fell in love at first sight and are wholeheartedly devoted—what a one-of-a-kind couple!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 心情吐槽",
+          "zh": "考得怎么样？马马虎虎！我迫不及待想去旅行，自由自在、无忧无虑！",
+          "en": "How was the exam? Just so-so! I can't wait to travel and live free and carefree without a worry!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 不可思议",
+          "zh": "这对双胞胎长得一模一样，简直不可思议，我情不自禁笑出来了！",
+          "en": "These twin sisters look identical—it's unbelievable, I couldn't help laughing!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 做事哲理",
+          "zh": "千万别半途而废，也别做井底之蛙，脚踏实地才能熟能生巧、滴水穿石！",
+          "en": "Never give up halfway or be a frog in a well—be down-to-earth, practice makes perfect, and constant dripping wears away stone!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 职场精进",
+          "zh": "工作要实事求是、精益求精，别画蛇添足，来一笔画龙点睛就够了！",
+          "en": "Be practical and strive for perfection—don't overdo it, just add that one finishing touch!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 感恩助人",
+          "zh": "雪中送炭比锦上添花更珍贵，做人要懂得饮水思源、温故知新。",
+          "en": "Helping in times of need beats icing on the cake—always remember your roots and review the old to learn the new.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 吉祥祝福",
+          "zh": "一路顺风！祝你一帆风顺、马到成功、身体健康、平安喜乐、心想事成、万事如意！",
+          "en": "Bon voyage! Wishing you smooth sailing, instant success, good health, peace and joy, and may all your wishes come true!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-29",
+      "category": "Topic 29",
+      "level": "Intermediate",
+      "titleEn": "Colloquial, Slang & Buzzwords",
+      "titleZh": "地道口语俚语与高频流行语",
+      "scenarioEn": "Topic 29: Colloquial, Slang & Buzzwords (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 靠谱搞定",
+          "zh": "放心吧，他特别靠谱，这个项目已经搞定了，妥妥稳了！",
+          "en": "Don't worry, he's super reliable—this project is totally handled, in the bag!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 干脆划算",
+          "zh": "算了别啰嗦了，反正这家地道餐厅特别划算，咱们干脆去吧！",
+          "en": "Forget it, don't be wordy—anyway this authentic restaurant is super cost-effective, let's just go!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 开玩笑",
+          "zh": "开玩笑的！别吹牛了，想让我买单？没门！其实小意思，我请客。",
+          "en": "Just kidding! Don't brag—asking me to pay? No way! Actually it's no big deal, I got it.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 走神发呆",
+          "zh": "你刚才上课走神发呆，难怪没听见，活该！",
+          "en": "You were zoning out and daydreaming in class—no wonder you missed it, serves you right!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 打工人摸鱼",
+          "zh": "当打工人天天内卷太累了，有时候真想摸鱼、躺平，甚至摆烂。",
+          "en": "As a corporate worker, the rat race is exhausting—sometimes I just want to slack off, lie flat, or even let it rot.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 社恐社牛",
+          "zh": "我是社恐，但她简直是社牛，而且特别接地气！",
+          "en": "I'm socially anxious, while she's a total social butterfly—and super down-to-earth!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 放鸽子",
+          "zh": "关键时刻千万别放鸽子、别掉链子，不然太丢人了！",
+          "en": "Don't bail on me or drop the ball at the last minute—otherwise it'll be so embarrassing!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 露一手",
+          "zh": "他从不拍马屁，关键时候露一手真本事，完全没毛病！",
+          "en": "He never sucks up to anyone, just shows off his real skills when it counts—totally solid!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 种草踩雷",
+          "zh": "好纠结啊！在网上种草了这家咖啡馆，希望别踩雷，最好能真香！",
+          "en": "I'm so torn! I got hooked on this café online—hope I don't hit a dud, or I'll end up loving it!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 性价比绝了",
+          "zh": "这款产品性价比太给力了，简直是同价位天花板，绝了！",
+          "en": "This gadget's value for money is awesome—truly top-tier, insanely good!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 吃瓜吐槽",
+          "zh": "我们本来只是吃瓜吐槽，结果追这部剧越看越上头！",
+          "en": "We were just watching drama and roasting playfully, and this show got me totally obsessed!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 走心秒懂",
+          "zh": "你这番走心的话太扎心了，我瞬间破防秒懂，以后还是佛系一点吧！",
+          "en": "Your heartfelt words hit close to home and made me tear up—I got it in a second, let's stay chill!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "batch-30",
+      "category": "Topic 30",
+      "level": "Intermediate",
+      "titleEn": "Measure Words & Daily Verbs",
+      "titleZh": "日常高频量词与生活动词短语",
+      "scenarioEn": "Topic 30: Measure Words & Daily Verbs (12 essential sentences)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "1. 超市量词",
+          "zh": "我买了一瓶牛奶、一盒鸡蛋、一袋苹果，还点了一盘饺子！",
+          "en": "I bought a bottle of milk, a box of eggs, a bag of apples, and a plate of dumplings!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 穿搭与物品",
+          "zh": "穿上一件外套、一条裤子和一双鞋，别忘带一本书、一张票和一把伞！",
+          "en": "Put on a jacket, a pair of pants, and a pair of shoes—don't forget a book, a ticket, and an umbrella!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "1. 自然与家园",
+          "zh": "那座山后面有一棵树、一朵花、一只猫、一辆车和一套温馨的房子！",
+          "en": "Behind that mountain stands a tree with a flower, a cat, a car, and a cozy apartment!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "1. 次数与听歌",
+          "zh": "这首歌我听了三次，这首诗读了一遍，然后去吃了一顿大餐！",
+          "en": "I've listened to this song three times and read the poem once through, then had a great meal!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 早晨起居",
+          "zh": "起床后我先叠被子，再刷牙、洗脸、梳头、化妆、穿衣服！",
+          "en": "After waking up, I fold the quilt, brush my teeth, wash my face, comb my hair, put on makeup, and get dressed!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 居家家务",
+          "zh": "周末我们在家洗衣服、扫地、拖地、整理房间，顺便倒垃圾。",
+          "en": "On weekends we do laundry, sweep the floor, mop the floor, organize the room, and take out the trash.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "2. 厨房泡茶",
+          "zh": "你负责切菜和洗碗，我来烧水泡茶吧！",
+          "en": "You chop vegetables and wash dishes, while I boil water to brew tea!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "2. 出门锁门",
+          "zh": "出门前记得关灯锁门——有人敲门了，快去开门吧！",
+          "en": "Remember to turn off the light and lock the door before leaving—someone is knocking, please open the door!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 搬家拆件",
+          "zh": "我们刚搬家，一下午都在忙着拆快递！",
+          "en": "We just moved house and are busy unboxing packages all afternoon!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "3. 文明出行",
+          "zh": "坐公交别插队，看到老人记得主动让座！",
+          "en": "Don't cut in line on the bus, and remember to give up your seat to seniors!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "3. 赶路问路",
+          "zh": "我赶时间，怕迟到，赶紧找个人问路吧！",
+          "en": "I'm in a hurry and afraid to be late—let me ask for directions quickly!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "4. 惬意午后",
+          "zh": "午睡起来后，我去浇花、遛狗，顺便晒太阳！",
+          "en": "After taking an afternoon nap, I'll water the flowers, walk the dog, and soak up the sun!",
+          "audioUrl": ""
+        }
+      ]
+    }
+  ]
+}

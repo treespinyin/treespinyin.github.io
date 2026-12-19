@@ -22,9 +22,11 @@
     activeAudioEl: null,
     // Lexicon & tone chains (lazy loaded)
     lexiconMap: null, // hanzi (simp & trad) -> entry
+    enLexiconMap: null, // normalized english word -> entry[]
     lexiconPromise: null,
     toneChains: null,
-    modalEntry: null
+    modalEntry: null,
+    modalSenses: []
   };
 
   const $ = (id) => document.getElementById(id);
@@ -54,6 +56,7 @@
   const elWmTp = $('wmTp');
   const elWmMeta = $('wmMeta');
   const elWmToneBtn = $('wmToneBtn');
+  const elWmSenses = $('wmSenses');
   const elWmTrick = $('wmTrick');
   const elWmToneStory = $('wmToneStory');
   const elWmChars = $('wmChars');
@@ -155,14 +158,84 @@
     return parts.join('');
   }
 
-  // Lazy-load 6,734-word lexicon for instant tap-to-learn word cards
+  const IRREGULAR_LEMMAS = {
+    went: 'go', gone: 'go', saw: 'see', seen: 'see', ate: 'eat', eaten: 'eat',
+    bought: 'buy', took: 'take', taken: 'take', made: 'make', said: 'say',
+    came: 'come', gave: 'give', given: 'give', knew: 'know', known: 'know',
+    thought: 'think', found: 'find', told: 'tell', felt: 'feel', left: 'leave',
+    kept: 'keep', brought: 'bring', paid: 'pay', met: 'meet', heard: 'hear',
+    built: 'build', sent: 'send', spent: 'spend', lost: 'lose', caught: 'catch',
+    taught: 'teach', wrote: 'write', written: 'write', spoke: 'speak', spoken: 'speak',
+    broke: 'break', broken: 'break', chose: 'choose', chosen: 'choose',
+    drank: 'drink', drunk: 'drink', drove: 'drive', driven: 'drive',
+    children: 'child', people: 'person', men: 'man', women: 'woman',
+    teeth: 'tooth', feet: 'foot', better: 'good', best: 'good',
+    worse: 'bad', worst: 'bad', bigger: 'big', biggest: 'big',
+    smaller: 'small', smallest: 'small', cheaper: 'cheap', cheapest: 'cheap',
+    hotter: 'hot', hottest: 'hot', colder: 'cold', faster: 'fast', slower: 'slow',
+    more: 'much', most: 'much', less: 'little', am: 'be', is: 'be', are: 'be', was: 'be', were: 'be',
+    has: 'have', had: 'have', does: 'do', did: 'do', done: 'do',
+    my: 'i', me: 'i', mine: 'i', your: 'you', yours: 'you', our: 'we', us: 'we',
+    his: 'he', him: 'he', her: 'she', hers: 'she', their: 'they', them: 'they'
+  };
+
+  function getEnglishCandidates(rawWord) {
+    const w = String(rawWord || '').toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, '');
+    if (!w) return [];
+    const cands = [w];
+    if (IRREGULAR_LEMMAS[w]) cands.push(IRREGULAR_LEMMAS[w]);
+    if (w.endsWith('ies') && w.length > 4) cands.push(w.slice(0, -3) + 'y');
+    if (w.endsWith('es') && w.length > 3) { cands.push(w.slice(0, -2)); cands.push(w.slice(0, -1)); }
+    if (w.endsWith('s') && !w.endsWith('ss') && w.length > 2) cands.push(w.slice(0, -1));
+    if (w.endsWith('ing') && w.length > 5) {
+      const stem = w.slice(0, -3);
+      cands.push(stem, stem + 'e');
+      if (stem.length >= 2 && stem[stem.length - 1] === stem[stem.length - 2]) cands.push(stem.slice(0, -1));
+    }
+    if (w.endsWith('ed') && w.length > 4) {
+      const stem = w.slice(0, -2);
+      cands.push(stem, stem + 'e');
+      if (stem.endsWith('i')) cands.push(stem.slice(0, -1) + 'y');
+      if (stem.length >= 2 && stem[stem.length - 1] === stem[stem.length - 2]) cands.push(stem.slice(0, -1));
+    }
+    if (w.endsWith('er') && w.length > 4) {
+      const stem = w.slice(0, -2);
+      cands.push(stem, stem + 'e');
+      if (stem.length >= 2 && stem[stem.length - 1] === stem[stem.length - 2]) cands.push(stem.slice(0, -1));
+    }
+    if (w.endsWith('ly') && w.length > 4) cands.push(w.slice(0, -2));
+    return Array.from(new Set(cands));
+  }
+
+  function renderClickableEnglish(enText, lineIdx) {
+    const str = String(enText || '');
+    // Split keeping alphabetic words (including apostrophes like I'm, don't) separate from punctuation/spaces
+    const parts = str.split(/([A-Za-z]+(?:'[A-Za-z]+)?)/g);
+    return parts.map((p) => {
+      if (!p) return '';
+      if (/^[A-Za-z]+(?:'[A-Za-z]+)?$/.test(p)) {
+        return `<button class="en-word-btn" type="button" data-en-word="${escHtml(p)}" data-line-idx="${lineIdx}" title="Click for Mandarin & memory trick">${escHtml(p)}</button>`;
+      }
+      return escHtml(p);
+    }).join('');
+  }
+
+  // Lazy-load 6,734-word lexicon for instant tap-to-learn Chinese & English word cards
   async function ensureLexicon() {
-    if (state.lexiconMap) return state.lexiconMap;
+    if (state.lexiconMap && state.enLexiconMap) return state.lexiconMap;
     if (state.lexiconPromise) return state.lexiconPromise;
     state.lexiconPromise = fetch(LEXICON_URL)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         const map = new Map();
+        const enMap = new Map();
+        const addEnKey = (k, it) => {
+          const clean = k.toLowerCase().replace(/\([^)]*\)/g, '').replace(/^(to|a|an|the)\s+/i, '').replace(/[^a-z\s-]/g, '').replace(/\s+/g, ' ').trim();
+          if (!clean || clean.split(' ').length > 2) return;
+          if (!enMap.has(clean)) enMap.set(clean, []);
+          const arr = enMap.get(clean);
+          if (arr.length < 6 && !arr.some((x) => x.hanzi === it.hanzi)) arr.push(it);
+        };
         const items = (data && Array.isArray(data.items)) ? data.items : [];
         for (const it of items) {
           if (!it || !it.hanzi) continue;
@@ -171,12 +244,18 @@
           if (!map.has(it.hanzi)) map.set(it.hanzi, it);
           if (simp && !map.has(simp)) map.set(simp, it);
           if (trad && !map.has(trad)) map.set(trad, it);
+          const enRaw = String(it.english || it.meaning || '');
+          for (const seg of enRaw.split(/[\/;,]/)) {
+            if (seg.trim()) addEnKey(seg, it);
+          }
         }
         state.lexiconMap = map;
+        state.enLexiconMap = enMap;
         return map;
       })
       .catch(() => {
         state.lexiconMap = new Map();
+        state.enLexiconMap = new Map();
         return state.lexiconMap;
       });
     return state.lexiconPromise;
@@ -360,16 +439,9 @@
     }
   }
 
-  // Word Lookup Modal
-  async function openWordModal(rawWord) {
-    const clean = String(rawWord || '').replace(/[^\u4e00-\u9fff]/g, '');
-    if (!clean) return;
-
-    speakShortWord(clean);
-    const lex = await ensureLexicon();
-    const hit = lex.get(clean) || lex.get(toSimp(clean)) || lex.get(toTrad(clean)) || null;
+  // Word Lookup Modal (supports both Chinese click and English word click with multi-sense pills)
+  function renderWordModalContent(clean, hit, lex, sensesList, activeIdx) {
     const compiled = compileZhToken(clean);
-
     const displayZh = convertDisplayScript(clean);
     const en = hit ? (hit.english || hit.meaning || displayZh) : displayZh;
     const tp = (hit && (hit.trees_pinyin || hit.trees)) || compiled.tp;
@@ -380,6 +452,7 @@
       : '';
 
     state.modalEntry = { zh: clean, displayZh, en, tp, py, tones };
+    state.modalSenses = Array.isArray(sensesList) ? sensesList : [];
 
     elWmEn.textContent = en;
     elWmTp.textContent = tp;
@@ -392,6 +465,17 @@
       elWmToneBtn.style.display = 'none';
     }
 
+    if (state.modalSenses.length > 1) {
+      elWmSenses.style.display = 'flex';
+      elWmSenses.innerHTML = state.modalSenses.map((s, i) => `
+        <button class="wm-sense-pill${i === activeIdx ? ' active' : ''}" type="button" data-sense-idx="${i}">
+          ${escHtml(convertDisplayScript(s.hanzi))} · ${escHtml((s.english || '').split('/')[0].trim())}
+        </button>`).join('');
+    } else {
+      elWmSenses.style.display = 'none';
+      elWmSenses.innerHTML = '';
+    }
+
     if (trickRaw) {
       elWmTrick.innerHTML = formatMnemonicHtml(trickRaw);
     } else {
@@ -401,7 +485,6 @@
     elWmToneStory.classList.remove('open');
     elWmToneStory.innerHTML = '';
 
-    // Single-character breakdown for multi-char words
     const chars = Array.from(clean);
     if (chars.length > 1) {
       const seen = new Set();
@@ -421,6 +504,66 @@
       elWmChars.style.display = 'none';
     }
 
+    elWordModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  async function openWordModal(rawWord) {
+    const clean = String(rawWord || '').replace(/[^\u4e00-\u9fff]/g, '');
+    if (!clean) return;
+    speakShortWord(clean);
+    const lex = await ensureLexicon();
+    const hit = lex.get(clean) || lex.get(toSimp(clean)) || lex.get(toTrad(clean)) || null;
+    renderWordModalContent(clean, hit, lex, [], 0);
+  }
+
+  async function openEnglishWordModal(rawEnWord, lineZhContext) {
+    const word = String(rawEnWord || '').trim();
+    if (!word) return;
+    const lex = await ensureLexicon();
+    const enMap = state.enLexiconMap || new Map();
+    const cands = getEnglishCandidates(word);
+
+    const found = [];
+    const seenHz = new Set();
+    for (const c of cands) {
+      const hits = enMap.get(c) || [];
+      for (const it of hits) {
+        if (!seenHz.has(it.hanzi)) {
+          seenHz.add(it.hanzi);
+          found.push(it);
+        }
+      }
+    }
+
+    // Prioritize matches whose Chinese appears in the current dialogue sentence!
+    const ctxSimp = toSimp(lineZhContext || '');
+    found.sort((a, b) => {
+      const aIn = ctxSimp && ctxSimp.includes(toSimp(a.hanzi)) ? 0 : 1;
+      const bIn = ctxSimp && ctxSimp.includes(toSimp(b.hanzi)) ? 0 : 1;
+      if (aIn !== bIn) return aIn - bIn;
+      return (a.hanzi.length || 9) - (b.hanzi.length || 9);
+    });
+
+    const topSenses = found.slice(0, 3);
+    if (topSenses.length > 0) {
+      const first = topSenses[0];
+      speakShortWord(first.hanzi);
+      renderWordModalContent(first.hanzi, first, lex, topSenses, 0);
+      return;
+    }
+
+    // Friendly fallback if a small English particle isn't a standalone entry
+    state.modalEntry = null;
+    state.modalSenses = [];
+    elWmEn.textContent = word;
+    elWmTp.textContent = '';
+    elWmMeta.textContent = '';
+    elWmToneBtn.style.display = 'none';
+    elWmSenses.style.display = 'none';
+    elWmChars.style.display = 'none';
+    elWmToneStory.classList.remove('open');
+    elWmTrick.innerHTML = `<span style="color:#5b6d61;font-size:14.5px;">No standalone dictionary card for "<strong>${escHtml(word)}</strong>". Tap any Chinese word in the bubble below to hear it &amp; see its memory trick!</span>`;
     elWordModal.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -536,8 +679,8 @@
             <div class="speaker-label">${escHtml(displayName)}</div>
             <div class="bubble-wrap">
               <div class="bubble">
+                <div class="bubble-en">${renderClickableEnglish(line.en || '', idx)}</div>
                 <div class="ruby-line">${tokensHtml}</div>
-                <div class="bubble-en">${escHtml(line.en || '')}</div>
               </div>
               <button class="line-play-btn" type="button" data-play-idx="${idx}" title="Play this line">🔊</button>
             </div>
@@ -545,7 +688,7 @@
         </div>`;
     }).join('');
 
-    elChatBody.innerHTML = `<div class="chat-tip">💡 Tap any Chinese word for Taiwan Mandarin audio &amp; Trees Pinyin™ memory trick</div>${rowsHtml}`;
+    elChatBody.innerHTML = `<div class="chat-tip">💡 Tap any English or Chinese word for Taiwan Mandarin audio &amp; Trees Pinyin™ memory trick</div>${rowsHtml}`;
     syncVisibilityClasses();
   }
 
@@ -649,6 +792,14 @@
       return;
     }
 
+    const enBtn = ev.target.closest('.en-word-btn[data-en-word]');
+    if (enBtn) {
+      const idx = Number(enBtn.dataset.lineIdx);
+      const line = state.activeDialogue && state.activeDialogue.lines && state.activeDialogue.lines[idx];
+      openEnglishWordModal(enBtn.dataset.enWord, line ? line.zh : '');
+      return;
+    }
+
     const wordBtn = ev.target.closest('.word-token[data-word]');
     if (wordBtn) {
       openWordModal(wordBtn.dataset.word);
@@ -656,6 +807,17 @@
   });
 
   // Word Modal events
+  elWmSenses.addEventListener('click', async (ev) => {
+    const pill = ev.target.closest('.wm-sense-pill');
+    if (!pill) return;
+    const idx = Number(pill.dataset.senseIdx);
+    const chosen = state.modalSenses[idx];
+    if (chosen) {
+      const lex = await ensureLexicon();
+      speakShortWord(chosen.hanzi);
+      renderWordModalContent(chosen.hanzi, chosen, lex, state.modalSenses, idx);
+    }
+  });
   elCloseWordModal.addEventListener('click', closeWordModal);
   elWordModal.addEventListener('click', (ev) => {
     if (ev.target === elWordModal) closeWordModal();

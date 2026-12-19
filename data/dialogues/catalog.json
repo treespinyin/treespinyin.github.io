@@ -1,7 +1,400 @@
 {
-  "version": "1.1",
-  "updated": "2026-12-18",
+  "version": "2.0",
+  "updated": "2026-12-19",
   "books": [
+    {
+      "id": "daily-topics-vol-1",
+      "titleEn": "Daily Topics Vol. 1: Everyday Essentials",
+      "titleZh": "日常主题第 1 册：生活高频基础",
+      "level": "Beginner–Intermediate · 10 Topics",
+      "description": "Daily Topics Vol. 1: Everyday Essentials (日常主题第 1 册：生活高频基础)",
+      "dataUrl": "../data/dialogues/daily-topics-vol-1.json",
+      "dialogues": [
+        {
+          "id": "batch-01",
+          "category": "Topic 01",
+          "level": "Beginner–Intermediate",
+          "titleEn": "Shopping & Payment",
+          "titleZh": "购物与支付"
+        },
+        {
+          "id": "batch-02",
+          "category": "Topic 02",
+          "level": "Beginner–Intermediate",
+          "titleEn": "Transport & Directions",
+          "titleZh": "交通与打车问路"
+        },
+        {
+          "id": "batch-03",
+          "category": "Topic 03",
+          "level": "Beginner–Intermediate",
+          "titleEn": "Time, Date & Weather",
+          "titleZh": "时间日期与天气"
+        },
+        {
+          "id": "batch-04",
+          "category": "Topic 04",
+          "level": "Beginner–Intermediate",
+          "titleEn": "Hotel, Daily & Stay",
+          "titleZh": "酒店住宿与日常起居"
+        },
+        {
+          "id": "batch-05",
+          "category": "Topic 05",
+          "level": "Beginner–Intermediate",
+          "titleEn": "Dining & Ordering",
+          "titleZh": "餐厅点餐深化"
+        },
+        {
+          "id": "batch-06",
+          "category": "Topic 06",
+          "level": "Beginner–Intermediate",
+          "titleEn": "Verbs & Emotions",
+          "titleZh": "高频日常动词与情绪形容词"
+        },
+        {
+          "id": "batch-07",
+          "category": "Topic 07",
+          "level": "Beginner–Intermediate",
+          "titleEn": "Emergencies & Medical",
+          "titleZh": "紧急求助与看病深化"
+        },
+        {
+          "id": "batch-08",
+          "category": "Topic 08",
+          "level": "Beginner–Intermediate",
+          "titleEn": "Social, Work & Hobbies",
+          "titleZh": "社交深聊工作与兴趣"
+        },
+        {
+          "id": "batch-09",
+          "category": "Topic 09",
+          "level": "Beginner–Intermediate",
+          "titleEn": "Tech, Modern & Life",
+          "titleZh": "手机网络与现代生活"
+        },
+        {
+          "id": "batch-10",
+          "category": "Topic 10",
+          "level": "Beginner–Intermediate",
+          "titleEn": "Family & Compliments",
+          "titleZh": "家人称呼职业与夸奖寒暄"
+        }
+      ]
+    },
+    {
+      "id": "daily-topics-vol-2",
+      "titleEn": "Daily Topics Vol. 2: Travel, Work & Living",
+      "titleZh": "日常主题第 2 册：出行职场与居家",
+      "level": "Intermediate · 10 Topics",
+      "description": "Daily Topics Vol. 2: Travel, Work & Living (日常主题第 2 册：出行职场与居家)",
+      "dataUrl": "../data/dialogues/daily-topics-vol-2.json",
+      "dialogues": [
+        {
+          "id": "batch-11",
+          "category": "Topic 11",
+          "level": "Intermediate",
+          "titleEn": "Transport & Advanced",
+          "titleZh": "交通机场与路况进阶"
+        },
+        {
+          "id": "batch-12",
+          "category": "Topic 12",
+          "level": "Intermediate",
+          "titleEn": "Shopping & Colors",
+          "titleZh": "购物砍价与颜色售后进阶"
+        },
+        {
+          "id": "batch-13",
+          "category": "Topic 13",
+          "level": "Intermediate",
+          "titleEn": "Sightseeing & Culture",
+          "titleZh": "旅游观光与文化体验"
+        },
+        {
+          "id": "batch-14",
+          "category": "Topic 14",
+          "level": "Intermediate",
+          "titleEn": "Housing, Banking & Errands",
+          "titleZh": "租房银行与日常办事"
+        },
+        {
+          "id": "batch-15",
+          "category": "Topic 15",
+          "level": "Intermediate",
+          "titleEn": "Business & Office",
+          "titleZh": "商务职场与沟通进阶"
+        },
+        {
+          "id": "batch-16",
+          "category": "Topic 16",
+          "level": "Intermediate",
+          "titleEn": "Connectors & Adverbs",
+          "titleZh": "高频连接词副词与万能表达"
+        },
+        {
+          "id": "batch-17",
+          "category": "Topic 17",
+          "level": "Intermediate",
+          "titleEn": "Festivals & Nature",
+          "titleZh": "传统节日与自然动物"
+        },
+        {
+          "id": "batch-18",
+          "category": "Topic 18",
+          "level": "Intermediate",
+          "titleEn": "Campus & Study Abroad",
+          "titleZh": "校园留学与课堂学习"
+        },
+        {
+          "id": "batch-19",
+          "category": "Topic 19",
+          "level": "Intermediate",
+          "titleEn": "Clothing & Appearance",
+          "titleZh": "衣物外貌与随身穿搭"
+        },
+        {
+          "id": "batch-20",
+          "category": "Topic 20",
+          "level": "Intermediate",
+          "titleEn": "Groceries & Home Essentials",
+          "titleZh": "超市生鲜与居家电器日用"
+        }
+      ]
+    },
+    {
+      "id": "daily-topics-vol-3",
+      "titleEn": "Daily Topics Vol. 3: Lifestyle, Tech & Culture",
+      "titleZh": "日常主题第 3 册：科技娱乐与文化",
+      "level": "Intermediate · 10 Topics",
+      "description": "Daily Topics Vol. 3: Lifestyle, Tech & Culture (日常主题第 3 册：科技娱乐与文化)",
+      "dataUrl": "../data/dialogues/daily-topics-vol-3.json",
+      "dialogues": [
+        {
+          "id": "batch-21",
+          "category": "Topic 21",
+          "level": "Intermediate",
+          "titleEn": "Opposites & Actions",
+          "titleZh": "核心反义形容词与高频动作"
+        },
+        {
+          "id": "batch-22",
+          "category": "Topic 22",
+          "level": "Intermediate",
+          "titleEn": "Entertainment & Gaming",
+          "titleZh": "休闲娱乐与游戏社交"
+        },
+        {
+          "id": "batch-23",
+          "category": "Topic 23",
+          "level": "Intermediate",
+          "titleEn": "Emotions & Relationships",
+          "titleZh": "情绪心理与人际进阶"
+        },
+        {
+          "id": "batch-24",
+          "category": "Topic 24",
+          "level": "Intermediate",
+          "titleEn": "Topic 24",
+          "titleZh": "科技AI与数字职场"
+        },
+        {
+          "id": "batch-25",
+          "category": "Topic 25",
+          "level": "Intermediate",
+          "titleEn": "Cities, Landmarks & Dishes",
+          "titleZh": "中国城市地理与名菜"
+        },
+        {
+          "id": "batch-26",
+          "category": "Topic 26",
+          "level": "Intermediate",
+          "titleEn": "Business, Finance & Society",
+          "titleZh": "商业理财与社会热点"
+        },
+        {
+          "id": "batch-27",
+          "category": "Topic 27",
+          "level": "Intermediate",
+          "titleEn": "Healthcare, Wellness & Fitness",
+          "titleZh": "医疗健康与运动健身"
+        },
+        {
+          "id": "batch-28",
+          "category": "Topic 28",
+          "level": "Intermediate",
+          "titleEn": "History, Culture & Idioms",
+          "titleZh": "中国历史文化与高频成语俗语"
+        },
+        {
+          "id": "batch-29",
+          "category": "Topic 29",
+          "level": "Intermediate",
+          "titleEn": "Colloquial, Slang & Buzzwords",
+          "titleZh": "地道口语俚语与高频流行语"
+        },
+        {
+          "id": "batch-30",
+          "category": "Topic 30",
+          "level": "Intermediate",
+          "titleEn": "Measure Words & Daily Verbs",
+          "titleZh": "日常高频量词与生活动词短语"
+        }
+      ]
+    },
+    {
+      "id": "daily-topics-vol-4",
+      "titleEn": "Daily Topics Vol. 4: Family, Arts & Career",
+      "titleZh": "日常主题第 4 册：家庭艺术与职场进阶",
+      "level": "Intermediate–Advanced · 10 Topics",
+      "description": "Daily Topics Vol. 4: Family, Arts & Career (日常主题第 4 册：家庭艺术与职场进阶)",
+      "dataUrl": "../data/dialogues/daily-topics-vol-4.json",
+      "dialogues": [
+        {
+          "id": "batch-31",
+          "category": "Topic 31",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Marriage, Family & Parenting",
+          "titleZh": "婚姻家庭与亲子育儿"
+        },
+        {
+          "id": "batch-32",
+          "category": "Topic 32",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Subtle, Emotions & Nuance",
+          "titleZh": "高频近义词与情感细腻表达"
+        },
+        {
+          "id": "batch-33",
+          "category": "Topic 33",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Nature, Universe & Science",
+          "titleZh": "自然宇宙与动植物科学"
+        },
+        {
+          "id": "batch-34",
+          "category": "Topic 34",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Cooking, Ingredients & Cuisine",
+          "titleZh": "烹饪食材与世界美食"
+        },
+        {
+          "id": "batch-35",
+          "category": "Topic 35",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Arts, Film, Music & Aesthetics",
+          "titleZh": "艺术影视音乐与美学表达"
+        },
+        {
+          "id": "batch-36",
+          "category": "Topic 36",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Global, Affairs & Cross Cultural",
+          "titleZh": "国际时事与跨文化交流"
+        },
+        {
+          "id": "batch-37",
+          "category": "Topic 37",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Driving, Cars & Road Trips",
+          "titleZh": "汽车出行与自驾旅行"
+        },
+        {
+          "id": "batch-38",
+          "category": "Topic 38",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Law, Safety & Emergency",
+          "titleZh": "法律安全与应急沟通"
+        },
+        {
+          "id": "batch-39",
+          "category": "Topic 39",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Career, Interviews & Planning",
+          "titleZh": "职场面试与职业规划"
+        },
+        {
+          "id": "batch-40",
+          "category": "Topic 40",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Spoken, Logic & Glue Words",
+          "titleZh": "高频口语逻辑副词与万能粘合剂"
+        }
+      ]
+    },
+    {
+      "id": "daily-topics-vol-5",
+      "titleEn": "Daily Topics Vol. 5: Modern Life & Deep Talk",
+      "titleZh": "日常主题第 5 册：现代生活与深度社交",
+      "level": "Intermediate–Advanced · 9 Topics",
+      "description": "Daily Topics Vol. 5: Modern Life & Deep Talk (日常主题第 5 册：现代生活与深度社交)",
+      "dataUrl": "../data/dialogues/daily-topics-vol-5.json",
+      "dialogues": [
+        {
+          "id": "batch-41",
+          "category": "Topic 41",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Body, Expressions & Gestures",
+          "titleZh": "身体细节表情与肢体动作"
+        },
+        {
+          "id": "batch-42",
+          "category": "Topic 42",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Home, Renovation & Community",
+          "titleZh": "居家装修与社区物业"
+        },
+        {
+          "id": "batch-43",
+          "category": "Topic 43",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Pets & Gardening",
+          "titleZh": "宠物饲养与花草园艺"
+        },
+        {
+          "id": "batch-44",
+          "category": "Topic 44",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Photography & Short Video",
+          "titleZh": "摄影拍照与短视频创作"
+        },
+        {
+          "id": "batch-45",
+          "category": "Topic 45",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Skincare, Beauty & Personal Care",
+          "titleZh": "美容护肤与个人护理"
+        },
+        {
+          "id": "batch-46",
+          "category": "Topic 46",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Etiquette, Customs & Hospitality",
+          "titleZh": "中国礼节习俗与人情往来"
+        },
+        {
+          "id": "batch-47",
+          "category": "Topic 47",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Spoken, Responses & Social Phrases",
+          "titleZh": "地道口语接话与万能社交整句"
+        },
+        {
+          "id": "batch-48",
+          "category": "Topic 48",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Customs, Immigration & Study Abroad",
+          "titleZh": "出入境海关与留学办事"
+        },
+        {
+          "id": "batch-49",
+          "category": "Topic 49",
+          "level": "Intermediate–Advanced",
+          "titleEn": "Psychology, Intimate & Relationships",
+          "titleZh": "现代心理情绪与亲密关系深聊"
+        }
+      ]
+    },
     {
       "id": "practical-life-unit-1",
       "titleEn": "Unit One: Customs, Visas, and Immigration Law Enforcement",
