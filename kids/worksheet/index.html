@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printable Chinese Tracing Worksheet Maker — Trees Pinyin™</title>
+  <meta name="description" content="Create free custom printable Mandarin Chinese tracing worksheets (US Letter & A4) with Mi-zi-ge / Tian-zi-ge grids, stroke-by-stroke order diagrams, Trees Pinyin™, and Traditional/Simplified Chinese.">
+  <link rel="canonical" href="https://treespinyin.com/kids/worksheet/">
+  <link rel="icon" type="image/png" href="../../icon.png">
+  <link rel="stylesheet" href="../../css/site-nav.css?v=20261219a">
+  <!-- Free CDN KaiTi / WenKai Font for Crisp Standard Chinese Strokes -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+  <style id="dynamicPageSize">@page { size: letter portrait; margin: 0.45in; }</style>
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --border: #d5e3d8;
+      --text: #15221a;
+      --muted: #5a6d60;
+      --green: #1b5e20;
+      --green-bg: #eef7f0;
+      --kaiti: "LXGW WenKai", "BiauKai", "Kaiti TC", "STKaiti", "DFKai-SB", "KaiTi", "楷体", serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Main Workspace: Left Controls + Right Live Paper Preview */
+    .maker-layout {
+      width: 100%;
+      max-width: 1360px;
+      margin: 18px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Left Controls Panel */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(15, 35, 22, 0.06);
+      position: sticky;
+      top: 68px;
+      max-height: calc(100vh - 84px);
+      overflow-y: auto;
+    }
+    .panel-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .panel-hdr h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--green);
+    }
+    .back-link {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--green); text-decoration: underline; }
+
+    .print-cta {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(27, 94, 32, 0.25);
+      margin-bottom: 16px;
+      transition: transform 0.12s, filter 0.12s;
+    }
+    .print-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+    .sec-block {
+      border-top: 1px solid #e6efe8;
+      padding-top: 13px;
+      margin-top: 13px;
+    }
+    .sec-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--green);
+      margin: 0 0 9px;
+    }
+
+    /* Mode Tabs (Topic Picker vs Free Input) */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f0f5f1;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .mode-tab {
+      border: none;
+      background: transparent;
+      color: #415548;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 7px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      background: #fff;
+      color: var(--green);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .topic-select-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .ctrl-select, .ctrl-input, .ctrl-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid #c8d9cc;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-family: inherit;
+      background: #fbfdfb;
+      color: var(--text);
+      outline: none;
+    }
+    .ctrl-select:focus, .ctrl-input:focus, .ctrl-textarea:focus {
+      border-color: var(--green);
+      background: #fff;
+    }
+    .ctrl-textarea {
+      resize: vertical;
+      min-height: 76px;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+    .mini-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #c3d6c8;
+      background: #fff;
+      color: #213829;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .mini-btn:hover { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+
+    .word-chips-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 155px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+    .pool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid #cdded1;
+      background: #f8fbf9;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #24382c;
+      cursor: pointer;
+      user-select: none;
+    }
+    .pool-chip.selected {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #1f3326;
+      cursor: pointer;
+    }
+    .check-item input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--green);
+      cursor: pointer;
+    }
+
+    .helper-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    /* Right Live Paper Preview Stage */
+    .preview-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .preview-bar {
+      width: 100%;
+      max-width: 8.5in;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Actual Printable Paper Sheet */
+    .worksheet-sheet {
+      width: 100%;
+      max-width: 8.5in;
+      min-height: 10.2in;
+      background: #ffffff;
+      border: 1px solid #d4dfd7;
+      border-radius: 8px;
+      box-shadow: 0 12px 34px rgba(15, 35, 22, 0.1);
+      padding: 0.45in 0.48in;
+      display: flex;
+      flex-direction: column;
+      color: #111827;
+    }
+    .worksheet-sheet.size-a4 {
+      max-width: 210mm;
+      min-height: 290mm;
+    }
+
+    .sheet-header {
+      border-bottom: 2px solid #1b5e20;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .sheet-title-wrap h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: #1b5e20;
+      line-height: 1.2;
+    }
+    .sheet-brand-sub {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+      font-weight: 600;
+    }
+    .sheet-student-meta {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    /* Single Character Practice Block (Never Split Across Pages!) */
+    .char-block {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #e2e8f0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .char-block:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .char-info-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .char-meta-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cm-tp {
+      font-size: 15px;
+      font-weight: 800;
+      font-style: italic;
+      color: #1b5e20;
+    }
+    .cm-py {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .cm-en {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #f1f5f9;
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .cm-strokes-count {
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    /* Stroke-by-Stroke Order Strip (Hanzi Writer Vector SVGs) */
+    .stroke-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-bottom: 7px;
+      align-items: center;
+    }
+    .stroke-step-box {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      background: #fcfdfd;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .stroke-step-box svg {
+      width: 26px;
+      height: 26px;
+      display: block;
+    }
+    .stroke-loading {
+      font-size: 11px;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    /* Tracing Grid Row (8 crisp vector boxes per row) */
+    .trace-row {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      border-top: 1.5px solid #475569;
+      border-left: 1.5px solid #475569;
+      margin-bottom: 5px;
+    }
+    .trace-row:last-child { margin-bottom: 0; }
+
+    .trace-cell {
+      aspect-ratio: 1 / 1;
+      border-right: 1.5px solid #475569;
+      border-bottom: 1.5px solid #475569;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .trace-cell.example-cell {
+      background: #f8fcf9;
+    }
+    .grid-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .trace-char {
+      position: relative;
+      z-index: 2;
+      font-family: var(--kaiti);
+      font-size: clamp(32px, 5vw, 54px);
+      line-height: 1;
+      font-weight: 400;
+      user-select: none;
+    }
+    .trace-char.solid { color: #0f172a; }
+    .trace-char.trace-light { color: #d4dbe3; }
+    .trace-char.trace-medium { color: #b8c2ce; }
+    .trace-char.trace-dark { color: #94a3b8; }
+
+    .sheet-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .empty-sheet {
+      padding: 60px 20px;
+      text-align: center;
+      color: #64748b;
+    }
+
+    /* Responsive Mobile Preview */
+    @media (max-width: 980px) {
+      .maker-layout {
+        grid-template-columns: 1fr;
+      }
+      .controls-panel {
+        position: static;
+        max-height: none;
+      }
+      .worksheet-sheet {
+        padding: 18px 14px;
+        min-height: auto;
+      }
+      .trace-char { font-size: clamp(22px, 7vw, 44px); }
+    }
+
+    /* ============================================================
+       PROFESSIONAL PRINT / SAVE-AS-PDF STYLESHEET
+       ============================================================ */
+    @media print {
+      body {
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .tp-unified-topbar,
+      .controls-panel,
+      .preview-bar,
+      .no-print {
+        display: none !important;
+      }
+      .maker-layout {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+      }
+      .preview-stage {
+        display: block !important;
+      }
+      .worksheet-sheet {
+        width: 100% !important;
+        max-width: none !important;
+        min-height: auto !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .char-block {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .trace-char {
+        font-size: 48px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="tp-unified-topbar no-print">
+    <a class="tp-brand" href="../../index.html"><img src="../../icon.png" alt="Trees Pinyin"><span>Trees Pinyin™</span></a>
+    <nav class="tp-nav-links">
+      <a class="tp-nav-item" href="../../index.html" data-tp-nav="converter">🌳 Converter</a>
+      <a class="tp-nav-item" href="../../sounds/index.html" data-tp-nav="sounds">🔤 Sound Chart</a>
+      <a class="tp-nav-item" href="../../mnemonics/index.html" data-tp-nav="mnemonics">🃏 Memory Tricks</a>
+      <a class="tp-nav-item" href="../../dialogues/index.html" data-tp-nav="dialogues">💬 Dialogues</a>
+      <a class="tp-nav-item active" href="../index.html" data-tp-nav="kids">🍎 Kids Cards</a>
+      <a class="tp-nav-item" href="../../stories/index.html" data-tp-nav="stories">📚 Storybooks</a>
+      <a class="tp-nav-item" href="../../classics/index.html" data-tp-nav="classics">📜 Classics</a>
+      <a class="tp-nav-item" href="../../index.html?tab=funhub" data-tp-nav="funhub">🔥 Challenges</a>
+      <select id="tpGlobalLangSelect" class="tp-lang-select" aria-label="Language">
+        <option value="en">🌐 English</option>
+        <option value="zh-CN">🌐 简体中文</option>
+        <option value="zh-TW">🌐 繁體中文</option>
+      </select>
+    </nav>
+  </header>
+
+  <main class="maker-layout">
+    <!-- Left Controls Sidebar (Hidden on Print) -->
+    <aside class="controls-panel no-print">
+      <div class="panel-hdr">
+        <h1 data-i18n-en="🖨️ Tracing Worksheet Maker" data-i18n-zh-cn="🖨️ 描红字帖打印器" data-i18n-zh-tw="🖨️ 描紅字帖列印器">🖨️ Tracing Worksheet Maker</h1>
+        <a class="back-link" href="../index.html">← Kids Cards</a>
+      </div>
+
+      <button id="printBtn" class="print-cta" type="button">
+        <span>🖨️</span>
+        <span data-i18n-en="Print / Save as PDF" data-i18n-zh-cn="打印 / 保存为 PDF" data-i18n-zh-tw="列印 / 另存為 PDF">Print / Save as PDF</span>
+      </button>
+
+      <!-- 1. Content Source (Dual Mode) -->
+      <div>
+        <div class="sec-title" data-i18n-en="1. Choose Characters" data-i18n-zh-cn="1. 选择练习汉字" data-i18n-zh-tw="1. 選擇練習漢字">1. Choose Characters</div>
+        <div class="mode-tabs" role="tablist">
+          <button id="tabTopicBtn" class="mode-tab active" type="button" data-mode="topic">🍎 Kids Topics</button>
+          <button id="tabCustomBtn" class="mode-tab" type="button" data-mode="custom">✍️ Free Input</button>
+        </div>
+
+        <!-- Mode A: Pick from Kids Topics -->
+        <div id="modeTopicBox">
+          <div class="topic-select-row">
+            <select id="topicSelect" class="ctrl-select" aria-label="Select Kids Topic"></select>
+            <button id="selectAllBtn" class="mini-btn" type="button">All</button>
+            <button id="clearAllBtn" class="mini-btn" type="button">Clear</button>
+          </div>
+          <div id="wordChipsPool" class="word-chips-pool"></div>
+        </div>
+
+        <!-- Mode B: Parent Free Input -->
+        <div id="modeCustomBox" style="display:none;">
+          <textarea id="customCharsInput" class="ctrl-textarea" placeholder="Paste or type any Chinese characters here (e.g., child's name, school weekly vocabulary: 一二三大小山水)...">蘋果香蕉貓狗</textarea>
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-top:7px;">
+            <label class="check-item" style="font-size:12.5px;">
+              <input id="chkDedupe" type="checkbox" checked>
+              <span>Remove duplicates (去重)</span>
+            </label>
+            <button id="clearCustomBtn" class="mini-btn" type="button">Clear</button>
+          </div>
+          <div class="helper-note">Punctuation &amp; English letters are automatically filtered out.</div>
+        </div>
+      </div>
+
+      <!-- 2. Worksheet Header -->
+      <div class="sec-block">
+        <div class="sec-title" data-i18n-en="2. Sheet Header" data-i18n-zh-cn="2. 字帖标题栏" data-i18n-zh-tw="2. 字帖標題欄">2. Sheet Header</div>
+        <label class="field-label" for="sheetTitleInput">Worksheet Title</label>
+        <input id="sheetTitleInput" class="ctrl-input" type="text" value="My Chinese Practice Sheet" maxlength="60">
+        <label class="check-item" style="margin-top:8px; font-size:13px;">
+          <input id="chkStudentMeta" type="checkbox" checked>
+          <span>Show Name &amp; Date line (Name / Date)</span>
+        </label>
+      </div>
+
+      <!-- 3. Paper, Grid & Script -->
+      <div class="sec-block">
+        <div class="sec-title" data-i18n-en="3. Paper & Grid Style" data-i18n-zh-cn="3. 纸张与格子样式" data-i18n-zh-tw="3. 紙張與格子樣式">3. Paper &amp; Grid Style</div>
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label" for="paperSizeSelect">Paper Size</label>
+            <select id="paperSizeSelect" class="ctrl-select">
+              <option value="letter" selected>US Letter (8.5×11")</option>
+              <option value="a4">A4 (210×297mm)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="gridTypeSelect">Grid Type</label>
+            <select id="gridTypeSelect" class="ctrl-select">
+              <option value="mi" selected>米字格 (Mi-zi-ge)</option>
+              <option value="tian">田字格 (Tian-zi-ge)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="scriptSelect">Character Script</label>
+            <select id="scriptSelect" class="ctrl-select">
+              <option value="trad" selected>繁體中文 (TW)</option>
+              <option value="simp">简体中文 (CN)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="rowsPerCharSelect">Rows per Character</label>
+            <select id="rowsPerCharSelect" class="ctrl-select">
+              <option value="1" selected>1 Row (8 boxes)</option>
+              <option value="2">2 Rows (16 boxes)</option>
+            </select>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label class="field-label" for="shadeSelect">Tracing Guide Darkness</label>
+            <select id="shadeSelect" class="ctrl-select">
+              <option value="light">Light Gray (Standard)</option>
+              <option value="medium" selected>Medium Gray (Recommended for Print)</option>
+              <option value="dark">Darker Gray (Beginners)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Learning Aids -->
+      <div class="sec-block">
+        <div class="sec-title" data-i18n-en="4. Learning Aids" data-i18n-zh-cn="4. 辅助学习信息" data-i18n-zh-tw="4. 輔助學習資訊">4. Learning Aids</div>
+        <div class="check-list">
+          <label class="check-item"><input id="chkShowTp" type="checkbox" checked><span>Trees Pinyin™</span></label>
+          <label class="check-item"><input id="chkShowPy" type="checkbox" checked><span>Hanyu Pinyin</span></label>
+          <label class="check-item"><input id="chkShowEn" type="checkbox" checked><span>English Meaning (from 6,734 lexicon)</span></label>
+          <label class="check-item"><input id="chkShowStrokes" type="checkbox" checked><span>Stroke-by-Stroke Order (逐笔笔顺图)</span></label>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Live WYSIWYG Printable Sheet -->
+    <section class="preview-stage">
+      <div class="preview-bar no-print">
+        <span id="previewCount">Live Preview · 0 characters</span>
+        <span>Tip: Click <strong>Print / Save as PDF</strong> — navigation &amp; controls auto-hide!</span>
+      </div>
+
+      <article id="worksheetSheet" class="worksheet-sheet">
+        <header class="sheet-header">
+          <div class="sheet-title-wrap">
+            <h2 id="sheetTitleDisplay">My Chinese Practice Sheet</h2>
+            <div class="sheet-brand-sub">Trees Pinyin™ Interactive Mandarin Phonics · treespinyin.com</div>
+          </div>
+          <div id="sheetStudentMeta" class="sheet-student-meta">
+            Name: ___________________ &nbsp;&nbsp; Date: _____________
+          </div>
+        </header>
+
+        <div id="sheetRows"></div>
+
+        <footer class="sheet-footer">
+          <span>treespinyin.com — Free Printable Chinese Worksheet</span>
+          <span>Copyright © 2026 Trees Pinyin™ / Cui Gang</span>
+        </footer>
+      </article>
+    </section>
+  </main>
+
+  <!-- Official Trees Pinyin Core Modules + Hanzi Writer CDN -->
+  <script src="../../js/site-nav.js?v=20261219a"></script>
+  <script src="../../js/pinyin-pro.js"></script>
+  <script src="../../js/text-utils.js?v=20261218a"></script>
+  <script src="../../js/compiler.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+  <script src="./worksheet.js?v=20261219a"></script>
+</body>
+</html>
