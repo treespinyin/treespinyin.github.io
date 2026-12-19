@@ -10,6 +10,7 @@
   <meta property="og:image" content="../icon.png">
   <link rel="icon" type="image/png" sizes="48x48" href="../icons/icon48.png">
   <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="../css/site-nav.css?v=20261219a">
   <style>
     :root {
       --bg: #f5f7f9; --card: #fff; --text: #111; --muted: #555;
@@ -107,17 +108,22 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="../index.html"><img src="../icon.png" alt="Trees Pinyin"><span>Trees Pinyin™</span></a>
-    <nav class="nav">
-      <a href="../index.html">🌳 Trees Pinyin Converter</a>
-      <a href="./index.html" class="active">🔤 Sound Chart</a>
-      <a href="../mnemonics/index.html">🃏 Memory Tricks</a>
-      <a href="../dialogues/index.html">💬 Dialogues</a>
-      <a href="../kids/index.html">🍎 Kids Cards</a>
-      <a href="../stories/index.html">📚 Storybooks</a>
-      <a href="../classics/index.html">📜 Classics</a>
-      <a href="../index.html?tab=funhub">🔥 Challenges</a>
+  <header class="tp-unified-topbar">
+    <a class="tp-brand" href="../index.html"><img src="../icon.png" alt="Trees Pinyin"><span>Trees Pinyin™</span></a>
+    <nav class="tp-nav-links">
+      <a class="tp-nav-item" href="../index.html" data-tp-nav="converter">🌳 Converter</a>
+      <a class="tp-nav-item active" href="./index.html" data-tp-nav="sounds">🔤 Sound Chart</a>
+      <a class="tp-nav-item" href="../mnemonics/index.html" data-tp-nav="mnemonics">🃏 Memory Tricks</a>
+      <a class="tp-nav-item" href="../dialogues/index.html" data-tp-nav="dialogues">💬 Dialogues</a>
+      <a class="tp-nav-item" href="../kids/index.html" data-tp-nav="kids">🍎 Kids Cards</a>
+      <a class="tp-nav-item" href="../stories/index.html" data-tp-nav="stories">📚 Storybooks</a>
+      <a class="tp-nav-item" href="../classics/index.html" data-tp-nav="classics">📜 Classics</a>
+      <a class="tp-nav-item" href="../index.html?tab=funhub" data-tp-nav="funhub">🔥 Challenges</a>
+      <select id="tpGlobalLangSelect" class="tp-lang-select" aria-label="Language">
+        <option value="en">🌐 English</option>
+        <option value="zh-CN">🌐 简体中文</option>
+        <option value="zh-TW">🌐 繁體中文</option>
+      </select>
     </nav>
   </header>
 
@@ -125,8 +131,8 @@
     <div class="voice-warn" id="voiceWarn">🔇 Your browser has no Chinese voice installed, so audio may sound wrong. On iPhone/Mac: Settings → Accessibility → Spoken Content → Voices → Chinese. On Windows: Settings → Time &amp; Language → Speech → add Chinese.</div>
 
     <section id="rules">
-      <h2>How to read ALL Trees Pinyin (12-Card Master Guide)</h2>
-      <p class="sec-sub">Master these 12 simple cards — tap any card to hear the exact Mandarin sound, then read any Chinese word like English.</p>
+      <h2 data-i18n-en="How to read ALL Trees Pinyin (12-Card Master Guide)" data-i18n-zh-cn="Trees Pinyin 发音总表（12 张核心拼读卡）" data-i18n-zh-tw="Trees Pinyin 發音總表（12 張核心拼讀卡）">How to read ALL Trees Pinyin (12-Card Master Guide)</h2>
+      <p class="sec-sub" data-i18n-en="Master these 12 simple cards — tap any card to hear the exact Mandarin sound, then read any Chinese word like English." data-i18n-zh-cn="掌握这 12 张核心卡片——点击任意卡片听标准中文发音，像读英文一样轻松读中文。" data-i18n-zh-tw="掌握這 12 張核心卡片——點擊任意卡片聽標準中文發音，像讀英文一樣輕鬆讀中文。">Master these 12 simple cards — tap any card to hear the exact Mandarin sound, then read any Chinese word like English.</p>
       <div class="grid" id="rulesGrid" style="grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));"></div>
     </section>
 
@@ -174,5 +180,6 @@
   <script defer src="../js/compiler.js"></script>
   <script defer src="sounds.js"></script>
   <script defer src="../js/selection-popover.js?v=20261210h"></script>
+  <script src="../js/site-nav.js?v=20261219a"></script>
 </body>
 </html>

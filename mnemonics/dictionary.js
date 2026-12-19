@@ -22,6 +22,7 @@
     toneChains: null,
     currentEntry: null,
     currentEdition: 'easy',
+    scriptMode: 'simp', // 'simp' | 'trad'
     votes: loadVotes()
   };
 
@@ -332,7 +333,12 @@
     }
 
     elGrid.innerHTML = pageItems.map((e) => {
-      const zhLabel = e.zh_trad ? `${escHtml(e.zh)} · ${escHtml(e.zh_trad)}` : escHtml(e.zh);
+      const dispZh = state.scriptMode === 'trad'
+        ? (e.zh_trad || (window.TreesTextUtils ? window.TreesTextUtils.toTraditional(e.zh) : e.zh))
+        : e.zh;
+      const zhLabel = (state.scriptMode === 'simp' && e.zh_trad)
+        ? `${escHtml(dispZh)} · ${escHtml(e.zh_trad)}`
+        : escHtml(dispZh);
       const toneBadge = e.tones ? `<span class="tone-badge">${escHtml(e.tones)}</span>` : '';
       const trickHtml = formatMnemonicHtml(e.html || '');
       return `
@@ -718,8 +724,28 @@
     }
   });
 
+  // Sync with global topbar language/script selector (English / 简体中文 / 繁體中文)
+  window.addEventListener('tp-lang-change', (ev) => {
+    const lang = ev && ev.detail && ev.detail.lang;
+    const nextScript = lang === 'zh-TW' ? 'trad' : 'simp';
+    if (elSearch) {
+      elSearch.placeholder = lang === 'zh-TW'
+        ? '搜尋英文、漢字/繁體、拼音 (如 xie) 或 Trees Pinyin…'
+        : (lang === 'zh-CN'
+          ? '搜索英文、汉字/繁體、拼音 (如 xie) 或 Trees Pinyin…'
+          : 'Search English, 汉字/繁體, Pinyin (e.g. xie), or Trees Pinyin...');
+    }
+    if (state.scriptMode !== nextScript) {
+      state.scriptMode = nextScript;
+      if (state.manifest) renderGrid();
+    }
+  });
+
   // Boot
   async function init() {
+    if (window.TreesSiteNav && window.TreesSiteNav.getLang() === 'zh-TW') {
+      state.scriptMode = 'trad';
+    }
     try {
       const res = await fetch(`${DATA_BASE}/manifest.json`);
       if (!res.ok) throw new Error('Manifest load failed');

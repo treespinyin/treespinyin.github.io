@@ -7,6 +7,7 @@
   <meta name="description" content="Practice real-life Mandarin Chinese dialogues with WeChat-style interactive chat bubbles, Trees Pinyin™ phonics, Taiwan female audio, and tap-to-learn memory tricks.">
   <link rel="canonical" href="https://treespinyin.com/dialogues/">
   <link rel="icon" type="image/png" href="../icon.png">
+  <link rel="stylesheet" href="../css/site-nav.css?v=20261219a">
   <style>
     :root {
       --bg: #f4f7f5;
@@ -650,17 +651,22 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="../index.html"><img src="../icon.png" alt="Trees Pinyin"><span>Trees Pinyin™</span></a>
-    <nav class="top-links">
-      <a href="../index.html">🌳 Trees Pinyin Converter</a>
-      <a href="../sounds/index.html">🔤 Sound Chart</a>
-      <a href="../mnemonics/index.html">🃏 Memory Tricks</a>
-      <a href="./index.html" class="active">💬 Dialogues</a>
-      <a href="../kids/index.html">🍎 Kids Cards</a>
-      <a href="../stories/index.html">📚 Storybooks</a>
-      <a href="../classics/index.html">📜 Classics</a>
-      <a href="../index.html?tab=funhub">🔥 Challenges</a>
+  <header class="tp-unified-topbar">
+    <a class="tp-brand" href="../index.html"><img src="../icon.png" alt="Trees Pinyin"><span>Trees Pinyin™</span></a>
+    <nav class="tp-nav-links">
+      <a class="tp-nav-item" href="../index.html" data-tp-nav="converter">🌳 Converter</a>
+      <a class="tp-nav-item" href="../sounds/index.html" data-tp-nav="sounds">🔤 Sound Chart</a>
+      <a class="tp-nav-item" href="../mnemonics/index.html" data-tp-nav="mnemonics">🃏 Memory Tricks</a>
+      <a class="tp-nav-item active" href="./index.html" data-tp-nav="dialogues">💬 Dialogues</a>
+      <a class="tp-nav-item" href="../kids/index.html" data-tp-nav="kids">🍎 Kids Cards</a>
+      <a class="tp-nav-item" href="../stories/index.html" data-tp-nav="stories">📚 Storybooks</a>
+      <a class="tp-nav-item" href="../classics/index.html" data-tp-nav="classics">📜 Classics</a>
+      <a class="tp-nav-item" href="../index.html?tab=funhub" data-tp-nav="funhub">🔥 Challenges</a>
+      <select id="tpGlobalLangSelect" class="tp-lang-select" aria-label="Language">
+        <option value="en">🌐 English</option>
+        <option value="zh-CN">🌐 简体中文</option>
+        <option value="zh-TW">🌐 繁體中文</option>
+      </select>
     </nav>
   </header>
 
@@ -743,9 +749,10 @@
   </footer>
 
   <!-- Official Trees Pinyin Core Modules (Site-Wide Parity) -->
+  <script src="../js/site-nav.js?v=20261219a"></script>
   <script src="../js/pinyin-pro.js"></script>
   <script src="../js/text-utils.js?v=20261218a"></script>
   <script src="../js/compiler.js"></script>
-  <script src="./dialogues.js?v=20261218a"></script>
+  <script src="./dialogues.js?v=20261219a"></script>
 </body>
 </html>

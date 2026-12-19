@@ -16,6 +16,7 @@
   <link rel="icon" type="image/png" sizes="48x48" href="icons/icon48.png">
   <link rel="icon" type="image/png" sizes="128x128" href="icons/icon128.png">
   <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="css/site-nav.css?v=20261219a">
   <style>
     :root {
       --bg: #f5f7f9;
@@ -350,25 +351,28 @@
 
   <button class="exit-big-btn" id="uiExitBig">✕ Exit Fullscreen</button>
 
-  <div class="topbar no-print">
-    <a class="brand" href="index.html" style="text-decoration:none; color:inherit;">
+  <header class="tp-unified-topbar no-print">
+    <a class="tp-brand" href="index.html">
       <img src="icon.png" alt="Trees Pinyin">
-      <div>
-        <div class="brand-title" id="uiTitle">Trees Pinyin™</div>
-      </div>
+      <span id="uiTitle">Trees Pinyin™</span>
     </a>
-    <div class="nav-actions">
-      <button class="tab-btn active" data-tab="workspace" id="uiTabWorkspace">🌳 Trees Pinyin Converter</button>
-      <a class="tab-btn" href="sounds/" id="uiTabSounds" style="text-decoration:none; display:inline-flex; align-items:center;">🔤 Sound Chart</a>
-      <a class="tab-btn" href="mnemonics/index.html" id="uiTabMnemonics" style="text-decoration:none; display:inline-flex; align-items:center;">🃏 Memory Tricks</a>
-      <a class="tab-btn" href="dialogues/index.html" id="uiTabDialogues" style="text-decoration:none; display:inline-flex; align-items:center;">💬 Dialogues</a>
-      <a class="tab-btn" href="kids/index.html" id="uiTabKids" style="text-decoration:none; display:inline-flex; align-items:center;">🍎 Kids Cards</a>
-      <a class="tab-btn" href="stories/index.html" id="uiTabStories" style="text-decoration:none; display:inline-flex; align-items:center;">📚 Storybooks</a>
-      <a class="tab-btn" href="classics/index.html" id="uiTabClassics" style="text-decoration:none; display:inline-flex; align-items:center;">📜 Classics</a>
-      <button class="tab-btn" data-tab="funhub" id="uiTabFunHub">🔥 Challenges</button>
-      <button class="top-btn" id="uiLangBtn">中文</button>
-    </div>
-  </div>
+    <nav class="tp-nav-links">
+      <button class="tp-nav-item active" data-tab="workspace" id="uiTabWorkspace" data-tp-nav="converter">🌳 Converter</button>
+      <a class="tp-nav-item" href="sounds/index.html" id="uiTabSounds" data-tp-nav="sounds">🔤 Sound Chart</a>
+      <a class="tp-nav-item" href="mnemonics/index.html" id="uiTabMnemonics" data-tp-nav="mnemonics">🃏 Memory Tricks</a>
+      <a class="tp-nav-item" href="dialogues/index.html" id="uiTabDialogues" data-tp-nav="dialogues">💬 Dialogues</a>
+      <a class="tp-nav-item" href="kids/index.html" id="uiTabKids" data-tp-nav="kids">🍎 Kids Cards</a>
+      <a class="tp-nav-item" href="stories/index.html" id="uiTabStories" data-tp-nav="stories">📚 Storybooks</a>
+      <a class="tp-nav-item" href="classics/index.html" id="uiTabClassics" data-tp-nav="classics">📜 Classics</a>
+      <button class="tp-nav-item" data-tab="funhub" id="uiTabFunHub" data-tp-nav="funhub">🔥 Challenges</button>
+      <button id="uiLangBtn" style="display:none;" type="button">中文</button>
+      <select id="tpGlobalLangSelect" class="tp-lang-select" aria-label="Language">
+        <option value="en">🌐 English</option>
+        <option value="zh-CN">🌐 简体中文</option>
+        <option value="zh-TW">🌐 繁體中文</option>
+      </select>
+    </nav>
+  </header>
 
   <div class="container">
 
@@ -616,5 +620,6 @@
   <script defer src="studio.js"></script>
   <script defer src="js/trees-home.js?v=20261210e"></script>
   <script defer src="js/bilingual-align.js?v=20261214a"></script>
+  <script src="js/site-nav.js?v=20261219a"></script>
 </body>
 </html>

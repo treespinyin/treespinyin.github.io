@@ -682,8 +682,23 @@
     if (ev.key === 'Escape' && elWordModal.classList.contains('open')) closeWordModal();
   });
 
+  // Sync with global topbar language/script selector (English / 简体中文 / 繁體中文)
+  window.addEventListener('tp-lang-change', (ev) => {
+    const lang = ev && ev.detail && ev.detail.lang;
+    const nextScript = lang === 'zh-TW' ? 'trad' : 'simp';
+    if (state.scriptMode !== nextScript) {
+      state.scriptMode = nextScript;
+      syncVisibilityClasses();
+      if (state.catalog) renderCatalog(elSceneSearch.value);
+      if (state.activeDialogue) renderActiveDialogue();
+    }
+  });
+
   // Boot
   async function init() {
+    if (window.TreesSiteNav && window.TreesSiteNav.getLang() === 'zh-TW') {
+      state.scriptMode = 'trad';
+    }
     try {
       const r = await fetch(CATALOG_URL, { cache: 'no-store' });
       if (!r.ok) throw new Error('Catalog load failed');

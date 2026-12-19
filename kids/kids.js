@@ -768,8 +768,28 @@
     if (ev.key === 'Escape' && elWordModal.classList.contains('open')) closeMemoryModal();
   });
 
+  // Sync with global topbar language/script selector (English / 简体中文 / 繁體中文)
+  window.addEventListener('tp-lang-change', (ev) => {
+    const lang = ev && ev.detail && ev.detail.lang;
+    const nextScript = lang === 'zh-TW' ? 'trad' : 'simp';
+    if (state.scriptMode !== nextScript) {
+      state.scriptMode = nextScript;
+      syncVisibilityClasses();
+      if (state.catalog) renderTopicBar();
+      if (state.cards.length) renderCards();
+      if (state.dockCard) showTrickDock(state.dockCard);
+      if (state.activeTopic && state.catalog) {
+        const meta = (state.catalog.topics || []).find((t) => t.id === state.activeTopicId);
+        if (meta) elTopicBadge.textContent = `· ${meta.icon || ''} ${meta.titleEn} (${displayZh(meta.titleZh || '')})`;
+      }
+    }
+  });
+
   // Boot
   async function init() {
+    if (window.TreesSiteNav && window.TreesSiteNav.getLang() === 'zh-TW') {
+      state.scriptMode = 'trad';
+    }
     try {
       const r = await fetch(CATALOG_URL, { cache: 'no-store' });
       if (!r.ok) throw new Error('Catalog load failed');

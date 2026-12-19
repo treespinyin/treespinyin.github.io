@@ -7,6 +7,7 @@
   <meta name="description" content="Search and browse 6,734 Mandarin Chinese words A–Z with Trees Pinyin™ English-sound phonics, tone anchors, and vivid memory tricks.">
   <link rel="canonical" href="https://treespinyin.com/mnemonics/">
   <link rel="icon" type="image/png" href="../icon.png">
+  <link rel="stylesheet" href="../css/site-nav.css?v=20261219a">
   <style>
     :root {
       --bg: #f4f7f5;
@@ -716,17 +717,22 @@
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="../index.html"><img src="../icon.png" alt="Trees Pinyin"><span>Trees Pinyin™</span></a>
-    <nav class="top-links">
-      <a href="../index.html">🌳 Trees Pinyin Converter</a>
-      <a href="../sounds/index.html">🔤 Sound Chart</a>
-      <a href="./index.html" class="active">🃏 Memory Tricks</a>
-      <a href="../dialogues/index.html">💬 Dialogues</a>
-      <a href="../kids/index.html">🍎 Kids Cards</a>
-      <a href="../stories/index.html">📚 Storybooks</a>
-      <a href="../classics/index.html">📜 Classics</a>
-      <a href="../index.html?tab=funhub">🔥 Challenges</a>
+  <header class="tp-unified-topbar">
+    <a class="tp-brand" href="../index.html"><img src="../icon.png" alt="Trees Pinyin"><span>Trees Pinyin™</span></a>
+    <nav class="tp-nav-links">
+      <a class="tp-nav-item" href="../index.html" data-tp-nav="converter">🌳 Converter</a>
+      <a class="tp-nav-item" href="../sounds/index.html" data-tp-nav="sounds">🔤 Sound Chart</a>
+      <a class="tp-nav-item active" href="./index.html" data-tp-nav="mnemonics">🃏 Memory Tricks</a>
+      <a class="tp-nav-item" href="../dialogues/index.html" data-tp-nav="dialogues">💬 Dialogues</a>
+      <a class="tp-nav-item" href="../kids/index.html" data-tp-nav="kids">🍎 Kids Cards</a>
+      <a class="tp-nav-item" href="../stories/index.html" data-tp-nav="stories">📚 Storybooks</a>
+      <a class="tp-nav-item" href="../classics/index.html" data-tp-nav="classics">📜 Classics</a>
+      <a class="tp-nav-item" href="../index.html?tab=funhub" data-tp-nav="funhub">🔥 Challenges</a>
+      <select id="tpGlobalLangSelect" class="tp-lang-select" aria-label="Language">
+        <option value="en">🌐 English</option>
+        <option value="zh-CN">🌐 简体中文</option>
+        <option value="zh-TW">🌐 繁體中文</option>
+      </select>
     </nav>
   </header>
 
@@ -736,14 +742,14 @@
       <div class="hero-top">
         <div>
           <h1>
-            🌳 Trees Pinyin™ A–Z Mandarin Dictionary
+            <span data-i18n-en="🌳 Trees Pinyin™ A–Z Mandarin Dictionary" data-i18n-zh-cn="🌳 Trees Pinyin™ A–Z 中文记忆词典" data-i18n-zh-tw="🌳 Trees Pinyin™ A–Z 中文記憶詞典">🌳 Trees Pinyin™ A–Z Mandarin Dictionary</span>
             <span id="totalBadge" class="count-pill">6,734 Words</span>
           </h1>
-          <p class="hero-sub">
+          <p class="hero-sub" data-i18n-en="Look up any English word, Chinese character, Pinyin, or Trees Pinyin™ sound cue — click any card for audio, tone stories & memory tricks." data-i18n-zh-cn="搜索任意英文单词、汉字、拼音或 Trees Pinyin™ 音标——点击任意卡片立即朗读台湾女声并查看助记句与声调故事。" data-i18n-zh-tw="搜尋任意英文單字、漢字、拼音或 Trees Pinyin™ 音標——點擊任意卡片立即朗讀台灣女聲並查看助記句與聲調故事。">
             Look up any English word, Chinese character, Pinyin, or Trees Pinyin™ sound cue — click any card for audio, tone stories &amp; memory tricks.
           </p>
         </div>
-        <button id="openGuideBtn" class="guide-btn" type="button">
+        <button id="openGuideBtn" class="guide-btn" type="button" data-i18n-en="📖 How to Read Trees Pinyin™" data-i18n-zh-cn="📖 Trees Pinyin™ 拼读规则说明" data-i18n-zh-tw="📖 Trees Pinyin™ 拼讀規則說明">
           📖 How to Read Trees Pinyin™
         </button>
       </div>
@@ -903,7 +909,8 @@
     </div>
   </footer>
 
+  <script src="../js/site-nav.js?v=20261219a"></script>
   <script src="../js/text-utils.js?v=20261218a"></script>
-  <script src="./dictionary.js?v=20261218a"></script>
+  <script src="./dictionary.js?v=20261219a"></script>
 </body>
 </html>

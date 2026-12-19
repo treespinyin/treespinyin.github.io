@@ -10,28 +10,29 @@
   <link rel="icon" type="image/png" sizes="128x128" href="../icons/icon128.png">
   <link rel="apple-touch-icon" href="../icon.png">
   <link rel="stylesheet" href="./classics.css">
+  <link rel="stylesheet" href="../css/site-nav.css?v=20261219a">
 </head>
 <body>
 
   <button class="exit-big-btn" id="uiExitBig">✕ Exit Fullscreen</button>
 
-  <header class="topbar no-print">
-    <a class="brand" href="../index.html">
-      <img src="../icon.png" alt="Trees Pinyin Logo">
-      <div>
-        <div class="brand-title">Trees Pinyin™</div>
-      </div>
-    </a>
-    <nav class="nav-actions">
-      <a class="tab-btn" href="../index.html" id="uiNavTranslator">🌳 Trees Pinyin Converter</a>
-      <a class="tab-btn" href="../sounds/index.html">🔤 Sound Chart</a>
-      <a class="tab-btn" href="../mnemonics/index.html">🃏 Memory Tricks</a>
-      <a class="tab-btn" href="../dialogues/index.html" id="uiNavDialogues">💬 Dialogues</a>
-      <a class="tab-btn" href="../kids/index.html" id="uiNavKids">🍎 Kids Cards</a>
-      <a class="tab-btn" href="../stories/index.html" id="uiNavStories">📚 Storybooks</a>
-      <a class="tab-btn active" href="./index.html" id="uiNavClassics">📜 Classics</a>
-      <a class="tab-btn" href="../index.html?tab=funhub">🔥 Challenges</a>
-      <button class="top-btn" id="uiLangBtn" type="button">中文</button>
+  <header class="tp-unified-topbar no-print">
+    <a class="tp-brand" href="../index.html"><img src="../icon.png" alt="Trees Pinyin Logo"><span>Trees Pinyin™</span></a>
+    <nav class="tp-nav-links">
+      <a class="tp-nav-item" href="../index.html" id="uiNavTranslator" data-tp-nav="converter">🌳 Converter</a>
+      <a class="tp-nav-item" href="../sounds/index.html" data-tp-nav="sounds">🔤 Sound Chart</a>
+      <a class="tp-nav-item" href="../mnemonics/index.html" data-tp-nav="mnemonics">🃏 Memory Tricks</a>
+      <a class="tp-nav-item" href="../dialogues/index.html" id="uiNavDialogues" data-tp-nav="dialogues">💬 Dialogues</a>
+      <a class="tp-nav-item" href="../kids/index.html" id="uiNavKids" data-tp-nav="kids">🍎 Kids Cards</a>
+      <a class="tp-nav-item" href="../stories/index.html" id="uiNavStories" data-tp-nav="stories">📚 Storybooks</a>
+      <a class="tp-nav-item active" href="./index.html" id="uiNavClassics" data-tp-nav="classics">📜 Classics</a>
+      <a class="tp-nav-item" href="../index.html?tab=funhub" data-tp-nav="funhub">🔥 Challenges</a>
+      <button id="uiLangBtn" style="display:none;" type="button">中文</button>
+      <select id="tpGlobalLangSelect" class="tp-lang-select" aria-label="Language">
+        <option value="en">🌐 English</option>
+        <option value="zh-CN">🌐 简体中文</option>
+        <option value="zh-TW">🌐 繁體中文</option>
+      </select>
     </nav>
   </header>
 
@@ -212,5 +213,6 @@
   <script src="../js/selection-popover.js?v=20261210h"></script>
   <script src="../js/bilingual-align.js?v=20261214a"></script>
   <script src="./classics.js"></script>
+  <script src="../js/site-nav.js?v=20261219a"></script>
 </body>
 </html>

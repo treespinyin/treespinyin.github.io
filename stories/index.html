@@ -7,6 +7,7 @@
   <meta name="description" content="4K interactive Chinese myths and Tang poetry storybooks with Trees Pinyin English phonics, dual-track audio, and character memory tricks for kids and families." />
   <link rel="icon" type="image/png" sizes="48x48" href="../icons/icon48.png" />
   <link rel="apple-touch-icon" href="../icon.png" />
+  <link rel="stylesheet" href="../css/site-nav.css?v=20261219a" />
   <style>
     :root {
       --bg-deep: #070d14;
@@ -509,32 +510,30 @@
   </style>
 </head>
 <body>
-  <header class="shelf-topbar">
-    <a class="brand-link" href="../index.html">
-      <img src="../icon.png" alt="Trees Pinyin" />
-      <div>
-        <div class="brand-title">Trees Pinyin™ Storybooks</div>
-        <div class="brand-sub">4K Interactive Mandarin Library</div>
-      </div>
-    </a>
-
-    <div class="topbar-right" style="flex-wrap:wrap;">
-      <a class="nav-pill" href="../index.html">🌳 Trees Pinyin Converter</a>
-      <a class="nav-pill" href="../sounds/index.html">🔤 Sound Chart</a>
-      <a class="nav-pill" href="../mnemonics/index.html">🃏 Memory Tricks</a>
-      <a class="nav-pill" href="../dialogues/index.html">💬 Dialogues</a>
-      <a class="nav-pill" href="../kids/index.html">🍎 Kids Cards</a>
-      <a class="nav-pill" href="./index.html" style="background:#1b5e20; color:#fff; border-color:#1b5e20;">📚 Storybooks</a>
-      <a class="nav-pill" href="../classics/index.html">📜 Classics</a>
-      <a class="nav-pill" href="../index.html?tab=funhub">🔥 Challenges</a>
-      <span id="memberStatusBtn" class="member-badge pro" style="cursor:default;">🎁 100% Free Library</span>
-    </div>
+  <header class="tp-unified-topbar">
+    <a class="tp-brand" href="../index.html"><img src="../icon.png" alt="Trees Pinyin"><span>Trees Pinyin™</span></a>
+    <nav class="tp-nav-links">
+      <a class="tp-nav-item" href="../index.html" data-tp-nav="converter">🌳 Converter</a>
+      <a class="tp-nav-item" href="../sounds/index.html" data-tp-nav="sounds">🔤 Sound Chart</a>
+      <a class="tp-nav-item" href="../mnemonics/index.html" data-tp-nav="mnemonics">🃏 Memory Tricks</a>
+      <a class="tp-nav-item" href="../dialogues/index.html" data-tp-nav="dialogues">💬 Dialogues</a>
+      <a class="tp-nav-item" href="../kids/index.html" data-tp-nav="kids">🍎 Kids Cards</a>
+      <a class="tp-nav-item active" href="./index.html" data-tp-nav="stories">📚 Storybooks</a>
+      <a class="tp-nav-item" href="../classics/index.html" data-tp-nav="classics">📜 Classics</a>
+      <a class="tp-nav-item" href="../index.html?tab=funhub" data-tp-nav="funhub">🔥 Challenges</a>
+      <span id="memberStatusBtn" style="display:none;"></span>
+      <select id="tpGlobalLangSelect" class="tp-lang-select" aria-label="Language">
+        <option value="en">🌐 English</option>
+        <option value="zh-CN">🌐 简体中文</option>
+        <option value="zh-TW">🌐 繁體中文</option>
+      </select>
+    </nav>
   </header>
 
   <section class="hero">
-    <div class="hero-eyebrow">Read Chinese Like English · 4K Family Edition</div>
-    <h1>Magical Chinese Myths &amp; Tang Poetry</h1>
-    <p>
+    <div class="hero-eyebrow" data-i18n-en="Read Chinese Like English · 4K Free Family Edition" data-i18n-zh-cn="像读英文一样读中文 · 4K 免费家庭动画绘本" data-i18n-zh-tw="像讀英文一樣讀中文 · 4K 免費家庭動畫繪本">Read Chinese Like English · 4K Free Family Edition</div>
+    <h1 data-i18n-en="Magical Chinese Myths & Tang Poetry" data-i18n-zh-cn="中华神话与唐诗 4K 互动绘本" data-i18n-zh-tw="中華神話與唐詩 4K 互動繪本">Magical Chinese Myths &amp; Tang Poetry</h1>
+    <p data-i18n-en="Tap any character to hear crystal-clear pronunciation, reveal English-phonics memory tricks, and watch every full 4K animated story free right here or on YouTube." data-i18n-zh-cn="点击任意汉字即可听标准台湾女声朗读、查看英文近音记忆条，全部 4K 动画绘本与 YouTube 完整视频免费开放。" data-i18n-zh-tw="點擊任意漢字即可聽標準台灣女聲朗讀、查看英文近音記憶條，全部 4K 動畫繪本與 YouTube 完整影片免費開放。">
       Tap any character to hear crystal-clear pronunciation, reveal English-phonics memory tricks,
       and watch every full 4K animated story free right here or on YouTube.
     </p>
@@ -723,5 +722,6 @@
   <script defer src="../js/pinyin-pro.js"></script>
   <script defer src="../js/compiler.js"></script>
   <script defer src="../js/selection-popover.js?v=20261210h"></script>
+  <script src="../js/site-nav.js?v=20261219a"></script>
 </body>
 </html>
