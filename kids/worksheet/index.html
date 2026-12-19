@@ -368,31 +368,34 @@
       font-weight: 600;
     }
 
-    /* Stroke-by-Stroke Order Strip (Hanzi Writer Vector SVGs) */
+    /* Stroke-by-Stroke Order Strip (Direct hanzi-writer-data Vector SVGs, wraps cleanly after 14 steps) */
     .stroke-strip {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(14, minmax(0, 1fr));
       gap: 4px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       align-items: center;
     }
     .stroke-step-box {
-      width: 30px;
-      height: 30px;
-      border: 1px solid #e2e8f0;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      max-width: 36px;
+      border: 1px solid #cbd5e1;
       border-radius: 4px;
-      background: #fcfdfd;
+      background: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       position: relative;
+      padding: 2px;
     }
     .stroke-step-box svg {
-      width: 26px;
-      height: 26px;
+      width: 100%;
+      height: 100%;
       display: block;
     }
     .stroke-loading {
+      grid-column: 1 / -1;
       font-size: 11px;
       color: #94a3b8;
       font-style: italic;
@@ -679,12 +682,11 @@
     </section>
   </main>
 
-  <!-- Official Trees Pinyin Core Modules + Hanzi Writer CDN -->
+  <!-- Official Trees Pinyin Core Modules (Stroke SVG data fetched directly from jsDelivr hanzi-writer-data@2.0) -->
   <script src="../../js/site-nav.js?v=20261219a"></script>
   <script src="../../js/pinyin-pro.js"></script>
   <script src="../../js/text-utils.js?v=20261218a"></script>
   <script src="../../js/compiler.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
-  <script src="./worksheet.js?v=20261219a"></script>
+  <script src="./worksheet.js?v=20261219b"></script>
 </body>
 </html>

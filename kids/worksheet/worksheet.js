@@ -111,24 +111,34 @@
     </svg>`;
   }
 
-  // Load standard stroke vector data via Hanzi Writer CDN (with fallback to simplified if trad missing)
+  // Direct fetch of standard stroke vector JSON from jsDelivr (with unpkg backup + Simplified fallback if rare Trad 404s)
+  const STROKE_CDN_BASES = [
+    'https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/',
+    'https://unpkg.com/hanzi-writer-data@2.0/'
+  ];
+
+  async function fetchStrokeJsonForChar(c) {
+    const encoded = encodeURIComponent(c);
+    for (const base of STROKE_CDN_BASES) {
+      try {
+        const res = await fetch(`${base}${encoded}.json`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && Array.isArray(data.strokes) && data.strokes.length > 0) return data;
+        }
+      } catch (err) {
+        console.warn(`[Worksheet] Stroke fetch failed for ${c} from ${base}:`, err);
+      }
+    }
+    return null;
+  }
+
   async function loadCharStrokeData(ch) {
     if (state.strokeDataCache.has(ch)) return state.strokeDataCache.get(ch);
-    if (!window.HanziWriter || typeof window.HanziWriter.loadCharData !== 'function') {
-      return null;
-    }
-    const tryLoad = async (c) => {
-      try {
-        const data = await window.HanziWriter.loadCharData(c);
-        if (data && Array.isArray(data.strokes) && data.strokes.length > 0) return data;
-      } catch {}
-      return null;
-    };
-
-    let data = await tryLoad(ch);
+    let data = await fetchStrokeJsonForChar(ch);
     if (!data) {
       const simp = toSimp(ch);
-      if (simp && simp !== ch) data = await tryLoad(simp);
+      if (simp && simp !== ch) data = await fetchStrokeJsonForChar(simp);
     }
     state.strokeDataCache.set(ch, data);
     return data;
@@ -139,13 +149,11 @@
       return '';
     }
     const strokes = strokeData.strokes;
-    // Cap display at 18 steps if an ultra-complex char has >18 strokes so layout stays super clean
-    const maxSteps = Math.min(strokes.length, 20);
     const parts = [];
-    for (let step = 0; step < maxSteps; step++) {
+    for (let step = 0; step < strokes.length; step++) {
       let pathsHtml = '';
       for (let j = 0; j <= step; j++) {
-        const fill = j === step ? '#dc2626' : '#94a3b8';
+        const fill = j === step ? '#dc2626' : '#cbd5e1';
         pathsHtml += `<path d="${strokes[j]}" fill="${fill}"></path>`;
       }
       // MakeMeAHanzi coordinate system: 1024x1024, y-flipped around baseline 900
