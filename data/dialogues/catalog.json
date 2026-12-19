@@ -1,0 +1,30 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-18",
+  "books": [
+    {
+      "id": "survival-book-1",
+      "titleEn": "Everyday Survival Dialogues",
+      "titleZh": "日常生存口语",
+      "level": "Beginner · HSK 1–2",
+      "description": "Essential real-life Mandarin conversations designed for Western learners with Trees Pinyin™.",
+      "dataUrl": "../data/dialogues/survival-book-1.json",
+      "dialogues": [
+        {
+          "id": "greeting-01",
+          "category": "Greetings & Social",
+          "level": "Beginner",
+          "titleEn": "Meeting a New Friend",
+          "titleZh": "打招呼与认识新朋友"
+        },
+        {
+          "id": "cafe-02",
+          "category": "Food & Café",
+          "level": "Beginner",
+          "titleEn": "Ordering at a Café",
+          "titleZh": "咖啡店点餐"
+        }
+      ]
+    }
+  ]
+}

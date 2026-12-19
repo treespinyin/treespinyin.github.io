@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Mandarin Dialogues — Trees Pinyin™</title>
+  <meta name="description" content="Practice real-life Mandarin Chinese dialogues with WeChat-style interactive chat bubbles, Trees Pinyin™ phonics, Taiwan female audio, and tap-to-learn memory tricks.">
+  <link rel="canonical" href="https://treespinyin.com/dialogues/">
+  <link rel="icon" type="image/png" href="../icon.png">
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-soft: #f8fbf9;
+      --border: #d5e2d8;
+      --border-strong: #b7ccb9;
+      --text: #15221a;
+      --muted: #5b6d61;
+      --green: #1b5e20;
+      --green-bright: #16a34a;
+      --green-bg: #eef7f0;
+      --bubble-a: #ffffff;
+      --bubble-b: #e6f6e8;
+      --bubble-b-border: #b8dfc0;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #92400e;
+      --shadow-sm: 0 2px 8px rgba(15, 35, 22, 0.05);
+      --shadow-lg: 0 20px 50px rgba(15, 35, 22, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+
+    /* Site-wide Topbar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid #d9e4dc;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--green);
+      text-decoration: none;
+      font-size: 16px;
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 6px; }
+    .top-links { display: flex; gap: 8px; font-size: 13px; flex-wrap: wrap; }
+    .top-links a {
+      color: #222;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid #d0d7de;
+      background: #fff;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .top-links a:hover { border-color: var(--green); background: var(--green-bg); }
+    .top-links a.active { background: #2e7d32; color: #fff; border-color: #2e7d32; }
+
+    /* Main Workspace Layout */
+    .app-layout {
+      width: 100%;
+      max-width: 1240px;
+      margin: 18px auto 0;
+      padding: 0 16px 56px;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      flex: 1;
+    }
+
+    /* Mobile Collapsible Trigger */
+    .mobile-menu-bar {
+      display: none;
+      margin-bottom: 12px;
+    }
+    .mobile-menu-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--green);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Left Sidebar: Books & Scenes Catalog */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 66px;
+      max-height: calc(100vh - 84px);
+      overflow-y: auto;
+    }
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sidebar-header h2 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--green);
+    }
+    .sidebar-search {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1px solid #c5d5c9;
+      border-radius: 9px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+      background: #fbfdfb;
+      outline: none;
+    }
+    .sidebar-search:focus { border-color: var(--green); background: #fff; }
+
+    .book-group { margin-bottom: 16px; }
+    .book-group:last-child { margin-bottom: 0; }
+    .book-group-hdr {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--green-bg);
+      margin-bottom: 8px;
+    }
+    .book-group-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .book-group-level {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #4b6853;
+    }
+    .scene-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .scene-item {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: #f9fbf9;
+      cursor: pointer;
+      transition: all 0.12s;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .scene-item:hover { border-color: #b7ccb9; background: #f1f8f2; }
+    .scene-item.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+      box-shadow: 0 3px 10px rgba(27, 94, 32, 0.22);
+    }
+    .scene-cat {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .scene-item.active .scene-cat { color: #c7ebd0; }
+    .scene-en { font-size: 14px; font-weight: 800; color: var(--text); }
+    .scene-item.active .scene-en { color: #fff; }
+    .scene-zh { font-size: 12.5px; color: #475569; }
+    .scene-item.active .scene-zh { color: #e2f5e6; }
+
+    /* Right Stage: Header + Control Bar + WeChat Bubbles */
+    .stage-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dialogue-header {
+      padding: 18px 22px 14px;
+      border-bottom: 1px solid #e6eee8;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbf9 100%);
+    }
+    .dialogue-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .pill-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+      border: 1px solid #c3e2c9;
+    }
+    .dialogue-title {
+      margin: 0;
+      font-size: clamp(19px, 2.5vw, 24px);
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dialogue-title-zh {
+      color: var(--green);
+      font-size: 0.85em;
+      font-weight: 700;
+    }
+    .dialogue-scenario {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Sticky Top Control Bar */
+    .control-bar {
+      padding: 11px 18px;
+      background: #f5f9f6;
+      border-bottom: 1px solid #dce8df;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 56px;
+      z-index: 30;
+    }
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .ctrl-btn {
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid #c5d6c9;
+      background: #fff;
+      color: #1f3326;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.12s;
+    }
+    .ctrl-btn:hover { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+    .ctrl-btn.primary {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .ctrl-btn.primary:hover { background: #144a18; color: #fff; }
+    .ctrl-btn.playing {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+    }
+    .ctrl-btn.on {
+      background: #e6f4e9;
+      color: var(--green);
+      border-color: #8cc497;
+    }
+
+    /* Chat Canvas (WeChat-style left/right bubbles) */
+    .chat-body {
+      padding: 22px 20px 26px;
+      background: #eef3ef;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 420px;
+    }
+    .chat-tip {
+      text-align: center;
+      font-size: 12.5px;
+      color: #5b6d61;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #d5e2d8;
+      border-radius: 999px;
+      padding: 5px 14px;
+      align-self: center;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      max-width: 88%;
+      transition: transform 0.15s;
+    }
+    .msg-row.speaker-A { align-self: flex-start; }
+    .msg-row.speaker-B { align-self: flex-end; flex-direction: row-reverse; }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+    .speaker-A .avatar { background: #ffffff; color: #1b5e20; border: 1.5px solid #b7ccb9; }
+    .speaker-B .avatar { background: #1b5e20; color: #ffffff; }
+
+    .msg-content {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .speaker-B .msg-content { align-items: flex-end; }
+
+    .speaker-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #5a6d60;
+      padding: 0 4px;
+    }
+
+    .bubble-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .speaker-B .bubble-wrap { flex-direction: row-reverse; }
+
+    .bubble {
+      background: var(--bubble-a);
+      border: 1px solid #d3e0d6;
+      border-radius: 16px;
+      padding: 13px 16px;
+      box-shadow: 0 2px 8px rgba(15, 35, 22, 0.05);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .speaker-A .bubble { border-top-left-radius: 4px; }
+    .speaker-B .bubble {
+      background: var(--bubble-b);
+      border-color: var(--bubble-b-border);
+      border-top-right-radius: 4px;
+    }
+    .msg-row.active-speaking .bubble {
+      border-color: var(--green-bright);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22);
+    }
+
+    .line-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid #c4d7c8;
+      background: #fff;
+      color: var(--green);
+      font-size: 15px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      transition: transform 0.12s, background 0.12s;
+    }
+    .line-play-btn:hover { background: var(--green-bg); transform: scale(1.06); }
+    .msg-row.active-speaking .line-play-btn { background: var(--green); color: #fff; border-color: var(--green); }
+
+    /* Tokenized Ruby Line (Trees Pinyin -> Standard Pinyin -> Clickable Hanzi) */
+    .ruby-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 6px 5px;
+    }
+    .word-token {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3px 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: inherit;
+      transition: background 0.12s, border-color 0.12s, transform 0.1s;
+    }
+    .word-token:hover {
+      background: rgba(22, 163, 74, 0.12);
+      border-color: rgba(22, 163, 74, 0.35);
+      transform: translateY(-1px);
+    }
+    .word-token.punct {
+      cursor: default;
+      padding: 3px 1px;
+    }
+    .word-token.punct:hover { background: transparent; border-color: transparent; transform: none; }
+
+    .tok-tp {
+      font-size: 13px;
+      font-weight: 800;
+      font-style: italic;
+      color: var(--green);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .tok-py {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #64748b;
+      line-height: 1.2;
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+    .tok-hz {
+      font-size: 21px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.3;
+      margin-top: 1px;
+    }
+
+    .bubble-en {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(27, 94, 32, 0.18);
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    /* Visibility Toggles */
+    .hide-tp .tok-tp { display: none; }
+    .hide-py .tok-py { display: none; }
+    .hide-en .bubble-en { display: none; }
+
+    /* Unified Word Memory Card Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 22, 14, 0.52);
+      backdrop-filter: blur(3px);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 22px 24px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8faf9;
+      color: #334138;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: #e8f1eb; }
+
+    .word-modal-hdr {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-right: 36px;
+    }
+    .speak-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid #b9dec0;
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 20px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .speak-btn:hover { background: #d6eedb; }
+    .wm-en { margin: 0; font-size: 21px; font-weight: 800; color: #0f172a; }
+    .wm-tp-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 5px; }
+    .wm-tp { font-size: 18px; font-weight: 800; font-style: italic; color: var(--green); }
+    .wm-meta { font-size: 14px; color: #475569; }
+    .tone-btn {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+      cursor: pointer;
+    }
+    .wm-trick {
+      margin-top: 14px;
+      background: var(--surface-soft);
+      border: 1px solid #cfe3d4;
+      border-radius: 13px;
+      padding: 15px 17px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #111827;
+    }
+    .tp-trick u {
+      text-decoration: underline;
+      text-decoration-color: var(--green-bright);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+    .tp-trick u b { color: #15803d; font-weight: 800; }
+    .tp-trick .tp-silent { color: #94a3b8; font-weight: 400; }
+    .tp-trick u .tp-silent {
+      color: #64748b;
+      font-weight: 400;
+      text-decoration: underline;
+      text-decoration-color: rgba(22, 163, 74, 0.35);
+    }
+    .tp-trick .tp-olips { color: #0369a1; font-weight: 700; font-size: 0.92em; }
+    .tone-story-box {
+      margin-top: 12px;
+      background: #fffdf5;
+      border: 1px solid #f5d88a;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: #422c06;
+      display: none;
+    }
+    .tone-story-box.open { display: block; }
+    .tone-story-box h4 { margin: 0 0 6px; font-size: 14px; color: #78350f; }
+    .tone-story-box p { margin: 0 0 6px; }
+    .wm-chars {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #e6eee8;
+      display: none;
+    }
+    .wm-chars-title { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; margin-bottom: 8px; }
+    .wm-chips { display: flex; gap: 7px; flex-wrap: wrap; }
+    .char-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .char-chip:hover { border-color: var(--green); background: var(--green-bg); }
+    .char-chip strong { color: var(--green); }
+
+    /* Footer */
+    .site-footer {
+      background: #ffffff;
+      border-top: 1px solid #d9e4dc;
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: #4f6155;
+      margin-top: auto;
+    }
+    .site-footer strong { color: var(--green); }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 860px) {
+      .app-layout {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 0 10px 44px;
+      }
+      .mobile-menu-bar { display: block; }
+      .sidebar {
+        position: static;
+        max-height: none;
+        margin-bottom: 14px;
+        display: none;
+      }
+      .sidebar.mobile-open { display: block; }
+      .msg-row { max-width: 96%; }
+      .chat-body { padding: 16px 12px 22px; }
+      .bubble { padding: 11px 13px; }
+      .tok-hz { font-size: 19px; }
+      .control-bar { top: 52px; padding: 10px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img src="../icon.png" alt="Trees Pinyin"><span>Trees Pinyin™</span></a>
+    <nav class="top-links">
+      <a href="../index.html">🌳 Trees Pinyin Converter</a>
+      <a href="../sounds/index.html">🔤 Sound Chart</a>
+      <a href="../mnemonics/index.html">🃏 Memory Tricks</a>
+      <a href="./index.html" class="active">💬 Dialogues</a>
+      <a href="../stories/index.html">📚 Storybooks</a>
+      <a href="../classics/index.html">📜 Classics</a>
+      <a href="../index.html?tab=funhub">🔥 Challenges</a>
+    </nav>
+  </header>
+
+  <main class="app-layout">
+    <!-- Mobile Collapsible Menu Bar -->
+    <div class="mobile-menu-bar">
+      <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-expanded="false">
+        <span id="mobileMenuLabel">☰ Choose Dialogue</span>
+        <span id="mobileMenuChevron">▾</span>
+      </button>
+    </div>
+
+    <!-- Left Sidebar: JSON-Driven Books & Scenes Directory -->
+    <aside id="sidebar" class="sidebar" aria-label="Dialogue Directory">
+      <div class="sidebar-header">
+        <h2>💬 Dialogue Library</h2>
+      </div>
+      <input id="sceneSearchInput" class="sidebar-search" type="search" placeholder="Filter scenes or books...">
+      <div id="catalogTree">Loading dialogues…</div>
+    </aside>
+
+    <!-- Right Main Stage: Control Bar + WeChat-Style Dialogue Bubbles -->
+    <section id="stagePanel" class="stage-panel">
+      <div class="dialogue-header">
+        <div id="dialogueBadges" class="dialogue-badges"></div>
+        <h1 class="dialogue-title">
+          <span id="dialogueTitleEn">Loading…</span>
+          <span id="dialogueTitleZh" class="dialogue-title-zh"></span>
+        </h1>
+        <p id="dialogueScenario" class="dialogue-scenario"></p>
+      </div>
+
+      <!-- Top Control Bar -->
+      <div class="control-bar">
+        <div class="ctrl-group">
+          <button id="playAllBtn" class="ctrl-btn primary" type="button">▶ Play Full Dialogue</button>
+          <button id="speedBtn" class="ctrl-btn" type="button" title="Toggle playback speed">🐢 1.0x</button>
+        </div>
+        <div class="ctrl-group">
+          <button id="toggleTpBtn" class="ctrl-btn on" type="button">Trees Pinyin</button>
+          <button id="togglePyBtn" class="ctrl-btn on" type="button">Pinyin</button>
+          <button id="toggleEnBtn" class="ctrl-btn on" type="button">English</button>
+          <button id="toggleScriptBtn" class="ctrl-btn" type="button" title="Switch Simplified / Traditional Chinese">简 / 繁</button>
+        </div>
+      </div>
+
+      <!-- Chat Bubbles Stage -->
+      <div id="chatBody" class="chat-body" aria-live="polite">
+        <div class="chat-tip">💡 Tap any Chinese word to hear Taiwan Mandarin &amp; see its Trees Pinyin™ memory trick!</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unified Word Lookup / Memory Card Modal -->
+  <div id="wordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wmEn">
+    <div class="modal-card">
+      <button id="closeWordModal" class="modal-close" type="button" aria-label="Close">×</button>
+      <div class="word-modal-hdr">
+        <button id="wmSpeakBtn" class="speak-btn" type="button" title="Listen in Taiwan Mandarin">🔊</button>
+        <div>
+          <h2 id="wmEn" class="wm-en"></h2>
+          <div class="wm-tp-row">
+            <span id="wmTp" class="wm-tp"></span>
+            <span id="wmMeta" class="wm-meta"></span>
+            <button id="wmToneBtn" class="tone-btn" type="button" style="display:none;"></button>
+          </div>
+        </div>
+      </div>
+      <div id="wmTrick" class="wm-trick tp-trick"></div>
+      <div id="wmToneStory" class="tone-story-box"></div>
+      <div id="wmChars" class="wm-chars">
+        <div class="wm-chars-title">Single-Character Breakdown</div>
+        <div id="wmChips" class="wm-chips"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div><strong>Copyright © 2026 Trees Pinyin™ / Cui Gang.</strong> All rights reserved.</div>
+  </footer>
+
+  <!-- Official Trees Pinyin Core Modules (Site-Wide Parity) -->
+  <script src="../js/pinyin-pro.js"></script>
+  <script src="../js/text-utils.js?v=20261218a"></script>
+  <script src="../js/compiler.js"></script>
+  <script src="./dialogues.js?v=20261218a"></script>
+</body>
+</html>

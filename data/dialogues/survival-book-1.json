@@ -1,0 +1,133 @@
+{
+  "bookId": "survival-book-1",
+  "titleEn": "Everyday Survival Dialogues",
+  "titleZh": "日常生存口语",
+  "dialogues": [
+    {
+      "id": "greeting-01",
+      "category": "Greetings & Social",
+      "level": "Beginner",
+      "titleEn": "Meeting a New Friend",
+      "titleZh": "打招呼与认识新朋友",
+      "scenarioEn": "Alex meets Mei for the first time at a neighborhood tea meetup.",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Alex",
+          "zh": "你好！请问你叫什么名字？",
+          "en": "Hello! May I ask what your name is?",
+          "words": ["你好", "！", "请问", "你", "叫", "什么", "名字", "？"],
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Mei",
+          "zh": "你好！我叫小美，很高兴认识你。",
+          "en": "Hi! My name is Xiao Mei, nice to meet you.",
+          "words": ["你好", "！", "我", "叫", "小美", "，", "很", "高兴", "认识", "你", "。"],
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Alex",
+          "zh": "我叫亚历克斯。你是台湾人吗？",
+          "en": "My name is Alex. Are you from Taiwan?",
+          "words": ["我", "叫", "亚历克斯", "。", "你", "是", "台湾", "人", "吗", "？"],
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Mei",
+          "zh": "对，我是台北人。你的中文说得很好！",
+          "en": "Yes, I'm from Taipei. You speak Mandarin very well!",
+          "words": ["对", "，", "我", "是", "台北", "人", "。", "你", "的", "中文", "说", "得", "很", "好", "！"],
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Alex",
+          "zh": "谢谢！我还在学习，请多指教。",
+          "en": "Thank you! I'm still learning—please give me your guidance.",
+          "words": ["谢谢", "！", "我", "还", "在", "学习", "，", "请", "多", "指教", "。"],
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Mei",
+          "zh": "别客气，以后我们可以一起聊天练习！",
+          "en": "You're welcome! We can chat and practice together sometime!",
+          "words": ["别客气", "，", "以后", "我们", "可以", "一起", "聊天", "练习", "！"],
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "cafe-02",
+      "category": "Food & Café",
+      "level": "Beginner",
+      "titleEn": "Ordering at a Café",
+      "titleZh": "咖啡店点餐",
+      "scenarioEn": "Ordering an iced latte and a pastry at a cozy Taipei café.",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Barista",
+          "zh": "欢迎光临！请问今天想喝点什么？",
+          "en": "Welcome! What would you like to drink today?",
+          "words": ["欢迎光临", "！", "请问", "今天", "想", "喝", "点", "什么", "？"],
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Guest",
+          "zh": "你好，我要一杯冰拿铁，少糖、去冰。",
+          "en": "Hi, I'd like an iced latte, less sugar and no ice.",
+          "words": ["你好", "，", "我", "要", "一杯", "冰", "拿铁", "，", "少糖", "、", "去冰", "。"],
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Barista",
+          "zh": "好的，中杯还是大杯？需要甜点吗？",
+          "en": "Sure, medium or large? Would you like any dessert?",
+          "words": ["好的", "，", "中杯", "还是", "大杯", "？", "需要", "甜点", "吗", "？"],
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Guest",
+          "zh": "大杯吧，再加一个牛角包，谢谢。",
+          "en": "Large please, plus one croissant, thank you.",
+          "words": ["大杯", "吧", "，", "再", "加", "一个", "牛角包", "，", "谢谢", "。"],
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Barista",
+          "zh": "内用还是外带？一共一百八十元。",
+          "en": "For here or to go? The total is 180 yuan.",
+          "words": ["内用", "还是", "外带", "？", "一共", "一百", "八十", "元", "。"],
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Guest",
+          "zh": "内用，可以刷信用卡吗？",
+          "en": "For here—can I pay by credit card?",
+          "words": ["内用", "，", "可以", "刷", "信用卡", "吗", "？"],
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Barista",
+          "zh": "当然可以，请稍等，马上为您准备！",
+          "en": "Of course! Please wait a moment, we'll prepare it right away!",
+          "words": ["当然", "可以", "，", "请", "稍等", "，", "马上", "为", "您", "准备", "！"],
+          "audioUrl": ""
+        }
+      ]
+    }
+  ]
+}
