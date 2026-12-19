@@ -40,7 +40,24 @@
     toneChains: null,
     modalEntry: null,
     dockCard: null,
-    cachedUsVoice: null
+    cachedUsVoice: null,
+    // Interactive Tracing Modal
+    trace: {
+      queue: [],
+      queueIdx: 0,
+      card: null,
+      chars: [],
+      charIdx: 0,
+      completedIndices: new Set(),
+      writer: null,
+      memoryOpen: false,
+      isDrawing: false,
+      lastDrawEndTs: 0,
+      strokeCache: new Map(),
+      currentStrokeCount: 0,
+      currentRadCount: 0,
+      loadSeq: 0
+    }
   };
 
   function todayIso() {
@@ -110,6 +127,7 @@
   const elTodayWordsRow = $('todayWordsRow');
   const elTodayStudyBtn = $('todayStudyBtn');
   const elTodayQuizBtn = $('todayQuizBtn');
+  const elTodayInteractiveTraceBtn = $('todayInteractiveTraceBtn');
   const elTodayTraceLink = $('todayTraceLink');
   const elTodayDoneNote = $('todayDoneNote');
   const elPathGrid = $('pathGrid');
@@ -148,8 +166,29 @@
   const elDockMeta = $('dockMeta');
   const elDockToneBtn = $('dockToneBtn');
   const elDockTrick = $('dockTrick');
+  const elDockTraceBtn = $('dockTraceBtn');
   const elDockMoreBtn = $('dockMoreBtn');
   const elDockCloseBtn = $('dockCloseBtn');
+
+  // Interactive Tracing Modal refs
+  const elTraceModal = $('traceModal');
+  const elTraceModalCard = $('traceModalCard');
+  const elTmSpeakBtn = $('tmSpeakBtn');
+  const elTmEn = $('tmEn');
+  const elTmSub = $('tmSub');
+  const elTmMemoryBtn = $('tmMemoryBtn');
+  const elCloseTraceModal = $('closeTraceModal');
+  const elTmMemoryDrawer = $('tmMemoryDrawer');
+  const elTmMemSound = $('tmMemSound');
+  const elTmMemShape = $('tmMemShape');
+  const elTmCharTabs = $('tmCharTabs');
+  const elTmCanvasBox = $('tmCanvasBox');
+  const elTmCanvas = $('tmCanvas');
+  const elTmStatus = $('tmStatus');
+  const elTmAnimateBtn = $('tmAnimateBtn');
+  const elTmHintBtn = $('tmHintBtn');
+  const elTmRetryBtn = $('tmRetryBtn');
+  const elTmNextWordBtn = $('tmNextWordBtn');
 
   function escHtml(s) {
     return String(s || '')
@@ -649,6 +688,10 @@
       next.mistakeCount = (next.mistakeCount || 0) + 1;
       next.correctStreak = 0;
       next.status = 'learning';
+    } else if (eventType === 'trace_complete') {
+      next.stars = (next.stars || 0) + 1;
+      next.correctStreak = Math.max(2, (next.correctStreak || 0) + 1);
+      next.status = 'mastered';
     }
 
     state.progress.words[k] = next;
@@ -656,6 +699,9 @@
     checkTodayCompletion();
     renderLearningPath();
     renderTodaysPlanUI();
+    if (eventType === 'trace_complete' && state.cards.length) {
+      renderCards();
+    }
   }
 
   function checkTodayCompletion() {
@@ -954,6 +1000,264 @@
     }
   }
 
+  // ============================================================
+  // INTERACTIVE TRACING MODAL (Hanzi Writer + 💡 记忆条 + Mastered)
+  // ============================================================
+  const STROKE_CDN_BASES = [
+    'https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/',
+    'https://cdn.jsdelivr.net/npm/hanzi-writer-data@latest/',
+    'https://unpkg.com/hanzi-writer-data@2.0/'
+  ];
+
+  const PICTOGRAPH_SHAPES = {
+    '日': '象形字：像一轮圆圆的太阳，中间一横象征太阳的光芒。',
+    '月': '象形字：像一弯新月，里面两横像月面上的阴影。',
+    '山': '象形字：中间高、两边低，像三座连绵的山峰。',
+    '水': '象形字：中间是主流，两侧点撇像飞溅的水花。',
+    '火': '象形字：中间像人字形木柴，左右两点像跳动的火苗。',
+    '木': '象形字：一竖是树干，一横是树枝，撇捺是扎入土里的树根。',
+    '人': '象形字：一撇一捺相互支撑，像侧身站立行走的人。',
+    '大': '象形字：像一个人张开双臂、迈开双腿，表示“大”。',
+    '小': '象形字：中间一竖钩加左右两点，像三粒细小的沙尘。',
+    '口': '象形字：方方正正，像一张张开的嘴巴。',
+    '手': '象形字：上面撇横像张开的手指，弯钩像手腕。',
+    '雨': '象形字：顶部一横像天空，框内四点像落下的雨滴。'
+  };
+
+  async function fetchTraceStrokeData(ch) {
+    if (state.trace.strokeCache.has(ch)) return state.trace.strokeCache.get(ch);
+    const tryChar = async (c) => {
+      const encoded = encodeURIComponent(c);
+      for (const base of STROKE_CDN_BASES) {
+        try {
+          const res = await fetch(`${base}${encoded}.json`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.strokes) && data.strokes.length > 0) return data;
+          }
+        } catch {}
+      }
+      return null;
+    };
+    let data = await tryChar(ch);
+    if (!data) {
+      const simp = toSimp(ch);
+      if (simp && simp !== ch) data = await tryChar(simp);
+    }
+    if (data) state.trace.strokeCache.set(ch, data);
+    return data;
+  }
+
+  function lookupTraceMnemonic(ch, card) {
+    if (!state.lexiconMap) return null;
+    const simpCh = toSimp(ch);
+    const tradCh = toTrad(ch);
+    const direct = state.lexiconMap.get(ch) || state.lexiconMap.get(simpCh) || state.lexiconMap.get(tradCh);
+    if (direct && ((direct.easy && direct.easy.html) || (direct.strict && direct.strict.html))) {
+      return {
+        html: formatMnemonicHtml((direct.easy && direct.easy.html) || (direct.strict && direct.strict.html)),
+        prefix: ''
+      };
+    }
+    if (card && card.zh) {
+      const wordSimp = toSimp(card.zh);
+      const wordHit = state.lexiconMap.get(card.zh) || state.lexiconMap.get(wordSimp) || state.lexiconMap.get(toTrad(card.zh));
+      if (wordHit && ((wordHit.easy && wordHit.easy.html) || (wordHit.strict && wordHit.strict.html))) {
+        return {
+          html: formatMnemonicHtml((wordHit.easy && wordHit.easy.html) || (wordHit.strict && wordHit.strict.html)),
+          prefix: `[${displayZh(wordHit.hanzi)}] `
+        };
+      }
+    }
+    for (const it of state.lexiconMap.values()) {
+      if (!it || !it.hanzi) continue;
+      const hz = it.hanzi.trim();
+      if (hz.length <= 2 && (hz.includes(ch) || toSimp(hz).includes(simpCh))) {
+        const rawHtml = (it.easy && it.easy.html) || (it.strict && it.strict.html);
+        if (rawHtml) {
+          return {
+            html: formatMnemonicHtml(rawHtml),
+            prefix: `[${displayZh(hz)}] `
+          };
+        }
+      }
+    }
+    return null;
+  }
+
+  function updateTraceMemoryContent(ch) {
+    if (!elTmMemSound || !elTmMemShape) return;
+    const card = state.trace.card;
+    const comp = compileZh(ch);
+    const mn = lookupTraceMnemonic(ch, card);
+    if (mn && mn.html) {
+      elTmMemSound.innerHTML = mn.prefix
+        ? `<span style="color:#475569;font-size:12px;">${escHtml(mn.prefix)}</span>${mn.html}`
+        : mn.html;
+    } else {
+      elTmMemSound.textContent = comp.tp
+        ? `Trees Pinyin™: ${comp.tp} (${comp.py})`
+        : '读音记忆句即将上线';
+    }
+
+    const simpCh = toSimp(ch);
+    const shapeStory = PICTOGRAPH_SHAPES[ch] || PICTOGRAPH_SHAPES[simpCh];
+    if (shapeStory) {
+      elTmMemShape.textContent = shapeStory;
+    } else if (state.trace.currentStrokeCount > 0) {
+      const radPart = state.trace.currentRadCount > 0 ? `（部首 ${state.trace.currentRadCount} 画）` : '';
+      elTmMemShape.textContent = `共 ${state.trace.currentStrokeCount} 画${radPart} · 字形拆解故事即将上线`;
+    } else {
+      elTmMemShape.textContent = '字形拆解故事即将上线（预留位置）';
+    }
+  }
+
+  function setTraceMemoryOpen(open) {
+    state.trace.memoryOpen = Boolean(open);
+    if (elTmMemoryDrawer) elTmMemoryDrawer.classList.toggle('open', state.trace.memoryOpen);
+    if (elTmMemoryBtn) elTmMemoryBtn.setAttribute('aria-expanded', state.trace.memoryOpen ? 'true' : 'false');
+  }
+
+  function renderTraceCharTabs() {
+    if (!elTmCharTabs) return;
+    const chars = state.trace.chars;
+    if (chars.length <= 1) {
+      elTmCharTabs.style.display = 'none';
+      elTmCharTabs.innerHTML = '';
+      return;
+    }
+    elTmCharTabs.style.display = 'flex';
+    elTmCharTabs.innerHTML = chars.map((ch, idx) => {
+      const isActive = idx === state.trace.charIdx;
+      const isDone = state.trace.completedIndices.has(idx);
+      return `<button class="tm-char-tab${isActive ? ' active' : ''}${isDone ? ' done' : ''}" type="button" data-trace-char-idx="${idx}">${escHtml(ch)}${isDone ? '<span class="tm-chk">✓</span>' : ''}</button>`;
+    }).join('');
+  }
+
+  async function loadTraceCharacter(idx) {
+    const chars = state.trace.chars;
+    if (!chars.length) return;
+    state.trace.charIdx = Math.max(0, Math.min(idx, chars.length - 1));
+    const ch = chars[state.trace.charIdx];
+    const seq = ++state.trace.loadSeq;
+
+    renderTraceCharTabs();
+    elTmCanvas.innerHTML = '';
+    elTmStatus.className = 'tm-status';
+    elTmStatus.textContent = `Loading strokes for 「${ch}」…`;
+
+    const strokeData = await fetchTraceStrokeData(ch);
+    if (seq !== state.trace.loadSeq) return;
+
+    state.trace.currentStrokeCount = (strokeData && strokeData.strokes) ? strokeData.strokes.length : 0;
+    state.trace.currentRadCount = (strokeData && strokeData.radStrokes) ? strokeData.radStrokes.length : 0;
+    updateTraceMemoryContent(ch);
+
+    if (!strokeData || !window.HanziWriter) {
+      elTmStatus.textContent = `Stroke data unavailable for 「${ch}」. Try another character!`;
+      return;
+    }
+
+    elTmStatus.textContent = `Trace 「${ch}」 (0 / ${strokeData.strokes.length} strokes)`;
+    state.trace.writer = window.HanziWriter.create(elTmCanvas, ch, {
+      width: 260,
+      height: 260,
+      padding: 16,
+      showOutline: true,
+      showCharacter: false,
+      strokeColor: '#1b5e20',
+      outlineColor: '#cbd5e1',
+      drawingColor: '#15803d',
+      drawingWidth: 22,
+      highlightColor: '#f59e0b',
+      showHintAfterMisses: 2,
+      highlightOnComplete: true,
+      charDataLoader: (_char, onComplete) => onComplete(strokeData)
+    });
+
+    startTraceQuiz(ch, strokeData.strokes.length);
+  }
+
+  function startTraceQuiz(ch, totalStrokes) {
+    if (!state.trace.writer) return;
+    elTmStatus.className = 'tm-status';
+    elTmStatus.textContent = `Trace 「${ch}」 (0 / ${totalStrokes} strokes)`;
+    state.trace.writer.quiz({
+      showHintAfterMisses: 2,
+      onCorrectStroke: (data) => {
+        const done = (data.strokeNum || 0) + 1;
+        elTmStatus.textContent = `Great! 「${ch}」 (${done} / ${totalStrokes} strokes)`;
+      },
+      onMistake: () => {
+        elTmStatus.textContent = `Try following the glowing stroke for 「${ch}」!`;
+      },
+      onComplete: () => {
+        handleTraceCharComplete(ch);
+      }
+    });
+  }
+
+  function handleTraceCharComplete(ch) {
+    const t = state.trace;
+    t.completedIndices.add(t.charIdx);
+    renderTraceCharTabs();
+    playToneSfx(true);
+
+    const allDone = t.chars.every((_, i) => t.completedIndices.has(i));
+    if (allDone) {
+      elTmStatus.className = 'tm-status success';
+      elTmStatus.textContent = `🎉 Awesome! 「${displayZh(t.card.zh)}」 Mastered!`;
+      state.stars += 1;
+      if (elStarCounter) elStarCounter.textContent = `⭐ ${state.stars}`;
+      burstConfetti(elTraceModalCard);
+      updateWordProgress(t.card.zh, 'trace_complete');
+      showToast(`🎉 Mastered "${displayZh(t.card.zh)}"! Synced with Today's Plan!`);
+    } else {
+      elTmStatus.className = 'tm-status success';
+      elTmStatus.textContent = `✨ Nice! 「${ch}」 done — next character…`;
+      const nextIdx = t.chars.findIndex((_, i) => !t.completedIndices.has(i));
+      if (nextIdx >= 0) {
+        setTimeout(() => {
+          if (elTraceModal.classList.contains('open')) loadTraceCharacter(nextIdx);
+        }, 700);
+      }
+    }
+  }
+
+  async function openTraceModal(card, queue = []) {
+    if (!card || !elTraceModal) return;
+    await ensureLexicon();
+    const list = (Array.isArray(queue) && queue.length) ? queue : [card];
+    const idx = Math.max(0, list.findIndex((c) => c.id === card.id || c.zh === card.zh));
+
+    state.trace.queue = list;
+    state.trace.queueIdx = idx;
+    state.trace.card = card;
+    const disp = displayZh(card.zh);
+    state.trace.chars = Array.from(disp).filter((c) => HAS_ZH.test(c));
+    state.trace.charIdx = 0;
+    state.trace.completedIndices = new Set();
+
+    const comp = compileZh(card.zh);
+    elTmEn.textContent = `${card.emoji ? `${card.emoji} ` : ''}${card.en || disp}`;
+    elTmSub.innerHTML = `${escHtml(comp.tp)}<span class="tm-py">${escHtml(comp.py)}</span>`;
+
+    setTraceMemoryOpen(false);
+    if (elTmNextWordBtn) {
+      elTmNextWordBtn.style.display = list.length > 1 ? 'inline-flex' : 'none';
+    }
+
+    elTraceModal.classList.add('open');
+    speakChineseCard(card);
+    await loadTraceCharacter(0);
+  }
+
+  function closeTraceModal() {
+    if (elTraceModal) elTraceModal.classList.remove('open');
+    state.trace.writer = null;
+    state.trace.isDrawing = false;
+  }
+
   // Rendering
   function renderTopicBar() {
     const topics = (state.catalog && state.catalog.topics) || [];
@@ -980,6 +1284,7 @@
       return `
         <article class="kid-card" data-card-id="${escHtml(card.id)}">
           ${badgeHtml}
+          <button class="trace-btn" type="button" data-trace-id="${escHtml(card.id)}" title="Interactive Trace &amp; Write (互动描红)">✍️</button>
           <button class="trick-btn" type="button" data-trick-id="${escHtml(card.id)}" title="Memory Trick">💡</button>
           <div class="card-visual" data-speak-zh="${escHtml(card.id)}">
             <span class="card-emoji" aria-hidden="true">${escHtml(card.emoji || '🌟')}</span>
@@ -1098,6 +1403,12 @@
     }
 
     // Tap-to-Read Mode:
+    const traceBtn = ev.target.closest('.trace-btn');
+    if (traceBtn) {
+      openTraceModal(card, state.cards);
+      return;
+    }
+
     const trickBtn = ev.target.closest('.trick-btn');
     if (trickBtn) {
       openMemoryModal(card.zh, card.en);
@@ -1123,6 +1434,13 @@
   // Today's Plan, Learning Path & Custom Lists Events
   if (elTodayStudyBtn) elTodayStudyBtn.addEventListener('click', () => openTodayPlanCards(false));
   if (elTodayQuizBtn) elTodayQuizBtn.addEventListener('click', () => openTodayPlanCards(true));
+  if (elTodayInteractiveTraceBtn) {
+    elTodayInteractiveTraceBtn.addEventListener('click', () => {
+      if (!state.todayCards.length) return;
+      const nextUnmastered = state.todayCards.find((c) => getWordRecord(c.zh).status !== 'mastered') || state.todayCards[0];
+      openTraceModal(nextUnmastered, state.todayCards);
+    });
+  }
   if (elTodayWordsRow) {
     elTodayWordsRow.addEventListener('click', (ev) => {
       const chip = ev.target.closest('.today-word-chip');
@@ -1286,6 +1604,11 @@
   elDockSpeakBtn.addEventListener('click', () => {
     if (state.dockCard) speakChineseCard(state.dockCard);
   });
+  if (elDockTraceBtn) {
+    elDockTraceBtn.addEventListener('click', () => {
+      if (state.dockCard) openTraceModal(state.dockCard, state.cards);
+    });
+  }
   elDockMoreBtn.addEventListener('click', () => {
     if (state.dockCard) openMemoryModal(state.dockCard.zh, state.dockCard.en);
   });
@@ -1295,6 +1618,81 @@
     }
   });
   elDockCloseBtn.addEventListener('click', hideTrickDock);
+
+  // Interactive Tracing Modal events (with anti-accidental-touch guard for 💡 记忆条)
+  if (elTmCanvasBox) {
+    elTmCanvasBox.addEventListener('pointerdown', () => { state.trace.isDrawing = true; });
+  }
+  window.addEventListener('pointerup', () => {
+    if (state.trace.isDrawing) {
+      state.trace.isDrawing = false;
+      state.trace.lastDrawEndTs = Date.now();
+    }
+  });
+  window.addEventListener('pointercancel', () => {
+    if (state.trace.isDrawing) {
+      state.trace.isDrawing = false;
+      state.trace.lastDrawEndTs = Date.now();
+    }
+  });
+
+  if (elTmMemoryBtn) {
+    elTmMemoryBtn.addEventListener('click', () => {
+      // Anti-accidental-touch: ignore clicks fired immediately after a canvas drawing stroke
+      if (state.trace.isDrawing || (Date.now() - state.trace.lastDrawEndTs < 350)) return;
+      setTraceMemoryOpen(!state.trace.memoryOpen);
+    });
+  }
+  if (elCloseTraceModal) elCloseTraceModal.addEventListener('click', closeTraceModal);
+  if (elTraceModal) {
+    elTraceModal.addEventListener('click', (ev) => {
+      if (ev.target === elTraceModal) closeTraceModal();
+    });
+  }
+  if (elTmSpeakBtn) {
+    elTmSpeakBtn.addEventListener('click', () => {
+      if (state.trace.card) speakChineseCard(state.trace.card);
+    });
+  }
+  if (elTmCharTabs) {
+    elTmCharTabs.addEventListener('click', (ev) => {
+      const tab = ev.target.closest('.tm-char-tab');
+      if (tab && tab.dataset.traceCharIdx != null) {
+        loadTraceCharacter(Number(tab.dataset.traceCharIdx));
+      }
+    });
+  }
+  if (elTmAnimateBtn) {
+    elTmAnimateBtn.addEventListener('click', () => {
+      if (!state.trace.writer) return;
+      const ch = state.trace.chars[state.trace.charIdx];
+      state.trace.writer.animateCharacter({
+        onComplete: () => startTraceQuiz(ch, state.trace.currentStrokeCount || 1)
+      });
+    });
+  }
+  if (elTmHintBtn) {
+    elTmHintBtn.addEventListener('click', () => {
+      if (!state.trace.writer) return;
+      state.trace.writer.showOutline();
+      if (typeof state.trace.writer.highlightStroke === 'function') {
+        state.trace.writer.highlightStroke(0);
+      }
+    });
+  }
+  if (elTmRetryBtn) {
+    elTmRetryBtn.addEventListener('click', () => {
+      loadTraceCharacter(state.trace.charIdx);
+    });
+  }
+  if (elTmNextWordBtn) {
+    elTmNextWordBtn.addEventListener('click', () => {
+      const q = state.trace.queue;
+      if (!q.length) return;
+      const nextIdx = (state.trace.queueIdx + 1) % q.length;
+      openTraceModal(q[nextIdx], q);
+    });
+  }
 
   // Memory Modal events
   elCloseWordModal.addEventListener('click', closeMemoryModal);
@@ -1310,7 +1708,10 @@
     if (chip && chip.dataset.ch) openMemoryModal(chip.dataset.ch, '');
   });
   document.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape' && elWordModal.classList.contains('open')) closeMemoryModal();
+    if (ev.key === 'Escape') {
+      if (elWordModal.classList.contains('open')) closeMemoryModal();
+      if (elTraceModal && elTraceModal.classList.contains('open')) closeTraceModal();
+    }
   });
 
   // Sync with global topbar language/script selector (Default: Traditional; 简体中文 -> Simplified)

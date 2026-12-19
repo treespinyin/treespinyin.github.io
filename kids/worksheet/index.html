@@ -367,6 +367,51 @@
       color: #64748b;
       font-weight: 600;
     }
+    .char-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .char-trick-trigger {
+      border: 1px solid #b8dbc0;
+      background: #f0faf2;
+      color: #1b5e20;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: background 0.12s, transform 0.12s;
+    }
+    .char-trick-trigger:hover {
+      background: #dcfce7;
+      transform: translateY(-1px);
+    }
+
+    /* Printable Memory Trick Sentence Line */
+    .char-mnemonic-line {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #1f3326;
+      background: #f6fbf7;
+      border-left: 3px solid #2e7d32;
+      padding: 4px 9px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 7px;
+    }
+    .char-mnemonic-line .mn-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1b5e20;
+      margin-right: 5px;
+    }
+    .tp-trick u { text-decoration-thickness: 1.5px; text-underline-offset: 2px; }
+    .tp-trick b { color: #1b5e20; }
+    .tp-silent { color: #94a3b8; font-weight: 400; }
+    .tp-olips { color: #0369a1; font-weight: 700; font-size: 0.92em; }
 
     /* Stroke-by-Stroke Order Strip (Direct hanzi-writer-data Vector SVGs, wraps cleanly after 14 steps) */
     .stroke-strip {
@@ -424,6 +469,10 @@
     }
     .trace-cell.example-cell {
       background: #f8fcf9;
+      cursor: pointer;
+    }
+    .trace-cell.example-cell:hover {
+      background: #eaf7ed;
     }
     .grid-bg-svg {
       position: absolute;
@@ -449,13 +498,151 @@
     .sheet-footer {
       margin-top: auto;
       padding-top: 14px;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1.5px solid #d5e3d8;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 14px;
       font-size: 11px;
-      color: #64748b;
+      color: #475569;
     }
+    .footer-promo-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .footer-brand-line {
+      font-size: 13px;
+      font-weight: 900;
+      color: #1b5e20;
+      letter-spacing: 0.01em;
+    }
+    .footer-watermark {
+      font-size: 10.5px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .footer-qr-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #f8fbf9;
+      border: 1px solid #d5e3d8;
+      border-radius: 8px;
+      padding: 5px 9px 5px 6px;
+      flex-shrink: 0;
+    }
+    .footer-qr-svg {
+      width: 54px;
+      height: 54px;
+      display: block;
+      border-radius: 4px;
+    }
+    .footer-qr-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 10.5px;
+      line-height: 1.3;
+      color: #334155;
+    }
+    .footer-qr-text strong {
+      color: #1b5e20;
+      font-size: 11px;
+    }
+
+    /* Bottom Floating Memory Bar (Screen Only) */
+    .ws-trick-dock {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%) translateY(130%);
+      width: min(720px, calc(100vw - 24px));
+      background: #ffffff;
+      border: 2px solid #2e7d32;
+      border-radius: 16px;
+      box-shadow: 0 14px 36px rgba(15, 35, 22, 0.22);
+      padding: 12px 15px;
+      z-index: 160;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: transform 0.22s ease;
+    }
+    .ws-trick-dock.open {
+      transform: translateX(-50%) translateY(0);
+    }
+    .ws-dock-spk {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1.5px solid #b8dbc0;
+      background: #eef7f0;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ws-dock-spk:hover { background: #dcfce7; }
+    .ws-dock-body { flex: 1; min-width: 0; }
+    .ws-dock-hdr {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+    .ws-dock-ch {
+      font-family: var(--kaiti);
+      font-size: 22px;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1;
+    }
+    .ws-dock-tp { font-size: 14.5px; font-weight: 800; font-style: italic; color: #1b5e20; }
+    .ws-dock-py { font-size: 13px; font-weight: 700; color: #475569; }
+    .ws-dock-en { font-size: 12.5px; font-weight: 700; color: #0f172a; background: #f1f5f9; padding: 1px 8px; border-radius: 999px; }
+    .ws-dock-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #1f2937;
+    }
+    .ws-dock-line {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .ws-dock-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1b5e20;
+      background: #eef7f0;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ws-dock-label.shape {
+      color: #7c2d12;
+      background: #fff7ed;
+    }
+    .ws-dock-close {
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      font-size: 17px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ws-dock-close:hover { background: #e2e8f0; color: #0f172a; }
 
     .empty-sheet {
       padding: 60px 20px;
@@ -650,6 +837,7 @@
           <label class="check-item"><input id="chkShowPy" type="checkbox" checked><span>Hanyu Pinyin</span></label>
           <label class="check-item"><input id="chkShowEn" type="checkbox" checked><span>English Meaning (from 6,734 lexicon)</span></label>
           <label class="check-item"><input id="chkShowStrokes" type="checkbox" checked><span>Stroke-by-Stroke Order (逐笔笔顺图)</span></label>
+          <label class="check-item"><input id="chkShowMnemonic" type="checkbox" checked><span>Memory Trick Sentence (打印版记忆句)</span></label>
         </div>
       </div>
     </aside>
@@ -675,18 +863,53 @@
         <div id="sheetRows"></div>
 
         <footer class="sheet-footer">
-          <span>treespinyin.com — Free Printable Chinese Worksheet</span>
-          <span>Copyright © 2026 Trees Pinyin™ / Cui Gang</span>
+          <div class="footer-promo-left">
+            <div class="footer-brand-line">🌳 treespinyin.com — Free Mandarin Phonics &amp; Printable Worksheets</div>
+            <div class="footer-watermark">Interactive Kids Cards · Taiwan Mandarin Audio · Memory Tricks · Stroke Order</div>
+            <div class="footer-watermark">Copyright © 2026 Trees Pinyin™ / Cui Gang · Share freely with parents &amp; teachers</div>
+          </div>
+          <div class="footer-qr-box">
+            <svg class="footer-qr-svg" viewBox="0 0 29 29" shape-rendering="crispEdges" role="img" aria-label="QR code for treespinyin.com/kids/"><rect width="29" height="29" fill="#ffffff"/><path d="M2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM5,2h1v1h-1zM6,2h1v1h-1zM7,2h1v1h-1zM8,2h1v1h-1zM11,2h1v1h-1zM12,2h1v1h-1zM14,2h1v1h-1zM15,2h1v1h-1zM16,2h1v1h-1zM17,2h1v1h-1zM20,2h1v1h-1zM21,2h1v1h-1zM22,2h1v1h-1zM23,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM2,3h1v1h-1zM8,3h1v1h-1zM12,3h1v1h-1zM13,3h1v1h-1zM14,3h1v1h-1zM15,3h1v1h-1zM17,3h1v1h-1zM18,3h1v1h-1zM20,3h1v1h-1zM26,3h1v1h-1zM2,4h1v1h-1zM4,4h1v1h-1zM5,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM11,4h1v1h-1zM12,4h1v1h-1zM13,4h1v1h-1zM18,4h1v1h-1zM20,4h1v1h-1zM22,4h1v1h-1zM23,4h1v1h-1zM24,4h1v1h-1zM26,4h1v1h-1zM2,5h1v1h-1zM4,5h1v1h-1zM5,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM11,5h1v1h-1zM12,5h1v1h-1zM16,5h1v1h-1zM18,5h1v1h-1zM20,5h1v1h-1zM22,5h1v1h-1zM23,5h1v1h-1zM24,5h1v1h-1zM26,5h1v1h-1zM2,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM12,6h1v1h-1zM13,6h1v1h-1zM14,6h1v1h-1zM15,6h1v1h-1zM16,6h1v1h-1zM17,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM26,6h1v1h-1zM2,7h1v1h-1zM8,7h1v1h-1zM11,7h1v1h-1zM13,7h1v1h-1zM14,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM20,7h1v1h-1zM26,7h1v1h-1zM2,8h1v1h-1zM3,8h1v1h-1zM4,8h1v1h-1zM5,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM10,8h1v1h-1zM12,8h1v1h-1zM14,8h1v1h-1zM16,8h1v1h-1zM18,8h1v1h-1zM20,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM26,8h1v1h-1zM10,9h1v1h-1zM11,9h1v1h-1zM12,9h1v1h-1zM15,9h1v1h-1zM18,9h1v1h-1zM2,10h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM7,10h1v1h-1zM8,10h1v1h-1zM9,10h1v1h-1zM10,10h1v1h-1zM12,10h1v1h-1zM15,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM18,10h1v1h-1zM19,10h1v1h-1zM20,10h1v1h-1zM24,10h1v1h-1zM3,11h1v1h-1zM5,11h1v1h-1zM6,11h1v1h-1zM7,11h1v1h-1zM10,11h1v1h-1zM12,11h1v1h-1zM14,11h1v1h-1zM18,11h1v1h-1zM20,11h1v1h-1zM26,11h1v1h-1zM2,12h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM5,12h1v1h-1zM8,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM11,12h1v1h-1zM14,12h1v1h-1zM15,12h1v1h-1zM20,12h1v1h-1zM22,12h1v1h-1zM24,12h1v1h-1zM25,12h1v1h-1zM26,12h1v1h-1zM2,13h1v1h-1zM3,13h1v1h-1zM7,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM13,13h1v1h-1zM14,13h1v1h-1zM15,13h1v1h-1zM17,13h1v1h-1zM19,13h1v1h-1zM20,13h1v1h-1zM25,13h1v1h-1zM4,14h1v1h-1zM7,14h1v1h-1zM8,14h1v1h-1zM10,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM17,14h1v1h-1zM18,14h1v1h-1zM19,14h1v1h-1zM20,14h1v1h-1zM21,14h1v1h-1zM23,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM3,15h1v1h-1zM4,15h1v1h-1zM7,15h1v1h-1zM9,15h1v1h-1zM11,15h1v1h-1zM14,15h1v1h-1zM15,15h1v1h-1zM18,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM23,15h1v1h-1zM26,15h1v1h-1zM2,16h1v1h-1zM4,16h1v1h-1zM5,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM8,16h1v1h-1zM9,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM15,16h1v1h-1zM16,16h1v1h-1zM18,16h1v1h-1zM19,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM24,16h1v1h-1zM25,16h1v1h-1zM26,16h1v1h-1zM3,17h1v1h-1zM4,17h1v1h-1zM6,17h1v1h-1zM7,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM12,17h1v1h-1zM13,17h1v1h-1zM15,17h1v1h-1zM16,17h1v1h-1zM17,17h1v1h-1zM22,17h1v1h-1zM25,17h1v1h-1zM2,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM8,18h1v1h-1zM9,18h1v1h-1zM13,18h1v1h-1zM14,18h1v1h-1zM15,18h1v1h-1zM18,18h1v1h-1zM19,18h1v1h-1zM20,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM23,18h1v1h-1zM10,19h1v1h-1zM14,19h1v1h-1zM18,19h1v1h-1zM22,19h1v1h-1zM23,19h1v1h-1zM25,19h1v1h-1zM26,19h1v1h-1zM2,20h1v1h-1zM3,20h1v1h-1zM4,20h1v1h-1zM5,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM10,20h1v1h-1zM15,20h1v1h-1zM17,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM25,20h1v1h-1zM26,20h1v1h-1zM2,21h1v1h-1zM8,21h1v1h-1zM10,21h1v1h-1zM15,21h1v1h-1zM16,21h1v1h-1zM18,21h1v1h-1zM22,21h1v1h-1zM23,21h1v1h-1zM2,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM15,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM21,22h1v1h-1zM22,22h1v1h-1zM23,22h1v1h-1zM25,22h1v1h-1zM2,23h1v1h-1zM4,23h1v1h-1zM5,23h1v1h-1zM6,23h1v1h-1zM8,23h1v1h-1zM12,23h1v1h-1zM14,23h1v1h-1zM18,23h1v1h-1zM21,23h1v1h-1zM22,23h1v1h-1zM23,23h1v1h-1zM24,23h1v1h-1zM2,24h1v1h-1zM4,24h1v1h-1zM5,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM10,24h1v1h-1zM12,24h1v1h-1zM18,24h1v1h-1zM22,24h1v1h-1zM26,24h1v1h-1zM2,25h1v1h-1zM8,25h1v1h-1zM10,25h1v1h-1zM12,25h1v1h-1zM14,25h1v1h-1zM15,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM22,25h1v1h-1zM23,25h1v1h-1zM25,25h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM5,26h1v1h-1zM6,26h1v1h-1zM7,26h1v1h-1zM8,26h1v1h-1zM10,26h1v1h-1zM11,26h1v1h-1zM12,26h1v1h-1zM13,26h1v1h-1zM14,26h1v1h-1zM15,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM18,26h1v1h-1zM19,26h1v1h-1zM20,26h1v1h-1zM21,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1z" fill="#15221a"/></svg>
+            <div class="footer-qr-text">
+              <strong>Scan for Audio &amp; Tracing</strong>
+              <span>扫码听发音 · 互动描红</span>
+              <span>treespinyin.com/kids</span>
+            </div>
+          </div>
         </footer>
       </article>
     </section>
   </main>
 
-  <!-- Official Trees Pinyin Core Modules (Stroke SVG data fetched directly from jsDelivr hanzi-writer-data@2.0) -->
+  <!-- Bottom Floating Memory Bar (Click any char in Live Preview) -->
+  <div id="wsTrickDock" class="ws-trick-dock no-print" role="region" aria-label="Memory Trick Bar">
+    <button id="wsDockSpeakBtn" class="ws-dock-spk" type="button" title="Listen in Mandarin">🔊</button>
+    <div class="ws-dock-body">
+      <div class="ws-dock-hdr">
+        <span id="wsDockCh" class="ws-dock-ch"></span>
+        <span id="wsDockTp" class="ws-dock-tp"></span>
+        <span id="wsDockPy" class="ws-dock-py"></span>
+        <span id="wsDockEn" class="ws-dock-en"></span>
+      </div>
+      <div class="ws-dock-lines">
+        <div class="ws-dock-line">
+          <span class="ws-dock-label">🔊 读音记忆句</span>
+          <span id="wsDockMnemonic" class="tp-trick"></span>
+        </div>
+        <div class="ws-dock-line">
+          <span class="ws-dock-label shape">🧩 字形拆解</span>
+          <span id="wsDockShape"></span>
+        </div>
+      </div>
+    </div>
+    <button id="wsDockCloseBtn" class="ws-dock-close" type="button" aria-label="Close">×</button>
+  </div>
+
+  <!-- Official Trees Pinyin Core Modules (Stroke SVG data fetched directly from jsDelivr hanzi-writer-data) -->
   <script src="../../js/site-nav.js?v=20261219a"></script>
   <script src="../../js/pinyin-pro.js"></script>
   <script src="../../js/text-utils.js?v=20261218a"></script>
   <script src="../../js/compiler.js"></script>
-  <script src="./worksheet.js?v=20261219b"></script>
+  <script src="./worksheet.js?v=20261219c"></script>
 </body>
 </html>

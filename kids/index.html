@@ -334,6 +334,27 @@
     }
     .trick-btn:hover { background: #fef3c7; transform: scale(1.12); }
 
+    /* Top-right Interactive Trace Pencil Button */
+    .trace-btn {
+      position: absolute;
+      top: 11px;
+      right: 51px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1.5px solid #b9dec0;
+      background: rgba(238, 247, 240, 0.95);
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: transform 0.14s, background 0.14s;
+    }
+    .trace-btn:hover { background: #dcfce7; transform: scale(1.12); }
+
     /* Visual Stage (R2 .webp with graceful Emoji fallback) */
     .card-visual {
       width: 100%;
@@ -959,6 +980,244 @@
     }
     .toast-msg.open { display: block; }
 
+    /* ============================================================
+       INTERACTIVE TRACING MODAL (Hanzi Writer + Anti-Misclick 💡 记忆条)
+       ============================================================ */
+    .trace-modal-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      padding: 16px 18px 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .trace-modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e4efe6;
+    }
+    .trace-top-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+    .trace-spk-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid #b9dec0;
+      background: var(--green-bg);
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .trace-spk-btn:hover { background: #d6eedb; }
+    .trace-title-box { min-width: 0; }
+    .trace-en {
+      font-size: 16px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .trace-sub {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--green);
+      margin-top: 2px;
+    }
+    .trace-sub .tm-py { color: #64748b; margin-left: 6px; font-weight: 600; }
+    .trace-top-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    /* Anti-accidental-touch 💡 记忆条 button at top of modal */
+    .tm-memory-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #fcd34d;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background 0.14s, border-color 0.14s;
+    }
+    .tm-memory-btn:hover { background: #fef3c7; }
+    .tm-memory-btn[aria-expanded="true"] {
+      background: #fef3c7;
+      border-color: #d97706;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.22);
+    }
+    .trace-close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8faf9;
+      color: #334138;
+      font-size: 18px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .trace-close-btn:hover { background: #e8f1eb; }
+
+    /* Reserved 2-Line Memory Bar Drawer (Sound Mnemonic + Shape Breakdown) */
+    .tm-memory-drawer {
+      display: none;
+      background: #f6fbf7;
+      border: 1.5px solid #c7e3cd;
+      border-radius: 13px;
+      padding: 10px 12px;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #1f2937;
+    }
+    .tm-memory-drawer.open { display: flex; }
+    .tm-mem-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+    }
+    .tm-mem-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1b5e20;
+      background: #e6f4ea;
+      padding: 1px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tm-mem-tag.shape {
+      color: #7c2d12;
+      background: #ffedd5;
+    }
+
+    .tm-char-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tm-char-tab {
+      min-width: 44px;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd9ce;
+      background: #f8fbf9;
+      font-size: 20px;
+      font-weight: 800;
+      color: #1f3326;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .tm-char-tab.active {
+      border-color: #1b5e20;
+      background: #e8f5e9;
+      color: #1b5e20;
+      box-shadow: 0 0 0 2px rgba(27, 94, 32, 0.18);
+    }
+    .tm-char-tab.done {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .tm-char-tab .tm-chk { font-size: 12px; font-weight: 900; }
+
+    .trace-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .trace-canvas-box {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      border: 2.5px solid #1b5e20;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: inset 0 0 0 1px #e2e8f0, 0 8px 22px rgba(15, 35, 22, 0.08);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+    .trace-grid-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #tmCanvas {
+      position: relative;
+      z-index: 2;
+      width: 260px;
+      height: 260px;
+      touch-action: none;
+    }
+    .tm-status {
+      font-size: 13px;
+      font-weight: 800;
+      color: #334155;
+      text-align: center;
+      min-height: 20px;
+    }
+    .tm-status.success { color: #15803d; }
+
+    .trace-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tm-ctrl-btn {
+      padding: 8px 13px;
+      border-radius: 11px;
+      border: 1.5px solid #c5d6c9;
+      background: #fff;
+      color: #1f3326;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .tm-ctrl-btn:hover { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+    .tm-ctrl-btn.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .tm-ctrl-btn.primary:hover { background: #144a18; }
+
     @media (max-width: 640px) {
       .hero-panel { padding: 16px; border-radius: 18px; }
       .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
@@ -969,6 +1228,7 @@
       .layer-py { font-size: 12px; }
       .layer-hz { font-size: 26px; }
       .trick-btn { width: 30px; height: 30px; font-size: 14px; top: 8px; right: 8px; }
+      .trace-btn { width: 30px; height: 30px; font-size: 13px; top: 8px; right: 43px; }
     }
   </style>
 </head>
@@ -1006,7 +1266,8 @@
       <div class="today-actions">
         <button id="todayStudyBtn" class="today-btn primary" type="button">👆 Study Today's 5</button>
         <button id="todayQuizBtn" class="today-btn" type="button">🎮 Quiz Today's 5</button>
-        <a id="todayTraceLink" class="today-btn" href="./worksheet/index.html">🖨️ Trace Today's Sheet</a>
+        <button id="todayInteractiveTraceBtn" class="today-btn" type="button">✍️ Trace Today's 5</button>
+        <a id="todayTraceLink" class="today-btn" href="./worksheet/index.html">🖨️ Print Today's Sheet</a>
         <span id="todayDoneNote" class="today-done-note"></span>
       </div>
     </section>
@@ -1127,8 +1388,62 @@
       </div>
     </div>
     <div class="dock-actions">
+      <button id="dockTraceBtn" class="dock-more" type="button">✍️ Trace</button>
       <button id="dockMoreBtn" class="dock-more" type="button">💡 Details</button>
       <button id="dockCloseBtn" class="dock-close" type="button" aria-label="Close">×</button>
+    </div>
+  </div>
+
+  <!-- Interactive Character Tracing Modal (Hanzi Writer) -->
+  <div id="traceModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tmEn">
+    <div id="traceModalCard" class="trace-modal-card">
+      <div class="trace-modal-top">
+        <div class="trace-top-left">
+          <button id="tmSpeakBtn" class="trace-spk-btn" type="button" title="Listen in Taiwan Mandarin">🔊</button>
+          <div class="trace-title-box">
+            <div id="tmEn" class="trace-en">Trace Character</div>
+            <div id="tmSub" class="trace-sub"></div>
+          </div>
+        </div>
+        <div class="trace-top-right">
+          <button id="tmMemoryBtn" class="tm-memory-btn" type="button" aria-expanded="false" aria-controls="tmMemoryDrawer" title="Toggle Memory Trick &amp; Shape Breakdown">💡 记忆条</button>
+          <button id="closeTraceModal" class="trace-close-btn" type="button" aria-label="Close">×</button>
+        </div>
+      </div>
+
+      <!-- Collapsible 2-Row Memory Bar (Sound Mnemonic + Shape Breakdown) -->
+      <div id="tmMemoryDrawer" class="tm-memory-drawer" role="region" aria-label="Character Memory Bar">
+        <div class="tm-mem-row">
+          <span class="tm-mem-tag">🔊 读音记忆句</span>
+          <span id="tmMemSound" class="tp-trick"></span>
+        </div>
+        <div class="tm-mem-row">
+          <span class="tm-mem-tag shape">🧩 字形拆解</span>
+          <span id="tmMemShape"></span>
+        </div>
+      </div>
+
+      <div id="tmCharTabs" class="tm-char-tabs"></div>
+
+      <div class="trace-stage-wrap">
+        <div id="tmCanvasBox" class="trace-canvas-box">
+          <svg class="trace-grid-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="50" y1="0" x2="50" y2="100" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="0" y1="50" x2="100" y2="50" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="0" y1="0" x2="100" y2="100" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="100" y1="0" x2="0" y2="100" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3 3"/>
+          </svg>
+          <div id="tmCanvas"></div>
+        </div>
+        <div id="tmStatus" class="tm-status">Trace the highlighted stroke!</div>
+      </div>
+
+      <div class="trace-controls">
+        <button id="tmAnimateBtn" class="tm-ctrl-btn" type="button">▶ Animate</button>
+        <button id="tmHintBtn" class="tm-ctrl-btn" type="button">💡 Hint</button>
+        <button id="tmRetryBtn" class="tm-ctrl-btn" type="button">🔄 Retry</button>
+        <button id="tmNextWordBtn" class="tm-ctrl-btn primary" type="button" style="display:none;">Next Word →</button>
+      </div>
     </div>
   </div>
 
@@ -1139,10 +1454,11 @@
   <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
 
   <!-- Official Trees Pinyin Core Modules (Site-Wide Parity) -->
+  <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
   <script src="../js/site-nav.js?v=20261219a"></script>
   <script src="../js/pinyin-pro.js"></script>
   <script src="../js/text-utils.js?v=20261218a"></script>
   <script src="../js/compiler.js"></script>
-  <script src="./kids.js?v=20261219d"></script>
+  <script src="./kids.js?v=20261219e"></script>
 </body>
 </html>

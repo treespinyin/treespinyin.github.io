@@ -12,8 +12,9 @@
     activeTopicId: null,
     activeTopicCards: [],
     selectedCardIds: new Set(), // card ids selected in topic mode
-    lexiconMap: new Map(), // single/multi hanzi -> { english, pinyin, trees_pinyin }
-    strokeDataCache: new Map(), // char -> { strokes: [...] } | null
+    lexiconMap: new Map(), // single/multi hanzi -> { english, pinyin, trees_pinyin, easy, strict }
+    lexiconItems: [], // full list for compound-word fallback lookup
+    strokeDataCache: new Map(), // char -> { strokes: [...] }
     scriptMode: 'trad', // 'trad' | 'simp'
     paperSize: 'letter', // 'letter' | 'a4'
     gridType: 'mi', // 'mi' | 'tian'
@@ -23,7 +24,9 @@
     showPy: true,
     showEn: true,
     showStrokes: true,
+    showMnemonic: true,
     dedupe: true,
+    dockChar: null,
     renderSeq: 0
   };
 
@@ -51,12 +54,22 @@
   const elChkShowPy = $('chkShowPy');
   const elChkShowEn = $('chkShowEn');
   const elChkShowStrokes = $('chkShowStrokes');
+  const elChkShowMnemonic = $('chkShowMnemonic');
   const elPreviewCount = $('previewCount');
   const elWorksheetSheet = $('worksheetSheet');
   const elSheetTitleDisplay = $('sheetTitleDisplay');
   const elSheetStudentMeta = $('sheetStudentMeta');
   const elSheetRows = $('sheetRows');
   const elDynamicPageSize = $('dynamicPageSize');
+  const elWsTrickDock = $('wsTrickDock');
+  const elWsDockSpeakBtn = $('wsDockSpeakBtn');
+  const elWsDockCh = $('wsDockCh');
+  const elWsDockTp = $('wsDockTp');
+  const elWsDockPy = $('wsDockPy');
+  const elWsDockEn = $('wsDockEn');
+  const elWsDockMnemonic = $('wsDockMnemonic');
+  const elWsDockShape = $('wsDockShape');
+  const elWsDockCloseBtn = $('wsDockCloseBtn');
 
   function escHtml(s) {
     return String(s || '')
@@ -111,9 +124,10 @@
     </svg>`;
   }
 
-  // Direct fetch of standard stroke vector JSON from jsDelivr (with unpkg backup + Simplified fallback if rare Trad 404s)
+  // Direct fetch of standard stroke vector JSON from jsDelivr (with @latest + unpkg backup + Simplified fallback)
   const STROKE_CDN_BASES = [
     'https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/',
+    'https://cdn.jsdelivr.net/npm/hanzi-writer-data@latest/',
     'https://unpkg.com/hanzi-writer-data@2.0/'
   ];
 
@@ -140,7 +154,7 @@
       const simp = toSimp(ch);
       if (simp && simp !== ch) data = await fetchStrokeJsonForChar(simp);
     }
-    state.strokeDataCache.set(ch, data);
+    if (data) state.strokeDataCache.set(ch, data);
     return data;
   }
 
@@ -153,7 +167,7 @@
     for (let step = 0; step < strokes.length; step++) {
       let pathsHtml = '';
       for (let j = 0; j <= step; j++) {
-        const fill = j === step ? '#dc2626' : '#cbd5e1';
+        const fill = j === step ? '#dc2626' : '#94a3b8';
         pathsHtml += `<path d="${strokes[j]}" fill="${fill}"></path>`;
       }
       // MakeMeAHanzi coordinate system: 1024x1024, y-flipped around baseline 900
@@ -165,6 +179,121 @@
         </span>`);
     }
     return parts.join('');
+  }
+
+  function formatMnemonicHtml(rawHtml) {
+    if (!rawHtml) return '';
+    let html = String(rawHtml);
+    if (html.includes('tp-silent') || html.includes('tp-olips')) return html;
+    const parts = html.split(/(<[^>]+>)/g);
+    for (let i = 0; i < parts.length; i++) {
+      if (parts[i].startsWith('<')) continue;
+      parts[i] = parts[i]
+        .replace(/\(O-lips\)/gi, '<span class="tp-olips">(O-lips)</span>')
+        .replace(/\(([^()]+)\)/g, (m, inner) => {
+          if (/^O-lips$/i.test(inner)) return m;
+          return `<span class="tp-silent">(${inner})</span>`;
+        });
+    }
+    return parts.join('');
+  }
+
+  function lookupMnemonicForChar(ch) {
+    const simp = toSimp(ch);
+    const trad = toTrad(ch);
+    const direct = state.lexiconMap.get(ch) || state.lexiconMap.get(simp) || state.lexiconMap.get(trad);
+    if (direct && ((direct.easy && direct.easy.html) || (direct.strict && direct.strict.html))) {
+      return {
+        html: formatMnemonicHtml((direct.easy && direct.easy.html) || (direct.strict && direct.strict.html)),
+        word: convertScript(direct.hanzi || ch),
+        english: direct.english || '',
+        isCompound: false
+      };
+    }
+    // Fallback: find a short 2-char compound word containing this character in our 6,734 lexicon
+    let fallback = null;
+    for (const it of state.lexiconItems) {
+      if (!it || !it.hanzi) continue;
+      const hz = it.hanzi.trim();
+      const hzSimp = toSimp(hz);
+      if (hz.includes(ch) || hzSimp.includes(simp)) {
+        const rawHtml = (it.easy && it.easy.html) || (it.strict && it.strict.html);
+        if (!rawHtml) continue;
+        if (!fallback || hz.length < fallback.hanzi.length) {
+          fallback = it;
+          if (hz.length <= 2) break;
+        }
+      }
+    }
+    if (fallback) {
+      return {
+        html: formatMnemonicHtml((fallback.easy && fallback.easy.html) || (fallback.strict && fallback.strict.html)),
+        word: convertScript(fallback.hanzi),
+        english: fallback.english || '',
+        isCompound: true
+      };
+    }
+    return null;
+  }
+
+  function buildShapeHint(ch, strokeData) {
+    const strokesCount = (strokeData && Array.isArray(strokeData.strokes)) ? strokeData.strokes.length : 0;
+    const radCount = (strokeData && Array.isArray(strokeData.radStrokes)) ? strokeData.radStrokes.length : 0;
+    if (strokesCount > 0 && radCount > 0) {
+      return `共 ${strokesCount} 画（部首 ${radCount} 画）· 字形拆解故事即将上线`;
+    }
+    if (strokesCount > 0) {
+      return `共 ${strokesCount} 画 · 字形拆解故事即将上线`;
+    }
+    return `字形拆解故事即将上线（预留位置）`;
+  }
+
+  function speakCharMandarin(ch) {
+    if (!ch) return;
+    try {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(ch);
+        u.lang = 'zh-TW';
+        u.rate = 0.88;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const tw = voices.find((v) => /zh[-_]TW/i.test(v.lang)) || voices.find((v) => /zh/i.test(v.lang));
+        if (tw) u.voice = tw;
+        window.speechSynthesis.speak(u);
+      }
+    } catch {}
+  }
+
+  async function openWsTrickDock(ch, enHint = '') {
+    if (!elWsTrickDock || !ch) return;
+    state.dockChar = ch;
+    const comp = compileSingleChar(ch);
+    const enText = lookupEnglishForChar(ch, enHint);
+    const mn = lookupMnemonicForChar(ch);
+    const strokeData = state.strokeDataCache.get(ch) || await loadCharStrokeData(ch);
+
+    elWsDockCh.textContent = ch;
+    elWsDockTp.textContent = comp.tp || '';
+    elWsDockPy.textContent = comp.py || '';
+    elWsDockEn.textContent = enText || '';
+    elWsDockEn.style.display = enText ? 'inline-block' : 'none';
+
+    if (mn && mn.html) {
+      elWsDockMnemonic.innerHTML = mn.isCompound
+        ? `<span style="color:#475569;font-size:12px;margin-right:4px;">[${escHtml(mn.word)} · ${escHtml(mn.english.split('/')[0].trim())}]</span>${mn.html}`
+        : mn.html;
+    } else {
+      elWsDockMnemonic.textContent = comp.tp
+        ? `Sound it out with Trees Pinyin™: ${comp.tp}`
+        : 'Sound mnemonic coming soon.';
+    }
+    elWsDockShape.textContent = buildShapeHint(ch, strokeData);
+    elWsTrickDock.classList.add('open');
+  }
+
+  function closeWsTrickDock() {
+    if (elWsTrickDock) elWsTrickDock.classList.remove('open');
+    state.dockChar = null;
   }
 
   // Collect ordered list of { ch, enHint } items to render
@@ -224,7 +353,8 @@
       } else if (i >= 1 && i <= 5) {
         charHtml = `<span class="trace-char ${shadeClass}">${escHtml(ch)}</span>`;
       }
-      row1 += `<div class="trace-cell${extraCls}">${gridSvg}${charHtml}</div>`;
+      const clickAttr = i === 0 ? ` data-trick-ch="${escHtml(ch)}" title="Click for Memory Trick (点击出记忆条)"` : '';
+      row1 += `<div class="trace-cell${extraCls}"${clickAttr}>${gridSvg}${charHtml}</div>`;
     }
     rows.push(`<div class="trace-row">${row1}</div>`);
 
@@ -267,16 +397,29 @@
       if (state.showPy && comp.py) infoPieces.push(`<span class="cm-py">${escHtml(comp.py)}</span>`);
       if (enText) infoPieces.push(`<span class="cm-en">${escHtml(enText)}</span>`);
 
+      let mnemonicHtml = '';
+      if (state.showMnemonic) {
+        const mn = lookupMnemonicForChar(item.ch);
+        if (mn && mn.html) {
+          const prefix = mn.isCompound ? `💡 ${escHtml(mn.word)}: ` : '💡 ';
+          mnemonicHtml = `<div class="char-mnemonic-line tp-trick"><span class="mn-tag">${prefix}</span>${mn.html}</div>`;
+        }
+      }
+
       const strokeBoxHtml = state.showStrokes
         ? `<div class="stroke-strip" data-stroke-idx="${idx}" data-stroke-ch="${escHtml(item.ch)}"><span class="stroke-loading">Loading stroke order…</span></div>`
         : '';
 
       return `
-        <section class="char-block">
+        <section class="char-block" data-block-ch="${escHtml(item.ch)}" data-block-en="${escHtml(item.enHint || '')}">
           <div class="char-info-row">
             <div class="char-meta-left">${infoPieces.join('')}</div>
-            <span class="cm-strokes-count" data-stroke-cnt="${idx}"></span>
+            <div class="char-meta-right">
+              <button class="char-trick-trigger no-print" type="button" data-trick-ch="${escHtml(item.ch)}" data-trick-en="${escHtml(item.enHint || '')}" title="Show Memory Trick &amp; Audio">💡 记忆条</button>
+              <span class="cm-strokes-count" data-stroke-cnt="${idx}"></span>
+            </div>
           </div>
+          ${mnemonicHtml}
           ${strokeBoxHtml}
           ${buildTraceRowsHtml(item.ch)}
         </section>`;
@@ -338,6 +481,7 @@
       if (!r.ok) return;
       const data = await r.json();
       const items = (data && Array.isArray(data.items)) ? data.items : [];
+      state.lexiconItems = items;
       for (const it of items) {
         if (!it || !it.hanzi) continue;
         const hz = it.hanzi.trim();
@@ -442,6 +586,32 @@
   elChkShowPy.addEventListener('change', () => { state.showPy = elChkShowPy.checked; renderWorksheet(); });
   elChkShowEn.addEventListener('change', () => { state.showEn = elChkShowEn.checked; renderWorksheet(); });
   elChkShowStrokes.addEventListener('change', () => { state.showStrokes = elChkShowStrokes.checked; renderWorksheet(); });
+  if (elChkShowMnemonic) {
+    elChkShowMnemonic.addEventListener('change', () => { state.showMnemonic = elChkShowMnemonic.checked; renderWorksheet(); });
+  }
+
+  // Click any character's 💡 记忆条 button or solid example box to open the Memory Bar
+  elSheetRows.addEventListener('click', (ev) => {
+    const trigger = ev.target.closest('[data-trick-ch]');
+    if (!trigger) return;
+    const ch = trigger.dataset.trickCh;
+    const block = trigger.closest('.char-block');
+    const enHint = trigger.dataset.trickEn || (block ? block.dataset.blockEn : '') || '';
+    openWsTrickDock(ch, enHint);
+    speakCharMandarin(ch);
+  });
+
+  if (elWsDockSpeakBtn) {
+    elWsDockSpeakBtn.addEventListener('click', () => {
+      if (state.dockChar) speakCharMandarin(state.dockChar);
+    });
+  }
+  if (elWsDockCloseBtn) {
+    elWsDockCloseBtn.addEventListener('click', closeWsTrickDock);
+  }
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') closeWsTrickDock();
+  });
 
   // Sync with global topbar language/script dropdown
   window.addEventListener('tp-lang-change', (ev) => {
