@@ -972,6 +972,15 @@
       state.overrides = loadOverrides();
       bookTitleEl.textContent = state.bookEntry.titleEn;
       document.title = `${state.bookEntry.titleEn} — Trees Pinyin™`;
+      const ytBtn = document.getElementById("btn-youtube");
+      if (ytBtn) {
+        if (state.bookEntry.youtubeUrl) {
+          ytBtn.href = state.bookEntry.youtubeUrl;
+          ytBtn.style.display = "inline-flex";
+        } else {
+          ytBtn.style.display = "none";
+        }
+      }
 
       const bookRes = await fetch(state.bookEntry.dataUrl, { cache: "no-store" });
       state.bookData = await bookRes.json();

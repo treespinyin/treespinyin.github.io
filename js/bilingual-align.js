@@ -353,19 +353,23 @@
       global.speakSingleOrSentence(text);
     } else if (typeof global.speakNativeBrowserTTS === 'function') {
       global.speakNativeBrowserTTS(text);
+    } else if (global.TreesTextUtils && typeof global.TreesTextUtils.speakTaiwanFemale === 'function') {
+      global.TreesTextUtils.speakTaiwanFemale(text);
     } else if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const clean = String(text).trim();
       const isSingle = clean.length === 1 && HAS_ZH.test(clean);
       const u = new SpeechSynthesisUtterance(isSingle ? `${clean}。` : clean);
       const vs = window.speechSynthesis.getVoices() || [];
-      const v = vs.find(x => /meijia|hsiaochen|國語/i.test(x.name || '')) ||
-                vs.find(x => /zh[-_]?tw|cmn[-_]?tw/i.test(x.lang || '')) ||
-                vs.find(x => /^zh|cmn/i.test(x.lang || '')) || null;
+      const excludeRe = /\b(male|kangkang|yunxi|yunjian|yunyang|yunjhe|yun-jhe|zhiwei|danny|wanlung|eddy|reed|sandy|grandpa|grandma|flo|shelley|rocko)\b|男聲|男声/i;
+      const isF = (x) => !excludeRe.test(`${x.name || ''} ${x.voiceURI || ''}`);
+      const v = vs.find(x => /mei[- ]?jia|hsiaochen|hsiaoyu|國語/i.test(x.name || '') && isF(x)) ||
+                vs.find(x => /zh[-_]?tw|cmn[-_]?tw/i.test(x.lang || '') && isF(x)) ||
+                vs.find(x => /^zh|cmn/i.test(x.lang || '') && isF(x)) || null;
       u.lang = (v && v.lang) || 'zh-TW';
       if (v) u.voice = v;
-      u.rate = isSingle ? 1.0 : 0.86;
-      u.pitch = isSingle ? 1.0 : 1.05;
+      u.rate = isSingle ? 0.92 : 0.86;
+      u.pitch = 1.04;
       window.speechSynthesis.speak(u);
     }
   }

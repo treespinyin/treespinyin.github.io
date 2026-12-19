@@ -389,6 +389,19 @@
       transform: translateY(-1px);
     }
 
+    .book-cta.youtube {
+      background: rgba(220, 38, 38, 0.16);
+      color: #fecaca;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      margin-top: 4px;
+    }
+
+    .book-cta.youtube:hover {
+      background: rgba(220, 38, 38, 0.28);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
     .book-cta.disabled {
       background: rgba(255, 255, 255, 0.08);
       color: #94a3b8;
@@ -512,7 +525,7 @@
       <a class="nav-pill" href="./index.html" style="background:#1b5e20; color:#fff; border-color:#1b5e20;">📚 Storybooks</a>
       <a class="nav-pill" href="../classics/index.html">📜 Classics</a>
       <a class="nav-pill" href="../index.html?tab=funhub">🔥 Challenges</a>
-      <button id="memberStatusBtn" class="member-badge" type="button">✨ Pro Membership</button>
+      <span id="memberStatusBtn" class="member-badge pro" style="cursor:default;">🎁 100% Free Library</span>
     </div>
   </header>
 
@@ -521,7 +534,7 @@
     <h1>Magical Chinese Myths &amp; Tang Poetry</h1>
     <p>
       Tap any character to hear crystal-clear pronunciation, reveal English-phonics memory tricks,
-      and record family storytime videos together. Every book includes a free 3-page preview.
+      and watch every full 4K animated story free right here or on YouTube.
     </p>
     <div id="categoryBar" class="category-bar" role="tablist" aria-label="Storybook Categories"></div>
   </section>
@@ -569,17 +582,9 @@
       const memberCloseBtn = document.getElementById('memberCloseBtn');
 
       function updateMemberUI() {
-        const isPro = window.TreesStoriesMembership.isProMember();
-        if (isPro) {
-          memberStatusBtn.textContent = '👑 Pro Member Active';
+        if (memberStatusBtn) {
+          memberStatusBtn.textContent = '🎁 100% Free Library';
           memberStatusBtn.classList.add('pro');
-          memberLogoutBtn.style.display = 'inline-block';
-          memberModalDesc.textContent = 'Your Pro Membership is active! You have unlimited access to every page in the Trees Pinyin Storybook Library.';
-        } else {
-          memberStatusBtn.textContent = '✨ Free Preview · Upgrade to Pro';
-          memberStatusBtn.classList.remove('pro');
-          memberLogoutBtn.style.display = 'none';
-          memberModalDesc.textContent = 'Unlock full access to every 4K interactive storybook, dual-track audio, and all upcoming Chinese myths and Tang poetry releases.';
         }
       }
 
@@ -623,18 +628,17 @@
             ? window.TreesStoriesMembership.resolveMediaUrl(book.mediaBaseUrl, book.coverUrl)
             : '';
 
-          let tierBadgeHtml = '';
-          if (isPro) {
-            tierBadgeHtml = '<span class="tier-badge free">👑 Pro Unlocked</span>';
-          } else if (book.isPro) {
-            tierBadgeHtml = `<span class="tier-badge pro">Free Preview (${freePages} Pages) · Pro Member</span>`;
-          } else {
-            tierBadgeHtml = '<span class="tier-badge free">Free Storybook</span>';
-          }
+          const tierBadgeHtml = isComingSoon
+            ? '<span class="tier-badge pro">Coming Soon</span>'
+            : '<span class="tier-badge free">🎁 100% Free</span>';
+
+          const ytHtml = (!isComingSoon && book.youtubeUrl)
+            ? `<a class="book-cta youtube" href="${book.youtubeUrl}" target="_blank" rel="noopener noreferrer">▶ Watch Full Video on YouTube</a>`
+            : '';
 
           const ctaHtml = isComingSoon
             ? '<span class="book-cta disabled">Coming Soon</span>'
-            : `<a class="book-cta primary" href="./reader.html?book=${encodeURIComponent(book.id)}">${isPro ? 'Read Full Book →' : 'Start Free Preview →'}</a>`;
+            : `<a class="book-cta primary" href="./reader.html?book=${encodeURIComponent(book.id)}">Read Full Storybook Free →</a>${ytHtml}`;
 
           return `
             <article class="book-card">

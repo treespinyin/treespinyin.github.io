@@ -1203,44 +1203,87 @@ Output ONLY the numbered English translations in the exact format "[1] English t
   }
 
 
-  // 統一鎖定「台灣國語女聲」(Meijia / HsiaoChen / HsiaoYu / Google 國語（臺灣） / Yating / Hanhan / zh-TW)
+  // 統一鎖定「台灣國語女聲」(Mei-Jia / Meijia / HsiaoChen / HsiaoYu / Google 國語（臺灣） / Yating / Hanhan / zh-TW)
+  let _cachedTwFemaleVoice = null;
   function pickTaiwanFemaleVoice() {
     if (typeof global.speechSynthesis === 'undefined' || !global.speechSynthesis.getVoices) return null;
     const all = global.speechSynthesis.getVoices() || [];
-    if (all.length === 0) return null;
+    if (all.length === 0) return _cachedTwFemaleVoice;
 
-    const maleRe = /\b(male|kangkang|yunxi|yunjian|yunyang|yunjhe|yun-jhe|zhiwei|danny|wanlung|eddy|reed|sandy|grandpa|rocko|albert|fred|ralph|junior)\b|男聲|男声/i;
-    const isFemale = (v) => !maleRe.test(`${v.name || ''} ${v.voiceURI || ''}`);
+    const excludeRe = /\b(male|kangkang|yunxi|yunjian|yunyang|yunjhe|yun-jhe|zhiwei|danny|wanlung|eddy|reed|sandy|grandpa|grandma|flo|shelley|rocko|albert|fred|ralph|junior|bahh|bells|boing|bubbles|cellos|jester|organ|superstar|trinoids|whisper|wobble|zarvox)\b|男聲|男声/i;
+    const isFemale = (v) => !excludeRe.test(`${v.name || ''} ${v.voiceURI || ''}`);
 
     // 第一優先：嚴格台灣國語女聲 (zh-TW / cmn-TW / Taiwan / 臺灣 / 台灣 / 國語)
     const twVoices = all.filter(v =>
-      (/zh[-_]?tw|cmn[-_]?tw/i.test(v.lang || '') || /taiwan|臺灣|台灣|國語|meijia|hsiaochen|hsiaoyu|yating|hanhan/i.test(v.name || ''))
+      (/zh[-_]?tw|cmn[-_]?tw/i.test(v.lang || '') || /taiwan|臺灣|台灣|國語|mei[- ]?jia|hsiaochen|hsiaoyu|yating|hanhan/i.test(v.name || ''))
       && isFemale(v)
     );
-    const twPriority = ['meijia', 'hsiaochen', 'hsiaoyu', 'google 國語', 'yating', 'hanhan', 'taiwan', '臺灣', '台灣'];
+    const twPriority = ['mei-jia', 'meijia', 'hsiaochen', 'hsiaoyu', 'google 國語', 'google mandarin', 'yating', 'hanhan', 'taiwan', '臺灣', '台灣'];
     if (twVoices.length > 0) {
       twVoices.sort((a, b) => {
-        const aS = twPriority.findIndex(k => (a.name || '').toLowerCase().includes(k));
-        const bS = twPriority.findIndex(k => (b.name || '').toLowerCase().includes(k));
+        const an = (a.name || '').toLowerCase();
+        const bn = (b.name || '').toLowerCase();
+        const aS = twPriority.findIndex(k => an.includes(k));
+        const bS = twPriority.findIndex(k => bn.includes(k));
         return (aS === -1 ? 99 : aS) - (bS === -1 ? 99 : bS);
       });
-      return twVoices[0];
+      _cachedTwFemaleVoice = twVoices[0];
+      return _cachedTwFemaleVoice;
     }
 
-    // 第二優先（僅當系統未安裝台灣語音包時）：其他清晰中文女聲
+    // 第二優先（僅當系統未安裝台灣語音包時）：其他清晰普通話女聲（避開男聲與雜音）
     const zhFemales = all.filter(v =>
-      (/zh|cmn|chi/i.test(v.lang || '') || /chinese|mandarin/i.test(v.name || '')) && isFemale(v)
+      (/zh[-_]?(cn|hans|sg)|cmn/i.test(v.lang || '') || /chinese|mandarin|普通话|普通話/i.test(v.name || '')) && isFemale(v)
     );
-    const fbPriority = ['xiaoxiao', 'ting-ting', 'tingting', 'google 普通話', 'sin-ji', 'female'];
+    const fbPriority = ['xiaoxiao', 'xiaoyi', 'ting-ting', 'tingting', 'google 普通话', 'google 普通話', 'yaoyao', 'huihui', 'female'];
     if (zhFemales.length > 0) {
       zhFemales.sort((a, b) => {
-        const aS = fbPriority.findIndex(k => (a.name || '').toLowerCase().includes(k));
-        const bS = fbPriority.findIndex(k => (b.name || '').toLowerCase().includes(k));
+        const an = (a.name || '').toLowerCase();
+        const bn = (b.name || '').toLowerCase();
+        const aS = fbPriority.findIndex(k => an.includes(k));
+        const bS = fbPriority.findIndex(k => bn.includes(k));
         return (aS === -1 ? 99 : aS) - (bS === -1 ? 99 : bS);
       });
-      return zhFemales[0];
+      _cachedTwFemaleVoice = zhFemales[0];
+      return _cachedTwFemaleVoice;
     }
     return null;
+  }
+
+  // 預熱語音清單，避免首次點擊時 getVoices() 為空而無聲或落入系統預設男聲
+  if (typeof global.speechSynthesis !== 'undefined') {
+    try {
+      pickTaiwanFemaleVoice();
+      if (typeof global.speechSynthesis.addEventListener === 'function') {
+        global.speechSynthesis.addEventListener('voiceschanged', () => {
+          _cachedTwFemaleVoice = null;
+          pickTaiwanFemaleVoice();
+        });
+      }
+    } catch (e) {}
+  }
+
+  function speakTaiwanFemale(text, opts) {
+    if (typeof global.speechSynthesis === 'undefined' || !text) return;
+    const clean = String(text).trim();
+    if (!clean) return;
+    try {
+      const synth = global.speechSynthesis;
+      synth.cancel();
+      if (synth.paused) synth.resume();
+      const isSingleChar = clean.length === 1 && /[\u4e00-\u9fff]/.test(clean);
+      const u = new SpeechSynthesisUtterance(isSingleChar ? `${clean}。` : clean);
+      const v = pickTaiwanFemaleVoice();
+      if (v) {
+        u.voice = v;
+        u.lang = v.lang || 'zh-TW';
+      } else {
+        u.lang = 'zh-TW';
+      }
+      u.rate = (opts && typeof opts.rate === 'number') ? opts.rate : (isSingleChar ? 0.92 : 0.86);
+      u.pitch = (opts && typeof opts.pitch === 'number') ? opts.pitch : 1.04;
+      synth.speak(u);
+    } catch (e) {}
   }
 
   global.TreesTextUtils = {
@@ -1261,6 +1304,7 @@ Output ONLY the numbered English translations in the exact format "[1] English t
     lookupCanonicalEnToZh: lookupSpokenEnToZh,
     lookupCanonicalZhToEn: lookupSpokenZhToEn,
     normalizeCanonicalChineseOutput,
-    pickTaiwanFemaleVoice
+    pickTaiwanFemaleVoice,
+    speakTaiwanFemale
   };
 })(typeof window !== 'undefined' ? window : self);

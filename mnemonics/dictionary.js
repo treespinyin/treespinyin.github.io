@@ -147,24 +147,46 @@
   }
 
   function speakMandarin(text) {
-    if (!('speechSynthesis' in window) || !text) return;
+    if (!text) return;
+    if (window.TreesTextUtils && typeof window.TreesTextUtils.speakTaiwanFemale === 'function') {
+      window.TreesTextUtils.speakTaiwanFemale(text);
+      return;
+    }
+    if (!('speechSynthesis' in window)) return;
     try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      const voices = window.speechSynthesis.getVoices() || [];
-      const tw = voices.find((v) => /zh[-_]TW/i.test(v.lang));
-      const cn = voices.find((v) => /zh[-_]CN/i.test(v.lang)) || voices.find((v) => /^zh/i.test(v.lang));
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      if (synth.paused) synth.resume();
+      const clean = String(text).trim();
+      const isSingle = clean.length === 1 && /[\u4e00-\u9fff]/.test(clean);
+      const u = new SpeechSynthesisUtterance(isSingle ? `${clean}。` : clean);
+      const voices = synth.getVoices() || [];
+      const excludeRe = /\b(male|kangkang|yunxi|yunjian|yunyang|yunjhe|yun-jhe|zhiwei|danny|wanlung|eddy|reed|sandy|grandpa|grandma|flo|shelley|rocko|albert|fred|ralph|junior)\b|男聲|男声/i;
+      const isFemale = (v) => !excludeRe.test(`${v.name || ''} ${v.voiceURI || ''}`);
+      const tw = voices.find((v) => /mei[- ]?jia|hsiaochen|hsiaoyu|google 國語/i.test(v.name || '') && isFemale(v))
+        || voices.find((v) => /zh[-_]?tw|cmn[-_]?tw/i.test(v.lang || '') && isFemale(v))
+        || voices.find((v) => /zh[-_]?(cn|hans)|cmn/i.test(v.lang || '') && isFemale(v));
       if (tw) {
         u.voice = tw;
-        u.lang = tw.lang;
-      } else if (cn) {
-        u.voice = cn;
-        u.lang = cn.lang;
+        u.lang = tw.lang || 'zh-TW';
       } else {
         u.lang = 'zh-TW';
       }
-      u.rate = 0.88;
-      window.speechSynthesis.speak(u);
+      u.rate = isSingle ? 0.92 : 0.86;
+      u.pitch = 1.04;
+      synth.speak(u);
+    } catch {}
+  }
+
+  // Pre-warm voices on page load so first click always speaks in Taiwan female voice
+  if ('speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.getVoices();
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', () => {
+          window.speechSynthesis.getVoices();
+        });
+      }
     } catch {}
   }
 
@@ -624,7 +646,10 @@
     const card = ev.target.closest('.word-card');
     if (!card) return;
     const entry = state.byId.get(card.dataset.id);
-    if (entry) openDetailModal(entry);
+    if (entry) {
+      speakMandarin(entry.zh_trad || entry.zh);
+      openDetailModal(entry);
+    }
   });
 
   elPrevTop.addEventListener('click', () => changePage(-1));
@@ -638,7 +663,7 @@
     if (ev.target === elDetailModal) closeDetailModal();
   });
   elDetailSpeak.addEventListener('click', () => {
-    if (state.currentEntry) speakMandarin(state.currentEntry.zh);
+    if (state.currentEntry) speakMandarin(state.currentEntry.zh_trad || state.currentEntry.zh);
   });
   elDetailToneBtn.addEventListener('click', toggleToneStory);
   elEditionTabs.addEventListener('click', (ev) => {
@@ -651,7 +676,10 @@
     const chip = ev.target.closest('.char-chip');
     if (!chip) return;
     const target = state.byId.get(chip.dataset.charId);
-    if (target) openDetailModal(target);
+    if (target) {
+      speakMandarin(target.zh_trad || target.zh);
+      openDetailModal(target);
+    }
   });
   elRateUp.addEventListener('click', () => submitVote('up'));
   elRateDown.addEventListener('click', () => submitVote('down'));

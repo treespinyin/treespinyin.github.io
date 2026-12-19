@@ -66,11 +66,9 @@
     return { ok: false, message: 'Code not recognized. Please check your confirmation email or subscribe.' };
   }
 
-  function canReadPage(bookEntry, pageIndex) {
-    if (!bookEntry || !bookEntry.isPro) return true;
-    const freePages = typeof bookEntry.freePages === 'number' ? bookEntry.freePages : 3;
-    if (pageIndex < freePages) return true;
-    return isProMember();
+  function canReadPage() {
+    // All Trees Pinyin animated storybooks are 100% free & unlocked for everyone
+    return true;
   }
 
   function resolveMediaUrl(mediaBaseUrl, assetPath) {

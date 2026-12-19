@@ -33,8 +33,9 @@
       "dataUrl": "./books/nine-colored-deer/book.json",
       "mediaBaseUrl": "https://media.treespinyin.com/books/nine-colored-deer/",
       "r2MediaBaseUrl": "https://media.treespinyin.com/books/nine-colored-deer/",
-      "freePages": 3,
-      "isPro": true,
+      "freePages": 99,
+      "isPro": false,
+      "youtubeUrl": "https://youtu.be/wd5CTLP5mpc",
       "status": "published"
     },
     {
@@ -50,8 +51,9 @@
       "dataUrl": "./books/monkey-king-peach-garden/book.json",
       "mediaBaseUrl": "https://media.treespinyin.com/books/monkey-king-peach-garden/",
       "r2MediaBaseUrl": "https://media.treespinyin.com/books/monkey-king-peach-garden/",
-      "freePages": 3,
-      "isPro": true,
+      "freePages": 99,
+      "isPro": false,
+      "youtubeUrl": "https://youtu.be/nmpHMZfHdJ4",
       "status": "published"
     },
     {
@@ -67,8 +69,9 @@
       "dataUrl": "./books/nezha-conquers-the-sea/book.json",
       "mediaBaseUrl": "https://media.treespinyin.com/books/nezha-conquers-the-sea/",
       "r2MediaBaseUrl": "https://media.treespinyin.com/books/nezha-conquers-the-sea/",
-      "freePages": 3,
-      "isPro": true,
+      "freePages": 99,
+      "isPro": false,
+      "youtubeUrl": "https://youtu.be/cx4Yj0b4Qk0",
       "status": "published"
     },
     {
@@ -84,8 +87,9 @@
       "dataUrl": "./books/change-flies-to-the-moon/book.json",
       "mediaBaseUrl": "https://media.treespinyin.com/books/change-flies-to-the-moon/",
       "r2MediaBaseUrl": "https://media.treespinyin.com/books/change-flies-to-the-moon/",
-      "freePages": 3,
-      "isPro": true,
+      "freePages": 99,
+      "isPro": false,
+      "youtubeUrl": "https://youtu.be/ZmCi2H9U7Ok",
       "status": "published"
     },
     {
@@ -101,8 +105,9 @@
       "dataUrl": "./books/nuwa-mends-the-sky/book.json",
       "mediaBaseUrl": "https://media.treespinyin.com/books/nuwa-mends-the-sky/",
       "r2MediaBaseUrl": "https://media.treespinyin.com/books/nuwa-mends-the-sky/",
-      "freePages": 3,
-      "isPro": true,
+      "freePages": 99,
+      "isPro": false,
+      "youtubeUrl": "https://youtu.be/aX6xHiPBoSI",
       "status": "published"
     },
     {
@@ -117,8 +122,8 @@
       "coverUrl": "",
       "dataUrl": "./books/quiet-night-thought/book.json",
       "mediaBaseUrl": "https://media.treespinyin.com/books/quiet-night-thought/",
-      "freePages": 3,
-      "isPro": true,
+      "freePages": 99,
+      "isPro": false,
       "status": "coming_soon"
     }
   ]
