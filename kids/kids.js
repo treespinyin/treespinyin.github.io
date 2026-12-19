@@ -28,7 +28,9 @@
     lexiconMap: null,
     lexiconPromise: null,
     toneChains: null,
-    modalEntry: null
+    modalEntry: null,
+    dockCard: null,
+    cachedUsVoice: null
   };
 
   const $ = (id) => document.getElementById(id);
@@ -61,6 +63,17 @@
   const elWmToneStory = $('wmToneStory');
   const elWmChars = $('wmChars');
   const elWmChips = $('wmChips');
+
+  // Bottom Memory Trick Dock refs
+  const elTrickDock = $('trickDock');
+  const elDockSpeakBtn = $('dockSpeakBtn');
+  const elDockEn = $('dockEn');
+  const elDockTp = $('dockTp');
+  const elDockMeta = $('dockMeta');
+  const elDockToneBtn = $('dockToneBtn');
+  const elDockTrick = $('dockTrick');
+  const elDockMoreBtn = $('dockMoreBtn');
+  const elDockCloseBtn = $('dockCloseBtn');
 
   function escHtml(s) {
     return String(s || '')
@@ -217,6 +230,52 @@
     speakEnglishTTS(card.en);
   }
 
+  function pickNaturalUsEnglishVoice() {
+    if (!('speechSynthesis' in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    if (!voices.length) return state.cachedUsVoice;
+
+    const excludeRe = /\b(albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo|fred|good news|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox|aaron|daniel|bruce|male)\b/i;
+    const isClean = (v) => !excludeRe.test(`${v.name || ''} ${v.voiceURI || ''}`);
+
+    const usClean = voices.filter((v) => /en[-_]?us/i.test(v.lang || '') && isClean(v));
+    const priority = [
+      'microsoft ava', 'microsoft aria', 'microsoft jenny', 'google us english',
+      'samantha (enhanced)', 'ava (premium)', 'zoe (premium)', 'allison (enhanced)',
+      'nicky', 'samantha', 'allison', 'victoria', 'ava', 'zoe', 'siri'
+    ];
+    if (usClean.length > 0) {
+      usClean.sort((a, b) => {
+        const an = (a.name || '').toLowerCase();
+        const bn = (b.name || '').toLowerCase();
+        const aS = priority.findIndex((k) => an.includes(k));
+        const bS = priority.findIndex((k) => bn.includes(k));
+        return (aS === -1 ? 99 : aS) - (bS === -1 ? 99 : bS);
+      });
+      state.cachedUsVoice = usClean[0];
+      return state.cachedUsVoice;
+    }
+
+    const enFallback = voices.filter((v) => /^en/i.test(v.lang || '') && isClean(v));
+    if (enFallback.length > 0) {
+      state.cachedUsVoice = enFallback[0];
+      return state.cachedUsVoice;
+    }
+    return null;
+  }
+
+  if ('speechSynthesis' in window) {
+    try {
+      pickNaturalUsEnglishVoice();
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', () => {
+          state.cachedUsVoice = null;
+          pickNaturalUsEnglishVoice();
+        });
+      }
+    } catch {}
+  }
+
   function speakEnglishTTS(enText) {
     if (!('speechSynthesis' in window) || !enText) return;
     try {
@@ -224,17 +283,15 @@
       synth.cancel();
       if (synth.paused) synth.resume();
       const u = new SpeechSynthesisUtterance(String(enText).trim());
-      const voices = synth.getVoices() || [];
-      const us = voices.find((v) => /samantha|ava|allison|google us english|aria|jenny/i.test(v.name || '') && /en[-_]?us/i.test(v.lang || ''))
-        || voices.find((v) => /en[-_]?us/i.test(v.lang || ''))
-        || voices.find((v) => /^en/i.test(v.lang || ''));
+      const us = pickNaturalUsEnglishVoice();
       if (us) {
         u.voice = us;
         u.lang = us.lang || 'en-US';
       } else {
         u.lang = 'en-US';
       }
-      u.rate = state.speed === 0.75 ? 0.72 : 0.94;
+      u.rate = state.speed === 0.75 ? 0.72 : 0.90;
+      u.pitch = 1.02;
       synth.speak(u);
     } catch {}
   }
@@ -429,11 +486,51 @@
     speakChineseCard(next);
   }
 
+  async function showTrickDock(card) {
+    if (!card || state.quizMode) return;
+    state.dockCard = card;
+    const lex = await ensureLexicon();
+    const clean = String(card.zh || '').replace(/[^\u4e00-\u9fff]/g, '');
+    const hit = lex.get(clean) || lex.get(toSimp(clean)) || lex.get(toTrad(clean)) || null;
+    const comp = compileZh(clean);
+
+    const dispZh = displayZh(clean);
+    const tp = (hit && (hit.trees_pinyin || hit.trees)) || comp.tp;
+    const py = (hit && hit.pinyin) || comp.py;
+    const tones = (hit && hit.tones) || comp.tones;
+    const trickRaw = hit
+      ? (typeof hit.easy === 'string' ? hit.easy : ((hit.easy && hit.easy.html) || (hit.strict && hit.strict.html) || ''))
+      : '';
+
+    elDockEn.textContent = card.en;
+    elDockTp.textContent = tp;
+    elDockMeta.textContent = `(${dispZh} / ${py})`;
+    if (tones) {
+      elDockToneBtn.style.display = 'inline-flex';
+      elDockToneBtn.textContent = `🎵 ${tones}`;
+    } else {
+      elDockToneBtn.style.display = 'none';
+    }
+    elDockTrick.innerHTML = trickRaw
+      ? formatMnemonicHtml(trickRaw)
+      : `Read <strong>${escHtml(tp)}</strong> aloud to say <strong>${escHtml(card.en)}</strong>!`;
+
+    elTrickDock.classList.add('open');
+    document.body.classList.add('dock-visible');
+  }
+
+  function hideTrickDock() {
+    elTrickDock.classList.remove('open');
+    document.body.classList.remove('dock-visible');
+    state.dockCard = null;
+  }
+
   function setQuizMode(enabled) {
     state.quizMode = Boolean(enabled);
     elStage.classList.toggle('quiz-mode', state.quizMode);
     elQuizBanner.classList.toggle('open', state.quizMode);
     if (state.quizMode) {
+      hideTrickDock();
       elGameModeBtn.textContent = '👆 Back to Tap-to-Read';
       elGameModeBtn.classList.remove('game-cta');
       elGameModeBtn.classList.add('game-active');
@@ -630,13 +727,29 @@
     if (enBtn) {
       triggerBounce(cardEl);
       speakEnglishCard(card);
+      showTrickDock(card);
       return;
     }
 
-    // Picture or Mandarin 3 layers -> bounce + Taiwan Female Mandarin
+    // Picture or Mandarin 3 layers -> bounce + Taiwan Female Mandarin + live Memory Trick bar
     triggerBounce(cardEl);
     speakChineseCard(card);
+    showTrickDock(card);
   });
+
+  // Bottom Memory Trick Dock events
+  elDockSpeakBtn.addEventListener('click', () => {
+    if (state.dockCard) speakChineseCard(state.dockCard);
+  });
+  elDockMoreBtn.addEventListener('click', () => {
+    if (state.dockCard) openMemoryModal(state.dockCard.zh, state.dockCard.en);
+  });
+  elDockToneBtn.addEventListener('click', () => {
+    if (state.dockCard) {
+      openMemoryModal(state.dockCard.zh, state.dockCard.en).then(() => toggleToneStory());
+    }
+  });
+  elDockCloseBtn.addEventListener('click', hideTrickDock);
 
   // Memory Modal events
   elCloseWordModal.addEventListener('click', closeMemoryModal);

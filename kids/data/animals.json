@@ -1,0 +1,20 @@
+{
+  "topicId": "animals",
+  "icon": "🐼",
+  "titleEn": "Animals",
+  "titleZh": "常见动物",
+  "cards": [
+    { "id": "cat",      "zh": "猫",   "en": "Cat",      "emoji": "🐱", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "dog",      "zh": "狗",   "en": "Dog",      "emoji": "🐶", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "panda",    "zh": "熊猫", "en": "Panda",    "emoji": "🐼", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "rabbit",   "zh": "兔子", "en": "Rabbit",   "emoji": "🐰", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "bird",     "zh": "鸟",   "en": "Bird",     "emoji": "🐦", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "fish",     "zh": "鱼",   "en": "Fish",     "emoji": "🐟", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "tiger",    "zh": "老虎", "en": "Tiger",    "emoji": "🐯", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "lion",     "zh": "狮子", "en": "Lion",     "emoji": "🦁", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "elephant", "zh": "大象", "en": "Elephant", "emoji": "🐘", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "monkey",   "zh": "猴子", "en": "Monkey",   "emoji": "🐵", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "duck",     "zh": "鸭子", "en": "Duck",     "emoji": "🦆", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "pig",      "zh": "猪",   "en": "Pig",      "emoji": "🐷", "audioUrl_zh": "", "audioUrl_en": "" }
+  ]
+}

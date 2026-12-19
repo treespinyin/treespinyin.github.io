@@ -12,6 +12,15 @@
       "subtitleEn": "Tap any yummy picture to hear Mandarin & English, or play Listen & Find!",
       "dataUrl": "./data/food-fruits.json",
       "count": 12
+    },
+    {
+      "id": "animals",
+      "icon": "🐼",
+      "titleEn": "Animals",
+      "titleZh": "常见动物",
+      "subtitleEn": "Tap your favorite animals to hear Mandarin & English, and see their memory tricks!",
+      "dataUrl": "./data/animals.json",
+      "count": 12
     }
   ]
 }
