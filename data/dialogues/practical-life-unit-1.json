@@ -1,0 +1,1572 @@
+{
+  "bookId": "practical-life-unit-1",
+  "titleEn": "Unit One: Customs, Visas, and Immigration Law Enforcement",
+  "titleZh": "",
+  "dialogues": [
+    {
+      "id": "u1-s1-airport-border-control-and-entry-interview",
+      "category": "Customs, Visas, and Immigration Law Enforcement",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Airport Border Control and Entry Interview",
+      "titleZh": "",
+      "scenarioEn": "Scenario One: Airport Border Control and Entry Interview (28 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "下一位，請走到黃線前。晚上好。",
+          "en": "Next in line, please step up to the yellow line. Good evening.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "長官晚上好。我們是一家人一起出行的，可以一起上前辦理嗎？",
+          "en": "Good evening, Officer. We are traveling together as a family. May we approach the counter together?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "可以，直系親屬可以一起到窗口辦理。請把你們的護照和海關申報單遞給我。",
+          "en": "Yes, immediate family members can come up together. Please hand me your passports and customs declaration forms.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "這是我們三個人的護照和填好的海關申報表。爸，請把帽子和眼鏡摘下來。",
+          "en": "Here are our three passports and the completed customs form. Dad, please take off your hat and glasses.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "謝謝。請問你們今天入境美國的主要目的是什麼？",
+          "en": "Thank you. What is the primary purpose of your trip to the United States today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "我們是來參加我妹妹的大學畢業典禮的，之後會在加州各地觀光旅遊。",
+          "en": "We are here to attend my younger sister's university graduation ceremony, and afterwards we will do some sightseeing across California.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "她是從哪所大學畢業的？她目前持有什麼類型的簽證？",
+          "en": "Which university is she graduating from, and what type of visa does she currently hold?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "她從加州大學洛杉磯分校碩士畢業，持有留學生簽證。這是她寫給我們的邀請函。",
+          "en": "She is graduating from the University of California, Los Angeles with a master's degree. She holds a student visa. Here is her invitation letter.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "你們打算在美國停留多長時間？回程航班是什麼時候？",
+          "en": "How long do you intend to stay in the United States, and when is your return flight?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "我們總共停留二十二天，已經訂好了六月十八號飛往台北的回程機票。",
+          "en": "We will stay for exactly twenty-two days. Our return flight to Taipei is booked for June eighteenth.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "請給我看一下列印出來的回程機票行程單和飯店預訂確認信好嗎？",
+          "en": "May I see a printed copy of your return flight itinerary and your hotel booking confirmations?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "沒問題，我把所有的確認文件都列印出來整理在這個資料夾裡了，請過目。",
+          "en": "Certainly. I have all the printed confirmation documents organized right here in this folder.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "你們在洛杉磯的第一個星期會住在哪裡？",
+          "en": "Where will you be staying during your first week in Los Angeles?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "前五個晚上我們住在我妹妹位於西木區的公寓，之後會入住舊金山和拉斯維加斯的飯店。",
+          "en": "We will stay at my sister's apartment in Westwood for the first five nights, and then check into hotels in San Francisco and Las Vegas.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "你們上一次來美國是什麼時候？那次停留了多久？",
+          "en": "When was the last time you visited the United States, and how long did you stay on that trip?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "我父母以前從未去過美國。我三年前去紐約度過一次為期十天的假。",
+          "en": "My parents have never been to the United States before. I visited New York three years ago for a ten-day vacation.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "請問你和你的父母在國內是從事什麼職業的？",
+          "en": "What do you and your parents do for a living back in your home country?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "我的父母都是退休的高中教師，我則在一家電子科技公司擔任資深軟體專案經理。",
+          "en": "My parents are both retired high school teachers, and I work as a senior software project manager at an electronics company.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "持旅遊訪客簽證在美期間，你們有任何尋找工作或從事未經許可工作的打算嗎？",
+          "en": "Do you have any intention of seeking employment or engaging in unauthorized work while here on a visitor visa?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "絕對沒有。我只向公司請了三個星期的年假，必須按時回國上班。",
+          "en": "No, definitely not. I only have three weeks of approved annual leave, so I must return to my office on schedule.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "你們全家今天隨身總共攜帶了多少現金或有價證券？",
+          "en": "How much currency or monetary instruments is your family carrying in total today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "我們三個人一共帶了三千五百美元現金，另外還帶了國際信用卡。",
+          "en": "We are carrying three thousand five hundred US dollars in cash among the three of us, along with our international credit cards.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "好的。請把右手除大拇指外的四根手指平放在綠色的玻璃掃描儀上。",
+          "en": "All right. Please place your four right fingers flat on the green glass scanner.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "像這樣嗎？需要用力往下按在玻璃上嗎？",
+          "en": "Like this? Should I press down firmly on the glass?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "對，保持不動兩秒鐘。現在請按右手大拇指，然後左手也重複完全相同的動作。",
+          "en": "Yes, hold still for two seconds. Now place your right thumb on the scanner, and then repeat the exact same process with your left hand.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "現在請往後退半步，眼睛直視前方的攝影機鏡頭拍入境照。",
+          "en": "Now please take half a step back and look straight into the camera lens for your entry photograph.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "核驗無誤。你們獲准停留最長六個月。祝賀你妹妹畢業，祝旅途愉快！",
+          "en": "Everything is verified. You are admitted for up to six months. Congratulations on your sister's graduation, and enjoy your stay!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "非常感謝您，長官。祝您有個美好的夜晚！",
+          "en": "Thank you very much, Officer. Have a wonderful evening!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u1-s2-customs-declaration-and-luggage-inspection",
+      "category": "Customs, Visas, and Immigration Law Enforcement",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Customs Declaration and Luggage Inspection",
+      "titleZh": "",
+      "scenarioEn": "Scenario Two: Customs Declaration and Luggage Inspection (27 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "女士您好，這裡是海關農業與行李查驗處。請出示您的護照和海關申報單。",
+          "en": "Excuse me, ma'am. Welcome to customs agricultural and baggage inspection. May I see your passport and declaration slip?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "長官您好。這是我的護照和列印單據。我在表格上「是否攜帶食品」那一欄勾選了「是」。",
+          "en": "Hello, Officer. Here is my passport and the printed receipt. I marked \"Yes\" on the form for bringing food items.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "感謝您提前主動申報。請先把您的兩個行李箱放到X光檢查傳送帶上。",
+          "en": "Thank you for declaring your items upfront. Please place your two suitcases onto the X-ray conveyor belt first.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "這個銀色的大行李箱有點重，我可以從旁邊的低處滾輪推進去嗎？",
+          "en": "This large silver suitcase is quite heavy. Could I slide it onto the lower rollers on the side?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "可以，請直接推上去。現在請具體告訴我，您都攜帶了哪些種類的食品或農產品？",
+          "en": "Yes, go right ahead. Now, please tell me specifically what types of food or agricultural products you are carrying.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "我帶了兩罐高山烏龍茶、一些乾香菇，還有三盒送給親戚當伴手禮的傳統糕餅。",
+          "en": "I brought two tins of high-mountain Oolong tea, some dried shiitake mushrooms, and three boxes of traditional pastries as gifts.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "那些傳統糕餅裡面含有任何肉餡、肉鬆、豬油或者完整的鹹蛋黃嗎？",
+          "en": "Do any of those traditional pastries contain meat fillings, shredded pork floss, lard, or whole salted egg yolks?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "完全沒有。我特地購買了純素食配方的鳳梨酥和杏仁餅，裡面不含任何肉類或蛋類製品。",
+          "en": "No, not at all. I specifically purchased vegetarian pineapple cakes and almond biscuits that contain zero meat or egg products.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "那泡麵或湯底料呢？很多旅客會忘記泡麵碗裡的調味粉包通常含有牛肉或雞肉萃取物。",
+          "en": "What about instant noodles or soup bases? Many travelers forget that bouillon packets inside noodle bowls often contain beef or chicken extract.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "我沒有帶任何泡麵、高湯塊或肉醬。我打包的所有食物全都是純植物性或海鮮類乾貨。",
+          "en": "I didn't bring any instant noodles, broth cubes, or meat sauces. Everything I packed is strictly plant-based or seafood-based.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "請把您的紅色行李箱推到三號查驗台並開鎖，我們需要進行人工開箱檢查。",
+          "en": "Please wheel your red suitcase over to Examination Table Three and unlock it. We need to perform a manual inspection.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "好的。我這就轉開密碼鎖，把兩個隔層的拉鍊都拉開給您看。",
+          "en": "Certainly. Let me dial the combination lock and unzip both compartments for you.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "在我伸手檢查您的行李之前，請問裡面有刀片、剪刀、針頭等尖銳物品或易碎玻璃瓶嗎？",
+          "en": "Before I reach inside your luggage, are there any sharp objects, knives, scissors, needles, or fragile glass bottles?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "沒有尖銳物品，只有在左邊有一瓶用氣泡膜牢牢包好的玻璃瓶裝黑麻油。",
+          "en": "There are no sharp items, only one glass bottle of black sesame oil wrapped securely in bubble wrap on the left side.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "我們來查看一下這幾盒糕點上的英文成分標籤。小麥麵粉、奶油、糖和鳳梨醬，這些准許放行。",
+          "en": "Let's examine the English ingredient label on these pastry boxes. Wheat flour, butter, sugar, and pineapple jam. These are permitted.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "行李箱底部這幾袋真空密封的乾草藥和紅色果實是什麼？",
+          "en": "What are these vacuum-sealed plastic pouches of dried herbs and red berries at the bottom of your suitcase?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "那些是切片的花旗參、乾枸杞和用來泡傳統養生茶的紅棗。",
+          "en": "Those are sliced American ginseng, dried goji berries, and red dates for making traditional wellness tea.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "這些乾紅棗裡面還帶有完整的果核種子，還是已經去核了？",
+          "en": "Do these dried red dates still contain whole pits or seeds inside, or have the pits been removed?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "全部都已經去核了！您看，正面標籤上清楚印著「無核乾紅棗」。",
+          "en": "They have been completely pitted! Look, the front label clearly says \"Seedless Dried Red Dates.\"",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "非常好。完整的果核可能攜帶農業病蟲害，因此只有商業包裝的無核紅棗才准許入境。",
+          "en": "Very good. Whole fruit pits can carry agricultural pests, so only commercially packaged seedless dates are allowed into the country.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "那這五盒常備成藥呢？裡面是否含有麻黃鹼、可待因或瀕危動物成分？",
+          "en": "What about these five boxes of over-the-counter medicine? Do any of them contain ephedrine, codeine, or endangered animal parts?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "沒有，這些只是普通的消化酵素片、暈車藥和草本潤喉糖，全是我個人自用的。",
+          "en": "No, these are just standard digestive enzyme tablets, motion sickness pills, and herbal throat lozenges for my own personal use.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "您是否有攜帶任何商業貨品、業務樣品，或總價值超過八百美元個人免稅額度的禮品？",
+          "en": "Are you bringing in any commercial merchandise, business samples, or gifts exceeding your personal duty-free exemption of eight hundred dollars?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "沒有，所有茶葉、香菇和糕點加起來的總價值還不到一百五十美元。",
+          "en": "No, the combined value of all the tea leaves, mushrooms, and pastries is less than one hundred and fifty dollars.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "好的，所有物品均符合農業檢疫與海關法規。感謝您的耐心與配合。",
+          "en": "All right, everything complies with agricultural and customs regulations. Thank you for your patience and cooperation.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "非常感謝您，長官。我現在可以把行李箱合上前往接機大廳了嗎？",
+          "en": "Thank you so much, Officer. May I close up my suitcases and head to the arrival hall now?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "可以，全部檢查完畢了。請順著正前方的綠色出口標誌直走。歡迎來到美國！",
+          "en": "Yes, you are all set. Just follow the green exit signs straight ahead. Welcome to the United States!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u1-s3-secondary-inspection-and-in-depth-questioning",
+      "category": "Customs, Visas, and Immigration Law Enforcement",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Secondary Inspection and In-Depth Questioning",
+      "titleZh": "",
+      "scenarioEn": "Scenario Three: Secondary Inspection and In-Depth Questioning (24 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "林先生，請在等候區坐下，並把您的手機完全關機。二次審查室裡嚴格禁止使用智慧型手機。",
+          "en": "Mr. Lin, please have a seat in the waiting area and turn off your mobile phone completely. Smartphones are strictly prohibited in the secondary inspection room.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "我明白，長官。我已經把手機關機了。請問為什麼我會被帶到這個房間呢？",
+          "en": "I understand, Officer. I have powered off my phone. May I ask why I was referred to this room?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "請走到四號辦公桌前。我們的系統標記了您的出入境記錄，因為您上次在美國停留了將近六個月，而在境外只待了三個星期就又回來了。",
+          "en": "Step up to Desk Four, please. Our system flagged your travel history because you stayed in the United States for nearly six months on your last trip, and you are returning after only three weeks abroad.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "是的，長官。上次我是來幫女兒安頓新家，之後我們一起去好幾個國家公園進行了長途自駕遊。",
+          "en": "Yes, Officer. Last time I came to help my daughter settle into her new house, and then we took a long road trip across several national parks.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "您當時有申請延期居留嗎？還是您在獲准停留期限屆滿之前就離境了？",
+          "en": "Did you apply for an extension of stay, or did you depart before your authorized admission period expired?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "我在入境記錄章上的截止日期前五天就離境了。我從來沒有逾期居留過。",
+          "en": "I departed five days before the expiration date stamped on my arrival record. I have never overstayed my visa.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "當一個人持旅遊訪客簽證在美國待的時間比在自己國家還長時，我們必須核實他是否實際上在這裡非法居住或打工。",
+          "en": "When someone spends more time inside the United States than in their home country on a visitor visa, we have to verify whether they are actually living or working here illegally.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "我完全理解您的顧慮，長官。我已經正式退休了，在國內每月都有退休金，完全沒有在這裡打工的需要或意圖。",
+          "en": "I completely understand your concern, sir. I am fully retired and receive a monthly pension back home. I have zero need or intention to work here.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "在您女兒和女婿去上班期間，您有幫她照顧孩子嗎？根據移民法，長期的無償育兒有時也會被視為未經許可的勞務行為。",
+          "en": "Did you help your daughter take care of her children while she and her husband went to work? Under immigration law, regular unpaid childcare can sometimes be viewed as unauthorized labor.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "沒有，她的孩子每個工作日都在當地的全日制托兒所上學。我只是喜歡在週末陪伴家人享受天倫之樂。",
+          "en": "No, her children are enrolled in a full-time local daycare center every weekday. I simply enjoy spending quality time with my family on weekends.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "既然如此，為什麼您三個星期前才剛離境，現在又這麼快返回美國？",
+          "en": "Then why are you returning so soon after leaving the country just three weeks ago?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "因為我的外孫這個星期六要慶祝五歲生日，我女兒特地幫我買了往返機票，好讓我不會錯過他的生日派對。",
+          "en": "Because my grandson is celebrating his fifth birthday this Saturday, and my daughter bought me a round-trip ticket so I wouldn't miss his birthday party.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "那您這次行程打算停留多長時間？",
+          "en": "How long are you planning to stay on this particular trip?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "這次只待十天。我的回程航班訂在下週一下午，因為再下個星期我在國內預約了牙科手術。",
+          "en": "Only ten days this time. My return flight is booked for next Monday afternoon, as I have a dental surgery appointment back home the following week.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "您在自己的國家擁有房產、銀行帳戶以及緊密的家庭聯繫嗎？",
+          "en": "Do you own property, bank accounts, and strong family ties in your home country?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "有的，我的妻子、大兒子和年邁的母親都住在台北。我在那裡擁有兩間公寓，這是我的房屋稅單和退休金存摺。",
+          "en": "Yes, my wife, my elder son, and my elderly mother all live in Taipei. I own two apartments there, and here is my property tax statement and pension bank book.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "我可以檢查一下您的隨身行李包，並核對您的回程機票確認單嗎？",
+          "en": "May I inspect the contents of your carry-on bag and verify your return ticket confirmation?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "當然可以，請隨意檢查。列印出來的航班行程單和我的牙科預約卡都在前面的口袋裡。",
+          "en": "Of course, please go right ahead. The printed flight itinerary and my dental appointment card are inside the front pocket.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "我們還需要做一份正式的宣誓筆錄留存歸檔。您鄭重宣誓今天所提供的所有回答均為事實嗎？",
+          "en": "We also need to take a formal sworn statement for our official records. Do you solemnly swear that all the answers you provide today are the truth?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "是的，我鄭重宣誓我所陳述的一切完全真實準確。",
+          "en": "Yes, I solemnly swear that everything I have stated is completely true and accurate.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "請核對這份我們面談筆錄的列印稿，並在頁面底部簽上您的名字。",
+          "en": "Please review this printed transcript of our interview and sign your name at the bottom of the page.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "我已經仔細閱讀完畢，並在這裡簽好名了。",
+          "en": "I have read through it carefully and signed my name right here.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "好的，林先生。我們今天准許您入境，但我只批給您三十天的有限停留期，而不是六個月。請務必按計畫搭乘下週一的航班離境。",
+          "en": "All right, Mr. Lin. We are going to admit you today, but I am granting a limited stay of thirty days instead of six months. Please make sure you depart on next Monday's flight as scheduled.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Traveler",
+          "zh": "非常感謝您的理解，長官。我一定會按時離境，並且至少隔半年以上再來探親。",
+          "en": "Thank you very much for your understanding, Officer. I will definitely depart on time and wait at least half a year before my next visit.",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u1-s4-embassy-non-immigrant-visa-interview",
+      "category": "Customs, Visas, and Immigration Law Enforcement",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Embassy Non-Immigrant Visa Interview",
+      "titleZh": "",
+      "scenarioEn": "Scenario Four: Embassy Non-Immigrant Visa Interview (26 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Consul",
+          "zh": "早上好。請把您的護照、非移民學生身分資格證明表以及簽證申請確認頁從窗口遞進來。",
+          "en": "Good morning. Please pass your passport, your Certificate of Eligibility for Nonimmigrant Student Status, and your visa application confirmation page through the slot.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "簽證官早上好。這是我的護照、學校錄取資格表和確認收據。",
+          "en": "Good morning, Officer. Here are my passport, my school admission form, and the confirmation receipt.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Consul",
+          "zh": "請先把左手四根手指放在掃描儀上。很好。請問你為什麼申請簽證去美國？",
+          "en": "Please place your left four fingers on the scanner first. Good. Now why are you applying for a visa to go to the United States?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "我要去密西根大學安娜堡分校攻讀電機工程理學碩士學位。",
+          "en": "I am going to pursue a Master of Science degree in Electrical Engineering at the University of Michigan, Ann Arbor.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Consul",
+          "zh": "你總共申請了幾所大學？收到了幾份錄取通知書？",
+          "en": "How many universities did you apply to in total, and how many admission offers did you receive?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "我一共申請了六所研究所，收到了四份錄取通知，包括喬治亞理工學院和密西根大學。",
+          "en": "I applied to six graduate schools and received four offers, including Georgia Tech and the University of Michigan.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Consul",
+          "zh": "和其他幾所大學相比，你為什麼最終選擇了密西根大學？",
+          "en": "Why did you choose the University of Michigan over the other universities?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "因為他們的積體電路實驗室是全球最頂尖的實驗室之一，而且他們的課程設置與我大學時期的研究專案高度契合。",
+          "en": "Because their integrated circuit laboratory is one of the best in the world, and their curriculum aligns closely with my undergraduate research project.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Consul",
+          "zh": "你是什麼時候從大學畢業的？畢業之後一直在做什麼？",
+          "en": "When did you graduate from your undergraduate university, and what have you been doing since graduation?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "我是去年六月取得物理學學士學位畢業的。過去這一年，我一直在當地一家科技公司擔任初級硬體工程師。",
+          "en": "I graduated in June last year with a bachelor's degree in physics. For the past year, I have been working as a junior hardware engineer at a local technology firm.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Consul",
+          "zh": "請給我看一下你的大學正式成績單、個人履歷以及碩士課程的學習計畫好嗎？",
+          "en": "Could I see your official undergraduate transcripts, your resume, and the study plan for your master's program?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "當然可以，簽證官。這是我的密封正式成績單、詳細履歷以及課程大綱。",
+          "en": "Certainly, Officer. Here are my sealed official transcripts, my detailed resume, and the course syllabus.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Consul",
+          "zh": "你在密西根大學已經選定指導教授了嗎？",
+          "en": "Have you already chosen a faculty advisor at the University of Michigan?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "因為這是一個以授課為主的碩士項目，我們會在新生訓練期間分配學術顧問，我在這裡附上了系主任的簡介資料。",
+          "en": "Since this is a coursework-based master's program, we are assigned an academic advisor during orientation, and I have included the department chair's profile here.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Consul",
+          "zh": "你表格上預估的總費用是每年七萬五千美元。請問誰來承擔你的學費和生活費？",
+          "en": "The total estimated cost on your form is seventy-five thousand dollars per year. Who will be paying for your tuition and living expenses?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "我的父母會全額資助我的學業。此外，我還獲得了系裡頒發的一萬美元優秀學生部分獎學金。",
+          "en": "My parents will fully sponsor my education. I also received a partial departmental merit scholarship of ten thousand dollars.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Consul",
+          "zh": "你的父母是做什麼工作的？他們兩人的年收入加起來是多少？",
+          "en": "What do your parents do for a living, and what is their combined annual income?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "我父親是一家城市設計研究院的首席建築師，我母親是一家進出口公司的財務總監。他們兩人的年收入折合美金約為十八萬美元。",
+          "en": "My father is a chief architect at an urban design institute, and my mother is a financial director at an import-export company. Their combined annual income is equivalent to one hundred and eighty thousand US dollars.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Consul",
+          "zh": "請把他們的在職收入證明信、報稅單以及銀行存款證明遞給我。",
+          "en": "Please hand me their employment verification letters, tax returns, and the bank certificate of deposit.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "都在這裡。這個資料夾裡有他們的在職證明信、過去兩年的銀行流水帳單以及定期存款證明。",
+          "en": "Here they are. This folder contains their employment letters, the past two years of bank statements, and the fixed deposit certificate.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Consul",
+          "zh": "你目前有任何直系親屬或近親居住在美國嗎？",
+          "en": "Do you have any immediate family members or close relatives currently residing in the United States?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "沒有，簽證官。我所有的家人和親戚都在國內生活和工作。",
+          "en": "No, Officer. All of my family members and relatives live and work in my home country.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Consul",
+          "zh": "你在美國完成碩士學位之後，有什麼職業規劃？",
+          "en": "What are your career plans after you complete your master's degree in the United States?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "我計畫畢業後立即回國，加入國內頂尖的半導體研發機構擔任資深設計工程師。",
+          "en": "I plan to return home immediately after graduation to join a leading domestic semiconductor research institute as a senior design engineer.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Consul",
+          "zh": "所有材料看起來都很齊全。你的留學簽證申請已獲批准。我們會留下你的護照，你可以在五個工作日後領取。入境時請記得把學校錄取資格表放在隨身行李中。",
+          "en": "Everything looks in order. Your student visa application is approved. We will keep your passport, and you can pick it up in five business days. Remember to carry your admission form in your hand luggage when entering the country.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "非常感謝您，簽證官！祝您有美好的一天！",
+          "en": "Thank you so much, Officer! Have a wonderful day!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u1-s5-marriage-and-family-based-green-card-interview",
+      "category": "Customs, Visas, and Immigration Law Enforcement",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Marriage and Family-Based Green Card Interview",
+      "titleZh": "",
+      "scenarioEn": "Scenario Five: Marriage and Family-Based Green Card Interview (29 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "早上好。我是移民官米勒。感謝你們的等候。請跟我沿著走廊到六號面談室。",
+          "en": "Good morning. I am Immigration Officer Miller. Thank you for waiting. Please follow me down the hallway to Interview Room Six.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Petitioner",
+          "zh": "米勒長官早上好。非常感謝您。",
+          "en": "Good morning, Officer Miller. Thank you very much.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "在坐下之前，請兩位保持站立並舉起右手，由我來主持宣誓程序。",
+          "en": "Before you take a seat, please remain standing and raise your right hands so I can administer the oath.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "你們是否鄭重宣誓或確認，今天即將陳述的一切均為事實、完全屬實且絕無虛言？",
+          "en": "Do you solemnly swear or affirm that the statements you are about to give today will be the truth, the whole truth, and nothing but the truth?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Couple",
+          "zh": "是的，我們宣誓。",
+          "en": "Yes, we do.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "謝謝，請坐。請出示你們兩人的政府核發附照片身分證件、所有有效及過期的護照，以及你們的出生公證和結婚證書原件。",
+          "en": "Thank you. Please have a seat. May I see both of your government-issued photo identifications, all current and expired passports, and your original birth and marriage certificates?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "這是我的護照、工作許可卡、出生公證書原件，以及我們在市政廳領取的結婚證書原件。",
+          "en": "Here is my passport, my Employment Authorization Document, my notarized birth certificate, and our original marriage certificate from City Hall.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Petitioner",
+          "zh": "這是我的美國護照、州政府駕照以及我的出生證明。",
+          "en": "And here is my United States passport, my state driver's license, and my birth certificate.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "我先問美國公民申請人幾個問題。你們兩位最初是在什麼時候、什麼地點、透過什麼方式認識的？",
+          "en": "Let me first ask the petitioner a few questions. How, when, and where did the two of you meet for the very first time?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Petitioner",
+          "zh": "我們是在三年前的十月，在蒙特利公園市一家四川餐廳舉辦的共同朋友生日聚餐上第一次見面的。",
+          "en": "We first met in October three years ago at a mutual friend's birthday dinner at a Sichuan restaurant in Monterey Park.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "那次聚餐之後是誰主動聯繫對方的？你們什麼時候進行了第一次正式約會？",
+          "en": "Who initiated contact after that dinner, and when did you go on your first official date?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Petitioner",
+          "zh": "那天晚上我向她要了微信，並在下一個星期六下午約她出來喝咖啡看電影。",
+          "en": "I asked for her WeChat contact that night, and I invited her out for coffee and a movie the following Saturday afternoon.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "現在，女士，請您回答。你們是什麼時候搬到一起同居的？你們目前的居住地址是哪裡？",
+          "en": "Now, ma'am, let me ask you. When did you move in together, and what is your current residential address?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "我們在去年五月訂婚之後，就一起搬進了目前位於亞凱迪亞市的兩房公寓。",
+          "en": "We moved into our current two-bedroom apartment in Arcadia in May last year, right after our engagement.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "你們雙方以前有過任何婚史嗎？你們見過彼此的父母本人嗎？",
+          "en": "Have either of you ever been married before, and have you met each other's parents in person?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "這對我們雙方來說都是初婚。他的父母就住在附近的帕薩迪納，我們幾乎每個星期天都跟他們一起吃晚飯；而我的父母在去年十一月也專程飛過來參加了我們的婚禮。",
+          "en": "This is the first marriage for both of us. His parents live nearby in Pasadena, so we have dinner with them almost every Sunday, and my parents flew over to attend our wedding ceremony last November.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "請跟我聊聊你們的居家日常細節。平時誰負責做晚飯？你們睡覺時分別睡在床的哪一側？",
+          "en": "Tell me a bit about your daily household routine. Who usually cooks dinner, and which side of the bed do each of you sleep on?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "工作日通常是我做飯，因為我下班比較早，週末則由我先生下廚。面對床頭板的話，我睡在靠窗的左邊，他睡在靠近臥室門的右邊。",
+          "en": "I usually cook on weekdays because I get off work earlier, and my husband cooks on weekends. Facing the headboard, I sleep on the left side near the window, and he sleeps on the right side closer to the bedroom door.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "你們今天帶來了哪些最新補充材料，用來證明你們真實的共同婚姻生活與財務混同？",
+          "en": "What new updated documents have you brought today to establish the bona fides of your shared marital life and commingled finances?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Petitioner",
+          "zh": "我們帶來了過去兩年的聯邦與州政府夫妻聯合報稅記錄、十二個月的聯名支票帳戶對帳單、共同簽署的租房續約合同、聯名汽車與醫療保險單，以及我們的家庭生活相冊。",
+          "en": "We brought our joint federal and state tax transcripts for the past two years, twelve months of joint checking account statements, our co-signed residential lease renewal, joint auto and health insurance policies, and our family photo album.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "我來核對一下這些銀行帳單和水電費帳單。我看到你們的薪資都直接存入這個聯名帳戶，每個月的房租也是從這裡支出的，非常清楚。",
+          "en": "Let me review these bank statements and utility bills. I see your direct deposits go into this joint account and the rent is paid from here every month. That is very clear.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "現在，女士，我需要核實您身分調整表格上的法定准入問題。您在任何國家是否曾被逮捕、傳訊、起訴或被判犯有任何罪行？",
+          "en": "Now, ma'am, I need to verify the statutory admissibility questions on your adjustment of status form. Have you ever been arrested, cited, charged, or convicted of any crime in any country?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "沒有，長官。從來沒有。",
+          "en": "No, Officer. Never.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "您是否曾違反過非移民簽證的條款，或在未獲許可的情況下在美國工作過？",
+          "en": "Have you ever violated the terms or conditions of your nonimmigrant visa status, or worked in the United States without authorization?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "沒有，長官。我始終保持合法身分，而且是在收到正式工作許可卡之後才開始工作的。",
+          "en": "No, Officer. I maintained my legal status at all times and only started working after I received my official work permit card.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "請在這個數位平板螢幕上核對您的姓名與現居地址，並用觸控筆簽名確認您的回答。",
+          "en": "Please verify your name and current address on this digital tablet screen and sign with the stylus to confirm your answers.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "所有材料看起來完全真實且合規。我今天正式批准您的綠卡申請。由於你們結婚還不滿兩年，您將在三個星期內透過郵寄收到一張兩年期的有條件永久居民卡。",
+          "en": "Everything looks completely genuine and in order. I am approving your green card application today. Since you have been married for less than two years, you will receive a two-year conditional permanent resident card in the mail within three weeks.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "請務必記得在綠卡到期前的九十天期限內，共同提交解除居留條件的申請（轉十年永久綠卡）。祝賀你們二位！",
+          "en": "Please remember to file a joint petition to remove the conditions on your residence within the ninety-day window before your card expires. Congratulations to both of you!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Couple",
+          "zh": "非常感謝您，米勒長官！祝您有美好的一天！",
+          "en": "Thank you so much, Officer Miller! Have a wonderful day!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u1-s6-naturalization-interview-and-citizenship-oath",
+      "category": "Customs, Visas, and Immigration Law Enforcement",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Naturalization Interview and Citizenship Oath",
+      "titleZh": "",
+      "scenarioEn": "Scenario Six: Naturalization Interview and Citizenship Oath (31 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "下午好，陳先生。歡迎參加您的入籍公民面談。在坐下之前，請保持站立並舉起您的右手。",
+          "en": "Good afternoon, Mr. Chen. Welcome to your naturalization interview. Please remain standing and raise your right hand before you sit down.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "您是否承諾在今天的面談過程中所說的一切均為真話、絕無虛言？",
+          "en": "Do you promise to tell the truth and nothing but the truth during this interview today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "是的，我承諾。",
+          "en": "Yes, I do.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "請坐。請出示您的面談預約通知信、永久居民綠卡、州政府駕照，以及您過去五年內使用過的所有護照。",
+          "en": "Please be seated. May I see your interview appointment notice, your Permanent Resident Card, your state driver's license, and all passports you have used over the past five years?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "都在這裡，長官。這是我的綠卡、駕照，以及我目前有效和已經過期的兩本護照。",
+          "en": "Here they are, Officer. This is my green card, my driver's license, and both my current and expired passports.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "我們先進行美國歷史與政府常識、英語閱讀和書寫測試。在公民常識部分，我最多會問您十道題，您只需要答對六道即可通過。準備好了嗎？",
+          "en": "We will begin with the American civics, reading, and writing tests. For the civics portion, I will ask you up to ten questions, and you need to answer six correctly to pass. Are you ready?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "是的，長官，我準備好了。",
+          "en": "Yes, Officer. I am ready.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "第一題：美國的最高法律是什麼？",
+          "en": "Question one: What is the supreme law of the land?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "憲法。",
+          "en": "The Constitution.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "正確。第二題：是什麼機制防止政府中的某一個部門權力過大？",
+          "en": "Correct. Question two: What stops one branch of government from becoming too powerful?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "制衡機制，或者三權分立。",
+          "en": "Checks and balances, or separation of powers.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "非常好。第三題：美國國會一共有多少名聯邦參議員？我們選出的參議員任期是幾年？",
+          "en": "Very good. Question three: How many United States Senators are there, and we elect a Senator for how many years?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "一共有「一百」名聯邦參議員，每屆任期為「六」年。",
+          "en": "There are one hundred Senators, and we elect a United States Senator for six years.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "正確。您已經連續答對了全部六道公民常識題。現在請看您面前的數位平板螢幕，把螢幕上的英文句子大聲朗讀出來。",
+          "en": "Correct. You have answered all six civics questions correctly. Now please look at the digital tablet in front of you and read the sentence on the screen out loud.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "「誰是美國第二任總統？」",
+          "en": "\"Who was the second President of the United States?\"",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "很好。現在請拿起觸控筆，在平板上聽寫以下句子：「亞當斯是第二任總統。」",
+          "en": "Great. Now please pick up the stylus and write the following sentence on the tablet: \"Adams was the second President.\"",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "我已經寫好了，長官。",
+          "en": "I have finished writing it, Officer.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "您順利通過了英語讀寫和公民常識測試。現在我們來核對您的入籍申請表。請問您的法定全名是什麼？您今天希望依法更改姓名嗎？",
+          "en": "You passed both the English and civics tests. Now let's review your application form. What is your full legal name, and do you wish to legally change your name today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "我的法定全名是陳偉明。不，我希望保留我現在的名字不作更改。",
+          "en": "My full legal name is Wei-Ming Chen. No, I would like to keep my current name as it is.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "我們來核實您的國際出入境記錄。在過去五年中，您總共離開美國幾次？在境外累計停留了多少天？",
+          "en": "Let's verify your international travel history. Over the past five years, how many total trips have you taken outside the United States, and how many total days were you abroad?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "我一共出境過四次，都是趁農曆新年假期回國探望父母，在境外累計停留了六十八天。沒有任何一次行程超過六個月。",
+          "en": "I took four trips outside the United States to visit my parents during the Lunar New Year holidays, for a combined total of sixty-eight days abroad. None of the trips lasted longer than six months.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "自從您三個月前在線上提交入籍申請表以來，您還有過任何新的出境旅行嗎？",
+          "en": "Have you taken any additional international trips since you submitted your naturalization application online three months ago?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "沒有，長官。自從提交申請表之後，我一直留在美國境內沒有出過國。",
+          "en": "No, Officer. I have remained inside the United States continuously since submitting my application.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "現在核對良好道德品行問題。自從成為永久居民以來，您是否有過任何未按規定申報聯邦、州或地方稅務的情況？",
+          "en": "Now for the good moral character questions. Have you ever failed to file a required federal, state, or local tax return since becoming a permanent resident?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "沒有，從來沒有。我每年都按時報稅，並且沒有拖欠政府任何逾期稅款。",
+          "en": "No, never. I file my taxes on time every single year, and I do not owe any overdue taxes to the government.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "在今天之前，您是否曾自稱是美國公民，或在任何聯邦、州或地方選舉中登記投票？",
+          "en": "Have you ever claimed to be a United States citizen, or registered to vote in any federal, state, or local election before today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "沒有，長官。從來沒有。",
+          "en": "No, Officer. Never.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "您是否擁護美國憲法和政體，並且願意宣讀完整的美國效忠誓詞？",
+          "en": "Do you support the Constitution and form of government of the United States, and are you willing to take the full Oath of Allegiance to the United States?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "是的，我完全擁護美國憲法，並準備好進行效忠宣誓。",
+          "en": "Yes, I do. I fully support the Constitution and am ready to take the Oath of Allegiance.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "恭喜您，陳先生！我已批准您的入籍申請。這是您的面談結果單。您的正式入籍宣誓典禮通知書將在兩個星期內寄出，典禮將於下個月在會展中心舉行。",
+          "en": "Congratulations, Mr. Chen! I am recommending your application for final approval. Here is your interview results sheet. Your official Oath Ceremony notice will be mailed to you within two weeks, and the ceremony will take place next month at the convention center.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "非常感謝您，長官！衷心感謝您今天的時間與友善接待。",
+          "en": "Thank you very much, Officer! I really appreciate your time and kindness today.",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u1-s7-biometrics-and-fingerprinting-appointment",
+      "category": "Customs, Visas, and Immigration Law Enforcement",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Biometrics and Fingerprinting Appointment",
+      "titleZh": "",
+      "scenarioEn": "Scenario Seven: Biometrics and Fingerprinting Appointment (24 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "四十二號，請到三號櫃台。先生，早上好。",
+          "en": "Number forty-two, please come to Counter Three. Good morning, sir.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "早上好。我陪我年邁的父親來做生物識別指紋採集。我可以在旁邊幫他翻譯嗎？",
+          "en": "Good morning. I am here with my elderly father for his biometrics appointment. May I interpret for him?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "當然可以。請把帶有條碼的指紋採集預約通知信和他的有效護照遞給我。",
+          "en": "Yes, of course. Please hand me his biometrics appointment notice with the barcode and his valid passport.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "這是預約通知信和他的護照。他還帶了結婚證書以備不時之需。",
+          "en": "Here is the appointment letter and his passport. He also brought his marriage certificate just in case.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "有護照和預約通知信就足夠了。首先，我們需要為他拍攝系統存檔用的數位照片。",
+          "en": "The passport and appointment notice are sufficient. First, we need to take his digital photograph for the system.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "請讓他直接站在地板上的黃色腳印標記處，面向攝影機鏡頭。",
+          "en": "Please ask him to stand directly on the yellow footprints on the floor and face the camera.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "爸，請站在這個黃色腳印上，眼睛正視前方的鏡頭。",
+          "en": "Dad, please stand right here on the yellow marks and look straight ahead at the camera.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "請讓他摘下眼鏡和帽子，並確保兩側耳朵和額頭都清晰露出來。",
+          "en": "Please ask him to remove his eyeglasses and hat, and make sure both of his ears and his forehead are clearly visible.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "來，把眼鏡和帽子交給我。下巴保持平視，表情自然放鬆就好。",
+          "en": "Here, give me your glasses and cap. Keep your chin level and maintain a neutral expression.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "請保持不動一下……很好，照片拍好了。現在請往前走到指紋掃描儀前。",
+          "en": "Hold still for one moment... Great, the photo is captured. Now please step right up to the fingerprint scanner.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "請問他的手指尖今天有任何割傷、水泡或者包紮繃帶嗎？",
+          "en": "Does he have any cuts, blisters, or bandages on his fingertips today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "沒有割傷或傷口，但因為年紀大了皮膚比較乾燥，指紋紋路可能會稍微淺一點。",
+          "en": "No cuts or wounds, but his hands are quite dry because of his age, so his fingerprints might be a bit faint.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "這在長者當中非常普遍。請讓他先用手指尖在這塊保濕擦拭墊上輕輕擦一下。",
+          "en": "That is very common among seniors. Please have him rub his fingertips gently on this moisturizing pad first.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "好的，他兩隻手都擦過了。我們應該先從哪隻手開始？",
+          "en": "Okay, he has wiped both hands. Which hand should we start with?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "我們先從右手除大拇指外的四根手指開始。請將四根手指併攏，平放在發光玻璃板的中央。",
+          "en": "Let's start with his four right fingers. Please place them flat and together in the center of the glowing glass plate.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "請告訴他手部放鬆，讓我來引導他的手指位置。現在，請用均勻穩定的力道往下按壓。",
+          "en": "Please tell him to relax his hand and let me guide his fingers. Now, press down with steady, even pressure.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "很好。現在請把右手大拇指平放在玻璃上。接著，請把左手四根手指平放上去，最後是左手大拇指。",
+          "en": "Good. Now place his right thumb flat on the glass. Next, place his four left fingers flat on the scanner, followed by his left thumb.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "現在我們需要逐一採集每根手指的滾動指紋，從指甲的一側滾動到另一側。手指請不要僵硬用力。",
+          "en": "Now we need to capture rolled prints of each individual finger, from one side of the fingernail to the other. Please do not stiffen the fingers.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "爸，手指完全放鬆，讓工作人員抓著你的手指從左往右滾動按壓就可以了。",
+          "en": "Dad, just relax your fingers completely and let the officer roll each finger from left to right.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "電腦已經清晰接收了全部十指的指紋。現在請讓他用觸控筆在這個電子簽名板的方框內簽名。",
+          "en": "The computer accepted all ten prints clearly. Now please have him sign his name inside the rectangular box on this electronic pad.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "他可以像護照上一樣，簽中文漢字姓名嗎？",
+          "en": "Can he sign his name in Chinese characters, just like on his passport?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "可以，只要是他本人的正式慣用簽名，簽中文漢字是完全沒問題的。",
+          "en": "Yes, signing in Chinese characters is completely fine as long as it is his official signature.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Technician",
+          "zh": "我已經在你們的預約通知信上蓋了完成章作為憑證。請妥善保管這份蓋章信件留存備查。今天的手續全部辦完了！",
+          "en": "I have stamped your appointment notice as proof of completion. Please keep this stamped letter for your records. You are all done for today!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "非常感謝您的耐心與協助。祝您有美好的一天！",
+          "en": "Thank you very much for your patience and help. Have a great day!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u1-s8-airport-departure-customs-and-tax-refund-inspect",
+      "category": "Customs, Visas, and Immigration Law Enforcement",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Airport Departure Customs and Tax Refund Inspection",
+      "titleZh": "",
+      "scenarioEn": "Scenario Eight: Airport Departure Customs and Tax Refund Inspection (22 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Traveler",
+          "zh": "長官您好。我想在辦理行李託運之前，先為我的增值稅退稅申請單蓋海關核驗章。",
+          "en": "Excuse me, Officer. I would like to get my value-added tax refund forms stamped before I check in my luggage.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Officer",
+          "zh": "下午好。請出示您的護照、國際航班電子機票行程單或登機證，以及所有填妥的退稅申請單。",
+          "en": "Good afternoon. Please hand me your passport, your international flight itinerary or boarding pass, and all your completed tax refund forms.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Traveler",
+          "zh": "這是我的護照、今晚飛往紐約的電子機票確認單，以及三張附有商場原始購物發票的退稅單。",
+          "en": "Here is my passport, my electronic ticket confirmation departing for New York tonight, and three tax refund forms with the original store receipts attached.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Officer",
+          "zh": "我先核對一下您的入境日期。好的，您在境內停留未滿三個月，且長期居住地在境外，符合外籍旅客離境退稅資格。",
+          "en": "Let me check your entry date. Okay, you have been in the country for less than three months, and your permanent residence is outside this jurisdiction, so you qualify for the tourist tax refund.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Officer",
+          "zh": "請問您購買的退稅商品是裝在這個大託運行李箱裡，還是在您的隨身手提行李中？",
+          "en": "Are the tax-free goods you purchased packed inside this large suitcase, or are they in your carry-on bag?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Traveler",
+          "zh": "名牌真皮手提包和冬季大衣裝在這個大行李箱裡，而高檔腕錶和鑽石戒指則放在我的隨身雙肩包裡。",
+          "en": "The designer leather handbags and winter coats are inside this large suitcase, while the luxury wristwatch and diamond ring are in my carry-on backpack.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Officer",
+          "zh": "針對價值超過五千美元的高價珠寶與名錶，海關規定您必須隨身攜帶通過安檢，並在候機大廳內的隔離區海關櫃台出示查驗。",
+          "en": "For high-value jewelry and watches exceeding five thousand dollars, customs regulations require you to take them through security and present them at the airside customs counter inside the departure lounge.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Traveler",
+          "zh": "我明白了。也就是說現在您先查驗我託運行李箱裡的商品，等過完安檢後我再把腕錶和戒指拿到裡面的櫃台核驗對嗎？",
+          "en": "I see. So right now you will inspect the items in my checked luggage, and I will show the watch and ring inside after security?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Officer",
+          "zh": "完全正確。請把您的大行李箱放在查驗台上打開，以便我對照購物發票核實手提包和服飾商品。",
+          "en": "That is correct. Please open your large suitcase on the inspection bench so I can verify the handbags and clothing items against the receipts.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Traveler",
+          "zh": "都在這裡。所有商品都是全新未使用的，還裝在專賣店原有的防塵袋裡，吊牌也都完整保留著。",
+          "en": "Here they are. Everything is brand new, unused, and still in the original boutique dust bags with the price tags attached.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Officer",
+          "zh": "我來核對一下手提包保固卡上的序列號……很好，與正式發票上列印的編號完全一致。",
+          "en": "Let me check the serial number on the handbag authenticity card... Good, it matches the number printed on the official invoice.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Officer",
+          "zh": "請記住，所有免稅退稅商品在您的航班正式離境之前，都必須保持密封且不得拆封使用。",
+          "en": "Please remember that all tax-free goods must remain sealed and unused until your flight departs the country.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Traveler",
+          "zh": "明白。我會把所有東西原封不動鎖進行李箱，稍後立刻去航空公司櫃台辦理託運。",
+          "en": "Understood. I will keep everything sealed in the suitcase and check it in with the airline right after this.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Officer",
+          "zh": "我已經為您這兩張託運行李的退稅單蓋好了海關核驗章。等您通過出境邊防檢查後，請帶著全部三張表格前往十二號登機門附近的退稅代理機構窗口。",
+          "en": "I have stamped and validated these two refund forms for your checked luggage. Once you pass through passport control, take all three forms to the Tax Refund Agency booth near Gate Twelve.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Traveler",
+          "zh": "謝謝長官。請問在退稅代理窗口，我該如何領取實際的退稅款項呢？",
+          "en": "Thank you, Officer. At the refund agency booth, how do I receive the actual tax refund money?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Refund Agent",
+          "zh": "歡迎來到退稅服務櫃台！請出示您蓋好海關章的退稅單、護照，以及您希望用來接收退稅款的信用卡。",
+          "en": "Welcome to the Tax Refund Counter! May I have your customs-stamped forms, your passport, and the credit card you would like the refund credited to?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Traveler",
+          "zh": "這是三張蓋好章的退稅單和我的護照。請問我可以選擇直接領取現金，而不是退回到信用卡裡嗎？",
+          "en": "Here are the three stamped forms and my passport. Can I choose to receive the refund in cash instead of a credit card transfer?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Refund Agent",
+          "zh": "如果您選擇現場領取現金，每張退稅單會收取少許手續費並按櫃台匯率折算；如果您選擇退回國際信用卡，則免收單據手續費。",
+          "en": "If you choose an immediate cash payout, there is a small handling fee per form and currency conversion rates apply. If you refund to an international credit card, there is no handling fee per form.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Traveler",
+          "zh": "既然如此，請把全部款項退回到我的威士信用卡裡。請問資金通常需要多久才會入帳？",
+          "en": "In that case, please refund the entire amount back to my Visa credit card. How long does it usually take for the funds to arrive?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Refund Agent",
+          "zh": "您的退稅總金額為六百四十美元。款項將在五到十個工作日內退回到您的信用卡帳單中。",
+          "en": "The total refund amount is six hundred and forty dollars. It will be credited to your card statement within five to ten business days.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Refund Agent",
+          "zh": "請在這張回執單上簽名，並保留客戶存根聯以便查詢進度。祝您飛往紐約旅途愉快！",
+          "en": "Please sign your name on this receipt slip and keep the customer copy for tracking. Have a pleasant flight back to New York!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Traveler",
+          "zh": "非常感謝您高效的服務！再見！",
+          "en": "Thank you very much for your swift service! Goodbye!",
+          "audioUrl": ""
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1404 @@
+{
+  "bookId": "practical-life-unit-2",
+  "titleEn": "Unit Two: City Hall, Department of Motor Vehicles, and Public Administration",
+  "titleZh": "",
+  "dialogues": [
+    {
+      "id": "u2-s1-applying-for-a-driver-s-license-and-written-test",
+      "category": "City Hall, Department of Motor Vehicles, and Public Administration",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Applying for a Driver's License and Written Test",
+      "titleZh": "",
+      "scenarioEn": "Scenario One: Applying for a Driver's License and Written Test (25 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "C二十八號，請到七號窗口。早上好，請問今天要辦理什麼業務？",
+          "en": "Ticket number Charlie twenty-eight, please come to Window Seven. Good morning, how may I help you today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "早上好。我有預約今天來申請我的第一張州政府駕照，並參加交通法規筆試。",
+          "en": "Good morning. I have an appointment to apply for my very first state driver's license and take the written knowledge test today.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "請問您事先在網路上填妥電子版駕照申請表了嗎？",
+          "en": "Did you fill out the electronic driver's license application form online beforehand?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "填好了，我昨晚在網上完成了申請。這是我手機上的預約確認碼。",
+          "en": "Yes, I completed the online application last night. Here is the confirmation code on my phone.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "很好。請問您想申請聯邦真實身分駕照，還是普通標準駕照？",
+          "en": "Great. Would you like to apply for a federal Real ID driver's license or a standard driver's license?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "我想申請聯邦真實身分駕照，這樣以後搭乘國內航班時就能直接使用了。",
+          "en": "I would like to apply for the Real ID so I can use it to board domestic flights in the future.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "辦理真實身分駕照，請出示您的有效護照或綠卡、社會安全卡，以及兩份印有您居住地址的紙本證明文件。",
+          "en": "For a Real ID, please present your valid passport or green card, your Social Security card, and two printed documents proving your residential address.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "這是我的綠卡、社會安全號碼通知單，還有這個月的家庭電費帳單和銀行月結單。",
+          "en": "Here is my green card, my Social Security number notice, my home electricity bill from this month, and my monthly bank statement.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "我來核對一下兩份帳單上的姓名與地址……完全吻合。請問您持有原籍國核發的有效駕照嗎？",
+          "en": "Let me verify your name and address on both bills... Everything matches perfectly. Do you hold a valid driver's license from your home country?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "有的，我已經開車十年了。這是我的原籍國駕照原件。",
+          "en": "Yes, I have been driving for ten years. Here is my original foreign driver's license.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "很好。現在我們需要進行一項快速的視力檢測。 請問您平時開車時需要戴眼鏡或隱形眼鏡嗎？",
+          "en": "Good. Now we need to conduct a quick vision screening. Do you wear eyeglasses or contact lenses when driving?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "是的，我有近視，所以開車時一定會戴近視眼鏡。",
+          "en": "Yes, I am nearsighted, so I always wear my prescription glasses while driving.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "請戴著眼鏡，用這個塑膠遮眼杓擋住左眼，然後讀出我身後視力表上第五行的英文字母。",
+          "en": "Please keep your glasses on, cover your left eye with this plastic spoon, and read the fifth line of letters on the chart hanging behind me.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "B、D、E、F、O、T。",
+          "en": "Bravo, Delta, Echo, Foxtrot, Oscar, Tango.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "非常準確。現在請換手擋住右眼，從左到右讀出右邊那一欄的第五行字母。",
+          "en": "Perfect. Now please switch hands, cover your right eye, and read the fifth line in the right column from left to right.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "A、C、G、L、P、Z。",
+          "en": "Alpha, Charlie, Golf, Lima, Papa, Zulu.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "您的矯正視力符合本州標準。請注意，您的駕照上將會印有「駕車時須配戴矯正鏡片」的限制註記。",
+          "en": "Your corrected vision meets our state requirements. Note that your license will have a corrective lens restriction printed on it.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "報名與考試規費一共是四十五美元。您可以使用銀行借記卡、信用卡或現金支付。",
+          "en": "The application and testing fee is forty-five dollars. You can pay by debit card, credit card, or cash.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "我刷借記卡。請問我今天可以選擇用中文參加電腦筆試嗎？[cite: 1]",
+          "en": "I will pay with my debit card. May I take the computer written test in Chinese today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "可以的，我們的觸控螢幕考試機提供繁體中文和簡體中文兩種版本。[cite: 1] 您傾向使用哪一種字體？",
+          "en": "Yes, our touchscreen testing terminals offer both Traditional Chinese and Simplified Chinese.[cite: 1] Which script do you prefer?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "請幫我設定為繁體中文試卷。[cite: 1] 請問考試一共有幾道題？最多允許錯幾題？",
+          "en": "Please set my test to Traditional Chinese.[cite: 1] How many questions are on the exam, and how many mistakes am I allowed?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "交通法規與路標選擇題一共有三十六道。[cite: 1] 您至少要答對三十題才算及格，也就是最多不能錯超過六道題。",
+          "en": "There are thirty-six multiple-choice questions on traffic laws and road signs.[cite: 1] You must answer at least thirty correctly, meaning you can miss no more than six questions.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "請在掃描器上按壓右手大拇指指紋，在電子板上簽名，然後在開始答題前先到九號櫃台拍攝駕照照片。[cite: 1]",
+          "en": "Please place your right thumb on the scanner, sign on the digital pad, and then step over to Station Nine to take your driver's license photo before starting the test.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Applicant",
+          "zh": "非常感謝您！等我通過筆試之後，當場就能拿到學車許可證嗎？",
+          "en": "Thank you very much! Once I pass the written test, will I receive my learner's permit right away?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Clerk",
+          "zh": "是的，通過考試後請拿著收據回到考場櫃台，考官會立即為您列印臨時學車許可證，之後您就可以預約實際道路駕駛考試了。祝您考試順利！",
+          "en": "Yes, bring your receipt back to the testing counter after you pass, and the examiner will print out your temporary learner's permit immediately so you can schedule your behind-the-wheel road test. Good luck!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u2-s2-behind-the-wheel-road-test-instructions",
+      "category": "City Hall, Department of Motor Vehicles, and Public Administration",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Behind-the-Wheel Road Test Instructions",
+      "titleZh": "",
+      "scenarioEn": "Scenario Two: Behind-the-Wheel Road Test Instructions (24 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "早上好，我是路考考官戴維斯。[cite: 1] 請留在車內，把駕駛座車窗完全搖下來，並出示您的學車許可證、有效行車執照以及汽車保險證明。",
+          "en": "Good morning. I am Examiner Davis.[cite: 1] Please stay inside your vehicle, roll down the driver's side window completely, and hand me your learner's permit, current vehicle registration, and proof of insurance.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Candidate",
+          "zh": "考官早上好。這是我的學車證、行車執照和保險單。陪同我來的持照駕駛人已經去旁邊的等候區了。",
+          "en": "Good morning, sir. Here are my permit, the registration card, and the insurance policy. My licensed accompanying driver is waiting over in the spectator area.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "謝謝。在我上車之前，我們要先完成行車前的安全檢查。[cite: 1] 請先把電門轉到通電檔，但不要啟動引擎。[cite: 1]",
+          "en": "Thank you. Before I get into the car, we will complete the pre-drive safety inspection.[cite: 1] Please turn the ignition to the accessory position without starting the engine.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Candidate",
+          "zh": "好的，現在已經通電了。[cite: 1]",
+          "en": "Okay, the power is on now.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "請先打左轉向燈，再打右轉向燈，現在請踩下腳剎車，讓我檢查您的剎車燈。[cite: 1]",
+          "en": "Please turn on your left turn signal, then your right turn signal, and now step on the foot brake so I can check your brake lights.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Candidate",
+          "zh": "左轉燈、右轉燈、踩剎車，都按好了。[cite: 1]",
+          "en": "Left signal, right signal, and foot brake pressed.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "很好。現在請演示一下左轉、右轉以及減速停車的三種標準手勢信號。[cite: 1]",
+          "en": "Good. Now please demonstrate the three arm hand signals for a left turn, a right turn, and slowing down or stopping.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Candidate",
+          "zh": "左手臂水平伸出窗外是左轉；手肘向上彎曲朝天是右轉；手臂向下伸直朝向地面則是減速或停車。[cite: 1]",
+          "en": "Extending my left arm straight out horizontally is a left turn; bending my arm upward at the elbow is a right turn; and pointing my arm straight down toward the ground is slowing down or stopping.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "正確。[cite: 1] 現在我坐進副駕駛座。請依次指出並打開雨刷、前後擋風玻璃除霧器、緊急雙閃警示燈、大燈以及手剎車（駐車剎車）。[cite: 1]",
+          "en": "Correct.[cite: 1] Now I am getting into the passenger seat. Please point to and activate your windshield wipers, your front and rear defrosters, your emergency hazard lights, your headlights, and your parking brake.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Candidate",
+          "zh": "這裡是雨刷控制桿、前後除霧器按鈕、紅色三角雙閃燈鍵、大燈旋鈕，以及中控台上的電子手剎車開關。[cite: 1]",
+          "en": "Here are the wipers, the front and rear defroster buttons, the red hazard triangle, the headlights knob, and the electronic parking brake switch right here on the console.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "請輕按一下喇叭確認功能正常。很好。在路考過程中，我會提前向您發出清晰的指令，絕不會要求您做出任何違規或不安全的動作。",
+          "en": "Tap the horn lightly to make sure it works. Good. During the drive, I will give you clear directions well in advance, and I will never ask you to do anything illegal or unsafe.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "請繫好安全帶，調整好後視鏡，啟動引擎，在確認周圍安全後駛出停車位。[cite: 1]",
+          "en": "Please fasten your seat belt, adjust your mirrors, start the engine, and pull out of the parking space when it is safe to do so.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Candidate",
+          "zh": "觀察後視鏡、打左轉燈、轉頭越過左肩檢查視覺盲點……現在起步駛出。[cite: 1]",
+          "en": "Checking my mirrors, signaling left, and looking over my left shoulder to check the blind spot... Pulling out now.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "在車道出口處，請在白色停止線後完全煞停，左右觀察有無行人，然後右轉駛入主幹道。[cite: 1]",
+          "en": "At the end of the driveway, come to a complete stop behind the white limit line, look both ways for pedestrians, and make a right turn onto the main street.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "請保持每小時三十五英里的道路限速。在安全的情況下，請向左變更車道，之後再變回右側車道。",
+          "en": "Maintain the posted speed limit of thirty-five miles per hour. When it is safe, please change lanes to the left lane, and then change back to the right lane.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Candidate",
+          "zh": "打左轉燈、看中央與側邊後視鏡、轉頭觀察左後方盲點，平穩併入左側車道。",
+          "en": "Signaling left, checking rearview and side mirrors, looking over my left shoulder for the blind spot, and smoothly merging into the left lane.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "在前方紅綠燈路口，請左轉進入住宅區街道。",
+          "en": "At the upcoming traffic light, please make a left turn into the residential neighborhood.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "現在請打右轉燈，平穩地平行靠路緣停車，右側車輪與路邊石墩的距離請保持在十八英吋以內。[cite: 1]",
+          "en": "Now please signal right and pull over smoothly parallel to the curb, keeping your right wheels within eighteen inches of the curb.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "現在請掛倒車檔，身體右轉越過右肩透過後擋風玻璃向後看，沿著路邊直線倒車大約三個車身的距離。",
+          "en": "Now put the vehicle in reverse, look back over your right shoulder through the rear window, and back up in a straight line alongside the curb for about three car lengths.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "請停在這裡。倒車非常平穩筆直。現在請打左轉燈，觀察後視鏡與盲點，重新匯入車流返回考場辦公室。[cite: 1]",
+          "en": "Stop right here. That was very steady and straight. Now signal left, check your mirrors and blind spot, and merge back into traffic to return to the testing office.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "請駛入右邊任何一個空著的考試專用停車格，掛入駐車檔，拉起手剎車，並關閉引擎熄火。",
+          "en": "Please pull into any open numbered test parking stall on the right, shift into park, engage the parking brake, and turn off the engine.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "恭喜您！您順利通過了路考，全場只有兩處輕微扣分。您的轉頭盲點觀察和車速控制都做得非常出色。[cite: 1]",
+          "en": "Congratulations! You passed your driving test with only two minor deductions. Your head checks for blind spots and speed control were excellent.[cite: 1]",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Candidate",
+          "zh": "太感謝您了，戴維斯考官！請問我現在去哪裡領取我的臨時駕照呢？",
+          "en": "Thank you so much, Examiner Davis! Where should I go now to get my interim driver's license?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Examiner",
+          "zh": "請拿著這張我簽好字的評分表進大廳到十四號窗口。他們會當場發給您一張有效期六十天的紙本臨時駕照，而正式的塑膠實體卡將在三個星期內寄送到家。",
+          "en": "Take this signed score sheet inside to Window Fourteen. They will issue a paper interim license valid for sixty days, and your official plastic Real ID card will arrive in the mail within three weeks.",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u2-s3-applying-for-business-licenses-and-building-perm",
+      "category": "City Hall, Department of Motor Vehicles, and Public Administration",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Applying for Business Licenses and Building Permits at City Hall",
+      "titleZh": "",
+      "scenarioEn": "Scenario Three: Applying for Business Licenses and Building Permits at City Hall (22 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "早上好，歡迎來到市政規劃與營業執照辦理窗口。請問今天有什麼可以幫您的？",
+          "en": "Good morning, welcome to the City Planning and Business License Counter. How can I assist you today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Merchant",
+          "zh": "早上好。我剛在主街簽下了一間商業店鋪的租約，想申請營業執照開一家中式麵館和特色食品超市。",
+          "en": "Good morning. I just signed a commercial lease on Main Street, and I would like to apply for a business license to open a Chinese noodle restaurant and a specialty grocery market.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "恭喜您創業開張。請先告訴我店鋪的確切街道地址好嗎？我需要先查詢一下市政分區規劃法規。",
+          "en": "Congratulations on your new venture. May I have the exact street address of the property so I can check the municipal zoning regulations first?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Merchant",
+          "zh": "這是我簽妥的租房合約複印件。店面位於公共圖書館對面的中央商業廣場內。",
+          "en": "Here is a copy of my signed lease agreement. The unit is located in the central commercial plaza across from the public library.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "我查一下市政分區地圖……好消息，該廣場屬於一般商業用地，因此經營零售超市與餐飲服務都是合規准許的。",
+          "en": "Let me check our zoning map... Good news, that plaza is zoned for general commercial use, so both retail grocery stores and full-service restaurants are permitted by right.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Merchant",
+          "zh": "那我就放心了。因為上一任租客是開服裝精品店的，我們需要重新裝修內部，並從頭搭建一個商用後廚。",
+          "en": "That is a huge relief. Because the previous tenant was a clothing boutique, we need to remodel the interior and build a commercial kitchen from scratch.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "由於您將店鋪用途從一般零售變更為餐飲服務，在開始任何拆除或施工之前，您必須先提交建築藍圖進行建築與安全審圖。",
+          "en": "Since you are changing the occupancy use from retail to food service, you must submit architectural blueprints for a Building and Safety Plan Check before starting any demolition or construction.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Merchant",
+          "zh": "我的持牌建築師和總包工程師這週就能畫好藍圖。請問我們一共需要提交幾套圖紙？",
+          "en": "My licensed architect and general contractor are finishing the blueprints this week. How many sets of drawings do we need to submit?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "請提交四套完整的結構、水電與暖通空調工程圖紙，並附上商用抽油煙機與隔油池的詳細規格說明。",
+          "en": "Please submit four complete sets of structural, electrical, plumbing, and mechanical drawings, along with the commercial kitchen hood and grease interceptor specifications.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Merchant",
+          "zh": "我們是否還需要同時把廚房平面佈局圖提交給郡立公共衛生局審批？",
+          "en": "Do we also need to submit the kitchen layout to the County Department of Public Health at the same time?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "是的，完全正確。在我們核發施工許可證之前，您的圖紙必須先獲得衛生局、消防局以及建築安全科的審核蓋章。",
+          "en": "Yes, absolutely. You will need stamping and approval from the Health Department, the Fire Department, and the Building Division before we can issue the construction permit.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Merchant",
+          "zh": "請問在我們提交全部建築設計圖紙之後，初次審圖通常需要多長時間？",
+          "en": "How long does the initial plan check review usually take once we submit all the architectural drawings?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "標準審核流程需要十五個工作日。如果您額外支付加急審批規費，我們可以在七個工作日內給出第一輪修改意見。",
+          "en": "Standard review takes fifteen business days. If you pay an additional expedited review fee, we can complete the first round of comments within seven business days.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Merchant",
+          "zh": "那我們一定選擇加急審批，因為房東給我們的免租裝修期只有兩個月。另外請問，店面外牆的招牌有什麼規定？",
+          "en": "We will definitely choose the expedited review because our rent free period is only two months. What about our exterior storefront sign?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "任何發光外牆招牌都需要單獨申請招牌許可證。根據市政法規，招牌總面積按店面門頭寬度計算，每英尺寬度不得超過一平方英尺。",
+          "en": "Every illuminated exterior sign requires a separate Sign Permit. Under city ordinances, the total sign area cannot exceed one square foot per linear foot of building frontage.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Merchant",
+          "zh": "我們的店面招牌上可以同時使用醒目的中文字體搭配英文店名嗎？",
+          "en": "Can our storefront sign display large Chinese characters alongside the English business name?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "可以的，本市非常歡迎雙語招牌。不過為了方便消防與警務緊急出警辨識，英文店名與門牌號碼必須至少佔招牌版面的百分之三十以上。",
+          "en": "Yes, bilingual signs are very welcome in our city. However, for emergency fire and police dispatch purposes, the English name and street number must cover at least thirty percent of the sign face.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Merchant",
+          "zh": "這非常合理。我會交代招牌製作公司嚴格按照這個比例設計，並準備好效果圖來報批。",
+          "en": "That makes complete sense. I will instruct the sign fabrication company to follow those exact proportions and prepare the rendering for approval.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "此外，在您申請最終的市政營業執照稅務證書之前，請準備好您的聯邦雇主稅號以及州政府銷售許可證。",
+          "en": "Also, before you apply for your final city business license tax certificate, please bring your Federal Employer Identification Number and your State Seller's Permit.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Merchant",
+          "zh": "我公事包裡已經帶齊了公司註冊章程、聯邦稅號以及銷售許可證。",
+          "en": "I already have our corporate registration articles, federal tax number, and seller's permit right here in my briefcase.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "太棒了！等您的裝修工程師完成施工，並通過建築、消防與衛生局的最終驗收後，我們就會當場為您核發房屋使用許可證與營業執照。",
+          "en": "Wonderful! Once your contractor finishes the remodeling and passes the final building, fire, and health inspections, we will issue your Certificate of Occupancy and Business License on the spot.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Merchant",
+          "zh": "非常感謝您把整個審批流程解釋得這麼清楚！我這個星期五就帶建築師過來提交設計藍圖。",
+          "en": "Thank you so much for explaining the entire workflow so clearly! I will return on Friday with my architect to submit the blueprints.",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u2-s4-health-department-restaurant-food-safety-inspect",
+      "category": "City Hall, Department of Motor Vehicles, and Public Administration",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Health Department Restaurant Food Safety Inspection",
+      "titleZh": "",
+      "scenarioEn": "Scenario Four: Health Department Restaurant Food Safety Inspection (25 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "下午好。我是郡立公共衛生局的衛生檢查員卡特，這是我的公務執法證件。我今天來進行例行的突擊食品安全抽檢。",
+          "en": "Good afternoon. I am Health Inspector Carter from the County Department of Public Health. Here is my official badge. I am here to conduct an unannounced routine food safety inspection.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Owner",
+          "zh": "卡特檢查員下午好，歡迎檢查！我是這家餐廳的老闆兼後廚經理，請直接進後廚查看。",
+          "en": "Good afternoon, Inspector Carter. Welcome! I am the restaurant owner and kitchen manager. Please come right into the kitchen.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "謝謝。在我們巡視備餐區之前，請先出示您的食品安全管理師證書，以及今天所有當班後廚員工的健康操作證。",
+          "en": "Thank you. Before we walk through the food preparation area, please show me your Certified Food Protection Manager certificate and the food handler cards for all kitchen staff on duty.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Owner",
+          "zh": "這個資料夾裡有我的管理師證書、每位員工的有效食品安全操作證，以及我們每個月的專業滅蟲消殺服務單據。",
+          "en": "Here is the binder containing my manager certificate, every employee's valid food handler card, and our monthly pest control service invoices.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "您的文件檔案與除蟲消殺記錄整理得很規範。現在我先在你們的專用洗手槽洗個手。很好，熱水供應正常，抗菌洗手液和一次性擦手紙也都備得很齊全。",
+          "en": "Your paperwork and pest control logs are well organized. Now let me wash my hands at your handwashing sink first. Good, you have hot running water, antibacterial soap, and single-use paper towels fully stocked.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Owner",
+          "zh": "是的，我們嚴格要求每位廚師和服務員在戴上一次性手套之前，必須用溫水洗手至少二十秒。",
+          "en": "Yes, we strictly require every chef and server to wash their hands for at least twenty seconds before putting on disposable gloves.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "現在我用探針溫度計來檢查步入式凍庫和冷藏櫃。所有易腐敗的冷藏食材都必須保持在華氏四十一度（攝氏五度）或以下。",
+          "en": "Now let's check the walk-in refrigerator and cold holding units with my probe thermometer. All potentially hazardous cold foods must be kept at or below forty-one degrees Fahrenheit.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Owner",
+          "zh": "我們每天早晚都會測量並記錄冰箱溫度。步入式冷藏庫上的電子溫度計目前顯示為華氏三十八度。",
+          "en": "We check and record the refrigerator temperatures every morning and afternoon. The digital gauge on the walk-in cooler currently reads thirty-eight degrees Fahrenheit.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "庫內環境溫度很好，確實是三十八度。但是請看這個立式冷藏櫃裡的層架擺放：你們把一盤醃製生雞肉放在了最上層，正下方就是熟麵條和洗好的蔬菜。",
+          "en": "The ambient temperature is good, thirty-eight degrees. However, look at the shelving arrangement inside this reach-in cooler. You have a tray of raw marinated chicken placed on the top shelf directly above cooked noodles and washed vegetables.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Owner",
+          "zh": "哎呀！肯定是中午用餐高峰期幫廚忙中出錯放錯了位置。我知道生禽肉必須永遠放在最底層，以防止血水滴落造成交叉污染。",
+          "en": "Oh! The prep cook must have put it there by mistake during the lunch rush. I know raw poultry always needs to go on the very bottom shelf to prevent cross-contamination.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "完全正確。生家禽放最底層，生牛豬肉放中間層，即食熟食和蔬菜必須放在最上層。請現在立即把那盤生雞肉移到最底層架子上，並用保鮮膜封好。",
+          "en": "Exactly. Raw poultry on the bottom shelf, raw beef and pork above that, and ready-to-eat cooked foods on the top shelves. Please relocate that tray of raw chicken to the bottom rack right now and cover it with plastic wrap.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Owner",
+          "zh": "我已經把生雞肉移到最底層並密封好，同時把上層隔板徹底消毒擦拭乾淨了。",
+          "en": "I have moved the raw chicken to the bottom shelf, sealed it tightly, and sanitized the upper shelf right away.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "謝謝您當場立即整改。另外請務必確保所有存放超過二十四小時的預製醬料與熟高湯容器上，都貼有清晰的備餐日期標籤。",
+          "en": "Thank you for correcting it on the spot. Also, make sure every container of prepped sauces and cooked broth stored for more than twenty-four hours has a clear date-marking label.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Owner",
+          "zh": "檢查員請看容器側面這裡，我們都貼了彩色分類標籤，並用防水馬克筆清楚寫上了製作日期與廢棄截止日期。",
+          "en": "Look right here on the side of the containers, Inspector. We use color-coded stickers with the preparation date and discard date written in permanent marker.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "這個做法非常專業。現在我來測量保溫台裏紅燒牛肉湯的熱藏溫度，必須保持在華氏一百三十五度或以上。",
+          "en": "That is very good practice. Now let me test the hot holding temperature of your braised beef soup on the steam table. It must be maintained at one hundred and thirty-five degrees Fahrenheit or above.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Owner",
+          "zh": "我們在營業時間內一直把保溫台的火力開在中高檔。",
+          "en": "We keep the steam table burner on medium-high throughout service hours.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "溫度計顯示華氏一百六十二度，完全處於安全範圍內。現在我們去洗碗間檢查。",
+          "en": "The thermometer reads one hundred and sixty-two degrees Fahrenheit, which is well within the safe zone. Now let's move over to the dishwashing area.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "請問你們的商用自動洗碗機是採用高溫熱水消毒，還是使用含氯化學消毒液？",
+          "en": "Does your commercial mechanical dishwasher sanitize dishes using high-temperature hot water or chemical chlorine sanitizer?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Owner",
+          "zh": "我們用的是低溫化學消毒洗碗機。我現在馬上啟動清洗程序，方便您用餘氯試紙檢測最後一道漂洗水的濃度。",
+          "en": "It is a low-temperature chemical sanitizing machine. Let me run a cycle right now so you can test the final rinse water with your chlorine test strips.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "我們把試紙浸入漂洗水中……試紙變成了深紫色，顯示消毒液濃度為百萬分之五十，完全符合法定消毒標準。",
+          "en": "Let's dip the test strip into the rinse water... The strip turned dark purple, indicating fifty parts per million of chlorine sanitizer. That is the exact required concentration.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "我再檢查一下三格洗菜池下方以及後門進貨口周圍，看看有沒有老鼠、蟑螂蹤跡或者門縫過大的問題。",
+          "en": "Let me inspect underneath the three-compartment sink and along the back delivery door for any signs of rodents, cockroaches, or gaps under the door.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Owner",
+          "zh": "我們上個月剛在後門底部加裝了全新的金屬防鼠門縫條，而且所有大米和麵粉袋都放在離地六英吋高的金屬架上。",
+          "en": "We installed a new metal door sweep on the back door last month, and all dry rice and flour bags are stored on metal racks six inches off the floor.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "地面、隔油池和儲物架都非常乾淨，後門也密封得很嚴實。除了剛才生雞肉擺放位置扣了輕微的幾分並已當場改正外，你們今天的總分是一百分裡的九十六分。",
+          "en": "The floors, grease traps, and storage racks are very clean, and the back door is tightly sealed. With only one minor deduction for the raw chicken placement that you corrected immediately, your total score today is ninety-six out of one hundred.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Inspector",
+          "zh": "你們繼續保持前窗上的「A級」衛生評級標牌。請在這份電子檢查報告上簽字，我現在去店門口幫你們貼上新的A級標誌。",
+          "en": "You retain your Grade \"A\" placard in the front window. Please sign on this digital inspection report, and I will post the new Grade \"A\" card by your entrance.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Owner",
+          "zh": "非常感謝您，卡特檢查員！我們一定督促全體後廚員工每天嚴格落實生熟食分開存放的規範。",
+          "en": "Thank you very much, Inspector Carter! We will make sure all kitchen staff strictly follow the raw and cooked food separation rules every single day.",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u2-s5-applying-for-senior-healthcare-and-food-assistan",
+      "category": "City Hall, Department of Motor Vehicles, and Public Administration",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Applying for Senior Healthcare and Food Assistance at Social Services",
+      "titleZh": "",
+      "scenarioEn": "Scenario Five: Applying for Senior Healthcare and Food Assistance at Social Services (26 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "王老太太早上好，歡迎來到郡立公共社會福利局。請坐。",
+          "en": "Good morning, Mrs. Wong. Welcome to the County Department of Public Social Services. Please have a seat.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Senior",
+          "zh": "姑娘早上好。我不太會說英文，看著這一大堆英文申請表格實在頭暈眼花。",
+          "en": "Good morning, young lady. My English is very limited, and I get confused looking at all these English application forms.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "請完全不用擔心。我會說國語和粵語，而且我已經準備好了全套中文版表格，今天會一步一步幫您申請各項福利。",
+          "en": "Please don't worry at all. I speak Mandarin and Cantonese, and I have prepared all the Chinese version forms to help you apply for your benefits step by step today.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Senior",
+          "zh": "那太好了！我上個月剛滿六十五歲，想來申請長者低收入醫療白卡和每個月的食品補助券。",
+          "en": "That is wonderful! I turned sixty-five last month, and I would like to apply for low-income senior medical coverage and monthly food assistance.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "補祝您生日快樂！首先，請出示您的永久居民綠卡或入籍公民紙、州立身分證以及社會安全卡好嗎？",
+          "en": "Happy belated birthday! First, may I see your Permanent Resident Card or naturalization certificate, your state identification card, and your Social Security card?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Senior",
+          "zh": "這是我的入籍公民證書、加州身分證和社會安全卡。我是兩年前入籍成為公民的。",
+          "en": "Here is my naturalization certificate, my California identification card, and my Social Security card. I became a citizen two years ago.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "謝謝您。請問您目前是一個人獨居，還是和成年子女住在一起？",
+          "en": "Thank you. Do you live by yourself right now, or do you live with your adult children?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Senior",
+          "zh": "我一個人在唐人街租了一間小單間住，平時自己單獨買菜做飯。這是我的租房合約和水電費帳單。",
+          "en": "I rent a small studio room by myself in Chinatown, and I buy and cook my own meals separately. Here is my rental lease agreement and my utility bill.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "因為您是獨居且自己單獨買菜做飯，所以在審核醫療白卡與營養補充援助計畫（糧食券）時，您會被認定為獨立的一人家庭戶。",
+          "en": "Since you live alone and purchase and prepare food separately, you are considered an independent household of one person for both Medicaid and the Supplemental Nutrition Assistance Program.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "請問您目前每個月的總收入是多少？銀行帳戶裡有多少存款？",
+          "en": "What is your total monthly income right now, and do you have any savings in your bank account?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Senior",
+          "zh": "我每個月只領取六百八十美元的社會安全退休金，支票帳戶裡大約有一千五百美元存款。",
+          "en": "I only receive six hundred and eighty dollars a month in Social Security retirement benefits, and I have about one thousand five hundred dollars in my checking account.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Senior",
+          "zh": "這是我最新的銀行月結單，以及今年的社安金核定通知信。",
+          "en": "Here is my latest bank statement and my Social Security benefit award letter from this year.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "根據本州最新的法規，醫療白卡已經徹底取消了資產存款限制，而且您的月收入遠低於聯邦貧困線標準。",
+          "en": "Under the new state regulations, the asset limit for Medicaid has been completely eliminated, and your monthly income is well below the federal poverty threshold.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "這意味著您符合全額免費醫療白卡的資格，每月自付額為零。它可以涵蓋您的門診看病、住院、處方藥、牙科護理以及配眼鏡費用。",
+          "en": "This means you qualify for full-scope Medicaid with zero monthly share of cost. It will cover your doctor visits, hospital stays, prescription medications, dental care, and eyeglasses.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Senior",
+          "zh": "真是太感恩了！如果我將來年紀更大、需要有人幫忙做家務，它也包日間保健中心和居家護理服務嗎？",
+          "en": "What a blessing! Does it also cover adult day health care centers and in-home supportive care if I need help with housework in the future?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "包的！等您的醫療白卡生效後，我們就可以為您轉介居家護理支持計畫，派護工上門幫您做飯、打掃衛生並陪您去看醫生。",
+          "en": "Yes! Once your Medicaid is active, we can refer you to the In-Home Supportive Services program so a caregiver can come help you cook, clean, and go to medical appointments.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Senior",
+          "zh": "太謝謝你了！那每個月的糧食券卡呢？我可以領到多少錢？去哪裡可以用？",
+          "en": "Thank you so much! What about the monthly food benefit card? How much will I receive, and where can I use it?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "根據您的收入扣除房租支出後，您獲批了最高額度的食品補助，每個月有兩百九十一美元。",
+          "en": "Based on your income and rent deduction, you are approved for the maximum monthly food benefit of two hundred and ninety-one dollars.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "這筆錢會在每個月五號自動充入這張電子福利轉帳卡（EBT卡）裡。您可以像刷借記卡一樣，在幾乎所有華人超市和農夫市場刷卡購買大米、肉類、鮮魚、蔬菜和水果。",
+          "en": "The funds will be loaded automatically onto this plastic Electronic Benefit Transfer card on the fifth day of every month. You can swipe it just like a debit card at almost all Chinese supermarkets and farmers' markets to buy rice, meat, fish, vegetables, and fruit.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Senior",
+          "zh": "我可以用這張食品卡在超市熟食部買熱的燒鴨或者熱點心嗎？",
+          "en": "Can I use the food card to buy hot roasted duck or hot dim sum at the supermarket deli counter?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "普通的食品福利只涵蓋未烹煮的生鮮食材與冷食，不能買熱熟食。不過因為您是年長者，我已經幫您開通了「長者餐廳熱食計畫」，您可以在貼有橙色標誌的合作餐廳直接刷卡買熱飯菜。",
+          "en": "Standard food benefits only cover uncooked grocery items and cold foods, not hot prepared meals. However, since you are a senior, I have enrolled you in the Restaurant Meals Program, which allows you to buy hot meals at participating restaurants with the orange sticker on their door.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Senior",
+          "zh": "你考慮得太周到了！我還聽說政府有補助的老年公寓可以排隊申請，你能順便幫我填表嗎？",
+          "en": "You are so thoughtful! I also heard there is a waiting list for subsidized senior apartments. Can you help me apply for that too?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "當然可以。這是市政補貼老年公寓的申請表，我已經幫您把所有的個人資料和收入資訊用英文填好了。",
+          "en": "Certainly. Here is the municipal subsidized senior housing application form. I have filled in all your personal details and income information in English for you.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "請核對這三頁上的姓名、出生日期和月收入，確認無誤後在畫了紅色勾勾的地方簽上您的名字就可以了。",
+          "en": "Please review your name, birth date, and monthly income on these three pages, and sign your name right next to the red checkmarks.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Senior",
+          "zh": "全都準確無誤，我把三頁都簽好名了。姑娘，打從心底裡謝謝你！",
+          "en": "Everything is accurate. I have signed all three pages. Thank you from the bottom of my heart, young lady!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Caseworker",
+          "zh": "您太客氣了，王老太太！這是您的福利卡和我的直線分機號碼。以後如果收到任何看不懂的信件，隨時打電話找我。",
+          "en": "You are very welcome, Mrs. Wong! Here is your temporary benefit card and my direct phone extension. Call me anytime if you receive any letters you don't understand.",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u2-s6-speaking-at-a-city-council-public-hearing-on-com",
+      "category": "City Hall, Department of Motor Vehicles, and Public Administration",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Speaking at a City Council Public Hearing on Community Safety and Planning",
+      "titleZh": "",
+      "scenarioEn": "Scenario Six: Speaking at a City Council Public Hearing on Community Safety and Planning (19 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Mayor",
+          "zh": "現在我們針對第四項議程開放公眾發言：關於市中心商業區治安預算，以及市政交通與分區規劃提案。",
+          "en": "We will now open the floor for public comments regarding Agenda Item Four: the downtown commercial district security budget and the proposed municipal traffic and zoning plan.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "City Clerk",
+          "zh": "每位登記發言人有在講台發言三分鐘的時間。當黃燈閃爍時，代表還剩最後三十秒。有請第一位發言人，華人商會會長陳先生及社區居民代表。",
+          "en": "Each registered speaker will have three minutes at the podium. When the yellow light flashes, you have thirty seconds remaining. First speaker, Mr. Robert Chen, President of the Chinatown Merchants Association, accompanied by community residents.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Merchant Representative",
+          "zh": "尊敬的市長、各位市議員，大家晚上好。我叫陳羅伯，今晚我代表華人商業區超過兩百家小商戶業主與長者居民前來發言。",
+          "en": "Honorable Mayor, respected City Council members, good evening. My name is Robert Chen, and I am speaking tonight on behalf of over two hundred small business owners and senior residents in the Chinatown district.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Mayor",
+          "zh": "歡迎您，陳先生。也感謝今晚所有來到市政廳現場的華人社區居民。請開始您的陳述。",
+          "en": "Welcome, Mr. Chen. Thank you to all the Chinatown residents who came to City Hall tonight. Please proceed with your testimony.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Merchant Representative",
+          "zh": "在過去三個月裡，我們商業街夜間砸窗入室盜竊、砸車窗偷竊以及針對老年行人的搶劫案件急劇上升。",
+          "en": "Over the past three months, our commercial street has experienced a severe surge in nighttime smash-and-grab burglaries, car break-ins, and robberies targeting elderly pedestrians.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Merchant Representative",
+          "zh": "就在上週二晚上，有三家餐廳和一家老字號中藥行被砸碎了店門玻璃，造成數萬美元的財產損失與貨物被盜。",
+          "en": "Just last Tuesday night, three restaurants and a family-owned herbal pharmacy had their glass storefronts shattered, resulting in tens of thousands of dollars in property damage and lost inventory.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Councilmember",
+          "zh": "陳先生，我們對商戶們的遭遇深感同情。請問這些案件都已經向轄區警察局報案了嗎？",
+          "en": "Mr. Chen, we deeply sympathize with the business owners. Have these incidents all been reported to the local police precinct?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Merchant Representative",
+          "zh": "都報案了，議員先生。但是許多第一代移民商戶在撥打非緊急報警電話時面臨語言障礙，而且深夜警方的出警反應時間往往超過四十五分鐘。",
+          "en": "Yes, Councilmember. However, many first-generation immigrant merchants face a language barrier when calling the non-emergency line, and police response times late at night often exceed forty-five minutes.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Merchant Representative",
+          "zh": "因此，我們社區今晚向市議會提出三項迫切訴求。第一，我們強烈敦促市政府撥款，在唐人街最核心的四個街區增設高清治安監控攝像頭，並換裝更明亮的路燈。",
+          "en": "Therefore, our community has three urgent requests for the City Council tonight. First, we strongly urge the city to allocate funds to install high-definition security cameras and brighter street lighting along the four main blocks of Chinatown.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Merchant Representative",
+          "zh": "第二，我們請求在每天傍晚六點至凌晨兩點之間，在商業街走廊增派雙語徒步巡邏警員與夜間駐點警車。",
+          "en": "Second, we request dedicated bilingual foot patrols and night-shift police cruisers stationed in our commercial corridor between six o'clock in the evening and two o'clock in the morning.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Resident Representative",
+          "zh": "尊敬的各位議員，請允許我針對第五街的交通與收容所規劃提案補充一點意見。",
+          "en": "Honorable Councilmembers, if I may add a point regarding the proposed traffic and shelter zoning plan on Fifth Street.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Mayor",
+          "zh": "女士請講，您的發言時間還有剩餘。",
+          "en": "Please go ahead, ma'am. Your time is still running.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Resident Representative",
+          "zh": "市政府目前提議取消第五街的四十個路邊停車位，並打算緊挨著我們的華人長者活動中心和雙語小學興建一座大型臨時遊民收容所。",
+          "en": "The city is proposing to eliminate forty street parking spaces on Fifth Street and build a large temporary shelter right next to our Chinatown senior center and bilingual elementary school.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Resident Representative",
+          "zh": "雖然我們社區富有同情心並支持幫助無家可歸者，但在缺乏足夠精神健康安保配套的情況下，將高密度收容所直接設在弱勢長者與年幼學童旁邊，引發了社區極大的安全隱憂。",
+          "en": "While our community is compassionate and supports helping unhoused individuals, placing a high-density facility without adequate mental health security right next to vulnerable seniors and young school children raises serious safety concerns.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Resident Representative",
+          "zh": "此外，取消四十個路邊停車位將嚴重衝擊我們當地的餐館和超市，因為這些商家週末極度依賴從周邊郊區開車來聚餐採買的家庭顧客。",
+          "en": "Furthermore, removing forty street parking spaces will devastate our local restaurants and grocery stores, which rely heavily on family diners driving in from neighboring suburbs on weekends.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Councilmember",
+          "zh": "非常感謝兩位提出如此清晰且有據可查的反饋意見。針對治安問題，我今晚將提出一項修正案，批准二十萬美元的緊急專項撥款，用於唐人街店面監控攝像頭安裝以及受損玻璃更換補貼。",
+          "en": "Thank you both for presenting such clear and well-documented feedback. Regarding the security issue, I am introducing an amendment tonight to approve an emergency grant of two hundred thousand dollars for Chinatown storefront security cameras and broken-glass replacement subsidies.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Mayor",
+          "zh": "此外，我已經指示警察局長從下週一起，指派兩名雙語社區聯絡警官進駐你們轄區，並與你們華人商會召開專項治安協調閉門會議。",
+          "en": "In addition, I have instructed the Chief of Police to assign two bilingual community liaison officers to your district starting next Monday, and to hold a closed-door security coordination meeting with your Merchants Association.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Councilmember",
+          "zh": "至於第五街的分區規劃與停車位提案，我們非常清楚地聽到了大家的顧慮。我動議將該收容所選址案擱置六十天，責成規劃局進行全面的交通影響評估，並重新考察遠離學校與長者中心的其他工業區替代場址。",
+          "en": "As for the Fifth Street zoning and parking proposal, we hear your concerns loud and clear. I move to table the shelter site selection for sixty days so the Planning Department can conduct a full traffic impact study and explore alternative industrial sites away from schools and senior centers.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Merchant Representative",
+          "zh": "感謝市長與各位議員傾聽我們華人社區的聲音，並採取果斷行動保護我們的居民與小商戶！",
+          "en": "Thank you, Mayor and Councilmembers, for listening to the voice of the Chinese community and taking decisive action to protect our residents and small businesses!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u2-s7-property-tax-inquiries-and-tax-audit-consultatio",
+      "category": "City Hall, Department of Motor Vehicles, and Public Administration",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Property Tax Inquiries and Tax Audit Consultation",
+      "titleZh": "",
+      "scenarioEn": "Scenario Seven: Property Tax Inquiries and Tax Audit Consultation (21 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Tax Officer",
+          "zh": "B十六號，請到四號櫃台。先生早上好，請問今天有什麼可以幫您的？",
+          "en": "Ticket number Bravo sixteen, please step up to Counter Four. Good morning, sir. How may I assist you today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Taxpayer",
+          "zh": "早上好。我今年年初買了一棟獨棟住宅，剛在信箱收到這張房產地稅帳單。我想確認一下繳納期限，以免逾期被罰款。",
+          "en": "Good morning. I bought a single-family house earlier this year, and I just received this property tax bill in the mail. I would like to clarify the payment deadlines so I don't get penalized.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Tax Officer",
+          "zh": "恭喜您喬遷新居！請讓我看一下您的房產地稅單。在我們郡，全年的房產地稅分為上下兩期等額繳納。",
+          "en": "Congratulations on your new home! Let me take a look at your secured property tax bill. In our county, the annual property tax is divided into two equal installments.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Tax Officer",
+          "zh": "第一期地稅於十一月一號開始徵收，十二月十號之後未繳就算逾期違約；第二期於二月一號開始徵收，四月十號之後未繳就算逾期。",
+          "en": "The first installment is due on November first and becomes delinquent after December tenth. The second installment is due on February first and becomes delinquent after April tenth.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Taxpayer",
+          "zh": "如果我的稅款在十二月十號截止日期之後晚一天才寄到，會怎麼樣呢？",
+          "en": "What happens if my payment arrives one day after the December tenth deadline?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Tax Officer",
+          "zh": "根據州法規定，如果稅款未在逾期截止日當天下午五點前繳清或蓋上郵戳，系統會立即自動加收百分之十的滯納罰金。",
+          "en": "By state law, if an installment is not paid or postmarked by five o'clock in the afternoon on the delinquency date, an automatic ten percent penalty is added immediately.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Taxpayer",
+          "zh": "這罰金真高！請問我可以在網路上直接用我的銀行支票帳戶免費扣款繳納嗎？",
+          "en": "That is a hefty penalty! Can I pay the bill online using my bank checking account without paying a processing fee?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Tax Officer",
+          "zh": "可以的！在線上使用電子支票，輸入您的銀行路由號碼與帳戶號碼扣款是完全免手續費的。但如果刷信用卡支付，則會收取大約百分之二的平台手續費。",
+          "en": "Yes! Paying online by electronic check using your bank routing and account numbers is completely free of charge. However, paying with a credit card incurs a convenience fee of about two percent.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Taxpayer",
+          "zh": "另外請問，為什麼我上個星期還收到了第二張金額較小的帳單，上面印著「補充房產稅單」？我的房貸銀行說他們的代繳託管帳戶不負責付這張單子。",
+          "en": "Also, why did I receive a second, smaller bill called a \"Supplemental Property Tax Bill\" last week? My mortgage lender said their impound account doesn't cover it.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Tax Officer",
+          "zh": "這是一個非常普遍的問題。當您買房過戶時，郡政府估價官會按照您的最新成交市價重新評估房產價值。這張補充地稅單徵收的就是原屋主舊估值與您新估值之間的差額稅款。",
+          "en": "That is a very common question. When you purchase a house, the county assessor reappraises the property at its new market purchase price. The supplemental bill covers the difference between the previous owner's old tax value and your new assessed value.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Taxpayer",
+          "zh": "我明白了！也就是說這張補充地稅單必須由我自己直接繳納，而我的房貸銀行只負責代繳常規的年度地稅對嗎？",
+          "en": "I see! So I need to pay this supplemental bill directly by myself, while my mortgage bank pays the regular annual installments?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Tax Officer",
+          "zh": "完全正確。此外，因為這棟房子是您的主要自住宅，您應該填寫這張「自住屋主減免表」，每年可以從房屋估值中扣減七千美元的免稅額。",
+          "en": "Exactly right. Furthermore, since this house is your primary residence, you should file this Homeowners' Exemption form. It reduces your assessed value by seven thousand dollars every year.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Taxpayer",
+          "zh": "謝謝您！那我退休的父母呢？他們兩位都超過六十五歲了，在附近有一間小公寓。請問針對年長者有任何特別的房產地稅減免或優惠計畫嗎？",
+          "en": "Thank you! What about my retired parents? They are both over sixty-five years old and own a small condominium nearby. Are there any special property tax exemptions or relief programs for seniors?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Tax Officer",
+          "zh": "有的！年滿六十二歲或以上、且家庭收入符合低限額標準的長者，可以申請州政府的「長者地稅延緩繳納計畫」，還可以申請免除當地的學區特別附加稅。",
+          "en": "Yes! Seniors aged sixty-two or older with a limited household income can apply for the State Property Tax Postponement Program, or apply for exemptions on local school parcel taxes.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Taxpayer",
+          "zh": "這裡正好有長者學區附加稅豁免申請表，我拿一份回家讓父母簽字申報！",
+          "en": "Here is the parcel tax exemption form for seniors. I will take a copy home for my parents to sign!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Taxpayer",
+          "zh": "最後一個問題：我還收到了一封聯邦國稅局寄來的官方稽核通知信，要求核實我個人所得稅報稅單上的一筆慈善捐款抵扣與海外銀行匯款記錄。",
+          "en": "One last question: I also received an official letter from the Internal Revenue Service requesting verification of a charitable deduction and foreign bank transfer on my personal income tax return.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Tax Officer",
+          "zh": "那是一封書面通信稅務稽核通知。請不必驚慌，這只是代表稅務局需要您提供佐證文件，來核對您報稅表上填寫的數字。",
+          "en": "That is a correspondence audit notice. Don't panic—it simply means the tax agency needs supporting documentation to match the figures reported on your tax return.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Taxpayer",
+          "zh": "請問我有多少時間可以回覆這封稅務稽核通知？我應該提交哪些證明文件？",
+          "en": "How much time do I have to respond to this tax audit notice, and what documents should I submit?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Tax Officer",
+          "zh": "從通知信右上角印製的日期算起，您有三十天的回覆期。您應該寄回合格慈善機構開具的正式捐款收據複印件，以及銀行電匯水單，證明該筆海外資金是父母贈與的非應稅禮金。",
+          "en": "You have thirty days from the date printed at the top right corner of the notice. You should mail back copies of your official donation receipts from the qualified charity, along with the bank wire transfer statements showing the funds came from your parents as a non-taxable gift.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Tax Officer",
+          "zh": "請千萬不要寄出收據原件——務必只寄送清晰的複印件，並使用附帶簽收回執的掛號信寄出，或者直接透過通知信上印製的官方網站入口上傳電子檔。",
+          "en": "Never mail your original receipts—always send clear photocopies via certified mail with a return receipt requested, or upload them directly through the official online portal printed on the notice.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Taxpayer",
+          "zh": "您真是幫了我大忙！我今晚就在網上把補充地稅付清，並馬上整理好稅務稽核的複印件。非常感謝您！",
+          "en": "You have been tremendously helpful! I will pay my supplemental property tax online tonight and gather the audit copies right away. Thank you!",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u2-s8-voter-registration-and-bilingual-polling-place-a",
+      "category": "City Hall, Department of Motor Vehicles, and Public Administration",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Voter Registration and Bilingual Polling Place Assistance",
+      "titleZh": "",
+      "scenarioEn": "Scenario Eight: Voter Registration and Bilingual Polling Place Assistance (25 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Poll Worker",
+          "zh": "歡迎來到第十二選區社區投票中心！女士早上好，請問您今天是來辦理選民登記，還是來現場投票的？",
+          "en": "Welcome to the Precinct Twelve Community Polling Center! Good morning, ma'am. Are you here to register to vote or to cast your ballot today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Voter",
+          "zh": "早上好！我三個月前剛宣誓入籍成為美國公民，這是我人生中第一次參加大選投票。",
+          "en": "Good morning! I became a naturalized United States citizen three months ago, and this is my very first time voting in a general election.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Poll Worker",
+          "zh": "恭喜您成為公民並行使神聖的投票權！請問在大選日之前，您已經透過郵寄或網路完成選民登記表了嗎？",
+          "en": "Congratulations on becoming a citizen and exercising your right to vote! Did you already complete your voter registration form by mail or online before Election Day?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Voter",
+          "zh": "還沒有。我上個月剛搬進新公寓，所以錯過了常規的郵寄選民登記截止日。請問我今天還能現場登記並當場投票嗎？",
+          "en": "Not yet. I moved to a new apartment last month, so I missed the regular mail-in registration deadline. Can I still register and vote on the same day today?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Poll Worker",
+          "zh": "當然可以！我們州在所有官方投票中心都提供「當日選民登記」服務。我們先來填寫這份中英雙語對照的選民登記表。",
+          "en": "Yes, you certainly can! Our state offers Same-Day Voter Registration at all official vote centers. Let's fill out this bilingual Chinese-English Voter Registration Form first.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Voter",
+          "zh": "太好了！請問表格上需要滿足哪些資格條件？我要填寫哪些證件號碼？",
+          "en": "Wonderful! What eligibility requirements and identification numbers do I need to fill in on the form?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Poll Worker",
+          "zh": "辦理選民登記，您必須是美國公民、本州居民，且在選舉日當天年滿十八歲。請填寫您的法定全名、出生日期、現居地址，以及您的駕照號碼或社會安全號碼後四位數。",
+          "en": "To register, you must be a United States citizen, a resident of this state, and at least eighteen years old on Election Day. Please write down your full legal name, your date of birth, your current residential address, and your driver's license number or the last four digits of your Social Security number.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Voter",
+          "zh": "這是我的駕照。在表格第六欄這裡問到「政黨傾向」，請問我必須加入某個政黨才能投票嗎？",
+          "en": "Here is my driver's license. On Section Six of the form, it asks for \"Political Party Preference.\" Am I required to join a political party to vote?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Poll Worker",
+          "zh": "不需要，選擇政黨完全是自願的。您可以選擇民主黨、共和黨、其他合格政黨，或者如果您希望保持獨立選民身分，只需勾選「無政黨傾向」即可。",
+          "en": "No, choosing a political party is completely optional. You can select the Democratic Party, the Republican Party, any other qualified party, or check the box for \"No Party Preference\" if you wish to remain an independent voter.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Voter",
+          "zh": "在表格底部，我看到有一欄詢問我今後希望收到哪種語言的選舉資料。",
+          "en": "And at the bottom of the form, I see a section asking what language I prefer for future election materials.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Poll Worker",
+          "zh": "是的！如果您勾選繁體中文或簡體中文，郡選民登記處今後在每次選舉前，都會自動為您寄送中文版的《選民資訊指南》與雙語選票樣本。",
+          "en": "Yes! If you check the box for Traditional Chinese or Simplified Chinese, the county Registrar of Voters will automatically mail you a Chinese Voter Information Guide and a bilingual sample ballot before every future election.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Voter",
+          "zh": "這對華人選民來說太方便了！我已經勾選了繁體中文，並在表格底部的宣誓欄簽上了名字和日期。",
+          "en": "That is so convenient for Chinese voters! I have checked Traditional Chinese and signed and dated the oath at the bottom of the form.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Poll Worker",
+          "zh": "謝謝您！現在我已經為您開通了電子選票啟動卡。請問您想在我們的觸控螢幕投票機上操作投票，還是更習慣使用紙本選票？",
+          "en": "Thank you! Now I have activated your electronic ballot activation card. Would you like to mark your ballot on our touchscreen voting machine, or do you prefer a paper ballot?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Voter",
+          "zh": "您能教我怎麼把電子觸控投票機切換成中文來操作嗎？",
+          "en": "Could you show me how to use the electronic touchscreen voting machine in Chinese?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Poll Worker",
+          "zh": "當然可以！請走到這個私密投票亭前。首先，請像插銀行卡一樣，把您的白色選票啟動卡插入右下角的卡槽裡。",
+          "en": "Certainly! Please step over to this private voting booth. First, insert your white activation card into the slot at the bottom right corner, just like inserting a bank card.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Voter",
+          "zh": "好的，螢幕亮起來了，現在提示我選擇顯示語言。",
+          "en": "Okay, the screen just lit up and is asking me to select a display language.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Poll Worker",
+          "zh": "請點擊螢幕上標有「中文」的按鈕，整張選票——包括所有聯邦、州級與地方候選人，以及市政公投提案——就會立刻以中英雙語對照顯示。",
+          "en": "Tap the button labeled \"Chinese\" on the screen, and the entire ballot—including all federal, state, and local candidates as well as municipal ballot measures—will be displayed in both Chinese and English.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Voter",
+          "zh": "這個字號對我的眼睛來說有點小，可以把中文字體調大一點嗎？",
+          "en": "The font is a bit small for my eyes. Can I make the Chinese characters larger?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Poll Worker",
+          "zh": "可以的！點擊螢幕頂部的「字體大小」按鈕就能放大字號；如果您希望機器用國語或粵語把選票內容唸給您聽，也可以戴上旁邊附設的耳機。",
+          "en": "Yes! Tap the \"Text Size\" button at the top of the screen to enlarge the font, or put on the attached headphones if you would like the machine to read the ballot aloud to you in Mandarin or Cantonese.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Voter",
+          "zh": "放大字體後看得很清楚！如果我不小心點錯了候選人，或者想跳過某個不熟悉的競選項目該怎麼辦？",
+          "en": "Enlarging the text works great! What if I accidentally tap the wrong candidate or want to skip a contest?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Poll Worker",
+          "zh": "如果您點錯了名字，只需再點一下該名字即可取消勾選，然後重新點擊您想選的人。而且您不需要把每一個項目都投滿——任何留白的項目都不會影響您其他已勾選選票的有效性。",
+          "en": "If you tap the wrong name, simply tap it a second time to deselect it, and then tap your intended choice. And you are never required to vote on every single item—any contest you leave blank will not affect the rest of your valid votes.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Voter",
+          "zh": "等我在螢幕上完成所有勾選之後，要怎麼正式投出選票呢？",
+          "en": "Once I finish making all my selections on the screen, how is my ballot officially cast?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Poll Worker",
+          "zh": "在最後的核對頁面上，點擊綠色的「列印選票」按鈕。投票機就會印出一張印有您全部中英雙語勾選結果的正式紙本選票，供您親眼核對確認。",
+          "en": "At the final review screen, tap the green \"Print Ballot\" button. The machine will print out an official paper ballot showing all your choices in English and Chinese so you can verify it with your own eyes.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Poll Worker",
+          "zh": "由於您今天辦理的是當日現場登記，我們會將您印出的選票放進這個粉紅色的「臨時選票信封」中密封。等郡政府核實您的登記資料後，您的選票就會正式計入總票數！這是送給您的「我已投票」紀念貼紙！",
+          "en": "Since you registered on the same day today, we will place your printed ballot inside this pink Provisional Ballot Envelope. Once the county verifies your registration record, your vote will be officially counted! Here is your \"I Voted\" sticker!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Voter",
+          "zh": "非常感謝您耐心的指導！今天能投下我的第一張選票，我感到非常自豪！",
+          "en": "Thank you so much for your patient guidance! I am so proud to cast my first vote today!",
+          "audioUrl": ""
+        }
+      ]
+    }
+  ]
+}

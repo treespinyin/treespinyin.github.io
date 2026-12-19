@@ -1,0 +1,351 @@
+{
+  "bookId": "practical-life-unit-3",
+  "titleEn": "Unit Three: Overseas Policing, Fire Department, Judicial Courts, and Emergency Services",
+  "titleZh": "",
+  "dialogues": [
+    {
+      "id": "u3-s1-emergency-dispatch-and-requesting-a-bilingual-in",
+      "category": "Overseas Policing, Fire Department, Judicial Courts, and Emergency Services",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Emergency Dispatch and Requesting a Bilingual Interpreter",
+      "titleZh": "",
+      "scenarioEn": "Scenario One: Emergency Dispatch and Requesting a Bilingual Interpreter (23 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Dispatcher",
+          "zh": "緊急報警中心，請問您緊急情況發生的確切地址是哪裡？",
+          "en": "Emergency Dispatch, what is the exact address of your emergency?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Caller",
+          "zh": "喂？請幫幫我！我只會說一點點英文。請問可以幫我找一位中文翻譯嗎？",
+          "en": "Hello? Please help me! I only speak a little English. Can I have a Chinese interpreter, please?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Dispatcher",
+          "zh": "請問您需要國語翻譯還是粵語翻譯？請保持通話，千萬不要掛斷電話。",
+          "en": "Do you need a Mandarin interpreter or a Cantonese interpreter? Please stay on the line and do not hang up.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Caller",
+          "zh": "請找國語翻譯！快一點！",
+          "en": "Mandarin, please! Hurry!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Interpreter",
+          "zh": "您好，我是國語翻譯，現在已與緊急接警員三方連線。請先告訴我們您所在的確切街道地址和門牌公寓號碼。",
+          "en": "Hello, this is the Mandarin interpreter on the line with the emergency dispatcher. Please tell us your exact street address and apartment number first.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Caller",
+          "zh": "我們在聖蓋博市西山谷大道七百二十八號，六號公寓！",
+          "en": "We are at Seven Hundred and Twenty-Eight West Valley Boulevard, Apartment Six, in San Gabriel!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Dispatcher",
+          "zh": "我已經在地圖上確認了該地址。請問那裡現在發生了什麼緊急情況？",
+          "en": "I have confirmed the address on the map. What is the emergency happening there right now?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Caller",
+          "zh": "我年邁的父親剛才在客廳突然暈倒了！而且剛才還有人試圖撬開我們後院的玻璃門，玻璃都被砸碎了！",
+          "en": "My elderly father just collapsed in the living room! Meanwhile, someone just tried to pry open our back patio door, and the glass shattered!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Dispatcher",
+          "zh": "我們現在立即同時派警察和急救救護車趕往您的住處。首先請問，那個闖入者進到屋裡了嗎，還是已經逃跑了？",
+          "en": "We are dispatching both police officers and a paramedic ambulance to your residence right now. First, did the intruder enter the house, or did they run away?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Caller",
+          "zh": "當我們的防盜警報器大聲響起時，那個穿黑色連帽衫的男人翻過後院圍牆，順著小巷往東邊逃跑了！",
+          "en": "When our security alarm went off loudly, the man in the black hoodie jumped over the back fence and ran down the alley toward the east!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Dispatcher",
+          "zh": "在我們巡邏警車攔截嫌犯期間，請確保您的前後門都已反鎖好。請問他手裡看起來有拿任何武器嗎？",
+          "en": "Make sure your front and back doors are locked while our patrol cars intercept the suspect. Did he appear to have any weapons in his hands?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Caller",
+          "zh": "他右手拿著一根金屬撬棍。身高看起來大約六英尺，穿著深色牛仔褲和白色運動鞋。",
+          "en": "He was holding a metal crowbar in his right hand. He looked about six feet tall, wearing dark jeans and white sneakers.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Dispatcher",
+          "zh": "這項特徵描述已經廣播給您所在區域的所有巡邏警車了。現在我們來關注您的父親。請問他現在清醒嗎？還有呼吸嗎？",
+          "en": "That description has been broadcast to all patrol units in your area. Now let's focus on your father. Is he awake and breathing right now?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Caller",
+          "zh": "他現在醒過來了，一直捂著胸口，滿頭大汗！他的呼吸聽起來非常急促短淺。",
+          "en": "He is awake now, holding his chest, and sweating heavily! His breathing sounds very short and rapid.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Dispatcher",
+          "zh": "請問您父親今年多大年紀？他有心臟病、高血壓或者中風的病史嗎？",
+          "en": "How old is your father, and does he have a history of heart disease, high blood pressure, or stroke?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Caller",
+          "zh": "他今年七十四歲，有高血壓和冠心病病史。剛才玻璃門被砸碎時他受到了極大的驚嚇！",
+          "en": "He is seventy-four years old, and he has high blood pressure and coronary heart disease. He got terrified when the glass door shattered!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Dispatcher",
+          "zh": "請讓他以最舒適的姿勢坐著或半躺著，並解開他的衣領。千萬不要讓他站起來或走動。",
+          "en": "Please have him sit or lie down in the most comfortable position and loosen his collar. Do not let him stand up or walk around.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Caller",
+          "zh": "好的，我已經在他身後墊了兩個枕頭，並解開了他的襯衫領口。我需要給他含服硝酸甘油片或者吃阿斯匹靈嗎？",
+          "en": "Okay, I put two pillows behind his back and unbuttoned his shirt collar. Should I give him his nitroglycerin tablet or aspirin?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Dispatcher",
+          "zh": "如果他的醫生曾為他開具治療胸痛的硝酸甘油，請現在幫他取一片放在舌下含服。請問他對任何藥物過敏嗎？",
+          "en": "If his doctor prescribed nitroglycerin for chest pain, help him place one tablet under his tongue right now. Does he have any drug allergies?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Caller",
+          "zh": "他沒有藥物過敏。我剛把一片藥放在他舌下了，並且已經把他平時吃的所有處方藥瓶都裝進一個塑膠袋裡備查。",
+          "en": "He has no drug allergies. I just put one tablet under his tongue, and I have gathered all his daily prescription bottles in a plastic bag.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Dispatcher",
+          "zh": "您做得非常好。兩輛巡邏警車剛剛已經停在您的大樓門前，急救醫護人員在他們身後三十秒就到。",
+          "en": "You are doing a great job. Two police cruisers have just pulled up in front of your building, and the paramedics are thirty seconds behind them.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Caller",
+          "zh": "我已經聽到外面的警笛聲，並透過窗戶看到閃爍的紅藍警燈了！",
+          "en": "I can hear the sirens outside and see the flashing blue and red lights through the window!",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Dispatcher",
+          "zh": "警員正在檢查並封鎖您的後院，現在正在敲您的前門。請打開前門讓急救人員進屋。您現在可以掛斷電話了。",
+          "en": "The officers are securing your backyard and knocking on your front door right now. Please unlock the front door to let the paramedics in. You may hang up now.",
+          "audioUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "u3-s2-routine-traffic-stop-and-law-enforcement-instruc",
+      "category": "Overseas Policing, Fire Department, Judicial Courts, and Emergency Services",
+      "level": "Intermediate · Real-Life Practical",
+      "titleEn": "Routine Traffic Stop and Law Enforcement Instructions",
+      "titleZh": "",
+      "scenarioEn": "Scenario Two: Routine Traffic Stop and Law Enforcement Instructions (23 turns)",
+      "audioUrl": "",
+      "lines": [
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "先生下午好，請把您的雙手放在方向盤上讓我能清楚看到的地方。暫時不要伸手去翻任何儲物格。",
+          "en": "Good afternoon, sir. Please keep both of your hands on the steering wheel where I can see them. Do not reach into any compartments yet.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Driver",
+          "zh": "警官下午好。我的雙手都放在方向盤上。",
+          "en": "Good afternoon, Officer. My hands are right here on the steering wheel.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "我是州立公路巡警詹金斯。請問您知道我今天下午為什麼攔下您的車嗎？",
+          "en": "I am Officer Jenkins with the State Highway Patrol. Do you know why I pulled you over this afternoon?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Driver",
+          "zh": "警官，我剛才趕著去小學接我兒子放學，請問是因為我超速了嗎？",
+          "en": "Officer, I was rushing to pick up my son from elementary school. Was I driving over the speed limit?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "是的，雷達測速顯示您在限速四十英里的路段開到了每小時五十八英里，而且剛才在後面十字路口的閃爍紅燈前沒有完全煞停。",
+          "en": "Yes, you were clocked on radar going fifty-eight miles per hour in a forty-mile-per-hour zone, and you failed to make a complete stop at the red flashing signal back at the intersection.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Driver",
+          "zh": "實在非常抱歉，警官。我沒注意到這段路的限速降到了四十英里。",
+          "en": "I am terribly sorry, Officer. I didn't realize the speed limit dropped to forty on this stretch of road.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "請問您的駕照、行車執照（車輛登記證）以及汽車保險證明現在放在車裡的什麼位置？",
+          "en": "Where are your driver's license, vehicle registration card, and proof of auto insurance located right now?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Driver",
+          "zh": "我的駕照在夾克口袋的皮夾裡，行車執照和保險卡則放在副駕駛座前面的儲物箱裡。",
+          "en": "My driver's license is in my wallet inside my jacket pocket, and the registration and insurance cards are inside the glove box in front of the passenger seat.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "好的，請您先慢慢拿出皮夾，然後再打開副駕駛儲物箱取出行車執照和保險文件。",
+          "en": "Okay, you may slowly take your wallet out first, and then open the glove compartment to retrieve the registration and insurance documents.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Driver",
+          "zh": "這是我的駕照、本年度的有效行車執照，以及我手機螢幕上的電子汽車保險卡。",
+          "en": "Here is my driver's license, the current vehicle registration, and my electronic auto insurance card on my phone screen.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "請問您駕照上印製的居住地址，仍然是您目前的家庭住址嗎？",
+          "en": "Is the residential address printed on your driver's license still your current home address?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Driver",
+          "zh": "是的，警官，我仍然住在那個地址，而且這輛銀色轎車也是登記在我本人名下的。",
+          "en": "Yes, Officer, I still live at that exact address, and this silver sedan is registered under my own name.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "在我回到巡邏警車核查您的駕駛記錄期間，請繫好安全帶留在您的車內，不要下車。",
+          "en": "Please remain seated inside your vehicle with your seat belt fastened while I go back to my patrol car to verify your driving record.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Driver",
+          "zh": "明白，長官。我會在車裡安靜等候。",
+          "en": "Understood, sir. I will wait right here in the car.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "林先生，這是退還給您的駕照和行車執照。鑑於您過去五年的駕駛記錄非常乾淨良好，針對閃爍紅燈未停完全我只給您口頭警告，罰單上只開具超速十五英里的輕微違規。",
+          "en": "Mr. Lin, here are your license and registration back. Since your driving record has been completely clean for the past five years, I am giving you a verbal warning for the flashing red light, and citing you only for driving fifteen miles per hour over the limit.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Driver",
+          "zh": "非常感謝您的寬容處理，警官！請問這張超速罰單會在我的駕駛記錄上扣分並導致保費上漲嗎？",
+          "en": "Thank you so much for your leniency, Officer! Will this speeding ticket add points to my driving record and increase my insurance premium?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "因為您在過去十八個月內沒有上過交通違規學校，您符合資格參加八小時的線上交通法規課程。只要您完成課程並繳納法院行政規費，這個違規點數就會被隱藏，您的保險公司也不會看到記錄。",
+          "en": "Because you have not attended traffic school in the past eighteen months, you are eligible to complete an eight-hour online traffic violator course. Once you finish the course and pay the court administrative fee, the point will be masked and your insurance company will not see it.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Driver",
+          "zh": "那我就太放心了！請問我大概多久會收到交通法庭寄來的正式通知信？",
+          "en": "That is a huge relief! How soon will I receive the official notice from the traffic court?",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "法院會在三個星期內將繳費與處理通知信寄到您的家庭住址，或者您也可以在十個工作日後，直接上郡高等法院網站查詢您的罰單編號。",
+          "en": "The court will mail a courtesy notice to your home address within three weeks, or you can look up your citation number on the county superior court website in ten business days.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "請在這個電子罰單簽名板底部的方框內簽名。簽字並不代表您認罪，只是書面承諾您會在罰單底部印製的截止日期前出庭或處理完這張罰單。",
+          "en": "Please sign your name inside the bottom box on this electronic citation pad. Signing is not an admission of guilt; it simply serves as your written promise to appear in court or resolve the ticket before the due date printed at the bottom.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Driver",
+          "zh": "我明白，我已經在這裡簽好名字了。",
+          "en": "I understand. I have signed my name right here.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "A",
+          "name": "Officer",
+          "zh": "這是給您留存的黃色罰單副本。在重新匯入主路車流之前，請注意觀察左側後視鏡的後方來車。請安全駕駛，祝您有美好的一天。",
+          "en": "Here is your printed yellow copy of the citation. Please check for approaching traffic in your left mirror before merging back onto the roadway. Drive safely and have a good day.",
+          "audioUrl": ""
+        },
+        {
+          "speaker": "B",
+          "name": "Driver",
+          "zh": "謝謝您，詹金斯警官。我一定小心慢行。再見！",
+          "en": "Thank you, Officer Jenkins. I will drive carefully. Goodbye!",
+          "audioUrl": ""
+        }
+      ]
+    }
+  ]
+}

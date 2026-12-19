@@ -1,7 +1,163 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "updated": "2026-12-18",
   "books": [
+    {
+      "id": "practical-life-unit-1",
+      "titleEn": "Unit One: Customs, Visas, and Immigration Law Enforcement",
+      "titleZh": "",
+      "level": "Unit 1 · 8 Scenarios",
+      "description": "Unit One: Customs, Visas, and Immigration Law Enforcement",
+      "dataUrl": "../data/dialogues/practical-life-unit-1.json",
+      "dialogues": [
+        {
+          "id": "u1-s1-airport-border-control-and-entry-interview",
+          "category": "Scenario 1",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Airport Border Control and Entry Interview",
+          "titleZh": ""
+        },
+        {
+          "id": "u1-s2-customs-declaration-and-luggage-inspection",
+          "category": "Scenario 2",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Customs Declaration and Luggage Inspection",
+          "titleZh": ""
+        },
+        {
+          "id": "u1-s3-secondary-inspection-and-in-depth-questioning",
+          "category": "Scenario 3",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Secondary Inspection and In-Depth Questioning",
+          "titleZh": ""
+        },
+        {
+          "id": "u1-s4-embassy-non-immigrant-visa-interview",
+          "category": "Scenario 4",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Embassy Non-Immigrant Visa Interview",
+          "titleZh": ""
+        },
+        {
+          "id": "u1-s5-marriage-and-family-based-green-card-interview",
+          "category": "Scenario 5",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Marriage and Family-Based Green Card Interview",
+          "titleZh": ""
+        },
+        {
+          "id": "u1-s6-naturalization-interview-and-citizenship-oath",
+          "category": "Scenario 6",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Naturalization Interview and Citizenship Oath",
+          "titleZh": ""
+        },
+        {
+          "id": "u1-s7-biometrics-and-fingerprinting-appointment",
+          "category": "Scenario 7",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Biometrics and Fingerprinting Appointment",
+          "titleZh": ""
+        },
+        {
+          "id": "u1-s8-airport-departure-customs-and-tax-refund-inspect",
+          "category": "Scenario 8",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Airport Departure Customs and Tax Refund Inspection",
+          "titleZh": ""
+        }
+      ]
+    },
+    {
+      "id": "practical-life-unit-2",
+      "titleEn": "Unit Two: City Hall, Department of Motor Vehicles, and Public Administration",
+      "titleZh": "",
+      "level": "Unit 2 · 8 Scenarios",
+      "description": "Unit Two: City Hall, Department of Motor Vehicles, and Public Administration",
+      "dataUrl": "../data/dialogues/practical-life-unit-2.json",
+      "dialogues": [
+        {
+          "id": "u2-s1-applying-for-a-driver-s-license-and-written-test",
+          "category": "Scenario 1",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Applying for a Driver's License and Written Test",
+          "titleZh": ""
+        },
+        {
+          "id": "u2-s2-behind-the-wheel-road-test-instructions",
+          "category": "Scenario 2",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Behind-the-Wheel Road Test Instructions",
+          "titleZh": ""
+        },
+        {
+          "id": "u2-s3-applying-for-business-licenses-and-building-perm",
+          "category": "Scenario 3",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Applying for Business Licenses and Building Permits at City Hall",
+          "titleZh": ""
+        },
+        {
+          "id": "u2-s4-health-department-restaurant-food-safety-inspect",
+          "category": "Scenario 4",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Health Department Restaurant Food Safety Inspection",
+          "titleZh": ""
+        },
+        {
+          "id": "u2-s5-applying-for-senior-healthcare-and-food-assistan",
+          "category": "Scenario 5",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Applying for Senior Healthcare and Food Assistance at Social Services",
+          "titleZh": ""
+        },
+        {
+          "id": "u2-s6-speaking-at-a-city-council-public-hearing-on-com",
+          "category": "Scenario 6",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Speaking at a City Council Public Hearing on Community Safety and Planning",
+          "titleZh": ""
+        },
+        {
+          "id": "u2-s7-property-tax-inquiries-and-tax-audit-consultatio",
+          "category": "Scenario 7",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Property Tax Inquiries and Tax Audit Consultation",
+          "titleZh": ""
+        },
+        {
+          "id": "u2-s8-voter-registration-and-bilingual-polling-place-a",
+          "category": "Scenario 8",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Voter Registration and Bilingual Polling Place Assistance",
+          "titleZh": ""
+        }
+      ]
+    },
+    {
+      "id": "practical-life-unit-3",
+      "titleEn": "Unit Three: Overseas Policing, Fire Department, Judicial Courts, and Emergency Services",
+      "titleZh": "",
+      "level": "Unit 3 · 2 Scenarios",
+      "description": "Unit Three: Overseas Policing, Fire Department, Judicial Courts, and Emergency Services",
+      "dataUrl": "../data/dialogues/practical-life-unit-3.json",
+      "dialogues": [
+        {
+          "id": "u3-s1-emergency-dispatch-and-requesting-a-bilingual-in",
+          "category": "Scenario 1",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Emergency Dispatch and Requesting a Bilingual Interpreter",
+          "titleZh": ""
+        },
+        {
+          "id": "u3-s2-routine-traffic-stop-and-law-enforcement-instruc",
+          "category": "Scenario 2",
+          "level": "Intermediate · Real-Life Practical",
+          "titleEn": "Routine Traffic Stop and Law Enforcement Instructions",
+          "titleZh": ""
+        }
+      ]
+    },
     {
       "id": "survival-book-1",
       "titleEn": "Everyday Survival Dialogues",

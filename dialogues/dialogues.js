@@ -689,8 +689,10 @@
       if (!r.ok) throw new Error('Catalog load failed');
       state.catalog = await r.json();
 
-      // Pre-load lexicon quietly in background so word clicks are instant
-      setTimeout(() => { ensureLexicon(); }, 300);
+      // Load lexicon in parallel with first dialogue; re-render once ready so multi-char words group cleanly
+      ensureLexicon().then(() => {
+        if (state.activeDialogue) renderActiveDialogue();
+      });
 
       const firstBook = (state.catalog.books || [])[0];
       const firstDlg = firstBook && (firstBook.dialogues || [])[0];
