@@ -1,0 +1,17 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-19",
+  "mediaBaseUrl": "https://media.treespinyin.com/kids/cards/",
+  "imageExt": ".webp",
+  "topics": [
+    {
+      "id": "food-fruits",
+      "icon": "🍎",
+      "titleEn": "Food & Fruits",
+      "titleZh": "水果与食物",
+      "subtitleEn": "Tap any yummy picture to hear Mandarin & English, or play Listen & Find!",
+      "dataUrl": "./data/food-fruits.json",
+      "count": 12
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "topicId": "food-fruits",
+  "icon": "🍎",
+  "titleEn": "Food & Fruits",
+  "titleZh": "水果与食物",
+  "cards": [
+    { "id": "apple",      "zh": "苹果", "en": "Apple",      "emoji": "🍎", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "banana",     "zh": "香蕉", "en": "Banana",     "emoji": "🍌", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "watermelon", "zh": "西瓜", "en": "Watermelon", "emoji": "🍉", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "strawberry", "zh": "草莓", "en": "Strawberry", "emoji": "🍓", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "grape",      "zh": "葡萄", "en": "Grape",      "emoji": "🍇", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "mango",      "zh": "芒果", "en": "Mango",      "emoji": "🥭", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "milk",       "zh": "牛奶", "en": "Milk",       "emoji": "🥛", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "bread",      "zh": "面包", "en": "Bread",      "emoji": "🍞", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "egg",        "zh": "鸡蛋", "en": "Egg",        "emoji": "🥚", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "rice",       "zh": "米饭", "en": "Rice",       "emoji": "🍚", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "noodles",    "zh": "面条", "en": "Noodles",    "emoji": "🍜", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "cake",       "zh": "蛋糕", "en": "Cake",       "emoji": "🎂", "audioUrl_zh": "", "audioUrl_en": "" }
+  ]
+}
