@@ -21,6 +21,15 @@
       "subtitleEn": "Tap your favorite animals to hear Mandarin & English, and see their memory tricks!",
       "dataUrl": "./data/animals.json",
       "count": 12
+    },
+    {
+      "id": "pictographs",
+      "icon": "✍️",
+      "titleEn": "Basic Pictographs",
+      "titleZh": "基础象形描红字",
+      "subtitleEn": "12 foundational pictograph characters — tap to hear & print a tracing worksheet!",
+      "dataUrl": "./data/pictographs.json",
+      "count": 12
     }
   ]
 }

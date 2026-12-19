@@ -1,0 +1,20 @@
+{
+  "topicId": "pictographs",
+  "icon": "✍️",
+  "titleEn": "Basic Pictographs",
+  "titleZh": "基础象形描红字",
+  "cards": [
+    { "id": "sun",      "zh": "日", "en": "Sun",      "emoji": "☀️", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "moon",     "zh": "月", "en": "Moon",     "emoji": "🌙", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "mountain", "zh": "山", "en": "Mountain", "emoji": "⛰️", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "water",    "zh": "水", "en": "Water",    "emoji": "💧", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "fire",     "zh": "火", "en": "Fire",     "emoji": "🔥", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "tree",     "zh": "木", "en": "Tree",     "emoji": "🌳", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "person",   "zh": "人", "en": "Person",   "emoji": "🧑", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "big",      "zh": "大", "en": "Big",      "emoji": "🐘", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "small",    "zh": "小", "en": "Small",    "emoji": "🐜", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "mouth",    "zh": "口", "en": "Mouth",    "emoji": "👄", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "hand",     "zh": "手", "en": "Hand",     "emoji": "✋", "audioUrl_zh": "", "audioUrl_en": "" },
+    { "id": "rain",     "zh": "雨", "en": "Rain",     "emoji": "🌧️", "audioUrl_zh": "", "audioUrl_en": "" }
+  ]
+}

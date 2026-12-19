@@ -472,7 +472,28 @@
       elTopicSelect.innerHTML = catRes.topics.map((t) =>
         `<option value="${escHtml(t.id)}">${escHtml(t.icon || '')} ${escHtml(t.titleEn)} (${escHtml(convertScript(t.titleZh || ''))})</option>`
       ).join('');
-      await selectTopic(catRes.topics[0].id);
+    }
+
+    // Support direct pre-fill from Kids Today's Plan or Custom Lists (?chars=...&title=...)
+    const params = new URLSearchParams(window.location.search);
+    const urlChars = (params.get('chars') || '').trim();
+    const urlTitle = (params.get('title') || '').trim();
+    if (urlTitle) {
+      elSheetTitleInput.value = urlTitle.slice(0, 60);
+    }
+    if (urlChars && HAS_ZH.test(urlChars)) {
+      elCustomInput.value = urlChars;
+      state.mode = 'custom';
+      elTabCustomBtn.classList.add('active');
+      elTabTopicBtn.classList.remove('active');
+      elModeCustomBox.style.display = 'block';
+      elModeTopicBox.style.display = 'none';
+      renderWorksheet();
+      return;
+    }
+
+    if (state.catalog && state.catalog.topics && state.catalog.topics.length > 0) {
+      await selectTopic(state.catalog.topics[0].id);
     } else {
       state.mode = 'custom';
       elTabCustomBtn.click();

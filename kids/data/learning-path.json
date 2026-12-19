@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-19",
+  "unlockThreshold": 0.8,
+  "levels": [
+    {
+      "level": 1,
+      "type": "topic",
+      "topicId": "food-fruits",
+      "icon": "🍎",
+      "titleEn": "Food & Fruits",
+      "titleZh": "水果与食物",
+      "subtitleEn": "12 yummy everyday words",
+      "dataUrl": "./data/food-fruits.json"
+    },
+    {
+      "level": 2,
+      "type": "topic",
+      "topicId": "animals",
+      "icon": "🐼",
+      "titleEn": "Animals",
+      "titleZh": "常见动物",
+      "subtitleEn": "12 friendly animals",
+      "dataUrl": "./data/animals.json"
+    },
+    {
+      "level": 3,
+      "type": "topic",
+      "topicId": "pictographs",
+      "icon": "✍️",
+      "titleEn": "Basic Pictographs",
+      "titleZh": "基础象形描红字",
+      "subtitleEn": "12 classic first characters",
+      "dataUrl": "./data/pictographs.json"
+    },
+    {
+      "level": 4,
+      "type": "link",
+      "topicId": "dialogues-bridge",
+      "icon": "💬",
+      "titleEn": "Daily Dialogues",
+      "titleZh": "日常口语对话",
+      "subtitleEn": "Speak full sentences",
+      "href": "../dialogues/index.html"
+    },
+    {
+      "level": 5,
+      "type": "link",
+      "topicId": "stories-bridge",
+      "icon": "📚",
+      "titleEn": "4K Storybooks",
+      "titleZh": "中华神话绘本",
+      "subtitleEn": "Watch & read myths",
+      "href": "../stories/index.html"
+    }
+  ]
+}

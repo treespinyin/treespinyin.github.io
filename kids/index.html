@@ -675,6 +675,290 @@
     .dock-close:hover { background: #e8f1eb; }
     body.dock-visible .wrap { padding-bottom: 132px; }
 
+    /* ============================================================
+       TODAY'S PLAN, LEARNING PATH & PARENT CUSTOM LISTS
+       ============================================================ */
+    .today-card {
+      background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 55%, #fffbeb 100%);
+      border: 2px solid #86efac;
+      border-radius: 20px;
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.09);
+    }
+    .today-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .today-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      color: #14532d;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fff7ed;
+      color: #c2410c;
+      border: 1.5px solid #fdba74;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .today-words {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin: 11px 0 12px;
+    }
+    .today-word-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.5px solid #d1e6d6;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #15221a;
+      cursor: pointer;
+    }
+    .today-word-chip.is-review { border-color: #fcd34d; background: #fffbeb; }
+    .today-word-chip.is-mastered { border-color: #16a34a; background: #dcfce7; color: #14532d; }
+    .today-word-chip .tw-tag { font-size: 11px; font-weight: 700; opacity: 0.75; }
+    .today-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .today-btn {
+      padding: 8px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #b9dec0;
+      background: #fff;
+      color: #1b5e20;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .today-btn:hover { background: #eef7f0; transform: translateY(-1px); }
+    .today-btn.primary { background: #1b5e20; color: #fff; border-color: #1b5e20; }
+    .today-btn.primary:hover { background: #144a18; color: #fff; }
+    .today-done-note {
+      font-size: 13px;
+      font-weight: 800;
+      color: #15803d;
+      margin-left: 4px;
+    }
+
+    /* Official Learning Path Map */
+    .path-section {
+      margin-bottom: 16px;
+    }
+    .section-hdr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 2px 9px;
+      flex-wrap: wrap;
+    }
+    .section-hdr-row h2 {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #1b5e20;
+    }
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 10px;
+    }
+    .path-card {
+      background: #fff;
+      border: 1.5px solid #d5e4d8;
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: relative;
+      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .path-card:hover { transform: translateY(-2px); border-color: #16a34a; box-shadow: 0 8px 18px rgba(27,94,32,0.1); }
+    .path-card.active { border-color: #1b5e20; background: #f2faf3; box-shadow: 0 0 0 2px rgba(27,94,32,0.18); }
+    .path-card.recommended { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245,158,11,0.22); }
+    .path-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .path-lv {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #4b6853;
+      background: #eef7f0;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .path-rec-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .path-name { font-size: 14.5px; font-weight: 800; color: #0f172a; }
+    .path-zh { font-size: 12px; color: #5a6d60; font-weight: 600; }
+    .path-prog-bar {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      margin-top: 3px;
+    }
+    .path-prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .path-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    /* Card Mastery Dot (Top-Left of each Kid Card) */
+    .mastery-badge {
+      position: absolute;
+      top: 11px;
+      left: 11px;
+      z-index: 5;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .mastery-badge.mastered { background: #dcfce7; color: #15803d; border: 1px solid #86efac; }
+    .mastery-badge.learning { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+
+    /* Parent Custom Lists Drawer */
+    .custom-panel {
+      display: none;
+      background: #fff;
+      border: 1.5px solid #cbd9ce;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .custom-panel.open { display: block; }
+    .custom-panel-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .custom-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .custom-list-card {
+      border: 1.5px solid #d5e4d8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #f9fcf9;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .custom-list-card.pinned { border-color: #f59e0b; background: #fffdf5; }
+    .cl-title { font-size: 15px; font-weight: 800; color: #0f172a; display: flex; justify-content: space-between; gap: 6px; }
+    .cl-preview { font-size: 13px; color: #475569; }
+    .cl-btns { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
+    .cl-btn {
+      padding: 5px 9px;
+      border-radius: 8px;
+      border: 1px solid #c5d6c9;
+      background: #fff;
+      color: #1f3326;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .cl-btn:hover { border-color: var(--green); background: var(--green-bg); color: var(--green); }
+    .cl-btn.primary { background: var(--green); color: #fff; border-color: var(--green); }
+    .cl-btn.danger:hover { border-color: #dc2626; color: #dc2626; background: #fef2f2; }
+
+    .custom-form {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 13px;
+      background: #f4faf5;
+      border: 1px solid #c3e2c9;
+      display: none;
+    }
+    .custom-form.open { display: block; }
+    .custom-form input, .custom-form textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #c5d6c9;
+      border-radius: 9px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 9px;
+      background: #fff;
+    }
+    .toast-msg {
+      position: fixed;
+      top: 70px;
+      right: 18px;
+      z-index: 220;
+      background: #14532d;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.2);
+      display: none;
+    }
+    .toast-msg.open { display: block; }
+
     @media (max-width: 640px) {
       .hero-panel { padding: 16px; border-radius: 18px; }
       .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
@@ -709,13 +993,65 @@
   </header>
 
   <main id="kidsStage" class="wrap">
+    <!-- Adaptive Today's Plan (~5 min) -->
+    <section id="todayCard" class="today-card" aria-label="Today's Plan">
+      <div class="today-top">
+        <h2 class="today-title">
+          <span data-i18n-en="🎯 Today's Plan (~5 min)" data-i18n-zh-cn="🎯 今日推荐任务（约 5 分钟）" data-i18n-zh-tw="🎯 今日推薦任務（約 5 分鐘）">🎯 Today's Plan (~5 min)</span>
+          <span id="todaySubtitle" style="font-size:12.5px;font-weight:700;color:#4b6853;"></span>
+        </h2>
+        <span id="streakPill" class="streak-pill">🔥 0-Day Streak</span>
+      </div>
+      <div id="todayWordsRow" class="today-words"></div>
+      <div class="today-actions">
+        <button id="todayStudyBtn" class="today-btn primary" type="button">👆 Study Today's 5</button>
+        <button id="todayQuizBtn" class="today-btn" type="button">🎮 Quiz Today's 5</button>
+        <a id="todayTraceLink" class="today-btn" href="./worksheet/index.html">🖨️ Trace Today's Sheet</a>
+        <span id="todayDoneNote" class="today-done-note"></span>
+      </div>
+    </section>
+
+    <!-- Official Learning Path Map -->
+    <section class="path-section" aria-label="Official Learning Path">
+      <div class="section-hdr-row">
+        <h2 data-i18n-en="🗺️ Learning Path (Tap any level to explore)" data-i18n-zh-cn="🗺️ 分级学习路线（随时自由点开任意关卡）" data-i18n-zh-tw="🗺️ 分級學習路線（隨時自由點開任意關卡）">🗺️ Learning Path (Tap any level to explore)</h2>
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          <button id="toggleCustomPanelBtn" class="today-btn" type="button">⭐ My Custom Lists (<span id="customListCount">0</span>)</button>
+          <a href="./worksheet/index.html" class="today-btn">🖨️ Tracing Worksheet</a>
+        </div>
+      </div>
+      <div id="pathGrid" class="path-grid"></div>
+    </section>
+
+    <!-- Parent Custom Lists Panel (Collapsible) -->
+    <section id="customPanel" class="custom-panel" aria-label="My Custom Lists">
+      <div class="custom-panel-hdr">
+        <strong style="font-size:15.5px;color:#1b5e20;">⭐ Parent Custom Word Lists &amp; Backup</strong>
+        <div style="display:flex; gap:7px; flex-wrap:wrap;">
+          <button id="newCustomListBtn" class="cl-btn primary" type="button">+ New Word List</button>
+          <button id="exportBackupBtn" class="cl-btn" type="button">⬇ Export Backup (JSON)</button>
+          <button id="importBackupBtn" class="cl-btn" type="button">⬆ Import Backup</button>
+          <input id="importBackupInput" type="file" accept="application/json,.json" style="display:none;">
+        </div>
+      </div>
+      <form id="customListForm" class="custom-form">
+        <input id="clNameInput" type="text" maxlength="40" required placeholder="List Name (e.g., Week 3 Chinese School Words)">
+        <textarea id="clWordsInput" rows="2" required placeholder="Enter Chinese words separated by spaces or commas (e.g., 蘋果, 媽媽, 開心, 太陽, 謝謝)"></textarea>
+        <div style="display:flex; gap:8px;">
+          <button id="clSaveBtn" class="cl-btn primary" type="submit">Save List</button>
+          <button id="clCancelBtn" class="cl-btn" type="button">Cancel</button>
+        </div>
+      </form>
+      <div id="customListGrid" class="custom-list-grid"></div>
+    </section>
+
     <section class="hero-panel">
       <div class="hero-top">
         <div>
           <h1 class="hero-title"><span data-i18n-en="🍎 Kids Picture Cards" data-i18n-zh-cn="🍎 儿童生活点读卡片" data-i18n-zh-tw="🍎 兒童生活點讀卡片">🍎 Kids Picture Cards</span> <span id="topicBadge" style="font-size:15px;font-weight:700;color:#4b6853;"></span></h1>
           <p id="topicSubtitle" class="hero-sub" data-i18n-en="Tap English to hear English, tap the picture or Mandarin to hear Taiwan Mandarin, and see the Trees Pinyin™ memory trick below!" data-i18n-zh-cn="点击英文听美式英语，点击图片或汉字听台湾女声中文，下方立即弹出 Trees Pinyin™ 记忆词条！" data-i18n-zh-tw="點擊英文聽美式英語，點擊圖片或漢字聽台灣女聲中文，下方立即彈出 Trees Pinyin™ 記憶詞條！">Tap English to hear English, tap the picture or Mandarin to hear Taiwan Mandarin, and see the Trees Pinyin™ memory trick below!</p>
         </div>
-        <a href="./worksheet/index.html" class="ctrl-btn" style="text-decoration:none; background:#eef7f0; border-color:#84c291; color:#1b5e20; white-space:nowrap;" data-i18n-en="🖨️ Print Tracing Worksheet" data-i18n-zh-cn="🖨️ 打印描红字帖" data-i18n-zh-tw="🖨️ 列印描紅字帖">🖨️ Print Tracing Worksheet</a>
+        <a id="activeTopicWorksheetLink" href="./worksheet/index.html" class="ctrl-btn" style="text-decoration:none; background:#eef7f0; border-color:#84c291; color:#1b5e20; white-space:nowrap;" data-i18n-en="🖨️ Print Tracing Worksheet" data-i18n-zh-cn="🖨️ 打印本组字帖" data-i18n-zh-tw="🖨️ 列印本組字帖">🖨️ Print Tracing Worksheet</a>
       </div>
 
       <!-- Topic Tabs (JSON-driven) -->
@@ -800,11 +1136,13 @@
     <div><strong>Copyright © 2026 Trees Pinyin™ / Cui Gang.</strong> All rights reserved.</div>
   </footer>
 
+  <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
+
   <!-- Official Trees Pinyin Core Modules (Site-Wide Parity) -->
   <script src="../js/site-nav.js?v=20261219a"></script>
   <script src="../js/pinyin-pro.js"></script>
   <script src="../js/text-utils.js?v=20261218a"></script>
   <script src="../js/compiler.js"></script>
-  <script src="./kids.js?v=20261219c"></script>
+  <script src="./kids.js?v=20261219d"></script>
 </body>
 </html>
