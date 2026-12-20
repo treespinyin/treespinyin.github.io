@@ -2057,7 +2057,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
         const base = /\/(sounds|mnemonics|classics|stories|dialogues|kids)\//.test(p) ? '../' : '';
         if (!document.querySelector('script[data-tp-auto-etym]')) {
           const sc = document.createElement('script');
-          sc.src = `${base}js/etymology-loader.js?v=20261219a`;
+          sc.src = `${base}js/etymology-loader.js?v=20261219b`;
           sc.dataset.tpAutoEtym = '1';
           sc.onload = renderEtym;
           (document.head || document.documentElement).appendChild(sc);

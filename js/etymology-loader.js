@@ -57,6 +57,7 @@
   };
 
   const memCache = new Map(); // canonicalChar -> data | null
+  const simpToTradMap = new Map(); // simp -> trad from index.json
   let indexMap = null; // anyChar (simp or trad) -> canonical simp char in R2
   let indexPromise = null;
   let stylesInjected = false;
@@ -74,6 +75,28 @@
     return (global.TreesTextUtils && typeof global.TreesTextUtils.toSimplified === 'function')
       ? global.TreesTextUtils.toSimplified(ch)
       : String(ch || '');
+  }
+
+  function toTrad(ch) {
+    const raw = String(ch || '');
+    let out = (global.TreesTextUtils && typeof global.TreesTextUtils.toTraditional === 'function')
+      ? global.TreesTextUtils.toTraditional(raw)
+      : raw;
+    if (out === raw && simpToTradMap.has(raw)) {
+      out = simpToTradMap.get(raw);
+    }
+    return out;
+  }
+
+  function getActiveScriptMode() {
+    if (global.TreesSiteNav && typeof global.TreesSiteNav.getScriptMode === 'function') {
+      return global.TreesSiteNav.getScriptMode();
+    }
+    return 'trad';
+  }
+
+  function formatDisplayChar(ch) {
+    return getActiveScriptMode() === 'simp' ? toSimp(ch) : toTrad(ch);
   }
 
   function mapStage(stage, fallbackLabel, shortMode) {
@@ -139,7 +162,10 @@
           for (const item of cached.chars) {
             if (!item || !item.char) continue;
             m.set(item.char, item.char);
-            if (item.traditional) m.set(item.traditional, item.char);
+            if (item.traditional) {
+              m.set(item.traditional, item.char);
+              if (item.traditional !== item.char) simpToTradMap.set(item.char, item.traditional);
+            }
           }
           indexMap = m;
           return indexMap;
@@ -155,7 +181,10 @@
             for (const item of json.chars) {
               if (!item || !item.char) continue;
               m.set(item.char, item.char);
-              if (item.traditional) m.set(item.traditional, item.char);
+              if (item.traditional) {
+                m.set(item.traditional, item.char);
+                if (item.traditional !== item.char) simpToTradMap.set(item.char, item.traditional);
+              }
             }
             indexMap = m;
             try {
@@ -505,7 +534,9 @@
       return false;
     }
 
-    const dispModern = opts.displayChar || charStr || data.char;
+    const displayFn = typeof opts.displayCharFn === 'function' ? opts.displayCharFn : formatDisplayChar;
+    const dispModern = opts.displayChar || displayFn(data.char || charStr);
+    const hasTradBridge = Boolean(data.traditional && data.char && data.traditional !== data.char);
     const evos = Array.isArray(data.evolution) ? data.evolution.filter((e) => e && e.svg) : [];
     let chainHtml = '';
     if (evos.length > 0) {
@@ -525,13 +556,25 @@
         <span class="tp-etym-mini-arrow">→</span>
       `).join('');
 
+      const modernEndHtml = hasTradBridge
+        ? `<span class="tp-etym-mini-step" title="Traditional (繁體)">
+            <span class="tp-etym-mini-modern">${escHtml(data.traditional)}</span>
+            <span class="tp-etym-mini-lbl">Trad 繁</span>
+          </span>
+          <span class="tp-etym-mini-arrow">→</span>
+          <span class="tp-etym-mini-step" title="Simplified (简体)">
+            <span class="tp-etym-mini-modern">${escHtml(data.char)}</span>
+            <span class="tp-etym-mini-lbl">Simp 简</span>
+          </span>`
+        : `<span class="tp-etym-mini-step">
+            <span class="tp-etym-mini-modern">${escHtml(dispModern)}</span>
+            <span class="tp-etym-mini-lbl">Now</span>
+          </span>`;
+
       chainHtml = `
         <span class="tp-etym-mini-chain">
           ${stepsHtml}
-          <span class="tp-etym-mini-step">
-            <span class="tp-etym-mini-modern">${escHtml(dispModern)}</span>
-            <span class="tp-etym-mini-lbl">Now</span>
-          </span>
+          ${modernEndHtml}
         </span>`;
     }
 
@@ -540,7 +583,7 @@
     if (comps.length > 0) {
       const parts = comps.map((c) => {
         const gloss = c.gloss ? `(${escHtml(c.gloss)})` : '';
-        return `<span class="tp-etym-blk-chip">${escHtml(c.char)}${gloss}</span>`;
+        return `<span class="tp-etym-blk-chip">${escHtml(displayFn(c.char))}${gloss}</span>`;
       }).join('<span>+</span>');
       blocksHtml = `<span class="tp-etym-blocks"><span>${escHtml(dispModern)} =</span>${parts}</span>`;
     }
@@ -581,7 +624,7 @@
       return false;
     }
 
-    const displayFn = typeof opts.displayCharFn === 'function' ? opts.displayCharFn : (c) => c;
+    const displayFn = typeof opts.displayCharFn === 'function' ? opts.displayCharFn : formatDisplayChar;
     const onSelectChar = typeof opts.onSelectChar === 'function' ? opts.onSelectChar : null;
     let activeIdx = 0;
 
@@ -589,6 +632,7 @@
       const curr = valid[activeIdx] || valid[0];
       const d = curr.data;
       const dispModern = displayFn(curr.ch);
+      const hasTradBridge = Boolean(d.traditional && d.char && d.traditional !== d.char);
 
       const metaPills = [];
       if (d.structure) metaPills.push(`<span class="tp-etym-pill">${escHtml(mapStructure(d.structure))}</span>`);
@@ -610,13 +654,24 @@
           </div>
           <span class="tp-etym-evo-arrow">→</span>
         `).join('');
+        const modernCardsHtml = hasTradBridge
+          ? `<div class="tp-etym-evo-card">
+              <div class="tp-etym-evo-svg"><span class="tp-etym-evo-modern">${escHtml(d.traditional)}</span></div>
+              <div class="tp-etym-evo-lbl">Traditional (繁)</div>
+            </div>
+            <span class="tp-etym-evo-arrow">→</span>
+            <div class="tp-etym-evo-card">
+              <div class="tp-etym-evo-svg"><span class="tp-etym-evo-modern">${escHtml(d.char)}</span></div>
+              <div class="tp-etym-evo-lbl">Simplified (简)</div>
+            </div>`
+          : `<div class="tp-etym-evo-card">
+              <div class="tp-etym-evo-svg"><span class="tp-etym-evo-modern">${escHtml(dispModern)}</span></div>
+              <div class="tp-etym-evo-lbl">Modern (现代)</div>
+            </div>`;
         evoHtml = `
           <div class="tp-etym-evo-row">
             ${items}
-            <div class="tp-etym-evo-card">
-              <div class="tp-etym-evo-svg"><span class="tp-etym-evo-modern">${escHtml(dispModern)}</span></div>
-              <div class="tp-etym-evo-lbl">Modern (现代)</div>
-            </div>
+            ${modernCardsHtml}
           </div>`;
       }
 
@@ -629,7 +684,7 @@
             ${comps.map((c) => {
               const role = mapRole(c.role);
               const gloss = c.gloss ? `<span>${escHtml(c.gloss)}</span>` : '';
-              return `<button type="button" class="tp-etym-comp-btn role-${role.cls}" data-etym-jump="${escHtml(c.char)}" title="Click to explore ${escHtml(c.char)}">
+              return `<button type="button" class="tp-etym-comp-btn role-${role.cls}" data-etym-jump="${escHtml(displayFn(c.char))}" title="Click to explore ${escHtml(displayFn(c.char))}">
                 <span class="tp-etym-comp-ch">${escHtml(displayFn(c.char))}</span>
                 ${gloss}
                 <span class="tp-etym-role-tag">${escHtml(role.label)}</span>
@@ -642,9 +697,10 @@
       const famHtml = fam.length > 0
         ? `<div class="tp-etym-sub-row">
             <span class="tp-etym-sub-lbl">Character Family (字族亲戚):</span>
-            ${fam.slice(0, 12).map((f) =>
-              `<button type="button" class="tp-etym-fam-btn" data-etym-jump="${escHtml(f)}" title="Jump to ${escHtml(f)}">${escHtml(displayFn(f))}</button>`
-            ).join('')}
+            ${fam.slice(0, 12).map((f) => {
+              const df = displayFn(f);
+              return `<button type="button" class="tp-etym-fam-btn" data-etym-jump="${escHtml(df)}" title="Jump to ${escHtml(df)}">${escHtml(df)}</button>`;
+            }).join('')}
           </div>`
         : '';
 
