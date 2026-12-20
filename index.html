@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Trees Pinyin™ — Read Chinese Like English</title>
-  <meta name="description" content="Read Chinese like English. Paste any Chinese and instantly see how to say it with Trees Pinyin phonics — free, no signup. Plus 45 free mnemonic cards, bilingual storybooks and Chinese classics.">
-  <meta property="og:title" content="Trees Pinyin™ — Read Chinese Like English">
-  <meta property="og:description" content="Paste any Chinese and instantly see how to say it with English-style phonics. Free, no signup.">
+  <title>Trees Pinyin™ — Learn Mandarin Naturally: Sounds, Origins &amp; Writing</title>
+  <meta name="description" content="Learn Mandarin naturally with English-friendly Trees Pinyin™, ancient Oracle Bone character etymology, Taiwan audio, interactive stroke tracing, and free printable worksheets — 100% free, no login required.">
+  <meta property="og:title" content="Trees Pinyin™ — Learn Mandarin Naturally">
+  <meta property="og:description" content="Speak with English-friendly Trees Pinyin™, understand characters through ancient etymology, and practice writing with free tools.">
   <meta property="og:image" content="icon.png">
   <link rel="preload" href="js/pinyin-pro.js" as="script">
   <meta name="theme-color" content="#1b5e20">
@@ -59,7 +59,310 @@
       display: inline-flex; align-items: center; gap: 4px;
     }
 
-    .container { max-width: 960px; margin: 18px auto; padding: 0 16px 60px 16px; }
+    .container { max-width: 1040px; margin: 18px auto; padding: 0 16px 60px 16px; }
+
+    /* ============================================================
+       DUAL-TRACK LEARNING HUB (Hero + Kids/Adults Cards + 3s Demo)
+       ============================================================ */
+    .hub-hero {
+      text-align: center;
+      padding: 18px 10px 20px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .hub-hero h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: #0f2916;
+    }
+    .hub-hero-sub {
+      margin: 12px auto 0;
+      font-size: clamp(14.5px, 1.8vw, 17px);
+      line-height: 1.55;
+      color: #425548;
+      max-width: 680px;
+    }
+    .hub-trust-row {
+      margin-top: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hub-trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #d4e3d8;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #1f3d28;
+      box-shadow: 0 2px 6px rgba(15, 35, 22, 0.04);
+    }
+
+    /* Two-Column Learning Tracks */
+    .hub-tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin: 6px 0 22px;
+    }
+    .track-card {
+      border-radius: 22px;
+      padding: 24px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 28px rgba(15, 35, 22, 0.07);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .track-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(15, 35, 22, 0.11);
+    }
+    .track-card.track-kids {
+      background: linear-gradient(155deg, #fffdf7 0%, #fff4e6 100%);
+      border: 1.5px solid #fed7aa;
+    }
+    .track-card.track-adults {
+      background: linear-gradient(155deg, #f9fdf9 0%, #eaf6ed 100%);
+      border: 1.5px solid #b9dec0;
+    }
+    .track-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      align-self: flex-start;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .track-kids .track-badge { background: #ffedd5; color: #c2410c; }
+    .track-adults .track-badge { background: #dcfce7; color: #15803d; }
+
+    .track-card h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.25;
+    }
+    .track-sub {
+      margin: 6px 0 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .track-list {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .track-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: #1e293b;
+      font-weight: 600;
+    }
+    .track-check {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      margin-top: 1px;
+    }
+    .track-kids .track-check { background: #fed7aa; color: #9a3412; }
+    .track-adults .track-check { background: #bbf7d0; color: #166534; }
+
+    .track-cta {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+      transition: filter 0.14s, transform 0.14s;
+    }
+    .track-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .track-kids .track-cta { background: linear-gradient(135deg, #ea580c, #f97316); }
+    .track-adults .track-cta { background: linear-gradient(135deg, #1b5e20, #2e7d32); }
+
+    .track-quick-links {
+      margin-top: 12px;
+      padding-top: 11px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .track-quick-links a {
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      color: #1f2937;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .track-kids .track-quick-links a:hover { background: #fff; border-color: #f97316; color: #c2410c; }
+    .track-adults .track-quick-links a:hover { background: #fff; border-color: #1b5e20; color: #1b5e20; }
+
+    /* 3-Second Interactive Demo Strip */
+    .hub-demo-section {
+      background: #ffffff;
+      border: 1.5px solid #d5e4d8;
+      border-radius: 20px;
+      padding: 18px 20px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 20px rgba(15, 35, 22, 0.05);
+    }
+    .hub-demo-hdr {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 13px;
+    }
+    .hub-demo-hdr h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      color: #1b5e20;
+    }
+    .hub-demo-hdr span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #556b5d;
+    }
+    .hub-demo-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .demo-char-card {
+      background: #f8fcf9;
+      border: 1.5px solid #cfe3d4;
+      border-radius: 15px;
+      padding: 11px 8px 10px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: transform 0.14s, border-color 0.14s, background 0.14s, box-shadow 0.14s;
+    }
+    .demo-char-card:hover {
+      transform: translateY(-2px);
+      border-color: #1b5e20;
+      background: #eef7f0;
+      box-shadow: 0 6px 14px rgba(27, 94, 32, 0.12);
+    }
+    .demo-tp {
+      font-size: 13px;
+      font-weight: 800;
+      font-style: italic;
+      color: #1b5e20;
+      line-height: 1.2;
+    }
+    .demo-py {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      line-height: 1.2;
+    }
+    .demo-hz {
+      font-size: 28px;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.2;
+      margin: 2px 0;
+    }
+    .demo-en {
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .demo-tag {
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #9a3412;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* Quick Pinyin Converter Section Divider */
+    .hub-converter-hdr {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 26px 2px 10px;
+      padding-top: 18px;
+      border-top: 1.5px solid #dce6df;
+    }
+    .hub-converter-hdr h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 900;
+      color: #15221a;
+    }
+    .hub-converter-hdr p {
+      margin: 0;
+      font-size: 13px;
+      color: #5b6d61;
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .hub-tracks-grid { grid-template-columns: 1fr; gap: 14px; }
+      .hub-demo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .hub-hero { padding: 10px 4px 14px; }
+      .track-card { padding: 18px 16px 16px; border-radius: 18px; }
+      .track-card h2 { font-size: 19px; }
+      .hub-demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .demo-hz { font-size: 25px; }
+    }
 
     .hero-contrast {
       display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px;
@@ -341,7 +644,7 @@
     @media print {
       @page { size: auto; margin: 14mm 16mm; }
       body { background: #fff !important; }
-      .no-print, .topbar, .hero, .smart-panel, .author-note-only, .toolbar-card, .exit-big-btn, .preview-img, .reward-cta-box, .site-footer, .ai-reply-box, .tp-char-mnemonic-bar, .modal, #panel-mnemonics, #panel-funhub, .tp-fun-toast { display: none !important; }
+      .no-print, .topbar, .hero, .hub-hero, .hub-tracks-grid, .hub-demo-section, .hub-converter-hdr, .smart-panel, .author-note-only, .toolbar-card, .exit-big-btn, .preview-img, .reward-cta-box, .site-footer, .ai-reply-box, .tp-char-mnemonic-bar, .modal, #panel-mnemonics, #panel-funhub, .tp-fun-toast { display: none !important; }
       .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
       .sheet-paper { border: none !important; box-shadow: none !important; min-height: auto !important; padding: 4mm 2mm !important; }
     }
@@ -376,12 +679,114 @@
 
   <div class="container">
 
-    <!-- ==================== 分頁 1：主工作台 ==================== -->
+    <!-- ==================== 分頁 1：雙軌中文學習大廳 + 快速轉換工具 ==================== -->
     <div id="panel-workspace" class="tab-panel">
 
-      <div class="hero no-print">
-        <h1 id="uiHeroTitle">Read Chinese like English.</h1>
-        <p id="uiHeroSub">Type or paste any Chinese or English and press Enter — English auto-translates to Chinese with 4 lines (English · Trees Pinyin · Pinyin · 漢字). Click any character to speak &amp; remember.</p>
+      <!-- 1. Hero Section -->
+      <section class="hub-hero no-print" aria-label="Welcome">
+        <h1>Learn Mandarin Naturally — Sounds, Origins &amp; Writing</h1>
+        <p class="hub-hero-sub">Speak with English-friendly Trees Pinyin™, understand characters through ancient etymology, and practice writing with free tools.</p>
+        <div class="hub-trust-row">
+          <span class="hub-trust-pill">✨ 100% Free</span>
+          <span class="hub-trust-pill">🔓 No Login Required</span>
+          <span class="hub-trust-pill">🇹🇼 Taiwan Audio</span>
+          <span class="hub-trust-pill">简/繁 Switchable</span>
+        </div>
+      </section>
+
+      <!-- 2. Dual-Track Learning Path Cards -->
+      <section class="hub-tracks-grid no-print" aria-label="Choose Your Learning Path">
+        <!-- Card 1: Kids & Parents -->
+        <article class="track-card track-kids">
+          <span class="track-badge">Ages 3–12 · Family Friendly</span>
+          <h2>👶 For Kids &amp; Parents</h2>
+          <p class="track-sub">No Chinese background needed for parents.</p>
+          <ul class="track-list">
+            <li><span class="track-check">✓</span><span>5-min daily adaptive practice &amp; audio flashcards</span></li>
+            <li><span class="track-check">✓</span><span>Interactive stroke tracing with memory tricks</span></li>
+            <li><span class="track-check">✓</span><span>Custom printable PDF worksheets for school lists</span></li>
+          </ul>
+          <a class="track-cta" href="kids/index.html">🎯 Start Kids Hub →</a>
+          <div class="track-quick-links">
+            <a href="kids/worksheet/index.html">🖨️ Printable Worksheets</a>
+            <a href="stories/index.html">📖 Storybooks</a>
+          </div>
+        </article>
+
+        <!-- Card 2: Adults & Self-Learners -->
+        <article class="track-card track-adults">
+          <span class="track-badge">Teens &amp; Adults · Zero Rote</span>
+          <h2>🎓 For Adults &amp; Self-Learners</h2>
+          <p class="track-sub">Logical, fast-track Mandarin without rote memorization.</p>
+          <ul class="track-list">
+            <li><span class="track-check">✓</span><span>6,700+ English phonetic memory tricks for tones</span></li>
+            <li><span class="track-check">✓</span><span>Click any character for Oracle Bone → Modern etymology</span></li>
+            <li><span class="track-check">✓</span><span>Real-life dialogues &amp; classic literature with audio</span></li>
+          </ul>
+          <a class="track-cta" href="dialogues/index.html">💬 Start Real-Life Dialogues →</a>
+          <div class="track-quick-links">
+            <a href="classics/index.html">📜 Classics</a>
+            <a href="sounds/index.html">🔤 Sound Chart</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Try It in 3 Seconds Interactive Strip -->
+      <section class="hub-demo-section no-print" aria-label="Try It in 3 Seconds">
+        <div class="hub-demo-hdr">
+          <h2>⚡ Try It in 3 Seconds</h2>
+          <span>Click any character to hear Taiwan audio &amp; see its origin</span>
+        </div>
+        <div id="hubDemoGrid" class="hub-demo-grid">
+          <button type="button" class="demo-char-card" data-demo-zh="明" data-demo-tp="ming2" data-demo-py="míng" data-demo-en="Bright">
+            <span class="demo-tp">ming2</span>
+            <span class="demo-py">míng</span>
+            <span class="demo-hz" data-demo-disp>明</span>
+            <span class="demo-en">Bright</span>
+            <span class="demo-tag">🏛️ Oracle Bone</span>
+          </button>
+          <button type="button" class="demo-char-card" data-demo-zh="清" data-demo-tp="tsing" data-demo-py="qīng" data-demo-en="Clear / Pure">
+            <span class="demo-tp">tsing</span>
+            <span class="demo-py">qīng</span>
+            <span class="demo-hz" data-demo-disp>清</span>
+            <span class="demo-en">Clear</span>
+            <span class="demo-tag">🏛️ Word Family</span>
+          </button>
+          <button type="button" class="demo-char-card" data-demo-zh="福" data-demo-tp="foo2" data-demo-py="fú" data-demo-en="Good Fortune">
+            <span class="demo-tp">foo2</span>
+            <span class="demo-py">fú</span>
+            <span class="demo-hz" data-demo-disp>福</span>
+            <span class="demo-en">Fortune</span>
+            <span class="demo-tag">🏛️ Components</span>
+          </button>
+          <button type="button" class="demo-char-card" data-demo-zh="马" data-demo-trad="馬" data-demo-tp="mah3" data-demo-py="mǎ" data-demo-en="Horse">
+            <span class="demo-tp">mah3</span>
+            <span class="demo-py">mǎ</span>
+            <span class="demo-hz" data-demo-disp>馬</span>
+            <span class="demo-en">Horse</span>
+            <span class="demo-tag">🏛️ Oracle Bone</span>
+          </button>
+          <button type="button" class="demo-char-card" data-demo-zh="你好" data-demo-tp="nee3 haw3" data-demo-py="nǐ hǎo" data-demo-en="Hello">
+            <span class="demo-tp">nee3 haw3</span>
+            <span class="demo-py">nǐ hǎo</span>
+            <span class="demo-hz" data-demo-disp>你好</span>
+            <span class="demo-en">Hello</span>
+            <span class="demo-tag">🔊 Memory Trick</span>
+          </button>
+          <button type="button" class="demo-char-card" data-demo-zh="谢谢" data-demo-trad="謝謝" data-demo-tp="seer4 seer" data-demo-py="xiè xie" data-demo-en="Thank you">
+            <span class="demo-tp">seer4 seer</span>
+            <span class="demo-py">xiè xie</span>
+            <span class="demo-hz" data-demo-disp>謝謝</span>
+            <span class="demo-en">Thank you</span>
+            <span class="demo-tag">🔊 Memory Trick</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Quick Pinyin Converter (All existing converter features 100% preserved) -->
+      <div class="hub-converter-hdr no-print" id="quickConverter">
+        <h2>🛠️ Quick Pinyin Converter</h2>
+        <p>Type or paste any Chinese or English sentence — instant phonics, Taiwan audio &amp; PDF/photo export.</p>
       </div>
 
       <div class="smart-panel no-print" id="smartDropPanel">
@@ -626,5 +1031,57 @@
   <script defer src="js/trees-home.js?v=20261210e"></script>
   <script defer src="js/bilingual-align.js?v=20261214a"></script>
   <script src="js/site-nav.js?v=20261219a"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById('hubDemoGrid');
+      if (!grid) return;
+
+      function syncDemoScript() {
+        const mode = (window.TreesSiteNav && typeof window.TreesSiteNav.getScriptMode === 'function')
+          ? window.TreesSiteNav.getScriptMode()
+          : 'trad';
+        grid.querySelectorAll('.demo-char-card').forEach((btn) => {
+          const disp = btn.querySelector('[data-demo-disp]');
+          if (!disp) return;
+          const simp = btn.dataset.demoZh || '';
+          const trad = btn.dataset.demoTrad || simp;
+          disp.textContent = mode === 'simp' ? simp : trad;
+        });
+      }
+
+      function speakDemo(zh) {
+        if (!zh) return;
+        if (window.TreesTextUtils && typeof window.TreesTextUtils.speakTaiwanFemale === 'function') {
+          window.TreesTextUtils.speakTaiwanFemale(zh);
+          return;
+        }
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(zh);
+            u.lang = 'zh-TW';
+            u.rate = 0.88;
+            window.speechSynthesis.speak(u);
+          }
+        } catch {}
+      }
+
+      grid.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.demo-char-card');
+        if (!btn) return;
+        const zh = btn.dataset.demoZh || '';
+        const tp = btn.dataset.demoTp || '';
+        const py = btn.dataset.demoPy || '';
+        const en = btn.dataset.demoEn || '';
+        speakDemo(zh);
+        if (window.TreesFunHub && typeof window.TreesFunHub.showCharBar === 'function') {
+          window.TreesFunHub.showCharBar(zh, tp, py, '', en);
+        }
+      });
+
+      syncDemoScript();
+      window.addEventListener('tp-lang-change', syncDemoScript);
+    })();
+  </script>
 </body>
 </html>
