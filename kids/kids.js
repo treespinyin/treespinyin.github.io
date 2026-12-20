@@ -155,6 +155,7 @@
   const elWmToneBtn = $('wmToneBtn');
   const elWmTrick = $('wmTrick');
   const elWmToneStory = $('wmToneStory');
+  const elWmEtymology = $('wmEtymology');
   const elWmChars = $('wmChars');
   const elWmChips = $('wmChips');
 
@@ -180,6 +181,7 @@
   const elCloseTraceModal = $('closeTraceModal');
   const elTmMemoryDrawer = $('tmMemoryDrawer');
   const elTmMemSound = $('tmMemSound');
+  const elTmMemShapeRow = $('tmMemShapeRow');
   const elTmMemShape = $('tmMemShape');
   const elTmCharTabs = $('tmCharTabs');
   const elTmCanvasBox = $('tmCanvasBox');
@@ -539,6 +541,17 @@
 
     elWmToneStory.classList.remove('open');
     elWmToneStory.innerHTML = '';
+
+    if (elWmEtymology) {
+      elWmEtymology.style.display = 'none';
+      elWmEtymology.innerHTML = '';
+      if (window.TreesEtymology && typeof window.TreesEtymology.renderAdultPanel === 'function') {
+        window.TreesEtymology.renderAdultPanel(elWmEtymology, clean, {
+          displayCharFn: displayZh,
+          onSelectChar: (ch) => openMemoryModal(ch, '')
+        });
+      }
+    }
 
     const chars = Array.from(clean);
     if (chars.length > 1) {
@@ -1085,7 +1098,7 @@
     return null;
   }
 
-  function updateTraceMemoryContent(ch) {
+  async function updateTraceMemoryContent(ch) {
     if (!elTmMemSound || !elTmMemShape) return;
     const card = state.trace.card;
     const comp = compileZh(ch);
@@ -1100,15 +1113,23 @@
         : '读音记忆句即将上线';
     }
 
+    if (elTmMemShapeRow) elTmMemShapeRow.style.display = 'none';
+    elTmMemShape.innerHTML = '';
+
+    let rendered = false;
+    if (window.TreesEtymology && typeof window.TreesEtymology.renderKidsCompact === 'function') {
+      rendered = await window.TreesEtymology.renderKidsCompact(elTmMemShape, ch, { displayChar: ch });
+    }
+    if (rendered) {
+      if (elTmMemShapeRow) elTmMemShapeRow.style.display = 'flex';
+      return;
+    }
+
     const simpCh = toSimp(ch);
     const shapeStory = PICTOGRAPH_SHAPES[ch] || PICTOGRAPH_SHAPES[simpCh];
     if (shapeStory) {
       elTmMemShape.textContent = shapeStory;
-    } else if (state.trace.currentStrokeCount > 0) {
-      const radPart = state.trace.currentRadCount > 0 ? `（部首 ${state.trace.currentRadCount} 画）` : '';
-      elTmMemShape.textContent = `共 ${state.trace.currentStrokeCount} 画${radPart} · 字形拆解故事即将上线`;
-    } else {
-      elTmMemShape.textContent = '字形拆解故事即将上线（预留位置）';
+      if (elTmMemShapeRow) elTmMemShapeRow.style.display = 'flex';
     }
   }
 

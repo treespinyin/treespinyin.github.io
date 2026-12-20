@@ -1365,6 +1365,7 @@
       </div>
       <div id="wmTrick" class="wm-trick tp-trick"></div>
       <div id="wmToneStory" class="tone-story-box"></div>
+      <div id="wmEtymology" style="display:none;"></div>
       <div id="wmChars" class="wm-chars">
         <div class="wm-chars-title">Single-Character Breakdown</div>
         <div id="wmChips" class="wm-chips"></div>
@@ -1417,7 +1418,7 @@
           <span class="tm-mem-tag">🔊 读音记忆句</span>
           <span id="tmMemSound" class="tp-trick"></span>
         </div>
-        <div class="tm-mem-row">
+        <div id="tmMemShapeRow" class="tm-mem-row">
           <span class="tm-mem-tag shape">🧩 字形拆解</span>
           <span id="tmMemShape"></span>
         </div>
@@ -1449,6 +1450,7 @@
 
   <footer class="site-footer">
     <div><strong>Copyright © 2026 Trees Pinyin™ / Cui Gang.</strong> All rights reserved.</div>
+    <div style="margin-top:4px;font-size:12px;color:#64748b;">Character stroke &amp; etymology data powered by open-source <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener noreferrer" style="color:#1b5e20;">Make Me a Hanzi</a> &amp; <a href="https://github.com/dong-chinese/chinese-lexicon" target="_blank" rel="noopener noreferrer" style="color:#1b5e20;">Dong Chinese chinese-lexicon</a>.</div>
   </footer>
 
   <div id="toastMsg" class="toast-msg" role="status" aria-live="polite"></div>
@@ -1459,6 +1461,7 @@
   <script src="../js/pinyin-pro.js"></script>
   <script src="../js/text-utils.js?v=20261218a"></script>
   <script src="../js/compiler.js"></script>
-  <script src="./kids.js?v=20261219e"></script>
+  <script src="../js/etymology-loader.js?v=20261219a"></script>
+  <script src="./kids.js?v=20261219f"></script>
 </body>
 </html>

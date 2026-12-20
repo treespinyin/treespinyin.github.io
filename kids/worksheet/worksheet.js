@@ -68,6 +68,7 @@
   const elWsDockPy = $('wsDockPy');
   const elWsDockEn = $('wsDockEn');
   const elWsDockMnemonic = $('wsDockMnemonic');
+  const elWsDockShapeRow = $('wsDockShapeRow');
   const elWsDockShape = $('wsDockShape');
   const elWsDockCloseBtn = $('wsDockCloseBtn');
 
@@ -287,8 +288,16 @@
         ? `Sound it out with Trees Pinyin™: ${comp.tp}`
         : 'Sound mnemonic coming soon.';
     }
-    elWsDockShape.textContent = buildShapeHint(ch, strokeData);
+    if (elWsDockShapeRow) elWsDockShapeRow.style.display = 'none';
+    elWsDockShape.innerHTML = '';
     elWsTrickDock.classList.add('open');
+
+    if (window.TreesEtymology && typeof window.TreesEtymology.renderKidsCompact === 'function') {
+      const ok = await window.TreesEtymology.renderKidsCompact(elWsDockShape, ch, { displayChar: ch });
+      if (state.dockChar === ch && elWsDockShapeRow) {
+        elWsDockShapeRow.style.display = ok ? 'flex' : 'none';
+      }
+    }
   }
 
   function closeWsTrickDock() {

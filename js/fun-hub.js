@@ -1892,6 +1892,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
           </div>
           <div class="tp-cmb-text" style="margin-top:3px;">${renderSafeRich(match.mnemonic)}</div>
           ${buildPhonicsMicroTip(treesStr || match.trees)}
+          <div id="tpBarEtymology" style="display:none;"></div>
         </div>
         <div class="tp-cmb-actions">
           ${navBtns}
@@ -2001,6 +2002,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
           </div>
           ${breakdownHtml}
           ${buildPhonicsMicroTip(treesStr)}
+          <div id="tpBarEtymology" style="display:none;"></div>
         </div>
         <div class="tp-cmb-actions">
           <button type="button" class="tp-pill-btn primary" id="tpBarAddBtn">✍️ Write</button>
@@ -2034,6 +2036,34 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
       bar.style.display = 'none';
     });
     bar.style.display = 'flex';
+
+    const etymBox = bar.querySelector('#tpBarEtymology');
+    const etymTarget = (match && match.hanzi) ? match.hanzi : charHz;
+    if (etymBox && etymTarget) {
+      const renderEtym = () => {
+        if (window.TreesEtymology && typeof window.TreesEtymology.renderAdultPanel === 'function') {
+          window.TreesEtymology.renderAdultPanel(etymBox, etymTarget, {
+            onSelectChar: (ch) => {
+              speakZh(ch);
+              showCharBar(ch, compileHanziToTrees(ch), compileHanziToPinyin(ch), '');
+            }
+          });
+        }
+      };
+      if (window.TreesEtymology) {
+        renderEtym();
+      } else {
+        const p = location.pathname || '';
+        const base = /\/(sounds|mnemonics|classics|stories|dialogues|kids)\//.test(p) ? '../' : '';
+        if (!document.querySelector('script[data-tp-auto-etym]')) {
+          const sc = document.createElement('script');
+          sc.src = `${base}js/etymology-loader.js?v=20261219a`;
+          sc.dataset.tpAutoEtym = '1';
+          sc.onload = renderEtym;
+          (document.head || document.documentElement).appendChild(sc);
+        }
+      }
+    }
   }
 
   function mergeIntoCommunityCache(items) {

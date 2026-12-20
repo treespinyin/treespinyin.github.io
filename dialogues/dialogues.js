@@ -59,6 +59,7 @@
   const elWmSenses = $('wmSenses');
   const elWmTrick = $('wmTrick');
   const elWmToneStory = $('wmToneStory');
+  const elWmEtymology = $('wmEtymology');
   const elWmChars = $('wmChars');
   const elWmChips = $('wmChips');
 
@@ -504,6 +505,17 @@
       elWmChars.style.display = 'none';
     }
 
+    if (elWmEtymology) {
+      elWmEtymology.style.display = 'none';
+      elWmEtymology.innerHTML = '';
+      if (window.TreesEtymology && typeof window.TreesEtymology.renderAdultPanel === 'function') {
+        window.TreesEtymology.renderAdultPanel(elWmEtymology, clean, {
+          displayCharFn: convertDisplayScript,
+          onSelectChar: (ch) => openWordModal(ch)
+        });
+      }
+    }
+
     elWordModal.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -562,6 +574,7 @@
     elWmToneBtn.style.display = 'none';
     elWmSenses.style.display = 'none';
     elWmChars.style.display = 'none';
+    if (elWmEtymology) { elWmEtymology.style.display = 'none'; elWmEtymology.innerHTML = ''; }
     elWmToneStory.classList.remove('open');
     elWmTrick.innerHTML = `<span style="color:#5b6d61;font-size:14.5px;">No standalone dictionary card for "<strong>${escHtml(word)}</strong>". Tap any Chinese word in the bubble below to hear it &amp; see its memory trick!</span>`;
     elWordModal.classList.add('open');
