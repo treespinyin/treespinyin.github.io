@@ -361,24 +361,47 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
         else:
             report.fail("4 Pinyin Trap Comparison Cards", f"pills={pills}, bad={bad_pills}")
 
-        # Verify Centerpiece Instant Read-Aloud Box (scenes + live custom input + 🔊 / 🐢 0.75x / 🎤 Mic buttons)
+        # Verify Centerpiece Instant Read-Aloud Box (scenes + bidirectional ZH & EN live translation + 🔊 / 🐢 0.75x / 🎤 controls)
         page.click('#irbScenes [data-scene="coffee"]')
         page.wait_for_timeout(300)
         coffee_cols = page.locator("#instantRubyStage .irb-col").count()
         page.click('#irbScenes [data-scene="custom"]')
         page.wait_for_timeout(200)
+        # 1) Chinese custom input -> instant Trees Pinyin™ + English translation
         page.fill("#instantCustomInput", "谢谢朋友")
-        page.wait_for_timeout(300)
+        page.click("#irbGoBtn")
+        try:
+            page.wait_for_function("() => { const t = (document.getElementById('instantEnLine')?.innerText || '').trim(); return t.length > 0 && !t.includes('Translating'); }", timeout=6000)
+        except Exception:
+            pass
         custom_tps = page.evaluate("() => Array.from(document.querySelectorAll('#instantRubyStage .irb-tp')).map(e => e.textContent.trim())")
+        zh_to_en = (page.locator("#instantEnLine").inner_text() or "").strip()
+        # 2) English custom input -> Chinese translation + Trees Pinyin™ ruby columns
+        page.fill("#instantCustomInput", "Thank you very much for your help.")
+        page.click("#irbGoBtn")
+        try:
+            page.wait_for_function("() => document.querySelectorAll('#instantRubyStage .irb-col').length >= 4", timeout=6000)
+        except Exception:
+            pass
+        en_to_zh_cols = page.locator("#instantRubyStage .irb-col").count()
+        en_to_zh_tps = page.evaluate("() => Array.from(document.querySelectorAll('#instantRubyStage .irb-tp')).map(e => e.textContent.trim()).join(' ')")
+        en_line_after = (page.locator("#instantEnLine").inner_text() or "").strip()
         has_irb_btns = (
             page.locator("#irbListenBtn").is_visible()
             and page.locator("#irbSlowBtn").is_visible()
             and page.locator("#irbMicTestBtn").is_visible()
         )
-        if coffee_cols >= 8 and custom_tps == ["seer4", "seer", "per-ng2", "yoh"] and has_irb_btns:
-            report.ok("Above-the-fold Instant Read-Aloud Box (scenes, live ruby & 🔊/🐢/🎤 controls)", f"谢谢朋友 -> {custom_tps}")
+        if (
+            coffee_cols >= 8
+            and custom_tps == ["seer4", "seer", "per-ng2", "yoh"]
+            and bool(zh_to_en) and "Translating" not in zh_to_en
+            and en_to_zh_cols >= 4
+            and "Thank you very much" in en_line_after
+            and has_irb_btns
+        ):
+            report.ok("Above-the-fold Instant Read-Aloud Box (bidirectional EN↔ZH translation & ruby)", f"ZH→EN='{zh_to_en}' | EN→ZH={en_to_zh_cols} chars ({en_to_zh_tps[:42]})")
         else:
-            report.fail("Above-the-fold Instant Read-Aloud Box", f"coffee_cols={coffee_cols}, custom_tps={custom_tps}, btns={has_irb_btns}")
+            report.fail("Above-the-fold Instant Read-Aloud Box", f"coffee={coffee_cols}, zh_tps={custom_tps}, zh_to_en='{zh_to_en}', en_to_zh_cols={en_to_zh_cols}, en_line='{en_line_after}'")
 
         # Test Quick Pinyin Converter with neutral tone & tone-1 chars
         page.fill("#userInput", "说是朱都头赏赐的")

@@ -383,10 +383,13 @@
     .irb-custom-row {
       margin-bottom: 12px;
       display: none;
+      gap: 8px;
+      align-items: center;
     }
-    .irb-custom-row.open { display: block; }
+    .irb-custom-row.open { display: flex; }
     .irb-custom-input {
-      width: 100%;
+      flex: 1;
+      min-width: 0;
       padding: 10px 14px;
       border-radius: 12px;
       border: 1.5px solid #86efac;
@@ -396,6 +399,26 @@
       color: #0f172a;
       outline: none;
       font-family: inherit;
+    }
+    .irb-go-btn {
+      flex-shrink: 0;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #1b5e20;
+      background: #1b5e20;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.12s;
+    }
+    .irb-go-btn:hover { background: #15803d; }
+    .irb-loading {
+      font-size: 14px;
+      font-weight: 700;
+      color: #166534;
+      padding: 10px 4px;
     }
     .irb-custom-input:focus {
       border-color: #15803d;
@@ -971,7 +994,8 @@
           </div>
         </div>
         <div class="irb-custom-row" id="irbCustomRow">
-          <input type="text" id="instantCustomInput" class="irb-custom-input" maxlength="40" placeholder="Paste or type any Chinese sentence (e.g. 我今天很開心)…" aria-label="Custom Chinese sentence to read">
+          <input type="text" id="instantCustomInput" class="irb-custom-input" maxlength="120" placeholder='Type English or Chinese (e.g. "Thank you very much for your help." or "我今天很開心")…' aria-label="Custom English or Chinese sentence to translate and read">
+          <button type="button" id="irbGoBtn" class="irb-go-btn">→ Read</button>
         </div>
         <div class="irb-stage">
           <div class="irb-ruby-row" id="instantRubyStage"></div>
@@ -1289,6 +1313,7 @@
       const irbScenesEl = document.getElementById('irbScenes');
       const irbCustomRow = document.getElementById('irbCustomRow');
       const irbCustomInput = document.getElementById('instantCustomInput');
+      const irbGoBtn = document.getElementById('irbGoBtn');
       const irbStage = document.getElementById('instantRubyStage');
       const irbEnLine = document.getElementById('instantEnLine');
       const irbListenBtn = document.getElementById('irbListenBtn');
@@ -1311,10 +1336,14 @@
         greeting: { simp: '你好，谢谢你！', trad: '你好，謝謝你！', en: 'Hello, thank you!' },
         coffee:   { simp: '请给我一杯热美式咖啡。', trad: '請給我一杯熱美式咖啡。', en: 'One hot Americano, please.' },
         taxi:     { simp: '师傅，请带我去台北车站。', trad: '師傅，請帶我去台北車站。', en: 'Driver, please take me to Taipei Main Station.' },
-        custom:   { simp: '我今天很开心！', trad: '我今天很開心！', en: 'Type any Chinese sentence above — read the green Trees Pinyin™ aloud!' }
+        custom:   { simp: '非常感谢你的帮助。', trad: '非常感謝你的幫助。', en: 'Thank you very much for your help.' }
       };
       let activeSceneKey = 'greeting';
       let activeRec = null;
+      let customState = { raw: '', zh: '', en: '', translating: false };
+      let customTransSeq = 0;
+      let customDebounceTimer = null;
+      const customTransCache = new Map();
 
       function getScriptMode() {
         return (window.TreesSiteNav && typeof window.TreesSiteNav.getScriptMode === 'function')
@@ -1342,11 +1371,41 @@
         }).join(' ');
       }
 
+      async function translateIrbText(text, fromLang, toLang) {
+        const key = `${fromLang}|${toLang}|${text}`;
+        if (customTransCache.has(key)) return customTransCache.get(key);
+        let out = '';
+        if (typeof window.translateBatchFast === 'function') {
+          try {
+            const arr = await window.translateBatchFast([text], fromLang, toLang, true);
+            out = (arr && arr[0]) || '';
+          } catch (e) {}
+        } else if (typeof window.translateFast === 'function') {
+          try {
+            out = await window.translateFast(text, fromLang, toLang);
+          } catch (e) {}
+        }
+        if (!out || out.trim() === text.trim()) {
+          try {
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(fromLang)}&tl=${encodeURIComponent(toLang)}&dt=t&q=${encodeURIComponent(text)}`;
+            const r = await fetch(url);
+            if (r.ok) {
+              const d = await r.json();
+              if (Array.isArray(d) && Array.isArray(d[0])) {
+                out = d[0].map((seg) => (seg && seg[0]) ? seg[0] : '').join('').trim();
+              }
+            }
+          } catch (e) {}
+        }
+        const finalOut = String(out || '').trim();
+        if (finalOut) customTransCache.set(key, finalOut);
+        return finalOut;
+      }
+
       function getActiveSentenceZh() {
         const mode = getScriptMode();
-        if (activeSceneKey === 'custom') {
-          const val = (irbCustomInput && irbCustomInput.value || '').trim();
-          if (val) return convertDisp(val);
+        if (activeSceneKey === 'custom' && customState.raw) {
+          return customState.zh ? convertDisp(customState.zh) : '';
         }
         const sc = IRB_SCENES[activeSceneKey] || IRB_SCENES.greeting;
         return mode === 'simp' ? sc.simp : sc.trad;
@@ -1354,15 +1413,27 @@
 
       function renderInstantStage() {
         if (!irbStage) return;
-        const text = getActiveSentenceZh();
         const sc = IRB_SCENES[activeSceneKey] || IRB_SCENES.greeting;
-        if (irbEnLine) {
-          const hasCustom = activeSceneKey === 'custom' && (irbCustomInput && irbCustomInput.value.trim());
-          irbEnLine.textContent = hasCustom ? 'Tap any character to see its meaning, or click 🔊 Listen / 🎤 Test My Reading!' : sc.en;
-        }
+        const isCustomActive = activeSceneKey === 'custom' && Boolean(customState.raw);
+        const text = getActiveSentenceZh();
+
         if (irbFeedback) {
           irbFeedback.className = 'irb-feedback';
           irbFeedback.textContent = '';
+        }
+
+        if (isCustomActive && customState.translating && !text) {
+          irbStage.innerHTML = '<div class="irb-loading">⏳ Translating to Mandarin &amp; Trees Pinyin™…</div>';
+          if (irbEnLine) irbEnLine.textContent = customState.en || customState.raw;
+          return;
+        }
+
+        if (irbEnLine) {
+          if (isCustomActive) {
+            irbEnLine.textContent = customState.en || (customState.translating ? '⏳ Translating to English…' : customState.raw);
+          } else {
+            irbEnLine.textContent = sc.en;
+          }
         }
 
         const compiler = (typeof TreesCompiler !== 'undefined' ? TreesCompiler : window.TreesCompiler);
@@ -1370,15 +1441,7 @@
         const toSimp = (s) => (window.TreesTextUtils && window.TreesTextUtils.toSimplified) ? window.TreesTextUtils.toSimplified(s) : s;
 
         const chars = Array.from(text);
-        const zhIndices = [];
-        const zhChars = [];
-        chars.forEach((ch, idx) => {
-          if (/[\u4e00-\u9fff]/.test(ch)) {
-            zhIndices.push(idx);
-            zhChars.push(ch);
-          }
-        });
-
+        const zhChars = chars.filter((ch) => /[\u4e00-\u9fff]/.test(ch));
         const zhOnly = zhChars.join('');
         const simpOnly = toSimp(zhOnly);
         let nums = [];
@@ -1406,14 +1469,24 @@
             pos = simpOnly.indexOf(kw, pos + kw.length);
           }
         }
-        // Tone 3 sandhi for 你好 -> nee2 haw3 or standard reading? Keep curated natural nǐ hǎo (nee3 haw3) clearly readable
 
+        // Group non-Chinese chunks so English/numbers never get spaced out letter-by-letter
+        const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const htmlParts = [];
         let zhCursor = 0;
-        const htmlParts = chars.map((ch) => {
+        let nonZhBuf = '';
+        const flushNonZh = () => {
+          if (!nonZhBuf) return;
+          const trimmed = nonZhBuf.trim();
+          if (trimmed) htmlParts.push(`<span class="irb-punct">${esc(trimmed)}</span>`);
+          nonZhBuf = '';
+        };
+        for (const ch of chars) {
           if (!/[\u4e00-\u9fff]/.test(ch)) {
-            const escCh = ch.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-            return `<span class="irb-punct">${escCh}</span>`;
+            nonZhBuf += ch;
+            continue;
           }
+          flushNonZh();
           const numSyl = String(nums[zhCursor] || '').trim();
           const symSyl = String(syms[zhCursor] || '').trim().replace(/[05]$/g, '');
           const baseSyl = String(toneless[zhCursor] || numSyl.replace(/[0-5]/g, '')).trim().toLowerCase();
@@ -1421,12 +1494,66 @@
           const tp = (compiler && typeof compiler.compile === 'function' && numSyl)
             ? (compiler.compile(numSyl) || numSyl)
             : numSyl;
-          return `<button type="button" class="irb-col" data-irb-ch="${ch}" data-irb-tp="${tp}" data-irb-py="${symSyl}" data-irb-base="${baseSyl}" title="Tap to hear &amp; inspect ${ch}">
+          htmlParts.push(`<button type="button" class="irb-col" data-irb-ch="${ch}" data-irb-tp="${tp}" data-irb-py="${symSyl}" data-irb-base="${baseSyl}" title="Tap to hear &amp; inspect ${ch}">
             <span class="irb-tp">${renderTpArrowsHtml(tp)}</span>
             <span class="irb-hz">${ch}</span>
-          </button>`;
-        });
+          </button>`);
+        }
+        flushNonZh();
         irbStage.innerHTML = htmlParts.join('');
+      }
+
+      async function handleCustomSentenceTranslate(rawInput) {
+        const raw = String(rawInput || '').trim();
+        const mySeq = ++customTransSeq;
+        if (!raw) {
+          customState = { raw: '', zh: '', en: '', translating: false };
+          renderInstantStage();
+          return;
+        }
+        const zhCount = (raw.match(/[\u4e00-\u9fff]/g) || []).length;
+        const enCount = (raw.match(/[A-Za-z]/g) || []).length;
+
+        if (zhCount > 0 && enCount === 0) {
+          // Pure Chinese input -> 0ms instant Trees Pinyin™, then fill English translation
+          customState = { raw, zh: raw, en: '', translating: true };
+          renderInstantStage();
+          const enOut = await translateIrbText(raw, 'zh-CN', 'en');
+          if (mySeq !== customTransSeq) return;
+          customState = { raw, zh: raw, en: enOut || '', translating: false };
+          renderInstantStage();
+        } else if (zhCount === 0 && enCount > 0) {
+          // Pure English input -> translate to Mandarin + render Trees Pinyin™
+          customState = { raw, zh: '', en: raw, translating: true };
+          renderInstantStage();
+          const zhOut = await translateIrbText(raw, 'en', 'zh-CN');
+          if (mySeq !== customTransSeq) return;
+          if (zhOut && /[\u4e00-\u9fff]/.test(zhOut)) {
+            customState = { raw, zh: zhOut, en: raw, translating: false };
+          } else {
+            customState = { raw, zh: '', en: `${raw} (Translation unavailable offline — try typing Chinese!)`, translating: false };
+          }
+          renderInstantStage();
+        } else if (zhCount > 0 && enCount > 0) {
+          // Mixed Chinese + English -> translate both directions cleanly
+          customState = { raw, zh: raw, en: '', translating: true };
+          renderInstantStage();
+          const [zhOut, enOut] = await Promise.all([
+            translateIrbText(raw, 'auto', 'zh-CN'),
+            translateIrbText(raw, 'auto', 'en')
+          ]);
+          if (mySeq !== customTransSeq) return;
+          customState = {
+            raw,
+            zh: (zhOut && /[\u4e00-\u9fff]/.test(zhOut)) ? zhOut : raw,
+            en: enOut || raw,
+            translating: false
+          };
+          renderInstantStage();
+        } else {
+          customState = { raw, zh: raw, en: '', translating: false };
+          renderInstantStage();
+        }
       }
 
       function syncHubScripts() {
@@ -1514,7 +1641,36 @@
 
       if (irbCustomInput) {
         irbCustomInput.addEventListener('input', () => {
-          renderInstantStage();
+          clearTimeout(customDebounceTimer);
+          const val = irbCustomInput.value.trim();
+          if (!val) {
+            handleCustomSentenceTranslate('');
+            return;
+          }
+          // If Chinese, show ruby immediately and debounce English translation; if English, debounce 450ms
+          const hasZh = /[\u4e00-\u9fff]/.test(val);
+          const hasEn = /[A-Za-z]/.test(val);
+          if (hasZh && !hasEn) {
+            customState = { raw: val, zh: val, en: '', translating: true };
+            renderInstantStage();
+          }
+          customDebounceTimer = setTimeout(() => {
+            handleCustomSentenceTranslate(irbCustomInput.value);
+          }, 420);
+        });
+        irbCustomInput.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter') {
+            ev.preventDefault();
+            clearTimeout(customDebounceTimer);
+            handleCustomSentenceTranslate(irbCustomInput.value);
+          }
+        });
+      }
+
+      if (irbGoBtn && irbCustomInput) {
+        irbGoBtn.addEventListener('click', () => {
+          clearTimeout(customDebounceTimer);
+          handleCustomSentenceTranslate(irbCustomInput.value);
         });
       }
 
