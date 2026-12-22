@@ -80,49 +80,46 @@
     .wrap {
       width: 100%;
       max-width: 1180px;
-      margin: 18px auto 0;
-      padding: 0 16px 64px;
+      margin: 12px auto 0;
+      padding: 0 16px 56px;
       flex: 1;
     }
 
-    /* Hero + Topic Tabs + Control Bar */
+    /* Compact Card Toolbar (replaces bloated hero-panel) */
     .hero-panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px 22px 16px;
+      border-radius: 14px;
+      padding: 9px 14px;
       box-shadow: var(--shadow-card);
-      margin-bottom: 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .hero-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .hero-title {
       margin: 0;
-      font-size: clamp(22px, 3vw, 28px);
+      font-size: 16px;
       font-weight: 900;
       color: var(--green);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       flex-wrap: wrap;
     }
-    .hero-sub {
-      margin: 5px 0 0;
-      font-size: 14.5px;
-      color: var(--muted);
-    }
+    .hero-sub { display: none; }
 
-    /* Topic Category Pills */
+    /* Topic Category Pills (kept for JS sync; Learning Path above is the single visible switcher) */
     .topic-bar {
-      display: flex;
-      gap: 9px;
-      flex-wrap: wrap;
-      margin-top: 15px;
+      display: none;
     }
     .topic-pill {
       display: inline-flex;
@@ -153,35 +150,35 @@
       background: rgba(255,255,255,0.22);
     }
 
-    /* Control Bar */
+    /* Control Bar (inline inside compact toolbar) */
     .control-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      justify-content: flex-end;
+      gap: 7px;
       flex-wrap: wrap;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid #e6efe8;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
     }
     .ctrl-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
     .ctrl-btn {
-      padding: 8px 14px;
-      border-radius: 11px;
+      padding: 5px 10px;
+      border-radius: 9px;
       border: 1.5px solid #c7d9cb;
       background: #fff;
       color: #1e3325;
-      font-size: 13.5px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       transition: all 0.12s;
     }
     .ctrl-btn:hover { border-color: var(--green); background: var(--green-bg); color: var(--green); }
@@ -701,29 +698,31 @@
        ============================================================ */
     .today-card {
       background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 55%, #fffbeb 100%);
-      border: 2px solid #86efac;
-      border-radius: 20px;
-      padding: 16px 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.09);
+      border: 1.5px solid #86efac;
+      border-radius: 15px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.08);
     }
     .today-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 7px;
     }
     .today-title {
       margin: 0;
-      font-size: 17px;
+      font-size: 14.5px;
       font-weight: 900;
       color: #14532d;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
+    #todaySubtitle { display: none; }
     .streak-pill {
       display: inline-flex;
       align-items: center;
@@ -731,137 +730,138 @@
       background: #fff7ed;
       color: #c2410c;
       border: 1.5px solid #fdba74;
-      padding: 3px 11px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
     }
     .today-words {
       display: flex;
-      gap: 7px;
+      gap: 5px;
       flex-wrap: wrap;
-      margin: 11px 0 12px;
+      margin: 0;
+      flex: 1;
     }
     .today-word-chip {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px 11px;
+      gap: 4px;
+      padding: 3px 9px;
       border-radius: 999px;
       background: #fff;
-      border: 1.5px solid #d1e6d6;
-      font-size: 13.5px;
+      border: 1px solid #d1e6d6;
+      font-size: 12.5px;
       font-weight: 800;
       color: #15221a;
       cursor: pointer;
     }
     .today-word-chip.is-review { border-color: #fcd34d; background: #fffbeb; }
     .today-word-chip.is-mastered { border-color: #16a34a; background: #dcfce7; color: #14532d; }
-    .today-word-chip .tw-tag { font-size: 11px; font-weight: 700; opacity: 0.75; }
+    .today-word-chip .tw-tag { font-size: 10.5px; font-weight: 700; opacity: 0.75; }
     .today-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       align-items: center;
     }
     .today-btn {
-      padding: 8px 14px;
-      border-radius: 11px;
+      padding: 5px 10px;
+      border-radius: 9px;
       border: 1.5px solid #b9dec0;
       background: #fff;
       color: #1b5e20;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
     .today-btn:hover { background: #eef7f0; transform: translateY(-1px); }
     .today-btn.primary { background: #1b5e20; color: #fff; border-color: #1b5e20; }
     .today-btn.primary:hover { background: #144a18; color: #fff; }
     .today-done-note {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       color: #15803d;
-      margin-left: 4px;
+      margin-left: 2px;
     }
 
-    /* Official Learning Path Map */
+    /* Official Learning Path Map (Compact Strip) */
     .path-section {
-      margin-bottom: 16px;
+      margin-bottom: 10px;
     }
     .section-hdr-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin: 0 2px 9px;
+      gap: 8px;
+      margin: 0 2px 6px;
       flex-wrap: wrap;
     }
     .section-hdr-row h2 {
       margin: 0;
-      font-size: 15.5px;
+      font-size: 13.5px;
       font-weight: 900;
       color: #1b5e20;
     }
     .path-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 8px;
     }
     .path-card {
       background: #fff;
       border: 1.5px solid #d5e4d8;
-      border-radius: 16px;
-      padding: 12px 14px;
+      border-radius: 12px;
+      padding: 8px 11px;
       text-align: left;
       cursor: pointer;
       text-decoration: none;
       color: inherit;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 3px;
       position: relative;
       transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
     }
-    .path-card:hover { transform: translateY(-2px); border-color: #16a34a; box-shadow: 0 8px 18px rgba(27,94,32,0.1); }
+    .path-card:hover { transform: translateY(-1px); border-color: #16a34a; box-shadow: 0 6px 14px rgba(27,94,32,0.1); }
     .path-card.active { border-color: #1b5e20; background: #f2faf3; box-shadow: 0 0 0 2px rgba(27,94,32,0.18); }
     .path-card.recommended { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245,158,11,0.22); }
     .path-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 4px;
     }
     .path-lv {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
       text-transform: uppercase;
       color: #4b6853;
       background: #eef7f0;
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
     }
     .path-rec-badge {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 800;
       color: #92400e;
       background: #fef3c7;
       border: 1px solid #fcd34d;
-      padding: 1px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
     }
-    .path-name { font-size: 14.5px; font-weight: 800; color: #0f172a; }
-    .path-zh { font-size: 12px; color: #5a6d60; font-weight: 600; }
+    .path-name { font-size: 13.5px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .path-zh { display: none; }
     .path-prog-bar {
       width: 100%;
-      height: 6px;
+      height: 5px;
       border-radius: 999px;
       background: #e2e8f0;
       overflow: hidden;
-      margin-top: 3px;
+      margin-top: 2px;
     }
     .path-prog-fill {
       height: 100%;
@@ -873,7 +873,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: #475569;
     }
@@ -1253,33 +1253,30 @@
   </header>
 
   <main id="kidsStage" class="wrap">
-    <!-- Adaptive Today's Plan (~5 min) -->
+    <!-- Compact Today's 5 Bar -->
     <section id="todayCard" class="today-card" aria-label="Today's Plan">
       <div class="today-top">
         <h2 class="today-title">
-          <span data-i18n-en="🎯 Today's Plan (~5 min)" data-i18n-zh-cn="🎯 今日推荐任务（约 5 分钟）" data-i18n-zh-tw="🎯 今日推薦任務（約 5 分鐘）">🎯 Today's Plan (~5 min)</span>
-          <span id="todaySubtitle" style="font-size:12.5px;font-weight:700;color:#4b6853;"></span>
+          <span data-i18n-en="🎯 Today's 5" data-i18n-zh-cn="🎯 今日 5 词" data-i18n-zh-tw="🎯 今日 5 詞">🎯 Today's 5</span>
+          <span id="todaySubtitle"></span>
         </h2>
-        <span id="streakPill" class="streak-pill">🔥 0-Day Streak</span>
+        <div id="todayWordsRow" class="today-words"></div>
+        <span id="streakPill" class="streak-pill">🔥 0-Day</span>
       </div>
-      <div id="todayWordsRow" class="today-words"></div>
       <div class="today-actions">
-        <button id="todayStudyBtn" class="today-btn primary" type="button">👆 Study Today's 5</button>
-        <button id="todayQuizBtn" class="today-btn" type="button">🎮 Quiz Today's 5</button>
-        <button id="todayInteractiveTraceBtn" class="today-btn" type="button">✍️ Trace Today's 5</button>
-        <a id="todayTraceLink" class="today-btn" href="./worksheet/index.html">🖨️ Print Today's Sheet</a>
+        <button id="todayStudyBtn" class="today-btn primary" type="button">👆 Study</button>
+        <button id="todayQuizBtn" class="today-btn" type="button">🎮 Quiz</button>
+        <button id="todayInteractiveTraceBtn" class="today-btn" type="button">✍️ Trace</button>
+        <a id="todayTraceLink" class="today-btn" href="./worksheet/index.html">🖨️ Sheet</a>
         <span id="todayDoneNote" class="today-done-note"></span>
       </div>
     </section>
 
-    <!-- Official Learning Path Map -->
+    <!-- Compact Learning Path Strip -->
     <section class="path-section" aria-label="Official Learning Path">
       <div class="section-hdr-row">
-        <h2 data-i18n-en="🗺️ Learning Path (Tap any level to explore)" data-i18n-zh-cn="🗺️ 分级学习路线（随时自由点开任意关卡）" data-i18n-zh-tw="🗺️ 分級學習路線（隨時自由點開任意關卡）">🗺️ Learning Path (Tap any level to explore)</h2>
-        <div style="display:flex; gap:7px; flex-wrap:wrap;">
-          <button id="toggleCustomPanelBtn" class="today-btn" type="button">⭐ My Custom Lists (<span id="customListCount">0</span>)</button>
-          <a href="./worksheet/index.html" class="today-btn">🖨️ Tracing Worksheet</a>
-        </div>
+        <h2 data-i18n-en="🗺️ Levels" data-i18n-zh-cn="🗺️ 分级主题" data-i18n-zh-tw="🗺️ 分級主題">🗺️ Levels</h2>
+        <button id="toggleCustomPanelBtn" class="today-btn" type="button">⭐ Custom Lists (<span id="customListCount">0</span>)</button>
       </div>
       <div id="pathGrid" class="path-grid"></div>
     </section>
@@ -1308,21 +1305,19 @@
 
     <section class="hero-panel">
       <div class="hero-top">
-        <div>
-          <h1 class="hero-title"><span data-i18n-en="🍎 Kids Picture Cards" data-i18n-zh-cn="🍎 儿童生活点读卡片" data-i18n-zh-tw="🍎 兒童生活點讀卡片">🍎 Kids Picture Cards</span> <span id="topicBadge" style="font-size:15px;font-weight:700;color:#4b6853;"></span></h1>
-          <p id="topicSubtitle" class="hero-sub" data-i18n-en="Tap English to hear English, tap the picture or Mandarin to hear Taiwan Mandarin, and see the Trees Pinyin™ memory trick below!" data-i18n-zh-cn="点击英文听美式英语，点击图片或汉字听台湾女声中文，下方立即弹出 Trees Pinyin™ 记忆词条！" data-i18n-zh-tw="點擊英文聽美式英語，點擊圖片或漢字聽台灣女聲中文，下方立即彈出 Trees Pinyin™ 記憶詞條！">Tap English to hear English, tap the picture or Mandarin to hear Taiwan Mandarin, and see the Trees Pinyin™ memory trick below!</p>
-        </div>
-        <a id="activeTopicWorksheetLink" href="./worksheet/index.html" class="ctrl-btn" style="text-decoration:none; background:#eef7f0; border-color:#84c291; color:#1b5e20; white-space:nowrap;" data-i18n-en="🖨️ Print Tracing Worksheet" data-i18n-zh-cn="🖨️ 打印本组字帖" data-i18n-zh-tw="🖨️ 列印本組字帖">🖨️ Print Tracing Worksheet</a>
+        <h1 class="hero-title"><span data-i18n-en="🍎 Kids Cards" data-i18n-zh-cn="🍎 儿童点读卡" data-i18n-zh-tw="🍎 兒童點讀卡">🍎 Kids Cards</span> <span id="topicBadge" style="font-size:13.5px;font-weight:700;color:#4b6853;"></span></h1>
+        <p id="topicSubtitle" class="hero-sub"></p>
       </div>
 
-      <!-- Topic Tabs (JSON-driven) -->
+      <!-- Topic Tabs (synced with Levels above) -->
       <div id="topicBar" class="topic-bar" role="tablist" aria-label="Kids Topics"></div>
 
-      <!-- Control Bar -->
+      <!-- Compact Control Bar -->
       <div class="control-bar">
         <div class="ctrl-group">
-          <button id="gameModeBtn" class="ctrl-btn game-cta" type="button">🎮 Play Listen &amp; Find</button>
-          <button id="speedBtn" class="ctrl-btn" type="button">⚡ 1.0x Normal</button>
+          <button id="gameModeBtn" class="ctrl-btn game-cta" type="button">🎮 Listen &amp; Find</button>
+          <button id="speedBtn" class="ctrl-btn" type="button">⚡ 1.0x</button>
+          <a id="activeTopicWorksheetLink" href="./worksheet/index.html" class="ctrl-btn" style="text-decoration:none; background:#eef7f0; border-color:#84c291; color:#1b5e20; white-space:nowrap;" data-i18n-en="🖨️ Print" data-i18n-zh-cn="🖨️ 打印字帖" data-i18n-zh-tw="🖨️ 列印字帖">🖨️ Print</a>
         </div>
         <div class="ctrl-group">
           <button id="toggleTpBtn" class="ctrl-btn on" type="button">Trees Pinyin</button>
