@@ -273,7 +273,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.__tpStudioBridge = {
     speak: speakSingleOrSentence,
     loadChallengeIntoVideoStudio: (lines) => {
-      const wBtn = document.querySelector('.tab-btn[data-tab="workspace"]');
+      const wBtn = document.querySelector('.tab-btn[data-tab="workspace"], .tp-nav-item[data-tab="workspace"]');
       if (wBtn) wBtn.click();
       const container = document.getElementById('sentencesContainer');
       if (container) {
@@ -288,9 +288,10 @@ document.addEventListener('DOMContentLoaded', () => {
     window.TreesFunHub.init();
   }
 
-  document.querySelectorAll('.tab-btn').forEach(btn => {
+  const tabButtons = document.querySelectorAll('.tab-btn[data-tab], .tp-nav-item[data-tab]');
+  tabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      tabButtons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       const target = btn.getAttribute('data-tab');
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
@@ -309,7 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
     window.location.replace('mnemonics/index.html');
     return;
   } else if (reqTab === 'funhub' || reqTab === 'memes') {
-    const fTab = document.querySelector('.tab-btn[data-tab="funhub"]');
+    const fTab = document.querySelector('.tab-btn[data-tab="funhub"], .tp-nav-item[data-tab="funhub"]');
     if (fTab) fTab.click();
     const wHz = params.get('writeHanzi') || '';
     const wMean = params.get('writeMeaning') || '';

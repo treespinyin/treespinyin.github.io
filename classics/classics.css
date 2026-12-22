@@ -932,6 +932,20 @@ body.big-mode .exit-big-btn {
 }
 
 @media (max-width: 640px) {
+  html, body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+  .container,
+  .sheet-paper,
+  .classics-nav-card,
+  .toolbar-card,
+  .sentence-block,
+  .sentence-main-row,
+  .sentence-zh-wrap {
+    max-width: 100%;
+    min-width: 0;
+  }
   .topbar {
     padding: 10px 12px;
     gap: 8px;

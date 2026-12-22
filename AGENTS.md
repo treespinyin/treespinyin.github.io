@@ -19,3 +19,9 @@ All changes to `treespinyin.github.io` (`treespinyin.com`) must follow these cor
 - **Tracing UX & Progress**:
   - Printable worksheets (`/kids/worksheet/`) render red active stroke (`#dc2626`) + gray prior strokes (`#94a3b8`) SVGs, include clickable memory bars, printable memory sentence toggle, and bottom `treespinyin.com` promo watermark + offline inline SVG QR code.
   - Interactive tracing modals (`/kids/`) place the `💡 记忆条` toggle at the top with anti-accidental-touch protection (reserving two rows: `🔊 读音记忆句` + `🧩 字形拆解`) and automatically mark completed words `mastered`, syncing with Today's Plan and Learning Path progress.
+
+## 4. Automated Site-Wide QA Audit (`scripts/audit_site.py`)
+- Before pushing major frontend or data changes, run the Playwright-based local audit script (starts a local server on port `8000` to match R2 CORS):
+  - **Full deep audit (default)**: `.venv/bin/python scripts/audit_site.py --full` — verifies all discovered HTML pages, dead internal links, console/pageerror/HTTP≥400 & R2 CORS, all repository JSON files, Trees Pinyin™ rules, E2E interactions across every module, 简/繁 switching, and Desktop (`1280×800`) + Mobile (`390×844`) zero-overflow layouts.
+  - **Fast smoke check**: `.venv/bin/python scripts/audit_site.py --fast` — quick check on core pages, JSON integrity, Trees Pinyin™ rules, and dual-viewport layouts.
+

@@ -3,7 +3,7 @@
  * - 修正 ju/jue/juan/jun 多餘空格，統一為 jee(oo), jee(oo)er, jee(oo)an, jee(oo)n
  * - 鎖定 er ➔ (uh)-er / uh-er4，yi ➔ yee，qie ➔ tseer，xie ➔ seer
  */
-const TreesCompiler = {
+var TreesCompiler = window.TreesCompiler || {
   INITIALS: {
     "b": "b", "p": "p", "m": "m", "f": "f",
     "d": "d", "t": "t", "n": "n", "l": "L",
