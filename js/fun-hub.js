@@ -2014,7 +2014,10 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
     } else {
       const breakdown = findCharBreakdownMnemonics(charHz, fullSentenceZh).filter((b) => b.item && b.item.isOfficial);
       if (breakdown.length > 0) {
-        trickDrawerBodyHtml = `<div style="display:flex;flex-direction:column;gap:5px;">${breakdown.map((b) => `
+        const bdHeader = Array.from(String(charHz || '').replace(/[^\u4e00-\u9fa5]/g, '')).length > 1
+          ? `<div style="font-size:11px;font-weight:700;color:#64748b;margin-bottom:2px;">Character breakdown:</div>`
+          : '';
+        trickDrawerBodyHtml = `${bdHeader}<div style="display:flex;flex-direction:column;gap:5px;">${breakdown.map((b) => `
           <div style="font-size:12.5px;line-height:1.45;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">
             <button type="button" class="tp-pill-btn tp-bd-spk" data-hz="${esc(b.item.hanzi)}" style="padding:1px 5px;font-size:11.5px;">🔊</button>
             <b>${esc(b.item.hanzi)}</b> <span style="font-style:italic;font-weight:800;color:#15803d;">${renderTpWithArrows(b.item.trees || '')}</span>
