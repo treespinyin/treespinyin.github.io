@@ -155,10 +155,15 @@
       transform: translateY(-1px);
       box-shadow: 0 4px 10px rgba(27, 94, 32, 0.12);
     }
-    .compare-hz {
-      font-weight: 900;
-      font-size: 15px;
+    .compare-en {
+      font-weight: 800;
+      font-size: 13px;
       color: #0f172a;
+    }
+    .compare-hz {
+      font-weight: 800;
+      font-size: 14px;
+      color: #334155;
     }
     .compare-old {
       color: #94a3b8;
@@ -485,10 +490,27 @@
       padding-bottom: 5px;
     }
     .irb-en {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #475569;
+      font-size: clamp(16px, 2vw, 19px);
+      font-weight: 800;
+      color: #0f172a;
       text-align: center;
+      line-height: 1.45;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #d5e8da;
+      width: 100%;
+    }
+    .irb-en .tp-en-word {
+      cursor: pointer;
+      border-radius: 5px;
+      padding: 1px 3px;
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: rgba(21, 128, 61, 0.45);
+      text-underline-offset: 3px;
+    }
+    .irb-en .tp-en-word:hover {
+      background: #dcfce7;
+      color: #14532d;
     }
     .irb-controls {
       margin-top: 12px;
@@ -944,47 +966,51 @@
         <p class="hub-hero-sub">Standard Pinyin (x, q, zh, c) confuses English speakers. Trees Pinyin™ turns every Chinese sound into intuitive English spelling.</p>
       </section>
 
-      <!-- 1.5. 4 Pinyin Trap Comparison Strip (Standard Pinyin vs. Trees Pinyin™) -->
+      <!-- 1.5. 4 Pinyin Trap Comparison Strip (English → Trees Pinyin™ → Hanzi) -->
       <section class="hub-compare-strip no-print" id="hubCompareStrip" aria-label="Standard Pinyin vs Trees Pinyin Comparison">
         <span class="hub-compare-label">Pinyin Traps → Trees Pinyin™</span>
         <div class="hub-compare-items">
-          <button type="button" class="compare-pill" data-cmp-zh="谢谢" data-cmp-trad="謝謝" title="Click to hear Taiwan Mandarin">
-            <span class="compare-hz" data-cmp-disp>謝謝</span>
+          <button type="button" class="compare-pill" data-cmp-zh="谢谢" data-cmp-trad="謝謝" data-cmp-en="Thank you" title="Click to hear &amp; view reading card">
+            <span class="compare-en">Thank you</span>
             <span class="compare-old" data-cmp-py>xiè xie</span>
             <span class="compare-arrow">→</span>
             <span class="compare-new" data-cmp-tp>seer4 seer</span>
+            <span class="compare-hz" data-cmp-disp>謝謝</span>
             <span class="compare-spk" aria-hidden="true">🔊</span>
           </button>
-          <button type="button" class="compare-pill" data-cmp-zh="知道" data-cmp-trad="知道" title="Click to hear Taiwan Mandarin">
-            <span class="compare-hz" data-cmp-disp>知道</span>
+          <button type="button" class="compare-pill" data-cmp-zh="知道" data-cmp-trad="知道" data-cmp-en="Know" title="Click to hear &amp; view reading card">
+            <span class="compare-en">Know</span>
             <span class="compare-old" data-cmp-py>zhī dao</span>
             <span class="compare-arrow">→</span>
             <span class="compare-new" data-cmp-tp>(r)ds daw</span>
+            <span class="compare-hz" data-cmp-disp>知道</span>
             <span class="compare-spk" aria-hidden="true">🔊</span>
           </button>
-          <button type="button" class="compare-pill" data-cmp-zh="吃饭" data-cmp-trad="吃飯" title="Click to hear Taiwan Mandarin">
-            <span class="compare-hz" data-cmp-disp>吃飯</span>
+          <button type="button" class="compare-pill" data-cmp-zh="吃饭" data-cmp-trad="吃飯" data-cmp-en="Eat" title="Click to hear &amp; view reading card">
+            <span class="compare-en">Eat</span>
             <span class="compare-old" data-cmp-py>chī fàn</span>
             <span class="compare-arrow">→</span>
             <span class="compare-new" data-cmp-tp>(r)ts fan4</span>
+            <span class="compare-hz" data-cmp-disp>吃飯</span>
             <span class="compare-spk" aria-hidden="true">🔊</span>
           </button>
-          <button type="button" class="compare-pill" data-cmp-zh="请" data-cmp-trad="請" title="Click to hear Taiwan Mandarin">
-            <span class="compare-hz" data-cmp-disp>請</span>
+          <button type="button" class="compare-pill" data-cmp-zh="请" data-cmp-trad="請" data-cmp-en="Please" title="Click to hear &amp; view reading card">
+            <span class="compare-en">Please</span>
             <span class="compare-old" data-cmp-py>qǐng</span>
             <span class="compare-arrow">→</span>
             <span class="compare-new" data-cmp-tp>tsing3</span>
+            <span class="compare-hz" data-cmp-disp>請</span>
             <span class="compare-spk" aria-hidden="true">🔊</span>
           </button>
         </div>
       </section>
 
-      <!-- 1.8. Centerpiece Above-the-Fold: Instant Read-Aloud Box -->
+      <!-- 1.8. Centerpiece Above-the-Fold: Instant Read-Aloud Box (English Layer 1 → Trees Pinyin™ → Hanzi) -->
       <section class="instant-read-box no-print" id="instantReadBox" aria-label="Instant Read-Aloud Box">
         <div class="irb-top">
           <div class="irb-title-wrap">
             <h2 class="irb-title">⚡ Try Reading a Full Sentence Right Now</h2>
-            <span class="irb-sub">Read the green spelling like English — tap any character for details</span>
+            <span class="irb-sub">Click any English word or Chinese character for audio &amp; memory card</span>
           </div>
           <div class="irb-scenes" id="irbScenes">
             <button type="button" class="irb-scene-btn active" data-scene="greeting">👋 Greeting</button>
@@ -998,8 +1024,8 @@
           <button type="button" id="irbGoBtn" class="irb-go-btn">→ Read</button>
         </div>
         <div class="irb-stage">
+          <div class="irb-en tp-line-en" id="instantEnLine">Hello, thank you!</div>
           <div class="irb-ruby-row" id="instantRubyStage"></div>
-          <div class="irb-en" id="instantEnLine">Hello, thank you!</div>
         </div>
         <div class="irb-controls">
           <div class="irb-audio-btns">
@@ -1295,7 +1321,7 @@
   <script defer src="js/compiler.js"></script>
   <script defer src="js/fun-data.js"></script>
   <script defer src="js/etymology-loader.js?v=20261219b"></script>
-  <script defer src="js/fun-hub.js?v=20261221b"></script>
+  <script defer src="js/fun-hub.js?v=20261222a"></script>
   <script defer src="js/studio-data.js"></script>
   <script defer src="js/studio-core.js?v=20261210c"></script>
   <script defer src="js/studio-pinyin.js"></script>
@@ -1304,7 +1330,7 @@
   <script defer src="js/studio-files-voice.js?v=20261210d"></script>
   <script defer src="studio.js"></script>
   <script defer src="js/trees-home.js?v=20261210e"></script>
-  <script defer src="js/bilingual-align.js?v=20261214a"></script>
+  <script defer src="js/bilingual-align.js?v=20261222a"></script>
   <script src="js/site-nav.js?v=20261222a"></script>
   <script>
     (function () {
@@ -1467,10 +1493,13 @@
         }
 
         if (irbEnLine) {
-          if (isCustomActive) {
-            irbEnLine.textContent = customState.en || (customState.translating ? '⏳ Translating to English…' : customState.raw);
-          } else {
-            irbEnLine.textContent = sc.en;
+          const enDisplay = isCustomActive
+            ? (customState.en || (customState.translating ? '⏳ Translating to English…' : customState.raw))
+            : sc.en;
+          irbEnLine.dataset.tpEnBound = '0';
+          irbEnLine.textContent = enDisplay;
+          if (window.TreesWordLookup && typeof window.TreesWordLookup.enhanceEnglishContainer === 'function') {
+            window.TreesWordLookup.enhanceEnglishContainer(irbEnLine, true);
           }
         }
 
@@ -1823,7 +1852,13 @@
           const pill = ev.target.closest('.compare-pill');
           if (!pill) return;
           const zh = pill.dataset.cmpZh || '';
+          const en = pill.dataset.cmpEn || '';
+          const tp = (pill.querySelector('[data-cmp-tp]')?.textContent || '').trim();
+          const py = (pill.querySelector('[data-cmp-py]')?.textContent || '').trim();
           speakDemo(zh, false);
+          if (window.TreesFunHub && typeof window.TreesFunHub.showCharBar === 'function') {
+            window.TreesFunHub.showCharBar(zh, tp, py, '', en);
+          }
         });
       }
 

@@ -103,7 +103,8 @@
       }
       .tp-en-word.tp-word-active,
       .word-token.tp-word-active,
-      .tp-char-col.tp-word-active {
+      .tp-char-col.tp-word-active,
+      .irb-col.tp-word-active {
         background: #fef08a !important;
         color: #111827 !important;
         border-radius: 5px !important;
@@ -276,14 +277,14 @@
   // 高置信度實詞比對：嚴格只在「單一無標點分句內」找精確連續命中，絕不跨逗號、絕不盲猜
   function findExactZhColsInBlock(block, zhCandidates) {
     if (!block || !zhCandidates || !zhCandidates.length) return null;
-    const cols = Array.from(block.querySelectorAll('.tp-char-col'));
+    const cols = Array.from(block.querySelectorAll('.tp-char-col, .irb-col'));
     if (!cols.length) return null;
 
     // 按標點切分成完全獨立的分句陣列，杜絕跨逗號拼接（如絕不把「太平，山」拼成「太平山」）
     const clauses = [];
     let cur = [];
     cols.forEach(col => {
-      const hzEl = col.querySelector('.tp-cell-hz');
+      const hzEl = col.querySelector('.tp-cell-hz, .irb-hz');
       const raw = (hzEl ? hzEl.textContent : '') || '';
       const ch = raw.replace(/[^\u4e00-\u9fa5]/g, '');
       if (ch) {
@@ -383,7 +384,7 @@
     const candidates = lemmatizeEnglish(cleanWord);
     if (!candidates.length) return;
     const isContentEn = !STOP_EN.has(candidates[0]);
-    const sentenceBlock = activeEl && activeEl.closest ? activeEl.closest('.sentence-block') : null;
+    const sentenceBlock = activeEl && activeEl.closest ? activeEl.closest('.sentence-block, #instantReadBox') : null;
 
     // 1. 查詢 Cloudflare 核心詞庫（僅精確匹配）+ 並行查詢簡體/台灣繁體谷歌詞典
     const vocab = await loadCoreVocab();
@@ -435,8 +436,8 @@
     let treesStr = '';
     let pyStr = '';
     if (exactInSent && first.zh === exactInSent.word) {
-      treesStr = exactInSent.cols.map(c => (c.querySelector('.tp-cell-trees') || {}).textContent || '').filter(Boolean).join(' ');
-      pyStr = exactInSent.cols.map(c => (c.querySelector('.tp-cell-py') || {}).textContent || '').filter(Boolean).join(' ');
+      treesStr = exactInSent.cols.map(c => (c.dataset && c.dataset.irbTp) || (c.querySelector('.tp-cell-trees, .irb-tp') || {}).textContent || '').filter(Boolean).join(' ');
+      pyStr = exactInSent.cols.map(c => (c.dataset && c.dataset.irbPy) || (c.querySelector('.tp-cell-py') || {}).textContent || '').filter(Boolean).join(' ');
     } else {
       const phon = compileZhToPhonetics(first.zh);
       treesStr = phon.trees;
@@ -448,8 +449,9 @@
     }
   }
 
-  function enhanceEnglishContainer(container) {
-    if (!container || container.dataset.tpEnBound === '1') return;
+  function enhanceEnglishContainer(container, forceRebind = false) {
+    if (!container) return;
+    if (!forceRebind && container.dataset.tpEnBound === '1' && container.querySelector('.tp-en-word')) return;
     const rawEnText = (container.textContent || '').trim();
     if (!rawEnText || container.classList.contains('tp-en-pending') || rawEnText === '…' || rawEnText.startsWith('⏳')) return;
 
@@ -529,7 +531,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startObserver);
   else startObserver();
 
-  const api = { lookupEnglishWord, lemmatizeEnglish, enhanceSentenceBlock, scanAll };
+  const api = { lookupEnglishWord, lemmatizeEnglish, enhanceEnglishContainer, enhanceSentenceBlock, scanAll };
   global.TreesWordLookup = api;
   global.TreesBilingualAlign = api; // 向後兼容既有調用
 })(typeof window !== 'undefined' ? window : self);

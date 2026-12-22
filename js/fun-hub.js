@@ -1368,7 +1368,7 @@
       document.addEventListener('mousedown', (e) => {
         if (!bar || bar.style.display === 'none' || !bar.style.display) return;
         const t = e.target;
-        if (t && t.closest && t.closest('#tpCharMnemonicBar, #tpHubToneModal, #tpSubmitMemeModal, #tpContribTermsModal, .demo-char-card, .char-col, .tp-char-col, .hz-char, .ruby-char, .char-item')) {
+        if (t && t.closest && t.closest('#tpCharMnemonicBar, #tpHubToneModal, #tpSubmitMemeModal, #tpContribTermsModal, .demo-char-card, .compare-pill, .irb-col, .tp-en-word, .en-word-btn, .word-token, .char-col, .tp-char-col, .hz-char, .ruby-char, .char-item')) {
           return;
         }
         bar.style.display = 'none';
@@ -2041,15 +2041,17 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
     bar.innerHTML = `
       <div class="tp-cmb-main">
         ${sensePillsHtml}
-        <div class="tp-cmb-head">
+        <div class="tp-cmb-en-row" style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:3px;">
+          ${heroMeaning ? `<b class="tp-cmb-en" style="font-size:16px; font-weight:900; color:#0f172a;">${esc(heroMeaning)}</b>` : ''}
           <span style="font-size:11px;font-weight:800;color:#166534;background:#dcfce7;border:1px solid #bbf7d0;padding:1px 7px;border-radius:999px;">🌳 Trees Pinyin™</span>
+          ${toneBtnHtml}
+        </div>
+        <div class="tp-cmb-head">
           <span class="tp-cmb-tp">${renderTpWithArrows(heroTrees)}</span>
           <button type="button" class="tp-pill-btn" id="tpBarSpeakPhraseBtn" title="Listen (Taiwan Mandarin)" style="padding:2px 8px; font-weight:800;">🔊</button>
           <button type="button" class="tp-pill-btn" id="tpBarSlowPhraseBtn" title="Slow 0.75x read-along" style="padding:2px 8px; font-weight:700; font-size:11.5px;">🐢 0.75x</button>
-          <span class="tp-cmb-hz" style="font-size:17px;">${esc(charHz)}</span>
-          ${heroMeaning ? `<b style="font-size:14px; color:#0f172a;">· ${esc(heroMeaning)}</b>` : ''}
+          <span class="tp-cmb-hz" style="font-size:18px;">${esc(charHz)}</span>
           ${heroPy ? `<span style="font-size:12.5px; color:#64748b;">(Standard: ${esc(heroPy)})</span>` : ''}
-          ${toneBtnHtml}
         </div>
         ${buildPhonicsMicroTip(heroTrees)}
         <div class="tp-capsule-row">

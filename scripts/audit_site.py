@@ -386,6 +386,21 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
         en_to_zh_cols = page.locator("#instantRubyStage .irb-col").count()
         en_to_zh_tps = page.evaluate("() => Array.from(document.querySelectorAll('#instantRubyStage .irb-tp')).map(e => e.textContent.trim()).join(' ')")
         en_line_after = (page.locator("#instantEnLine").inner_text() or "").strip()
+        # 3) Verify English-First Hierarchy (Layer 1: English ABOVE Layer 2/3: Trees Pinyin + Hanzi) & English word click opens #tpCharMnemonicBar
+        en_above_ruby = page.evaluate("""() => {
+            const enRect = document.getElementById('instantEnLine')?.getBoundingClientRect();
+            const rbRect = document.getElementById('instantRubyStage')?.getBoundingClientRect();
+            return !!(enRect && rbRect && enRect.top < rbRect.top);
+        }""")
+        en_word_clicked_bar = False
+        en_words = page.locator("#instantEnLine .tp-en-word")
+        if en_words.count() > 0:
+            en_words.first.click()
+            try:
+                page.wait_for_function("() => { const b = document.getElementById('tpCharMnemonicBar'); return !!(b && getComputedStyle(b).display !== 'none' && b.querySelector('.tp-cmb-en')); }", timeout=5000)
+                en_word_clicked_bar = True
+            except Exception:
+                pass
         has_irb_btns = (
             page.locator("#irbListenBtn").is_visible()
             and page.locator("#irbSlowBtn").is_visible()
@@ -397,11 +412,13 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
             and bool(zh_to_en) and "Translating" not in zh_to_en
             and en_to_zh_cols >= 4
             and "Thank you very much" in en_line_after
+            and en_above_ruby
+            and en_word_clicked_bar
             and has_irb_btns
         ):
-            report.ok("Above-the-fold Instant Read-Aloud Box (bidirectional EN↔ZH translation & ruby)", f"ZH→EN='{zh_to_en}' | EN→ZH={en_to_zh_cols} chars ({en_to_zh_tps[:42]})")
+            report.ok("Above-the-fold Instant Read-Aloud Box (English-first + clickable EN word -> memory bar)", f"ZH→EN='{zh_to_en}' | EN→ZH={en_to_zh_cols} chars | EN click->bar OK")
         else:
-            report.fail("Above-the-fold Instant Read-Aloud Box", f"coffee={coffee_cols}, zh_tps={custom_tps}, zh_to_en='{zh_to_en}', en_to_zh_cols={en_to_zh_cols}, en_line='{en_line_after}'")
+            report.fail("Above-the-fold Instant Read-Aloud Box", f"coffee={coffee_cols}, zh_tps={custom_tps}, zh_to_en='{zh_to_en}', en_to_zh_cols={en_to_zh_cols}, en_above={en_above_ruby}, en_click={en_word_clicked_bar}")
 
         # Test Quick Pinyin Converter with neutral tone & tone-1 chars
         page.fill("#userInput", "说是朱都头赏赐的")
