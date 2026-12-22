@@ -1481,15 +1481,17 @@
     return simp.split(/[^\u4e00-\u9fa5]+/).filter(Boolean);
   }
 
+  const HUB_PARTICLES = new Set(['的','地','得','了','着','著','过','過','们','們','吗','嗎','呢','吧','啊']);
+
   function findCharBreakdownMnemonics(phraseZh, fullSentenceZh = '') {
     const clean = normHanziKey(phraseZh).replace(/[^\u4e00-\u9fa5]/g, '');
     if (clean.length < 2) return [];
     const all = getAllMnemonics().sort((a, b) => (b.likes || 0) - (a.likes || 0) || (b.createdAt || 0) - (a.createdAt || 0));
     const seen = new Set();
     const out = [];
-    // 嚴格規則：拆字只展示詞庫裡「精確單字匹配」的記憶法，絕不硬拉無關多字詞（如碳中和、不客氣）湊數！
+    // 嚴格規則：拆字只展示詞庫裡「精確實詞單字」的記憶法，跳過 的/了/嗎 等虛詞，絕不讓無關虛詞喧賓奪主！
     for (const ch of Array.from(clean)) {
-      if (seen.has(ch)) continue;
+      if (seen.has(ch) || HUB_PARTICLES.has(ch)) continue;
       seen.add(ch);
       const exact = all.find(item => normHanziKey(item.hanzi) === ch);
       if (exact) out.push({ ch, item: exact });
@@ -1505,6 +1507,21 @@
     // 1. 精確整詞/單字匹配（優先）
     const exactHits = all.filter(item => normHanziKey(item.hanzi) === simpChar);
     if (exactHits.length > 0) return exactHits;
+
+    // 1.5 多字詞去尾綴虛詞（如 预订的 -> 预订）或詞內最長官方詞根匹配（優先於單字拆解，杜絕只出「的」）
+    if (simpChar.length >= 2) {
+      const stripped = simpChar.replace(/[的地得了着著过過们們吗嗎呢吧啊]+$/g, '');
+      if (stripped && stripped !== simpChar) {
+        const stemHits = all.filter(item => item.isOfficial && normHanziKey(item.hanzi) === stripped);
+        if (stemHits.length > 0) return stemHits;
+      }
+      const subHits = all.filter(item => {
+        if (!item.isOfficial) return false;
+        const k = normHanziKey(item.hanzi);
+        return k.length >= 2 && k.length < simpChar.length && simpChar.includes(k);
+      }).sort((a, b) => normHanziKey(b.hanzi).length - normHanziKey(a.hanzi).length);
+      if (subHits.length > 0) return subHits;
+    }
 
     // 2. 包含該字且完整出現在同一分句裡的多字詞（嚴禁跨逗號/句號拼接）
     if (sentClauses.length) {
