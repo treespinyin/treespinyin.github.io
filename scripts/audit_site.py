@@ -321,7 +321,21 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
         else:
             report.fail("Top navbar clean (no visible API Key button)", "Found visible API Key in .tp-unified-topbar")
 
-        # Check 1-second comparison strip Trees Pinyin™ output rules
+        # Verify streamlined See-It-Say-It navbar (Read Anything + More ▾ dropdown tucking Memory Tricks & Challenges)
+        nav_state = page.evaluate("""() => {
+            const readTxt = (document.querySelector('[data-tp-nav="converter"]')?.textContent || '').trim();
+            const moreBtn = document.getElementById('tpNavMoreBtn');
+            const moreMenu = document.getElementById('tpNavMoreMenu');
+            const tuckedCount = moreMenu ? moreMenu.querySelectorAll('[data-tp-nav]').length : 0;
+            const hiddenByDefault = moreMenu ? getComputedStyle(moreMenu).display === 'none' : false;
+            return { readTxt, hasMoreBtn: !!moreBtn, tuckedCount, hiddenByDefault };
+        }""")
+        if "Read Anything" in nav_state["readTxt"] and nav_state["hasMoreBtn"] and nav_state["tuckedCount"] == 2 and nav_state["hiddenByDefault"]:
+            report.ok("Streamlined topbar (🌳 Read Anything + ✨ More ▾ secondary menu)", f"Primary focused, {nav_state['tuckedCount']} auxiliary items tucked")
+        else:
+            report.fail("Streamlined topbar", str(nav_state))
+
+        # Check 4-Pinyin-Trap comparison strip Trees Pinyin™ output rules
         pills = page.evaluate("""() => {
             return Array.from(document.querySelectorAll('#hubCompareStrip .compare-pill')).map(p => ({
                 hz: (p.querySelector('[data-cmp-disp]')?.textContent || '').trim(),
@@ -333,19 +347,38 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
         for p in pills:
             tp = p["tp"]
             py = p["py"]
-            if not tp or re.search(r"[015]\b", tp) or re.search(r"\b(xie|zhi|chi|shi|de)\d", tp, re.I):
+            if not tp or re.search(r"[015]\b", tp) or re.search(r"\b(xie|zhi|chi|shi|de|qing)\d", tp, re.I):
                 bad_pills.append(f"{p['hz']} tp='{tp}'")
             if re.search(r"[05]\b", py):
                 bad_pills.append(f"{p['hz']} py='{py}'")
-        if len(pills) >= 3 and not bad_pills:
+        if len(pills) >= 4 and not bad_pills:
             summary = " | ".join(f"{p['hz']}: {p['py']} -> {p['tp']}" for p in pills)
             expected_tps = [p["tp"] for p in pills]
-            if expected_tps[:3] == ["seer4 seer", "(r)ds daw", "(r)ts fan4"]:
-                report.ok("1-Second Comparison Strip curated spoken readings & tone rules", summary)
+            if expected_tps[:4] == ["seer4 seer", "(r)ds daw", "(r)ts fan4", "tsing3"]:
+                report.ok("4 Pinyin Trap Comparison Cards curated spoken readings & tone rules", summary)
             else:
-                report.fail("1-Second Comparison Strip curated spoken readings", f"Expected ['seer4 seer', '(r)ds daw', '(r)ts fan4'], got {expected_tps}")
+                report.fail("4 Pinyin Trap Comparison Cards", f"Expected ['seer4 seer', '(r)ds daw', '(r)ts fan4', 'tsing3'], got {expected_tps}")
         else:
-            report.fail("1-Second Comparison Strip Trees Pinyin™ rules", f"pills={pills}, bad={bad_pills}")
+            report.fail("4 Pinyin Trap Comparison Cards", f"pills={pills}, bad={bad_pills}")
+
+        # Verify Centerpiece Instant Read-Aloud Box (scenes + live custom input + 🔊 / 🐢 0.75x / 🎤 Mic buttons)
+        page.click('#irbScenes [data-scene="coffee"]')
+        page.wait_for_timeout(300)
+        coffee_cols = page.locator("#instantRubyStage .irb-col").count()
+        page.click('#irbScenes [data-scene="custom"]')
+        page.wait_for_timeout(200)
+        page.fill("#instantCustomInput", "谢谢朋友")
+        page.wait_for_timeout(300)
+        custom_tps = page.evaluate("() => Array.from(document.querySelectorAll('#instantRubyStage .irb-tp')).map(e => e.textContent.trim())")
+        has_irb_btns = (
+            page.locator("#irbListenBtn").is_visible()
+            and page.locator("#irbSlowBtn").is_visible()
+            and page.locator("#irbMicTestBtn").is_visible()
+        )
+        if coffee_cols >= 8 and custom_tps == ["seer4", "seer", "per-ng2", "yoh"] and has_irb_btns:
+            report.ok("Above-the-fold Instant Read-Aloud Box (scenes, live ruby & 🔊/🐢/🎤 controls)", f"谢谢朋友 -> {custom_tps}")
+        else:
+            report.fail("Above-the-fold Instant Read-Aloud Box", f"coffee_cols={coffee_cols}, custom_tps={custom_tps}, btns={has_irb_btns}")
 
         # Test Quick Pinyin Converter with neutral tone & tone-1 chars
         page.fill("#userInput", "说是朱都头赏赐的")

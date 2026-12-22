@@ -10,15 +10,93 @@
   const VALID_LANGS = ['en', 'zh-CN', 'zh-TW'];
 
   const NAV_LABELS = {
-    converter: { en: '🌳 Converter',     'zh-CN': '🌳 转换器',   'zh-TW': '🌳 轉換器' },
+    converter: { en: '🌳 Read Anything', 'zh-CN': '🌳 见词能读', 'zh-TW': '🌳 見詞能讀' },
     sounds:    { en: '🔤 Sound Chart',   'zh-CN': '🔤 发音表',   'zh-TW': '🔤 發音表' },
     mnemonics: { en: '🃏 Memory Tricks', 'zh-CN': '🃏 记忆词典', 'zh-TW': '🃏 記憶詞典' },
     dialogues: { en: '💬 Dialogues',     'zh-CN': '💬 口语对话', 'zh-TW': '💬 口語對話' },
     kids:      { en: '🍎 Kids Cards',    'zh-CN': '🍎 儿童卡片', 'zh-TW': '🍎 兒童卡片' },
     stories:   { en: '📚 Storybooks',    'zh-CN': '📚 动画绘本', 'zh-TW': '📚 動畫繪本' },
     classics:  { en: '📜 Classics',      'zh-CN': '📜 古诗经典', 'zh-TW': '📜 古詩經典' },
-    funhub:    { en: '🔥 Challenges',    'zh-CN': '🔥 趣味挑战', 'zh-TW': '🔥 趣味挑戰' }
+    funhub:    { en: '🔥 Challenges',    'zh-CN': '🔥 趣味挑战', 'zh-TW': '🔥 趣味挑戰' },
+    more:      { en: '✨ More ▾',        'zh-CN': '✨ 更多 ▾',   'zh-TW': '✨ 更多 ▾' }
   };
+
+  function setupStreamlinedNav() {
+    const nav = document.querySelector('.tp-unified-topbar .tp-nav-links');
+    if (!nav || nav.querySelector('.tp-nav-more-wrap')) return;
+    const secondary = [
+      nav.querySelector('[data-tp-nav="mnemonics"]'),
+      nav.querySelector('[data-tp-nav="funhub"]')
+    ].filter(Boolean);
+    if (secondary.length === 0) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'tp-nav-more-wrap';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'tpNavMoreBtn';
+    btn.className = 'tp-nav-item tp-nav-more-btn';
+    btn.setAttribute('data-tp-nav', 'more');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = '✨ More ▾';
+
+    const menu = document.createElement('div');
+    menu.id = 'tpNavMoreMenu';
+    menu.className = 'tp-nav-more-menu';
+
+    const langSel = nav.querySelector('#tpGlobalLangSelect');
+    if (langSel) {
+      nav.insertBefore(wrap, langSel);
+    } else {
+      nav.appendChild(wrap);
+    }
+
+    secondary.forEach((item) => menu.appendChild(item));
+    wrap.appendChild(btn);
+    wrap.appendChild(menu);
+
+    const syncActiveBadge = () => {
+      const hasActiveChild = secondary.some((el) => el.classList.contains('active'));
+      btn.classList.toggle('active', hasActiveChild);
+    };
+    syncActiveBadge();
+
+    btn.addEventListener('click', (ev) => {
+      ev.stopPropagation();
+      const nextOpen = !menu.classList.contains('open');
+      menu.classList.toggle('open', nextOpen);
+      btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    });
+
+    menu.addEventListener('click', () => {
+      menu.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      setTimeout(syncActiveBadge, 20);
+    });
+
+    nav.addEventListener('click', (ev) => {
+      if (!wrap.contains(ev.target)) {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        setTimeout(syncActiveBadge, 20);
+      }
+    });
+
+    document.addEventListener('mousedown', (ev) => {
+      if (!wrap.contains(ev.target) && menu.classList.contains('open')) {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && menu.classList.contains('open')) {
+        menu.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 
   function getLang() {
     try {
@@ -127,6 +205,7 @@
   }
 
   function init() {
+    setupStreamlinedNav();
     const sel = document.getElementById('tpGlobalLangSelect');
     const curLang = getLang();
     if (sel) {
