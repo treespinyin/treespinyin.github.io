@@ -1374,30 +1374,68 @@
       async function translateIrbText(text, fromLang, toLang) {
         const key = `${fromLang}|${toLang}|${text}`;
         if (customTransCache.has(key)) return customTransCache.get(key);
-        let out = '';
-        if (typeof window.translateBatchFast === 'function') {
-          try {
-            const arr = await window.translateBatchFast([text], fromLang, toLang, true);
-            out = (arr && arr[0]) || '';
-          } catch (e) {}
-        } else if (typeof window.translateFast === 'function') {
-          try {
-            out = await window.translateFast(text, fromLang, toLang);
-          } catch (e) {}
+
+        // 1. 0ms local canonical spoken dictionary lookup
+        if (window.TreesTextUtils) {
+          const hit = (fromLang === 'en' && toLang.startsWith('zh') && typeof window.TreesTextUtils.lookupCanonicalEnToZh === 'function')
+            ? window.TreesTextUtils.lookupCanonicalEnToZh(text)
+            : (fromLang.startsWith('zh') && toLang === 'en' && typeof window.TreesTextUtils.lookupCanonicalZhToEn === 'function'
+              ? window.TreesTextUtils.lookupCanonicalZhToEn(text)
+              : '');
+          if (hit) {
+            customTransCache.set(key, hit);
+            return hit;
+          }
         }
-        if (!out || out.trim() === text.trim()) {
-          try {
-            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(fromLang)}&tl=${encodeURIComponent(toLang)}&dt=t&q=${encodeURIComponent(text)}`;
-            const r = await fetch(url);
-            if (r.ok) {
-              const d = await r.json();
-              if (Array.isArray(d) && Array.isArray(d[0])) {
-                out = d[0].map((seg) => (seg && seg[0]) ? seg[0] : '').join('').trim();
-              }
+
+        // 2. Parallel race of free NMT endpoints (eliminates sequential 2.8s+2.8s+3s waterfall!)
+        const fetchJsonTimeout = (url, ms = 4500) => {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), ms);
+          return fetch(url, { signal: ctrl.signal }).then((r) => (r.ok ? r.json() : null)).catch(() => null).finally(() => clearTimeout(tid));
+        };
+
+        const gtxPromise = fetchJsonTimeout(
+          `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(fromLang)}&tl=${encodeURIComponent(toLang)}&dt=t&q=${encodeURIComponent(text)}`,
+          4500
+        ).then((d) => {
+          const s = (Array.isArray(d) && Array.isArray(d[0])) ? d[0].map((seg) => (seg && seg[0]) ? seg[0] : '').join('').trim() : '';
+          return (s && s !== text.trim()) ? s : '';
+        });
+
+        const mmSrc = fromLang === 'auto' ? 'zh-CN' : (fromLang.startsWith('zh') ? 'zh-CN' : 'en');
+        const mmTgt = toLang.startsWith('zh') ? 'zh-CN' : 'en';
+        const mmPromise = (mmSrc !== mmTgt)
+          ? fetchJsonTimeout(
+              `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(`${mmSrc}|${mmTgt}`)}`,
+              4500
+            ).then((d) => {
+              const s = (d && d.responseData && d.responseData.translatedText) ? String(d.responseData.translatedText).trim() : '';
+              return (s && s !== text.trim() && !/MYMEMORY WARNING/i.test(s)) ? s : '';
+            })
+          : Promise.resolve('');
+
+        // Return whichever valid translation arrives first!
+        const firstNonEmpty = await new Promise((resolve) => {
+          let pending = 2;
+          let settled = false;
+          const onVal = (v) => {
+            if (!settled && v) {
+              settled = true;
+              resolve(v);
+              return;
             }
-          } catch (e) {}
+            pending--;
+            if (!settled && pending === 0) resolve('');
+          };
+          gtxPromise.then(onVal);
+          mmPromise.then(onVal);
+        });
+
+        let finalOut = String(firstNonEmpty || '').trim();
+        if (finalOut && toLang.startsWith('zh') && window.TreesTextUtils && typeof window.TreesTextUtils.normalizeCanonicalChineseOutput === 'function') {
+          finalOut = window.TreesTextUtils.normalizeCanonicalChineseOutput(finalOut, text);
         }
-        const finalOut = String(out || '').trim();
         if (finalOut) customTransCache.set(key, finalOut);
         return finalOut;
       }

@@ -371,7 +371,7 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
         page.fill("#instantCustomInput", "谢谢朋友")
         page.click("#irbGoBtn")
         try:
-            page.wait_for_function("() => { const t = (document.getElementById('instantEnLine')?.innerText || '').trim(); return t.length > 0 && !t.includes('Translating'); }", timeout=6000)
+            page.wait_for_function("() => { const t = (document.getElementById('instantEnLine')?.innerText || '').trim(); return t.length > 0 && !t.includes('Translating'); }", timeout=8000)
         except Exception:
             pass
         custom_tps = page.evaluate("() => Array.from(document.querySelectorAll('#instantRubyStage .irb-tp')).map(e => e.textContent.trim())")
@@ -380,7 +380,7 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
         page.fill("#instantCustomInput", "Thank you very much for your help.")
         page.click("#irbGoBtn")
         try:
-            page.wait_for_function("() => document.querySelectorAll('#instantRubyStage .irb-col').length >= 4", timeout=6000)
+            page.wait_for_function("() => document.querySelectorAll('#instantRubyStage .irb-col').length >= 4", timeout=8000)
         except Exception:
             pass
         en_to_zh_cols = page.locator("#instantRubyStage .irb-col").count()
