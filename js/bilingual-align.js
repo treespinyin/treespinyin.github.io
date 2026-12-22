@@ -150,11 +150,11 @@
         });
       };
 
-      // 1. Cloudflare R2 託管核心詞庫（若已上傳優先載入）+ 站內靜態 data/mnemonics.json
+      // 1. 優先載入站內最新版 data/mnemonics.json（0ms 同步最新詞庫），R2 作為備援
       const urls = [
-        'https://media.treespinyin.com/mnemonics/mnemonics.json',
         'data/mnemonics.json',
-        '../data/mnemonics.json'
+        '../data/mnemonics.json',
+        'https://media.treespinyin.com/mnemonics/mnemonics.json'
       ];
       for (const url of urls) {
         try {
@@ -395,7 +395,15 @@
       dictRes = await translateEnToZhCandidates(candidates[1]);
     }
 
-    // 2. 整理最多 3 個最常用中文義項（句中命中詞優先 -> 詞庫精確命中/簡體谷歌常用詞 -> 台灣繁體不同詞彙如 計程車/軟體）
+    const vocabSimpSet = new Set(vocab.map(v => toSimpStr(v.hanzi)));
+    const hasOfficial = (zh) => {
+      const sk = toSimpStr(String(zh || '').replace(/[^\u4e00-\u9fa5]/g, ''));
+      if (!sk) return false;
+      const stripped = sk.replace(/[的地得了着著过過们們吗嗎呢吧啊]+$/g, '');
+      return vocabSimpSet.has(sk) || (stripped && vocabSimpSet.has(stripped));
+    };
+
+    // 2. 兩者兼具：句中命中必高亮；優先展示有官方記憶句的詞（句中詞有記憶句則置頂，否則詞庫記憶句置頂並把句中詞保留在旁供一鍵切換）
     const senses = [];
     const seenSimp = new Set();
     const pushSense = (zh, tag = '') => {
@@ -416,18 +424,24 @@
       exactInSent = findExactZhColsInBlock(sentenceBlock, searchList);
       if (exactInSent && exactInSent.cols.length) {
         exactInSent.cols.forEach(c => c.classList.add('tp-word-active'));
-        pushSense(exactInSent.word, 'in line');
       }
     }
 
-    if (dictRes.primary) pushSense(dictRes.primary, '');
-    if (dictRes.twPrimary && toSimpStr(dictRes.twPrimary) !== toSimpStr(dictRes.primary)) {
-      pushSense(dictRes.twPrimary, 'TW');
+    if (exactInSent && hasOfficial(exactInSent.word)) {
+      pushSense(exactInSent.word, 'in line 💡');
+      for (const h of exactHits) pushSense(h.hanzi, '💡');
+    } else {
+      for (const h of exactHits) pushSense(h.hanzi, '💡');
+      if (exactInSent) pushSense(exactInSent.word, 'in line');
     }
-    for (const h of exactHits) pushSense(h.hanzi, '');
+
+    if (dictRes.primary) pushSense(dictRes.primary, hasOfficial(dictRes.primary) ? '💡' : '');
+    if (dictRes.twPrimary && toSimpStr(dictRes.twPrimary) !== toSimpStr(dictRes.primary)) {
+      pushSense(dictRes.twPrimary, hasOfficial(dictRes.twPrimary) ? 'TW 💡' : 'TW');
+    }
     for (const c of (dictRes.candidates || [])) {
       if (c.length === 1 && ZH_PARTICLES.has(c)) continue;
-      pushSense(c, '');
+      pushSense(c, hasOfficial(c) ? '💡' : '');
     }
 
     if (!senses.length) return;
