@@ -1640,6 +1640,13 @@
   });
   elDockCloseBtn.addEventListener('click', hideTrickDock);
 
+  // Click outside bottom trick dock to auto-close
+  document.addEventListener('mousedown', (ev) => {
+    if (!elTrickDock || !elTrickDock.classList.contains('open')) return;
+    if (ev.target && ev.target.closest && ev.target.closest('#trickDock, .kid-card, .today-word-chip, #wordModal, #traceModal')) return;
+    hideTrickDock();
+  }, true);
+
   // Interactive Tracing Modal events (with anti-accidental-touch guard for 💡 记忆条)
   if (elTmCanvasBox) {
     elTmCanvasBox.addEventListener('pointerdown', () => { state.trace.isDrawing = true; });

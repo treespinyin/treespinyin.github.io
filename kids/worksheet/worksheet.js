@@ -618,6 +618,11 @@
   if (elWsDockCloseBtn) {
     elWsDockCloseBtn.addEventListener('click', closeWsTrickDock);
   }
+  document.addEventListener('mousedown', (ev) => {
+    if (!elWsTrickDock || !elWsTrickDock.classList.contains('open')) return;
+    if (ev.target && ev.target.closest && ev.target.closest('#wsTrickDock, [data-trick-ch]')) return;
+    closeWsTrickDock();
+  }, true);
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape') closeWsTrickDock();
   });

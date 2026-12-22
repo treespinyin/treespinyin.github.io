@@ -1287,6 +1287,22 @@
       bar.id = 'tpCharMnemonicBar';
       bar.className = 'tp-char-mnemonic-bar no-print';
       document.body.appendChild(bar);
+
+      // Click outside the floating memory bar (or press Esc) to auto-close cleanly
+      document.addEventListener('mousedown', (e) => {
+        if (!bar || bar.style.display === 'none' || !bar.style.display) return;
+        const t = e.target;
+        if (t && t.closest && t.closest('#tpCharMnemonicBar, #tpHubToneModal, #tpSubmitMemeModal, #tpContribTermsModal, .demo-char-card, .char-col, .tp-char-col, .hz-char, .ruby-char, .char-item')) {
+          return;
+        }
+        bar.style.display = 'none';
+      }, true);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && bar && bar.style.display && bar.style.display !== 'none') {
+          bar.style.display = 'none';
+        }
+      });
     }
 
     if (!document.getElementById('tpSubmitMemeModal')) {
