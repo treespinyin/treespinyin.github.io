@@ -60,8 +60,69 @@
   const elWmTrick = $('wmTrick');
   const elWmToneStory = $('wmToneStory');
   const elWmEtymology = $('wmEtymology');
+  const elWmEtymologyDrawer = $('wmEtymologyDrawer');
+  const elWmSlowBtn = $('wmSlowBtn');
+  const elWmMouthTip = $('wmMouthTip');
+  const elWmToggleTrickBtn = $('wmToggleTrickBtn');
+  const elWmToggleEtymBtn = $('wmToggleEtymBtn');
   const elWmChars = $('wmChars');
   const elWmChips = $('wmChips');
+
+  const CURATED_SPOKEN_PY = {
+    '谢谢': { pyNums: ['xie4', 'xie5'], pinyin: 'xiè xie', tones: '4, *' },
+    '知道': { pyNums: ['zhi1', 'dao5'], pinyin: 'zhī dao', tones: '*, *' },
+    '吃饭': { pyNums: ['chi1', 'fan4'], pinyin: 'chī fàn', tones: '*, 4' },
+    '妈妈': { pyNums: ['ma1', 'ma5'], pinyin: 'mā ma', tones: '*, *' },
+    '爸爸': { pyNums: ['ba4', 'ba5'], pinyin: 'bà ba', tones: '4, *' },
+    '哥哥': { pyNums: ['ge1', 'ge5'], pinyin: 'gē ge', tones: '*, *' },
+    '姐姐': { pyNums: ['jie3', 'jie5'], pinyin: 'jiě jie', tones: '5, *' },
+    '弟弟': { pyNums: ['di4', 'di5'], pinyin: 'dì di', tones: '4, *' },
+    '妹妹': { pyNums: ['mei4', 'mei5'], pinyin: 'mèi mei', tones: '4, *' },
+    '朋友': { pyNums: ['peng2', 'you5'], pinyin: 'péng you', tones: '10, *' },
+    '东西': { pyNums: ['dong1', 'xi5'], pinyin: 'dōng xi', tones: '*, *' },
+    '什么': { pyNums: ['shen2', 'me5'], pinyin: 'shén me', tones: '10, *' },
+    '怎么': { pyNums: ['zen3', 'me5'], pinyin: 'zěn me', tones: '5, *' },
+    '喜欢': { pyNums: ['xi3', 'huan5'], pinyin: 'xǐ huan', tones: '5, *' },
+    '漂亮': { pyNums: ['piao4', 'liang5'], pinyin: 'piào liang', tones: '4, *' },
+    '衣服': { pyNums: ['yi1', 'fu5'], pinyin: 'yī fu', tones: '*, *' },
+    '便宜': { pyNums: ['pian2', 'yi5'], pinyin: 'pián yi', tones: '10, *' },
+    '明白': { pyNums: ['ming2', 'bai5'], pinyin: 'míng bai', tones: '10, *' },
+    '晚上': { pyNums: ['wan3', 'shang5'], pinyin: 'wǎn shang', tones: '5, *' },
+    '早上': { pyNums: ['zao3', 'shang5'], pinyin: 'zǎo shang', tones: '5, *' },
+    '先生': { pyNums: ['xian1', 'sheng5'], pinyin: 'xiān sheng', tones: '*, *' },
+    '学生': { pyNums: ['xue2', 'sheng5'], pinyin: 'xué sheng', tones: '10, *' },
+    '规矩': { pyNums: ['gui1', 'ju5'], pinyin: 'guī ju', tones: '*, *' },
+    '福气': { pyNums: ['fu2', 'qi5'], pinyin: 'fú qi', tones: '10, *' },
+    '都头': { pyNums: ['du1', 'tou2'], pinyin: 'dū tóu', tones: '*, 10' }
+  };
+
+  function renderTpWithArrows(tpStr) {
+    return String(tpStr || '').trim().split(/\s+/).filter(Boolean).map((syl) => {
+      const m = syl.match(/^(.+?)([234])$/);
+      if (!m) return escHtml(syl);
+      const dir = m[2] === '2' ? '↗' : (m[2] === '3' ? '↘↗' : '↘');
+      return `${escHtml(m[1])}${m[2]}<i class="tp-tone-dir" data-dir="${dir}"></i>`;
+    }).join(' ');
+  }
+
+  function buildMouthTipHtml(tpStr) {
+    const t = String(tpStr || '').trim();
+    if (!t) return '';
+    const cues = [];
+    if (t.includes('(y)j')) cues.push('<b>(y)j</b>: hold silent "y" mouth shape before j');
+    if (t.includes('ee(oo)')) cues.push('<b>ee(oo)</b>: say "ee" with rounded lips');
+    if (t.includes('(r)th')) cues.push('<b>(r)th</b>: curl tongue back &amp; buzz (<i>pleasure</i>)');
+    else if (t.includes('(r)s')) cues.push('<b>(r)s</b>: curl tongue back (<i>shirt</i> without t)');
+    else if (t.includes('(r)')) cues.push('<b>(r)</b>: curl tongue tip back');
+    if (/^(ds|ts|s)[234]?$/.test(t)) cues.push('release brief voiced vowel airflow');
+    else if (/er/.test(t)) cues.push('<b>er</b>: soft vowel (drop American curling -r)');
+    const lastTone = (t.match(/([234])\b/) || [])[1] || '';
+    cues.push(lastTone === '2' ? '↗ Tone 2: rising ("Will it do?")'
+      : lastTone === '3' ? '↘↗ Tone 3: low dip ("Do you like…?")'
+      : lastTone === '4' ? '↘ Tone 4: crisp drop ("Yes, I do.")'
+      : '→ Tone 1: high &amp; steady');
+    return `🗣️ ${cues.join(' · ')}`;
+  }
 
   function escHtml(s) {
     return String(s || '')
@@ -96,10 +157,31 @@
     return String(zh || '');
   }
 
-  // Compile Chinese token -> { tp, py, tones }
+  // Compile Chinese token -> { tp, py, tones } (Curated lexicon & spoken table first!)
   function compileZhToken(zhText) {
     const clean = String(zhText || '').trim();
     if (!clean || !HAS_ZH.test(clean)) return { tp: '', py: '', tones: '' };
+    const simpKey = toSimp(clean);
+
+    if (CURATED_SPOKEN_PY[simpKey]) {
+      const ov = CURATED_SPOKEN_PY[simpKey];
+      const tp = (window.TreesCompiler && typeof window.TreesCompiler.compile === 'function')
+        ? ov.pyNums.map((s) => window.TreesCompiler.compile(s) || s).join(' ')
+        : ov.pyNums.join(' ');
+      return { tp, py: ov.pinyin, tones: ov.tones };
+    }
+
+    if (state.lexiconMap && state.lexiconMap.size > 0) {
+      const hit = state.lexiconMap.get(clean) || state.lexiconMap.get(simpKey);
+      if (hit && (hit.trees_pinyin || hit.trees)) {
+        return {
+          tp: hit.trees_pinyin || hit.trees,
+          py: hit.pinyin || '',
+          tones: hit.tones || ''
+        };
+      }
+    }
+
     let pyNums = [];
     try {
       if (window.pinyinPro && typeof window.pinyinPro.pinyin === 'function') {
@@ -337,11 +419,11 @@
     }
   }
 
-  function speakShortWord(zhText) {
+  function speakShortWord(zhText, forceSlow = false) {
     if (!zhText) return;
     stopPlayback();
     const spoken = toTrad(zhText);
-    const rate = state.speed === 0.75 ? 0.68 : 0.88;
+    const rate = forceSlow ? 0.58 : (state.speed === 0.75 ? 0.68 : 0.88);
     if (window.TreesTextUtils && typeof window.TreesTextUtils.speakTaiwanFemale === 'function') {
       window.TreesTextUtils.speakTaiwanFemale(spoken, { rate });
     }
@@ -441,23 +523,32 @@
   }
 
   // Word Lookup Modal (supports both Chinese click and English word click with multi-sense pills)
-  function renderWordModalContent(clean, hit, lex, sensesList, activeIdx) {
+  function renderWordModalContent(clean, hit, lex, sensesList, activeIdx, opts = null) {
     const compiled = compileZhToken(clean);
     const displayZh = convertDisplayScript(clean);
+    const simpKey = toSimp(clean);
+    const ov = CURATED_SPOKEN_PY[simpKey];
     const en = hit ? (hit.english || hit.meaning || displayZh) : displayZh;
-    const tp = (hit && (hit.trees_pinyin || hit.trees)) || compiled.tp;
-    const py = (hit && hit.pinyin) || compiled.py;
-    const tones = (hit && hit.tones) || compiled.tones;
+    const tp = (ov ? compiled.tp : '') || (hit && (hit.trees_pinyin || hit.trees)) || compiled.tp;
+    const py = (ov ? ov.pinyin : '') || (hit && hit.pinyin) || compiled.py;
+    const tones = (ov ? ov.tones : '') || (hit && hit.tones) || compiled.tones;
     const trickRaw = hit
       ? (typeof hit.easy === 'string' ? hit.easy : ((hit.easy && hit.easy.html) || (hit.strict && hit.strict.html) || ''))
       : '';
 
     state.modalEntry = { zh: clean, displayZh, en, tp, py, tones };
     state.modalSenses = Array.isArray(sensesList) ? sensesList : [];
+    const keepEtymOpen = Boolean(opts && opts.keepEtymOpen);
 
     elWmEn.textContent = en;
-    elWmTp.textContent = tp;
-    elWmMeta.textContent = `(${displayZh} / ${py})`;
+    elWmTp.innerHTML = renderTpWithArrows(tp);
+    elWmMeta.textContent = `(${displayZh}${py ? ` · Standard: ${py}` : ''})`;
+
+    if (elWmMouthTip) {
+      const tipHtml = buildMouthTipHtml(tp);
+      elWmMouthTip.innerHTML = tipHtml;
+      elWmMouthTip.style.display = tipHtml ? 'block' : 'none';
+    }
 
     if (tones) {
       elWmToneBtn.style.display = 'inline-flex';
@@ -479,8 +570,16 @@
 
     if (trickRaw) {
       elWmTrick.innerHTML = formatMnemonicHtml(trickRaw);
+      elWmTrick.style.display = 'none';
+      if (elWmToggleTrickBtn) {
+        elWmToggleTrickBtn.style.display = 'inline-flex';
+        elWmToggleTrickBtn.classList.remove('open');
+        elWmToggleTrickBtn.textContent = '💡 Memory Trick ▾';
+      }
     } else {
-      elWmTrick.innerHTML = `<span style="color:#5b6d61;font-size:14.5px;">Pronounce each syllable using <strong>Trees Pinyin™</strong> above, or tap any individual character below to view its memory trick.</span>`;
+      elWmTrick.innerHTML = '';
+      elWmTrick.style.display = 'none';
+      if (elWmToggleTrickBtn) elWmToggleTrickBtn.style.display = 'none';
     }
 
     elWmToneStory.classList.remove('open');
@@ -497,7 +596,7 @@
         const cComp = compileZhToken(ch);
         const cTp = (cHit && (cHit.trees_pinyin || cHit.trees)) || cComp.tp;
         const cEn = cHit ? (cHit.english || '').split('/')[0].trim() : '';
-        chips.push(`<button class="char-chip" type="button" data-ch="${escHtml(ch)}"><strong>${escHtml(convertDisplayScript(ch))}</strong> ${escHtml(cTp)}${cEn ? ` · ${escHtml(cEn)}` : ''}</button>`);
+        chips.push(`<button class="char-chip" type="button" data-ch="${escHtml(ch)}"><strong>${escHtml(convertDisplayScript(ch))}</strong> ${renderTpWithArrows(cTp)}${cEn ? ` · ${escHtml(cEn)}` : ''}</button>`);
       }
       elWmChips.innerHTML = chips.join('');
       elWmChars.style.display = 'block';
@@ -506,12 +605,24 @@
     }
 
     if (elWmEtymology) {
-      elWmEtymology.style.display = 'none';
+      if (elWmEtymologyDrawer) elWmEtymologyDrawer.style.display = keepEtymOpen ? 'block' : 'none';
+      if (elWmToggleEtymBtn) {
+        elWmToggleEtymBtn.style.display = 'none';
+        elWmToggleEtymBtn.classList.toggle('open', keepEtymOpen);
+        elWmToggleEtymBtn.textContent = keepEtymOpen ? '🏛️ Origin ▴' : '🏛️ Origin ▾';
+      }
       elWmEtymology.innerHTML = '';
       if (window.TreesEtymology && typeof window.TreesEtymology.renderAdultPanel === 'function') {
         window.TreesEtymology.renderAdultPanel(elWmEtymology, clean, {
           displayCharFn: convertDisplayScript,
-          onSelectChar: (ch) => openWordModal(ch)
+          onSelectChar: (ch) => openWordModal(ch, { keepEtymOpen: true })
+        }).then((hasEtym) => {
+          if (elWmToggleEtymBtn) {
+            elWmToggleEtymBtn.style.display = hasEtym ? 'inline-flex' : 'none';
+          }
+          if (!hasEtym && elWmEtymologyDrawer) {
+            elWmEtymologyDrawer.style.display = 'none';
+          }
         });
       }
     }
@@ -520,13 +631,13 @@
     document.body.style.overflow = 'hidden';
   }
 
-  async function openWordModal(rawWord) {
+  async function openWordModal(rawWord, opts = null) {
     const clean = String(rawWord || '').replace(/[^\u4e00-\u9fff]/g, '');
     if (!clean) return;
-    speakShortWord(clean);
+    speakShortWord(clean, false);
     const lex = await ensureLexicon();
     const hit = lex.get(clean) || lex.get(toSimp(clean)) || lex.get(toTrad(clean)) || null;
-    renderWordModalContent(clean, hit, lex, [], 0);
+    renderWordModalContent(clean, hit, lex, [], 0, opts);
   }
 
   async function openEnglishWordModal(rawEnWord, lineZhContext) {
@@ -574,9 +685,14 @@
     elWmToneBtn.style.display = 'none';
     elWmSenses.style.display = 'none';
     elWmChars.style.display = 'none';
+    if (elWmMouthTip) elWmMouthTip.style.display = 'none';
+    if (elWmToggleTrickBtn) elWmToggleTrickBtn.style.display = 'none';
+    if (elWmToggleEtymBtn) elWmToggleEtymBtn.style.display = 'none';
+    if (elWmEtymologyDrawer) elWmEtymologyDrawer.style.display = 'none';
     if (elWmEtymology) { elWmEtymology.style.display = 'none'; elWmEtymology.innerHTML = ''; }
     elWmToneStory.classList.remove('open');
-    elWmTrick.innerHTML = `<span style="color:#5b6d61;font-size:14.5px;">No standalone dictionary card for "<strong>${escHtml(word)}</strong>". Tap any Chinese word in the bubble below to hear it &amp; see its memory trick!</span>`;
+    elWmTrick.style.display = 'block';
+    elWmTrick.innerHTML = `<span style="color:#5b6d61;font-size:14.5px;">No standalone dictionary card for "<strong>${escHtml(word)}</strong>". Tap any Chinese word in the bubble below to hear it &amp; read its Trees Pinyin™!</span>`;
     elWordModal.classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -836,8 +952,29 @@
     if (ev.target === elWordModal) closeWordModal();
   });
   elWmSpeakBtn.addEventListener('click', () => {
-    if (state.modalEntry) speakShortWord(state.modalEntry.zh);
+    if (state.modalEntry) speakShortWord(state.modalEntry.zh, false);
   });
+  if (elWmSlowBtn) {
+    elWmSlowBtn.addEventListener('click', () => {
+      if (state.modalEntry) speakShortWord(state.modalEntry.zh, true);
+    });
+  }
+  if (elWmToggleTrickBtn) {
+    elWmToggleTrickBtn.addEventListener('click', () => {
+      const nextOpen = elWmTrick.style.display === 'none';
+      elWmTrick.style.display = nextOpen ? 'block' : 'none';
+      elWmToggleTrickBtn.classList.toggle('open', nextOpen);
+      elWmToggleTrickBtn.textContent = nextOpen ? '💡 Memory Trick ▴' : '💡 Memory Trick ▾';
+    });
+  }
+  if (elWmToggleEtymBtn && elWmEtymologyDrawer) {
+    elWmToggleEtymBtn.addEventListener('click', () => {
+      const nextOpen = elWmEtymologyDrawer.style.display === 'none';
+      elWmEtymologyDrawer.style.display = nextOpen ? 'block' : 'none';
+      elWmToggleEtymBtn.classList.toggle('open', nextOpen);
+      elWmToggleEtymBtn.textContent = nextOpen ? '🏛️ Origin ▴' : '🏛️ Origin ▾';
+    });
+  }
   elWmToneBtn.addEventListener('click', toggleToneStory);
   elWmChips.addEventListener('click', (ev) => {
     const chip = ev.target.closest('.char-chip');

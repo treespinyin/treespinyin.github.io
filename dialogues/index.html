@@ -585,10 +585,65 @@
       flex-shrink: 0;
     }
     .speak-btn:hover { background: #d6eedb; }
-    .wm-en { margin: 0; font-size: 21px; font-weight: 800; color: #0f172a; }
-    .wm-tp-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-top: 5px; }
-    .wm-tp { font-size: 18px; font-weight: 800; font-style: italic; color: var(--green); }
-    .wm-meta { font-size: 14px; color: #475569; }
+    .wm-en { margin: 0; font-size: 19px; font-weight: 800; color: #0f172a; }
+    .wm-tp-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .wm-tp { font-size: 23px; font-weight: 900; font-style: italic; color: #15803d; letter-spacing: -0.01em; }
+    .tp-tone-dir::after {
+      content: attr(data-dir);
+      font-style: normal;
+      font-size: 0.74em;
+      opacity: 0.84;
+      margin-left: 1px;
+      font-weight: 800;
+    }
+    .wm-meta { font-size: 13.5px; color: #475569; }
+    .slow-btn {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid #b9dec0;
+      background: #f8faf9;
+      color: var(--green);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .slow-btn:hover { background: var(--green-bg); }
+    .wm-mouth-tip {
+      margin-top: 9px;
+      font-size: 12.5px;
+      color: #166534;
+      background: #f0fdf4;
+      border: 1px solid #dcfce7;
+      border-radius: 8px;
+      padding: 5px 10px;
+    }
+    .wm-capsules {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 11px;
+    }
+    .wm-capsule-btn {
+      border: 1px solid #bbf7d0;
+      background: #f0fdf4;
+      color: #166534;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .wm-capsule-btn:hover, .wm-capsule-btn.open {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
     .tone-btn {
       font-size: 12px;
       font-weight: 800;
@@ -766,19 +821,28 @@
       <button id="closeWordModal" class="modal-close" type="button" aria-label="Close">×</button>
       <div class="word-modal-hdr">
         <button id="wmSpeakBtn" class="speak-btn" type="button" title="Listen in Taiwan Mandarin">🔊</button>
-        <div>
-          <h2 id="wmEn" class="wm-en"></h2>
+        <div style="flex:1;min-width:0;">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:3px;">
+            <span style="font-size:11px;font-weight:800;color:#166534;background:#dcfce7;border:1px solid #bbf7d0;padding:1px 8px;border-radius:999px;">🌳 Trees Pinyin™</span>
+            <button id="wmSlowBtn" class="slow-btn" type="button" title="Slow 0.75x read-along">🐢 0.75x</button>
+          </div>
           <div class="wm-tp-row">
             <span id="wmTp" class="wm-tp"></span>
             <span id="wmMeta" class="wm-meta"></span>
             <button id="wmToneBtn" class="tone-btn" type="button" style="display:none;"></button>
           </div>
+          <h2 id="wmEn" class="wm-en" style="margin-top:4px;"></h2>
         </div>
       </div>
+      <div id="wmMouthTip" class="wm-mouth-tip" style="display:none;"></div>
       <div id="wmSenses" class="wm-senses" style="display:none;"></div>
-      <div id="wmTrick" class="wm-trick tp-trick"></div>
       <div id="wmToneStory" class="tone-story-box"></div>
-      <div id="wmEtymology" style="display:none;"></div>
+      <div id="wmCapsules" class="wm-capsules">
+        <button id="wmToggleTrickBtn" class="wm-capsule-btn" type="button" style="display:none;">💡 Memory Trick ▾</button>
+        <button id="wmToggleEtymBtn" class="wm-capsule-btn" type="button" style="display:none;">🏛️ Origin ▾</button>
+      </div>
+      <div id="wmTrick" class="wm-trick tp-trick" style="display:none;"></div>
+      <div id="wmEtymologyDrawer" style="display:none;"><div id="wmEtymology"></div></div>
       <div id="wmChars" class="wm-chars">
         <div class="wm-chars-title">Single-Character Breakdown</div>
         <div id="wmChips" class="wm-chips"></div>
@@ -797,6 +861,6 @@
   <script src="../js/text-utils.js?v=20261218a"></script>
   <script src="../js/compiler.js"></script>
   <script src="../js/etymology-loader.js?v=20261219b"></script>
-  <script src="./dialogues.js?v=20261219c"></script>
+  <script src="./dialogues.js?v=20261221b"></script>
 </body>
 </html>

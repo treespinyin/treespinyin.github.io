@@ -177,6 +177,14 @@
       font-weight: 900;
       font-size: 14.5px;
     }
+    .tp-tone-dir::after {
+      content: attr(data-dir);
+      font-style: normal;
+      font-weight: 800;
+      font-size: 0.76em;
+      opacity: 0.74;
+      margin-left: 1px;
+    }
     .compare-spk {
       font-size: 12.5px;
       opacity: 0.85;
@@ -777,9 +785,9 @@
           </button>
           <button type="button" class="compare-pill" data-cmp-zh="知道" data-cmp-trad="知道" title="Click to hear Taiwan Mandarin">
             <span class="compare-hz" data-cmp-disp>知道</span>
-            <span class="compare-old" data-cmp-py>zhī dào</span>
+            <span class="compare-old" data-cmp-py>zhī dao</span>
             <span class="compare-arrow">→</span>
-            <span class="compare-new" data-cmp-tp>(r)ds daw4</span>
+            <span class="compare-new" data-cmp-tp>(r)ds daw</span>
             <span class="compare-spk" aria-hidden="true">🔊</span>
           </button>
           <button type="button" class="compare-pill" data-cmp-zh="吃饭" data-cmp-trad="吃飯" title="Click to hear Taiwan Mandarin">
@@ -1121,7 +1129,7 @@
   <script defer src="js/compiler.js"></script>
   <script defer src="js/fun-data.js"></script>
   <script defer src="js/etymology-loader.js?v=20261219b"></script>
-  <script defer src="js/fun-hub.js?v=20261221a"></script>
+  <script defer src="js/fun-hub.js?v=20261221b"></script>
   <script defer src="js/studio-data.js"></script>
   <script defer src="js/studio-core.js?v=20261210c"></script>
   <script defer src="js/studio-pinyin.js"></script>
@@ -1161,25 +1169,45 @@
         }
       }
 
+      const CURATED_SPOKEN = {
+        '谢谢': { tp: 'seer4 seer', py: 'xiè xie' },
+        '知道': { tp: '(r)ds daw', py: 'zhī dao' },
+        '吃饭': { tp: '(r)ts fan4', py: 'chī fàn' }
+      };
+
+      function renderTpArrowsHtml(tpStr) {
+        const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        return String(tpStr || '').trim().split(/\s+/).filter(Boolean).map((syl) => {
+          const m = syl.match(/([234])$/);
+          if (!m) return esc(syl);
+          const dir = m[1] === '2' ? '↗' : (m[1] === '3' ? '↘↗' : '↘');
+          return `${esc(syl)}<i class="tp-tone-dir" data-dir="${dir}"></i>`;
+        }).join(' ');
+      }
+
       function compileCompareStripFromEngine() {
         if (!cmpStrip) return;
         const compiler = (typeof TreesCompiler !== 'undefined' ? TreesCompiler : window.TreesCompiler);
         const pp = (typeof pinyinPro !== 'undefined' ? pinyinPro : window.pinyinPro);
-        if (!compiler || typeof compiler.compile !== 'function' || !pp || typeof pp.pinyin !== 'function') return;
 
         cmpStrip.querySelectorAll('.compare-pill').forEach((btn) => {
           const zh = btn.dataset.cmpZh || '';
           if (!zh) return;
-          try {
-            const nums = pp.pinyin(zh, { toneType: 'num', type: 'array', v: true }) || [];
-            const syms = pp.pinyin(zh, { toneType: 'symbol', type: 'array' }) || [];
-            const tpStr = nums.map((s) => compiler.compile(String(s || '').trim())).filter(Boolean).join(' ');
-            const pyStr = syms.map((s) => String(s || '').trim().replace(/[05]$/g, '')).filter(Boolean).join(' ');
-            const tpEl = btn.querySelector('[data-cmp-tp]');
-            const pyEl = btn.querySelector('[data-cmp-py]');
-            if (tpEl && tpStr) tpEl.textContent = tpStr;
-            if (pyEl && pyStr) pyEl.textContent = pyStr;
-          } catch (e) {}
+          const curated = CURATED_SPOKEN[zh];
+          let tpStr = curated ? curated.tp : '';
+          let pyStr = curated ? curated.py : '';
+          if (!tpStr && compiler && typeof compiler.compile === 'function' && pp && typeof pp.pinyin === 'function') {
+            try {
+              const nums = pp.pinyin(zh, { toneType: 'num', type: 'array', v: true }) || [];
+              const syms = pp.pinyin(zh, { toneType: 'symbol', type: 'array' }) || [];
+              tpStr = nums.map((s) => compiler.compile(String(s || '').trim())).filter(Boolean).join(' ');
+              pyStr = syms.map((s) => String(s || '').trim().replace(/[05]$/g, '')).filter(Boolean).join(' ');
+            } catch (e) {}
+          }
+          const tpEl = btn.querySelector('[data-cmp-tp]');
+          const pyEl = btn.querySelector('[data-cmp-py]');
+          if (tpEl && tpStr) tpEl.innerHTML = renderTpArrowsHtml(tpStr);
+          if (pyEl && pyStr) pyEl.textContent = pyStr;
         });
       }
 

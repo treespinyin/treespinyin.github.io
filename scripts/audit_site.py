@@ -339,7 +339,11 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
                 bad_pills.append(f"{p['hz']} py='{py}'")
         if len(pills) >= 3 and not bad_pills:
             summary = " | ".join(f"{p['hz']}: {p['py']} -> {p['tp']}" for p in pills)
-            report.ok("1-Second Comparison Strip Trees Pinyin™ rules", summary)
+            expected_tps = [p["tp"] for p in pills]
+            if expected_tps[:3] == ["seer4 seer", "(r)ds daw", "(r)ts fan4"]:
+                report.ok("1-Second Comparison Strip curated spoken readings & tone rules", summary)
+            else:
+                report.fail("1-Second Comparison Strip curated spoken readings", f"Expected ['seer4 seer', '(r)ds daw', '(r)ts fan4'], got {expected_tps}")
         else:
             report.fail("1-Second Comparison Strip Trees Pinyin™ rules", f"pills={pills}, bad={bad_pills}")
 
@@ -367,18 +371,24 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
 def audit_module_3_e2e(report: AuditReport, context, base_url: str):
     report.section("3. Core Module E2E Functional Regression")
 
-    # 3A. Homepage 3-Second Demo: 馬 Traditional Bridge (馬 -> 马) + R2 Etymology
+    # 3A. Homepage 3-Second Demo: Slim Layer 1 + 🐢 0.75x + Progressive Disclosure Origin Drawer (馬 -> 马)
     page = context.new_page()
     try:
         page.goto(f"{base_url}/", wait_until="domcontentloaded", timeout=20000)
         page.wait_for_timeout(1500)
         page.click('[data-demo-zh="马"]')
-        page.wait_for_timeout(2000)
+        page.wait_for_timeout(1800)
+        has_slow = page.locator("#tpBarSlowPhraseBtn").is_visible()
+        has_arrow = page.locator("#tpCharMnemonicBar .tp-tone-dir").count() >= 1
+        drawer_collapsed_default = not page.locator("#tpBarEtymologyDrawer").is_visible()
+        if page.locator("#tpBarToggleEtymBtn").is_visible():
+            page.click("#tpBarToggleEtymBtn")
+            page.wait_for_timeout(300)
         etym_txt = page.locator("#tpBarEtymology").inner_text() if page.locator("#tpBarEtymology").count() else ""
-        if "Etymology" in etym_txt and "Traditional (繁)" in etym_txt and "Simplified (简)" in etym_txt and "馬" in etym_txt and "马" in etym_txt:
-            report.ok("Homepage 3-sec demo & Traditional Bridge (馬 → 马)", "Oracle/Bronze/Seal → 馬 → 马 rendered")
+        if has_slow and has_arrow and drawer_collapsed_default and "Etymology" in etym_txt and "Traditional (繁)" in etym_txt and "Simplified (简)" in etym_txt and "馬" in etym_txt and "马" in etym_txt:
+            report.ok("Homepage 3-sec demo slim Layer 1 (🐢 0.75x + tone arrow) & 🏛️ Origin drawer (馬 → 马)", "Collapsed by default, expands Oracle/Bronze/Seal → 馬 → 马")
         else:
-            report.fail("Homepage 3-sec demo & Traditional Bridge (馬 → 马)", f"Got: {etym_txt[:140]}")
+            report.fail("Homepage 3-sec demo & Traditional Bridge (馬 → 马)", f"slow={has_slow}, arrow={has_arrow}, collapsed={drawer_collapsed_default}, etym={etym_txt[:100]}")
 
         # Verify click-outside auto-closes #tpCharMnemonicBar
         page.mouse.click(10, 10)
@@ -444,16 +454,21 @@ def audit_module_3_e2e(report: AuditReport, context, base_url: str):
         for i in range(min(tok_cnt, 15)):
             toks.nth(i).click()
             page.wait_for_timeout(900)
-            if page.locator("#wordModal.open").count() > 0 and page.locator("#wmEtymology .tp-etym-panel").count() > 0:
-                clicked_etym = True
-                break
+            if page.locator("#wordModal.open").count() > 0 and page.locator("#wmToggleEtymBtn").is_visible():
+                collapsed_first = not page.locator("#wmEtymologyDrawer").is_visible()
+                has_slow_wm = page.locator("#wmSlowBtn").is_visible()
+                page.click("#wmToggleEtymBtn")
+                page.wait_for_timeout(250)
+                if collapsed_first and has_slow_wm and page.locator("#wmEtymology .tp-etym-panel").is_visible():
+                    clicked_etym = True
+                    break
             if page.locator("#closeWordModal").is_visible():
                 page.locator("#closeWordModal").click()
                 page.wait_for_timeout(200)
         if clicked_etym:
-            report.ok("/dialogues/ scene switch & word modal Etymology", "Rendered #wmEtymology .tp-etym-panel")
+            report.ok("/dialogues/ slim word modal (🐢 0.75x) & collapsible 🏛️ Origin drawer", "Collapsed by default, expands #wmEtymology .tp-etym-panel")
         else:
-            report.fail("/dialogues/ scene switch & word modal Etymology", f"Checked {min(tok_cnt, 15)} tokens, no etymology panel appeared")
+            report.fail("/dialogues/ scene switch & word modal Etymology", f"Checked {min(tok_cnt, 15)} tokens, no collapsible etymology panel appeared")
     except Exception as exc:
         report.fail("/dialogues/ E2E", f"Exception: {exc}")
     finally:
@@ -472,9 +487,12 @@ def audit_module_3_e2e(report: AuditReport, context, base_url: str):
             return '';
         }""")
         page.wait_for_timeout(1800)
-        etym_ok = page.locator("#tpBarEtymology .tp-etym-panel").count() > 0
+        if page.locator("#tpBarToggleEtymBtn").is_visible():
+            page.click("#tpBarToggleEtymBtn")
+            page.wait_for_timeout(250)
+        etym_ok = page.locator("#tpBarEtymology .tp-etym-panel").is_visible()
         if clicked and etym_ok:
-            report.ok("/classics/ character click & Etymology panel", f"Clicked 「{clicked}」, Etymology rendered")
+            report.ok("/classics/ character click & collapsible 🏛️ Origin drawer", f"Clicked 「{clicked}」, Etymology expanded")
         else:
             report.fail("/classics/ character click & Etymology panel", f"clicked='{clicked}', etym_ok={etym_ok}")
     except Exception as exc:
@@ -613,12 +631,12 @@ def audit_module_4_script_switching(report: AuditReport, context, base_url: str)
         page.wait_for_timeout(400)
         page.evaluate("() => window.TreesFunHub && window.TreesFunHub.showCharBar('常', '(r)tsang2', 'cháng', '')")
         page.wait_for_timeout(1600)
-        tw_fam = page.locator("#tpBarEtymology").inner_text()
+        tw_fam = page.locator("#tpBarEtymology").text_content() or ""
         page.select_option("#tpGlobalLangSelect", "zh-CN")
         page.wait_for_timeout(400)
         page.evaluate("() => window.TreesFunHub && window.TreesFunHub.showCharBar('常', '(r)tsang2', 'cháng', '')")
         page.wait_for_timeout(1600)
-        cn_fam = page.locator("#tpBarEtymology").inner_text()
+        cn_fam = page.locator("#tpBarEtymology").text_content() or ""
         if ("黨" in tw_fam and "賞" in tw_fam) and ("党" in cn_fam and "赏" in cn_fam):
             report.ok("/classics/ Etymology Character Family syncs 简/繁", "TW: 黨/賞 ↔ CN: 党/赏")
         else:

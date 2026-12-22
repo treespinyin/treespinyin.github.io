@@ -217,9 +217,58 @@
     return state.scriptMode === 'trad' ? toTrad(zh) : toSimp(zh);
   }
 
+  const CURATED_SPOKEN_PY = {
+    '谢谢': { pyNums: ['xie4', 'xie5'], pinyin: 'xiè xie', tones: '4, *' },
+    '知道': { pyNums: ['zhi1', 'dao5'], pinyin: 'zhī dao', tones: '*, *' },
+    '吃饭': { pyNums: ['chi1', 'fan4'], pinyin: 'chī fàn', tones: '*, 4' },
+    '妈妈': { pyNums: ['ma1', 'ma5'], pinyin: 'mā ma', tones: '*, *' },
+    '爸爸': { pyNums: ['ba4', 'ba5'], pinyin: 'bà ba', tones: '4, *' },
+    '哥哥': { pyNums: ['ge1', 'ge5'], pinyin: 'gē ge', tones: '*, *' },
+    '姐姐': { pyNums: ['jie3', 'jie5'], pinyin: 'jiě jie', tones: '5, *' },
+    '弟弟': { pyNums: ['di4', 'di5'], pinyin: 'dì di', tones: '4, *' },
+    '妹妹': { pyNums: ['mei4', 'mei5'], pinyin: 'mèi mei', tones: '4, *' },
+    '朋友': { pyNums: ['peng2', 'you5'], pinyin: 'péng you', tones: '10, *' },
+    '东西': { pyNums: ['dong1', 'xi5'], pinyin: 'dōng xi', tones: '*, *' },
+    '什么': { pyNums: ['shen2', 'me5'], pinyin: 'shén me', tones: '10, *' },
+    '怎么': { pyNums: ['zen3', 'me5'], pinyin: 'zěn me', tones: '5, *' },
+    '喜欢': { pyNums: ['xi3', 'huan5'], pinyin: 'xǐ huan', tones: '5, *' },
+    '漂亮': { pyNums: ['piao4', 'liang5'], pinyin: 'piào liang', tones: '4, *' },
+    '衣服': { pyNums: ['yi1', 'fu5'], pinyin: 'yī fu', tones: '*, *' },
+    '便宜': { pyNums: ['pian2', 'yi5'], pinyin: 'pián yi', tones: '10, *' },
+    '明白': { pyNums: ['ming2', 'bai5'], pinyin: 'míng bai', tones: '10, *' },
+    '晚上': { pyNums: ['wan3', 'shang5'], pinyin: 'wǎn shang', tones: '5, *' },
+    '早上': { pyNums: ['zao3', 'shang5'], pinyin: 'zǎo shang', tones: '5, *' },
+    '先生': { pyNums: ['xian1', 'sheng5'], pinyin: 'xiān sheng', tones: '*, *' },
+    '学生': { pyNums: ['xue2', 'sheng5'], pinyin: 'xué sheng', tones: '10, *' },
+    '规矩': { pyNums: ['gui1', 'ju5'], pinyin: 'guī ju', tones: '*, *' },
+    '福气': { pyNums: ['fu2', 'qi5'], pinyin: 'fú qi', tones: '10, *' },
+    '都头': { pyNums: ['du1', 'tou2'], pinyin: 'dū tóu', tones: '*, 10' }
+  };
+
   function compileZh(zhText) {
     const clean = String(zhText || '').trim();
     if (!clean || !HAS_ZH.test(clean)) return { tp: '', py: '', tones: '' };
+    const simpKey = toSimp(clean);
+
+    if (CURATED_SPOKEN_PY[simpKey]) {
+      const ov = CURATED_SPOKEN_PY[simpKey];
+      const tp = (window.TreesCompiler && typeof window.TreesCompiler.compile === 'function')
+        ? ov.pyNums.map((s) => window.TreesCompiler.compile(s) || s).join(' ')
+        : ov.pyNums.join(' ');
+      return { tp, py: ov.pinyin, tones: ov.tones };
+    }
+
+    if (state.lexiconMap && state.lexiconMap.size > 0) {
+      const hit = state.lexiconMap.get(clean) || state.lexiconMap.get(simpKey);
+      if (hit && (hit.trees_pinyin || hit.trees)) {
+        return {
+          tp: hit.trees_pinyin || hit.trees,
+          py: hit.pinyin || '',
+          tones: hit.tones || ''
+        };
+      }
+    }
+
     let pyNums = [];
     try {
       if (window.pinyinPro && typeof window.pinyinPro.pinyin === 'function') {
