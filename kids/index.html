@@ -85,24 +85,26 @@
       flex: 1;
     }
 
-    /* Compact Card Toolbar (replaces bloated hero-panel) */
-    .hero-panel {
+    /* Single-Row Ultra-Clean Kids Toolbar */
+    .kids-toolbar {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 9px 14px;
+      padding: 8px 12px;
       box-shadow: var(--shadow-card);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
+      position: relative;
+      z-index: 30;
     }
-    .hero-top {
+    .kids-tb-left, .kids-tb-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
     .hero-title {
@@ -110,17 +112,105 @@
       font-size: 16px;
       font-weight: 900;
       color: var(--green);
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
+    }
+    .hero-sub, .topic-bar, .today-card-hidden { display: none !important; }
+
+    /* Dropdown Menus inside Kids Toolbar */
+    .kids-dd-wrap { position: relative; display: inline-flex; }
+    .kids-dd-trigger {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #b9dec0;
+      background: #f5fbf6;
+      color: #14532d;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .kids-dd-trigger:hover, .kids-dd-trigger[aria-expanded="true"] {
+      background: #e6f5e9;
+      border-color: var(--green);
+    }
+    .kids-dd-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 260px;
+      max-width: min(92vw, 320px);
+      background: #fff;
+      border: 1.5px solid #cbd9ce;
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 14px 34px rgba(15, 35, 22, 0.18);
+      z-index: 60;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kids-dd-menu.align-right { left: auto; right: 0; min-width: 210px; }
+    .kids-dd-menu.open { display: flex; }
+    .kids-dd-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 4px 6px;
+      border-bottom: 1px solid #eef2f0;
+    }
+    .kids-dd-opt-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kids-dd-opt-grid .ctrl-btn {
+      width: 100%;
+      justify-content: space-between;
+      padding: 7px 10px;
+      font-size: 12.5px;
+    }
+    .kids-dd-menu .path-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .kids-dd-menu .path-card {
+      padding: 7px 10px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+    .kids-dd-menu .path-card:hover { transform: none; }
+    .kids-dd-footer {
+      border-top: 1px solid #eef2f0;
+      padding-top: 6px;
+      display: flex;
+      gap: 6px;
+    }
+    .kids-dd-footer .today-btn { width: 100%; justify-content: center; }
+
+    /* Compact Quiz Strip (only shown when Quiz mode is active) */
+    .quiz-banner {
+      display: none;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 7px 12px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       flex-wrap: wrap;
     }
-    .hero-sub { display: none; }
-
-    /* Topic Category Pills (kept for JS sync; Learning Path above is the single visible switcher) */
-    .topic-bar {
-      display: none;
-    }
+    .quiz-banner.open { display: flex; }
+    .quiz-prompt { display: none; }
     .topic-pill {
       display: inline-flex;
       align-items: center;
@@ -1253,32 +1343,63 @@
   </header>
 
   <main id="kidsStage" class="wrap">
-    <!-- Compact Today's 5 Bar -->
-    <section id="todayCard" class="today-card" aria-label="Today's Plan">
-      <div class="today-top">
-        <h2 class="today-title">
-          <span data-i18n-en="🎯 Today's 5" data-i18n-zh-cn="🎯 今日 5 词" data-i18n-zh-tw="🎯 今日 5 詞">🎯 Today's 5</span>
-          <span id="todaySubtitle"></span>
-        </h2>
-        <div id="todayWordsRow" class="today-words"></div>
-        <span id="streakPill" class="streak-pill">🔥 0-Day</span>
-      </div>
-      <div class="today-actions">
-        <button id="todayStudyBtn" class="today-btn primary" type="button">👆 Study</button>
-        <button id="todayQuizBtn" class="today-btn" type="button">🎮 Quiz</button>
-        <button id="todayInteractiveTraceBtn" class="today-btn" type="button">✍️ Trace</button>
-        <a id="todayTraceLink" class="today-btn" href="./worksheet/index.html">🖨️ Sheet</a>
-        <span id="todayDoneNote" class="today-done-note"></span>
-      </div>
+    <!-- Hidden Today's 5 state container (keeps kids.js & Today's 5 Trace/Study hooks intact) -->
+    <section id="todayCard" class="today-card-hidden" aria-hidden="true">
+      <span id="todaySubtitle"></span>
+      <div id="todayWordsRow" class="today-words"></div>
+      <button id="todayQuizBtn" type="button"></button>
+      <a id="todayTraceLink" href="./worksheet/index.html"></a>
+      <span id="todayDoneNote"></span>
+      <div id="topicBar" class="topic-bar" role="tablist"></div>
+      <p id="topicSubtitle" class="hero-sub"></p>
     </section>
 
-    <!-- Compact Learning Path Strip -->
-    <section class="path-section" aria-label="Official Learning Path">
-      <div class="section-hdr-row">
-        <h2 data-i18n-en="🗺️ Levels" data-i18n-zh-cn="🗺️ 分级主题" data-i18n-zh-tw="🗺️ 分級主題">🗺️ Levels</h2>
-        <button id="toggleCustomPanelBtn" class="today-btn" type="button">⭐ Custom Lists (<span id="customListCount">0</span>)</button>
+    <!-- Single-Row Ultra-Clean Kids Toolbar (Levels ▾ + Quiz + Trace + Print + Options ▾) -->
+    <section class="kids-toolbar" aria-label="Kids Cards Controls">
+      <div class="kids-tb-left">
+        <h1 class="hero-title"><span data-i18n-en="🍎 Kids Cards" data-i18n-zh-cn="🍎 儿童点读卡" data-i18n-zh-tw="🍎 兒童點讀卡">🍎 Kids Cards</span></h1>
+
+        <!-- Levels Dropdown -->
+        <div class="kids-dd-wrap">
+          <button id="kidsLevelsDdBtn" class="kids-dd-trigger" type="button" aria-expanded="false" aria-controls="kidsLevelsDdMenu">
+            <span>🗺️</span>
+            <span id="topicBadge">Levels</span>
+            <span style="font-size:10px;opacity:0.75;">▾</span>
+          </button>
+          <div id="kidsLevelsDdMenu" class="kids-dd-menu" role="menu">
+            <div class="kids-dd-row">
+              <button id="todayStudyBtn" class="today-btn primary" type="button">🎯 Today's 5</button>
+              <span id="streakPill" class="streak-pill">🔥 0-Day</span>
+            </div>
+            <div id="pathGrid" class="path-grid"></div>
+            <div class="kids-dd-footer">
+              <button id="toggleCustomPanelBtn" class="today-btn" type="button">⭐ Custom Lists (<span id="customListCount">0</span>)</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <div id="pathGrid" class="path-grid"></div>
+
+      <div class="kids-tb-right">
+        <button id="gameModeBtn" class="ctrl-btn game-cta" type="button">🎮 Quiz</button>
+        <button id="todayInteractiveTraceBtn" class="ctrl-btn" type="button">✍️ Trace</button>
+        <a id="activeTopicWorksheetLink" href="./worksheet/index.html" class="ctrl-btn" style="text-decoration:none; background:#eef7f0; border-color:#84c291; color:#1b5e20; white-space:nowrap;" data-i18n-en="🖨️ Print" data-i18n-zh-cn="🖨️ 打印字帖" data-i18n-zh-tw="🖨️ 列印字帖">🖨️ Print</a>
+
+        <!-- Display & Speed Dropdown -->
+        <div class="kids-dd-wrap">
+          <button id="kidsOptsDdBtn" class="kids-dd-trigger" type="button" aria-expanded="false" aria-controls="kidsOptsDdMenu">
+            <span>⚙️ Options</span>
+            <span style="font-size:10px;opacity:0.75;">▾</span>
+          </button>
+          <div id="kidsOptsDdMenu" class="kids-dd-menu align-right" role="menu">
+            <div class="kids-dd-opt-grid">
+              <button id="speedBtn" class="ctrl-btn" type="button">⚡ 1.0x Normal</button>
+              <button id="toggleTpBtn" class="ctrl-btn on" type="button">Trees Pinyin</button>
+              <button id="togglePyBtn" class="ctrl-btn on" type="button">Pinyin</button>
+              <button id="toggleEnBtn" class="ctrl-btn on" type="button">English</button>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- Parent Custom Lists Panel (Collapsible) -->
@@ -1303,39 +1424,15 @@
       <div id="customListGrid" class="custom-list-grid"></div>
     </section>
 
-    <section class="hero-panel">
-      <div class="hero-top">
-        <h1 class="hero-title"><span data-i18n-en="🍎 Kids Cards" data-i18n-zh-cn="🍎 儿童点读卡" data-i18n-zh-tw="🍎 兒童點讀卡">🍎 Kids Cards</span> <span id="topicBadge" style="font-size:13.5px;font-weight:700;color:#4b6853;"></span></h1>
-        <p id="topicSubtitle" class="hero-sub"></p>
-      </div>
-
-      <!-- Topic Tabs (synced with Levels above) -->
-      <div id="topicBar" class="topic-bar" role="tablist" aria-label="Kids Topics"></div>
-
-      <!-- Compact Control Bar -->
-      <div class="control-bar">
-        <div class="ctrl-group">
-          <button id="gameModeBtn" class="ctrl-btn game-cta" type="button">🎮 Listen &amp; Find</button>
-          <button id="speedBtn" class="ctrl-btn" type="button">⚡ 1.0x</button>
-          <a id="activeTopicWorksheetLink" href="./worksheet/index.html" class="ctrl-btn" style="text-decoration:none; background:#eef7f0; border-color:#84c291; color:#1b5e20; white-space:nowrap;" data-i18n-en="🖨️ Print" data-i18n-zh-cn="🖨️ 打印字帖" data-i18n-zh-tw="🖨️ 列印字帖">🖨️ Print</a>
-        </div>
-        <div class="ctrl-group">
-          <button id="toggleTpBtn" class="ctrl-btn on" type="button">Trees Pinyin</button>
-          <button id="togglePyBtn" class="ctrl-btn on" type="button">Pinyin</button>
-          <button id="toggleEnBtn" class="ctrl-btn on" type="button">English</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Quiz Mode Banner -->
+    <!-- Compact Quiz Strip (only shown when Quiz is clicked) -->
     <section id="quizBanner" class="quiz-banner" aria-live="polite">
       <div class="quiz-left">
-        <button id="quizReplayBtn" class="quiz-replay-btn" type="button">🔊 Listen Again</button>
-        <span id="quizPrompt" class="quiz-prompt">Listen carefully and tap the matching card!</span>
+        <button id="quizReplayBtn" class="quiz-replay-btn" type="button" style="padding:5px 12px;font-size:13px;">🔊 Replay</button>
+        <span id="quizPrompt" class="quiz-prompt"></span>
       </div>
       <div class="quiz-right">
-        <span id="starCounter" class="star-badge">⭐ 0</span>
-        <button id="quizSkipBtn" class="quiz-skip-btn" type="button">Next ⏭</button>
+        <span id="starCounter" class="star-badge" style="padding:3px 10px;font-size:13px;">⭐ 0</span>
+        <button id="quizSkipBtn" class="quiz-skip-btn" type="button" style="padding:4px 10px;font-size:12px;">Next ⏭</button>
       </div>
     </section>
 
@@ -1458,5 +1555,46 @@
   <script src="../js/compiler.js"></script>
   <script src="../js/etymology-loader.js?v=20261219b"></script>
   <script src="./kids.js?v=20261219f"></script>
+  <script>
+    (function () {
+      const pairs = [
+        [document.getElementById('kidsLevelsDdBtn'), document.getElementById('kidsLevelsDdMenu')],
+        [document.getElementById('kidsOptsDdBtn'), document.getElementById('kidsOptsDdMenu')]
+      ];
+      function closeAll() {
+        pairs.forEach(([btn, menu]) => {
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+          if (menu) menu.classList.remove('open');
+        });
+      }
+      pairs.forEach(([btn, menu]) => {
+        if (!btn || !menu) return;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const wasOpen = menu.classList.contains('open');
+          closeAll();
+          if (!wasOpen) {
+            menu.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+      // Close Levels menu automatically when a level, Today's 5, or Custom Lists is clicked
+      const lvMenu = document.getElementById('kidsLevelsDdMenu');
+      if (lvMenu) {
+        lvMenu.addEventListener('click', (e) => {
+          if (e.target.closest('.path-card, #todayStudyBtn, #toggleCustomPanelBtn')) {
+            closeAll();
+          }
+        });
+      }
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.kids-dd-wrap')) closeAll();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAll();
+      });
+    })();
+  </script>
 </body>
 </html>
