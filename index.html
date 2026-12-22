@@ -107,6 +107,81 @@
       box-shadow: 0 2px 6px rgba(15, 35, 22, 0.04);
     }
 
+    /* 1-Second Comparison Strip (Standard Pinyin vs. Trees Pinyin™) */
+    .hub-compare-strip {
+      margin: 2px auto 18px;
+      background: #ffffff;
+      border: 1.5px solid #cfe3d4;
+      border-radius: 16px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 14px rgba(15, 35, 22, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hub-compare-label {
+      font-size: 11.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #4b6853;
+      white-space: nowrap;
+    }
+    .hub-compare-items {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .compare-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1.5px solid #c6e2cc;
+      background: #f6fbf7;
+      color: #15221a;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.12s, border-color 0.12s, box-shadow 0.12s;
+    }
+    .compare-pill:hover {
+      background: #e8f5e9;
+      border-color: #1b5e20;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(27, 94, 32, 0.12);
+    }
+    .compare-hz {
+      font-weight: 900;
+      font-size: 15px;
+      color: #0f172a;
+    }
+    .compare-old {
+      color: #94a3b8;
+      text-decoration: line-through;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .compare-arrow {
+      color: #94a3b8;
+      font-weight: 800;
+      font-size: 12px;
+    }
+    .compare-new {
+      color: #1b5e20;
+      font-style: italic;
+      font-weight: 900;
+      font-size: 14.5px;
+    }
+    .compare-spk {
+      font-size: 12.5px;
+      opacity: 0.85;
+    }
+
     /* Two-Column Learning Tracks */
     .hub-tracks-grid {
       display: grid;
@@ -603,8 +678,9 @@
       font-size: 12.5px; line-height: 1.5; color: #333; background: #f1f8e9;
       border-left: 3px solid var(--green-main); border-radius: 8px; padding: 8px 12px;
     }
-    /* 額度 / API Key 等 AI 相關提示只在「更多工具」展開時顯示，避免弱項搶首屏 */
-    .topbar #uiKeyBtn { display: none !important; }
+    /* 額度 / API Key 等 AI 相關提示只在「更多工具」或頁腳入口中開啟，避免極客按鈕搶佔頂欄 */
+    .topbar #uiKeyBtn,
+    .tp-unified-topbar #uiKeyBtn { display: none !important; }
     #tpInputLimitBar { display: none !important; }
     .tp-line-en.tp-en-pending { color: #9ca3af !important; font-weight: 500 !important; }
     #aiReplyBox.tp-demo-note { background: #f1f8e9; border-color: #c5e1a5; font-size: 14px; color: #1b5e20; }
@@ -644,7 +720,7 @@
     @media print {
       @page { size: auto; margin: 14mm 16mm; }
       body { background: #fff !important; }
-      .no-print, .topbar, .hero, .hub-hero, .hub-tracks-grid, .hub-demo-section, .hub-converter-hdr, .smart-panel, .author-note-only, .toolbar-card, .exit-big-btn, .preview-img, .reward-cta-box, .site-footer, .ai-reply-box, .tp-char-mnemonic-bar, .modal, #panel-mnemonics, #panel-funhub, .tp-fun-toast { display: none !important; }
+      .no-print, .topbar, .hero, .hub-hero, .hub-compare-strip, .hub-tracks-grid, .hub-demo-section, .hub-converter-hdr, .smart-panel, .author-note-only, .toolbar-card, .exit-big-btn, .preview-img, .reward-cta-box, .site-footer, .ai-reply-box, .tp-char-mnemonic-bar, .modal, #panel-mnemonics, #panel-funhub, .tp-fun-toast { display: none !important; }
       .container { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
       .sheet-paper { border: none !important; box-shadow: none !important; min-height: auto !important; padding: 4mm 2mm !important; }
     }
@@ -684,13 +760,41 @@
 
       <!-- 1. Hero Section -->
       <section class="hub-hero no-print" aria-label="Welcome">
-        <h1>Learn Mandarin Naturally — Sounds, Origins &amp; Writing</h1>
-        <p class="hub-hero-sub">Speak with English-friendly Trees Pinyin™, understand characters through ancient etymology, and practice writing with free tools.</p>
+        <h1>Read Mandarin Like English — with Trees Pinyin™</h1>
+        <p class="hub-hero-sub">Standard Pinyin (x, q, zh, c) confuses English speakers. Trees Pinyin™ turns every Chinese sound into intuitive English spelling.</p>
         <div class="hub-trust-row">
           <span class="hub-trust-pill">✨ 100% Free</span>
           <span class="hub-trust-pill">🔓 No Login Required</span>
           <span class="hub-trust-pill">🇹🇼 Taiwan Audio</span>
           <span class="hub-trust-pill">简/繁 Switchable</span>
+        </div>
+      </section>
+
+      <!-- 1.5. 1-Second Comparison Strip (Standard Pinyin vs. Trees Pinyin™) -->
+      <section class="hub-compare-strip no-print" id="hubCompareStrip" aria-label="Standard Pinyin vs Trees Pinyin Comparison">
+        <span class="hub-compare-label">Pinyin → Trees Pinyin™</span>
+        <div class="hub-compare-items">
+          <button type="button" class="compare-pill" data-cmp-zh="谢谢" data-cmp-trad="謝謝" title="Click to hear Taiwan Mandarin">
+            <span class="compare-hz" data-cmp-disp>謝謝</span>
+            <span class="compare-old" data-cmp-py>xiè xie</span>
+            <span class="compare-arrow">→</span>
+            <span class="compare-new" data-cmp-tp>seer4 seer</span>
+            <span class="compare-spk" aria-hidden="true">🔊</span>
+          </button>
+          <button type="button" class="compare-pill" data-cmp-zh="知道" data-cmp-trad="知道" title="Click to hear Taiwan Mandarin">
+            <span class="compare-hz" data-cmp-disp>知道</span>
+            <span class="compare-old" data-cmp-py>zhī dào</span>
+            <span class="compare-arrow">→</span>
+            <span class="compare-new" data-cmp-tp>(r)ds daw4</span>
+            <span class="compare-spk" aria-hidden="true">🔊</span>
+          </button>
+          <button type="button" class="compare-pill" data-cmp-zh="吃饭" data-cmp-trad="吃飯" title="Click to hear Taiwan Mandarin">
+            <span class="compare-hz" data-cmp-disp>吃飯</span>
+            <span class="compare-old" data-cmp-py>chī fàn</span>
+            <span class="compare-arrow">→</span>
+            <span class="compare-new" data-cmp-tp>(r)ts fan4</span>
+            <span class="compare-spk" aria-hidden="true">🔊</span>
+          </button>
         </div>
       </section>
 
@@ -700,11 +804,11 @@
         <article class="track-card track-kids">
           <span class="track-badge">Ages 3–12 · Family Friendly</span>
           <h2>👶 For Kids &amp; Parents</h2>
-          <p class="track-sub">No Chinese background needed for parents.</p>
+          <p class="track-sub">Even parents with zero Chinese can read aloud with kids using Trees Pinyin™.</p>
           <ul class="track-list">
-            <li><span class="track-check">✓</span><span>5-min daily adaptive practice &amp; audio flashcards</span></li>
-            <li><span class="track-check">✓</span><span>Interactive stroke tracing with memory tricks</span></li>
-            <li><span class="track-check">✓</span><span>Custom printable PDF worksheets for school lists</span></li>
+            <li><span class="track-check">✓</span><span>Read &amp; speak right away with English-friendly Trees Pinyin™</span></li>
+            <li><span class="track-check">✓</span><span>5-min daily adaptive practice, tracing &amp; audio flashcards</span></li>
+            <li><span class="track-check">✓</span><span>Free printable PDF worksheets with Trees Pinyin™ &amp; stroke order</span></li>
           </ul>
           <a class="track-cta" href="kids/index.html">🎯 Start Kids Hub →</a>
           <div class="track-quick-links">
@@ -717,11 +821,11 @@
         <article class="track-card track-adults">
           <span class="track-badge">Teens &amp; Adults · Zero Rote</span>
           <h2>🎓 For Adults &amp; Self-Learners</h2>
-          <p class="track-sub">Logical, fast-track Mandarin without rote memorization.</p>
+          <p class="track-sub">Skip confusing Pinyin rules. Read real Mandarin from Day 1.</p>
           <ul class="track-list">
-            <li><span class="track-check">✓</span><span>6,700+ English phonetic memory tricks for tones</span></li>
-            <li><span class="track-check">✓</span><span>Click any character for Oracle Bone → Modern etymology</span></li>
-            <li><span class="track-check">✓</span><span>Real-life dialogues &amp; classic literature with audio</span></li>
+            <li><span class="track-check">✓</span><span>Decode tricky sounds (x, q, zh, c) with Trees Pinyin™</span></li>
+            <li><span class="track-check">✓</span><span>Practice real-life dialogues &amp; classics with instant audio</span></li>
+            <li><span class="track-check">✓</span><span>Bonus: click any character for etymology &amp; 6,700+ memory tricks</span></li>
           </ul>
           <a class="track-cta" href="dialogues/index.html">💬 Start Real-Life Dialogues →</a>
           <div class="track-quick-links">
@@ -947,6 +1051,9 @@
 
     <footer class="site-footer" style="margin-top:26px;text-align:center;font-size:12px;color:#64748b;padding:12px 8px;">
       <div>Character stroke &amp; etymology data powered by open-source <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener noreferrer">Make Me a Hanzi</a> &amp; <a href="https://github.com/dong-chinese/chinese-lexicon" target="_blank" rel="noopener noreferrer">Dong Chinese chinese-lexicon</a>.</div>
+      <div style="margin-top:6px;">
+        <button type="button" id="footerApiKeyLink" style="background:none;border:none;padding:0;color:#64748b;font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline;">🔑 Optional AI API Key Settings</button>
+      </div>
     </footer>
 
   </div>
@@ -1034,18 +1141,51 @@
   <script>
     (function () {
       const grid = document.getElementById('hubDemoGrid');
-      if (!grid) return;
+      const cmpStrip = document.getElementById('hubCompareStrip');
 
-      function syncDemoScript() {
+      function syncHubScripts() {
         const mode = (window.TreesSiteNav && typeof window.TreesSiteNav.getScriptMode === 'function')
           ? window.TreesSiteNav.getScriptMode()
           : 'trad';
-        grid.querySelectorAll('.demo-char-card').forEach((btn) => {
-          const disp = btn.querySelector('[data-demo-disp]');
-          if (!disp) return;
-          const simp = btn.dataset.demoZh || '';
-          const trad = btn.dataset.demoTrad || simp;
-          disp.textContent = mode === 'simp' ? simp : trad;
+        if (grid) {
+          grid.querySelectorAll('.demo-char-card').forEach((btn) => {
+            const disp = btn.querySelector('[data-demo-disp]');
+            if (!disp) return;
+            const simp = btn.dataset.demoZh || '';
+            const trad = btn.dataset.demoTrad || simp;
+            disp.textContent = mode === 'simp' ? simp : trad;
+          });
+        }
+        if (cmpStrip) {
+          cmpStrip.querySelectorAll('.compare-pill').forEach((btn) => {
+            const disp = btn.querySelector('[data-cmp-disp]');
+            if (!disp) return;
+            const simp = btn.dataset.cmpZh || '';
+            const trad = btn.dataset.cmpTrad || simp;
+            disp.textContent = mode === 'simp' ? simp : trad;
+          });
+        }
+      }
+
+      function compileCompareStripFromEngine() {
+        if (!cmpStrip) return;
+        const compiler = (typeof TreesCompiler !== 'undefined' ? TreesCompiler : window.TreesCompiler);
+        const pp = (typeof pinyinPro !== 'undefined' ? pinyinPro : window.pinyinPro);
+        if (!compiler || typeof compiler.compile !== 'function' || !pp || typeof pp.pinyin !== 'function') return;
+
+        cmpStrip.querySelectorAll('.compare-pill').forEach((btn) => {
+          const zh = btn.dataset.cmpZh || '';
+          if (!zh) return;
+          try {
+            const nums = pp.pinyin(zh, { toneType: 'num', type: 'array', v: true }) || [];
+            const syms = pp.pinyin(zh, { toneType: 'symbol', type: 'array' }) || [];
+            const tpStr = nums.map((s) => compiler.compile(String(s || '').trim())).filter(Boolean).join(' ');
+            const pyStr = syms.map((s) => String(s || '').trim().replace(/[05]$/g, '')).filter(Boolean).join(' ');
+            const tpEl = btn.querySelector('[data-cmp-tp]');
+            const pyEl = btn.querySelector('[data-cmp-py]');
+            if (tpEl && tpStr) tpEl.textContent = tpStr;
+            if (pyEl && pyStr) pyEl.textContent = pyStr;
+          } catch (e) {}
         });
       }
 
@@ -1066,21 +1206,42 @@
         } catch {}
       }
 
-      grid.addEventListener('click', (ev) => {
-        const btn = ev.target.closest('.demo-char-card');
-        if (!btn) return;
-        const zh = btn.dataset.demoZh || '';
-        const tp = btn.dataset.demoTp || '';
-        const py = btn.dataset.demoPy || '';
-        const en = btn.dataset.demoEn || '';
-        speakDemo(zh);
-        if (window.TreesFunHub && typeof window.TreesFunHub.showCharBar === 'function') {
-          window.TreesFunHub.showCharBar(zh, tp, py, '', en);
-        }
-      });
+      if (cmpStrip) {
+        cmpStrip.addEventListener('click', (ev) => {
+          const pill = ev.target.closest('.compare-pill');
+          if (!pill) return;
+          const zh = pill.dataset.cmpZh || '';
+          speakDemo(zh);
+        });
+      }
 
-      syncDemoScript();
-      window.addEventListener('tp-lang-change', syncDemoScript);
+      if (grid) {
+        grid.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('.demo-char-card');
+          if (!btn) return;
+          const zh = btn.dataset.demoZh || '';
+          const tp = btn.dataset.demoTp || '';
+          const py = btn.dataset.demoPy || '';
+          const en = btn.dataset.demoEn || '';
+          speakDemo(zh);
+          if (window.TreesFunHub && typeof window.TreesFunHub.showCharBar === 'function') {
+            window.TreesFunHub.showCharBar(zh, tp, py, '', en);
+          }
+        });
+      }
+
+      const footerKeyBtn = document.getElementById('footerApiKeyLink');
+      if (footerKeyBtn) {
+        footerKeyBtn.addEventListener('click', () => {
+          const hiddenKeyBtn = document.getElementById('uiKeyBtn');
+          if (hiddenKeyBtn) hiddenKeyBtn.click();
+        });
+      }
+
+      syncHubScripts();
+      window.addEventListener('DOMContentLoaded', compileCompareStripFromEngine);
+      window.addEventListener('load', compileCompareStripFromEngine);
+      window.addEventListener('tp-lang-change', syncHubScripts);
     })();
   </script>
 </body>
