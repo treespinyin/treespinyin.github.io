@@ -274,7 +274,7 @@
   }
 
   // 高置信度實詞比對：嚴格只在「單一無標點分句內」找精確連續命中，絕不跨逗號、絕不盲猜
-  function findExactZhColsInBlock(block, zhCandidates) {
+  function findExactZhColsInBlock(block, zhCandidates, officialSet = null) {
     if (!block || !zhCandidates || !zhCandidates.length) return null;
     const cols = Array.from(block.querySelectorAll('.tp-char-col, .irb-col'));
     if (!cols.length) return null;
@@ -305,7 +305,15 @@
         const clStr = cl.map(x => x.simp).join('');
         const pos = clStr.indexOf(cand);
         if (pos >= 0) {
-          const matched = cl.slice(pos, pos + cand.length);
+          let matched = cl.slice(pos, pos + cand.length);
+          // 單字命中（如 number -> 數）自動檢查左右相鄰雙字詞（如 數量）是否在官方詞庫，優先擴成完整雙字詞
+          if (cand.length === 1 && officialSet) {
+            if (pos + 1 < cl.length && !ZH_PARTICLES.has(cl[pos + 1].simp) && officialSet.has(cl[pos].simp + cl[pos + 1].simp)) {
+              matched = cl.slice(pos, pos + 2);
+            } else if (pos - 1 >= 0 && !ZH_PARTICLES.has(cl[pos - 1].simp) && officialSet.has(cl[pos - 1].simp + cl[pos].simp)) {
+              matched = cl.slice(pos - 1, pos + 1);
+            }
+          }
           return {
             cols: matched.map(x => x.col),
             word: matched.map(x => x.ch).join('')
@@ -420,7 +428,7 @@
         ...exactHits.map(h => h.hanzi),
         ...(dictRes.candidates || [])
       ];
-      exactInSent = findExactZhColsInBlock(sentenceBlock, searchList);
+      exactInSent = findExactZhColsInBlock(sentenceBlock, searchList, vocabSimpSet);
       if (exactInSent && exactInSent.cols.length) {
         exactInSent.cols.forEach(c => c.classList.add('tp-word-active'));
       }
