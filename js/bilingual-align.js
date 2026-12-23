@@ -295,9 +295,8 @@
     });
     if (cur.length) clauses.push(cur);
 
-    // 優先比對 2 字以上實詞，再比對 1 字實詞（排除虛詞）
-    const sortedCands = Array.from(new Set(zhCandidates.map(c => toSimpStr(c).replace(/[^\u4e00-\u9fa5]/g, '')).filter(Boolean)))
-      .sort((a, b) => b.length - a.length);
+    // 按最常用譯詞順位比對句中實詞（避免冷門 2 字譯詞如「一樣」壓過排位更前的常用核心詞「像」）
+    const sortedCands = Array.from(new Set(zhCandidates.map(c => toSimpStr(c).replace(/[^\u4e00-\u9fa5]/g, '')).filter(Boolean)));
 
     for (const cand of sortedCands) {
       if (cand.length === 1 && ZH_PARTICLES.has(cand)) continue;
@@ -395,12 +394,29 @@
 
     // 1. 查詢 Cloudflare 核心詞庫（僅精確匹配）+ 並行查詢簡體/台灣繁體谷歌詞典
     const vocab = await loadCoreVocab();
-    const exactHits = matchVocabByCandidates(vocab, candidates);
+    const rawExactHits = matchVocabByCandidates(vocab, candidates);
     const queryWord = candidates[0];
     let dictRes = await translateEnToZhCandidates(queryWord);
     if (!dictRes.primary && candidates[1] && candidates[1] !== queryWord) {
       dictRes = await translateEnToZhCandidates(candidates[1]);
     }
+    const cnSimpTop = toSimpStr(dictRes.primary || '');
+    const twSimpTop = toSimpStr(dictRes.twPrimary || '');
+    const top3Dict = new Set((dictRes.candidates || []).slice(0, 3).map(z => toSimpStr(z)));
+    const exactHits = rawExactHits.slice().sort((a, b) => {
+      const score = (it) => {
+        const k = toSimpStr(it.hanzi);
+        let sc = 0;
+        if (k && (k === cnSimpTop || k === twSimpTop)) sc += 1000;
+        if (k && top3Dict.has(k)) sc += 500;
+        if (/^(PHRASE|GOLD|CORE)/i.test(String(it.id || ''))) sc += 200;
+        const firstPart = String(it.en || '').toLowerCase().replace(/\([^)]*\)/g, '').split(/[\/,;]+/)[0]?.replace(/^(to|a|an|the)\s+/i, '').trim() || '';
+        if (firstPart && candidates.includes(firstPart)) sc += 100;
+        if (k.length === 2) sc += 50;
+        return sc;
+      };
+      return score(b) - score(a);
+    });
 
     const vocabSimpSet = new Set(vocab.map(v => toSimpStr(v.hanzi)));
     const hasOfficial = (zh) => {
