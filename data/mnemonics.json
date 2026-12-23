@@ -12,7 +12,7 @@
       "english": "How are you?",
       "category": "greetings",
       "easy": {
-        "html": "<u><b>Knee, how, Ma?</b></u> How are you feeling, Mom?"
+        "html": "“<u><b>Knee, how, Ma?</b></u>” asking Mom how her sore knee is—meaning “How are you?”"
       },
       "slug": "phrase-001-how-are-you",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -27,7 +27,7 @@
       "english": "I'm very good",
       "category": "greetings",
       "easy": {
-        "html": "<u><b>Whoa, hen, how</b></u> good I feel today!"
+        "html": "“<u><b>Whoa, hen, how</b></u>” happy the prize hen clucks—I'm feeling very good!"
       },
       "slug": "phrase-002-i-m-very-good",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -42,7 +42,7 @@
       "english": "You're welcome",
       "category": "greetings",
       "easy": {
-        "html": "<u><b>Book a chee</b></u>(se) tray—you're welcome!"
+        "html": "“<u><b>Book a chee</b></u>(se) plate on me—you're welcome!” says the generous host."
       },
       "slug": "phrase-003-you-re-welcome",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -57,7 +57,7 @@
       "english": "Make yourself at home",
       "category": "greetings",
       "easy": {
-        "html": "<u><b>Bake a chee</b></u>(se) pie—make yourself at home!"
+        "html": "“Go ahead, <u><b>bake a chee</b></u>(se) pie in my kitchen—make yourself at home!”"
       },
       "slug": "phrase-004-make-yourself-at-home",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -72,7 +72,7 @@
       "english": "No problem",
       "category": "greetings",
       "easy": {
-        "html": "<u><b>May, when tea</b></u> is ready—no problem!"
+        "html": "In <u><b>May, when tea</b></u> season starts, getting fresh leaves is no problem!"
       },
       "slug": "phrase-005-no-problem",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -87,7 +87,7 @@
       "english": "It's okay / Never mind",
       "category": "greetings",
       "easy": {
-        "html": "<u><b>May go on, see</b></u>—it's totally okay!"
+        "html": "“You <u><b>may go on, see</b></u>—I'm not mad, it's totally okay!”"
       },
       "slug": "phrase-006-it-s-okay-never-mind",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -102,7 +102,7 @@
       "english": "No need to thank me",
       "category": "greetings",
       "easy": {
-        "html": "<u><b>Boo, young Shea</b></u>—no need to thank me!"
+        "html": "“<u><b>Boo, young shea</b></u>(r)er!” laughs the sheep—no need to thank me for the wool!"
       },
       "slug": "phrase-007-no-need-to-thank-me",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -117,7 +117,7 @@
       "english": "Long time no see",
       "category": "greetings",
       "easy": {
-        "html": "<u><b>How, Joe? Boo, Jen!</b></u> Long time no see!"
+        "html": "“<u><b>How, Joe? Boo, Jen!</b></u>” jumping out to surprise old friends—long time no see!"
       },
       "slug": "phrase-008-long-time-no-see",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -132,7 +132,7 @@
       "english": "Are you okay?",
       "category": "greetings",
       "easy": {
-        "html": "<u><b>Knee, high, how, Ma?</b></u> Are you doing okay?"
+        "html": "“<u><b>Knee high, how, Ma?</b></u>” checking if Mom is okay wading through knee-high water!"
       },
       "slug": "phrase-009-are-you-okay",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -147,7 +147,7 @@
       "english": "Very happy / Glad",
       "category": "greetings",
       "easy": {
-        "html": "<u><b>Hen, gow</b></u>(n), <u><b>sing</b></u>—I'm so happy to meet you!"
+        "html": "<u><b>Hen, gow</b></u>(n), <u><b>sing</b></u>—dressed up to sing at the party, I'm so very happy!"
       },
       "slug": "phrase-010-very-happy-glad",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -162,7 +162,7 @@
       "english": "Take your time",
       "category": "daily",
       "easy": {
-        "html": "<u><b>Man, man, lie</b></u> back and take your time!"
+        "html": "“<u><b>Man, man, lie</b></u> back in the hammock and take your time!”"
       },
       "slug": "phrase-011-take-your-time",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -177,7 +177,7 @@
       "english": "I don't understand",
       "category": "daily",
       "easy": {
-        "html": "Sounds like <u><b>ting-boo-dong</b></u>—I don't understand!"
+        "html": "All I hear is random bells going “<u><b>ting-boo-dong</b></u>”—I don't understand a word!"
       },
       "slug": "phrase-012-i-don-t-understand",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -192,7 +192,7 @@
       "english": "I got it / I understand",
       "category": "daily",
       "easy": {
-        "html": "<u><b>Whoa, dong, lu</b></u>(ck)—the bell rang, I got it!"
+        "html": "“<u><b>Whoa, dong—lu</b></u>(cky) lightbulb!” The bell dings in your head when you finally get it!"
       },
       "slug": "phrase-013-i-got-it-i-understand",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -207,7 +207,7 @@
       "english": "I love you",
       "category": "daily",
       "easy": {
-        "html": "<u><b>Whoa, I nee</b></u>(d) you—I love you!"
+        "html": "“<u><b>Whoa, I nee</b></u>(d) you forever—I love you!”"
       },
       "slug": "phrase-014-i-love-you",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -222,7 +222,7 @@
       "english": "Nothing I can do",
       "category": "daily",
       "easy": {
-        "html": "<u><b>May ban fa</b></u>(r) travel—nothing I can do!"
+        "html": "The city <u><b>may ban fa</b></u>(r) parking—there's nothing I can do about it!"
       },
       "slug": "phrase-015-nothing-i-can-do",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -237,7 +237,7 @@
       "english": "What should I do?",
       "category": "daily",
       "easy": {
-        "html": "Stay <u><b>Zen, ma, ban</b></u> panic—what should I do?"
+        "html": "“Stay <u><b>Zen, ma—ban</b></u> panic!” calming down while figuring out what to do."
       },
       "slug": "phrase-016-what-should-i-do",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -252,7 +252,7 @@
       "english": "Too late / Won't make it",
       "category": "daily",
       "easy": {
-        "html": "<u><b>Lie, boo, gee</b></u>—it's already too late!"
+        "html": "“No <u><b>lie—boo, gee</b></u>, the train just left! It's already too late!”"
       },
       "slug": "phrase-017-too-late-won-t-make-it",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -267,7 +267,7 @@
       "english": "Take a look",
       "category": "daily",
       "easy": {
-        "html": "<u><b>Can ye can</b></u>? Take a quick look!"
+        "html": "“<u><b>Can ye can</b></u> the guesswork and just take a quick look?”"
       },
       "slug": "phrase-018-take-a-look",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -282,7 +282,7 @@
       "english": "I'm coming!",
       "category": "daily",
       "easy": {
-        "html": "<u><b>Whoa, lie, lu</b></u>(ck)—hold on, I'm coming!"
+        "html": "“<u><b>Whoa, lie lu</b></u>(ng)ing out of bed—hang on, I'm coming right now!”"
       },
       "slug": "phrase-019-i-m-coming",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -297,7 +297,7 @@
       "english": "I'm heading out",
       "category": "daily",
       "easy": {
-        "html": "<u><b>Whoa, Zoe, lu</b></u>(v)—I'm heading out now!"
+        "html": "“<u><b>Whoa, Zoe—lu</b></u>(ggage) is packed, I'm heading out now!”"
       },
       "slug": "phrase-020-i-m-heading-out",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -312,7 +312,7 @@
       "english": "Don't worry!",
       "category": "daily",
       "easy": {
-        "html": "<u><b>Bay, Don, seen</b></u> it all—don't worry!"
+        "html": "“By the <u><b>bay, Don—seen</b></u> calmer seas? The storm passed, don't worry!”"
       },
       "slug": "phrase-021-don-t-worry",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -327,7 +327,7 @@
       "english": "I forgot!",
       "category": "daily",
       "easy": {
-        "html": "<u><b>Whoa, wan</b></u>(t) <u><b>lu</b></u>(ck)—oops, I totally forgot!"
+        "html": "“<u><b>Whoa, wan</b></u>(t) <u><b>lu</b></u>(nch)? Oops, I totally forgot my wallet!”"
       },
       "slug": "phrase-022-i-forgot",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -342,7 +342,7 @@
       "english": "Spot on / No issue",
       "category": "daily",
       "easy": {
-        "html": "<u><b>May, mow, bing</b></u>—spot on, no problem at all!"
+        "html": "In <u><b>May, mow—bing</b></u>! The lawn looks spot on, zero issues!"
       },
       "slug": "phrase-023-spot-on-no-issue",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -357,7 +357,7 @@
       "english": "No need / I'm good",
       "category": "daily",
       "easy": {
-        "html": "<u><b>Boo, young, lu</b></u>(v)—no need, I'm all good!"
+        "html": "“No <u><b>boo, young lu</b></u>(v)—no need to pay, I'm all good!”"
       },
       "slug": "phrase-024-no-need-i-m-good",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -372,7 +372,7 @@
       "english": "One cup/glass, please",
       "category": "dining",
       "easy": {
-        "html": "<u><b>Lie, eBay</b></u>—bring me one cup, please!"
+        "html": "Waiter, no <u><b>lie—eBay</b></u> sells mugs, but bring me one cup right here!"
       },
       "slug": "phrase-025-one-cup-glass-please",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -387,7 +387,7 @@
       "english": "I'd like a cup",
       "category": "dining",
       "easy": {
-        "html": "<u><b>Yow, eBay</b></u>—I'd like one cup, please!"
+        "html": "“<u><b>Yow! eBay</b></u> mug? No, I'd like one real cup of coffee!”"
       },
       "slug": "phrase-026-i-d-like-a-cup",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -402,7 +402,7 @@
       "english": "Too spicy!",
       "category": "dining",
       "easy": {
-        "html": "<u><b>Tie, la-la</b></u>—my tongue's on fire, too spicy!"
+        "html": "Loosening my <u><b>tie—la-la</b></u>! My tongue is singing from chili that's way too spicy!"
       },
       "slug": "phrase-027-too-spicy",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -417,7 +417,7 @@
       "english": "No spicy, please",
       "category": "dining",
       "easy": {
-        "html": "<u><b>Boo, yow, la</b></u>—no spicy food, please!"
+        "html": "“<u><b>Boo! Yow! La</b></u>(va)!” Pushing away lava-hot chili—no spicy food, please!"
       },
       "slug": "phrase-028-no-spicy-please",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -432,7 +432,7 @@
       "english": "Let's pack it to go",
       "category": "dining",
       "easy": {
-        "html": "<u><b>Da bow, bah</b></u>—pack the leftovers to go!"
+        "html": "Tie <u><b>da bow, bah</b></u>—wrap the takeout box with a bow to pack it to go!"
       },
       "slug": "phrase-029-let-s-pack-it-to-go",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -447,7 +447,7 @@
       "english": "Check, please",
       "category": "dining",
       "easy": {
-        "html": "<u><b>My Don, bah</b></u>—let's pay the check!"
+        "html": "“<u><b>My Don, bah</b></u>—stop fighting over the dinner bill, let's pay the check!”"
       },
       "slug": "phrase-030-check-please",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -462,7 +462,7 @@
       "english": "I'm so full!",
       "category": "dining",
       "easy": {
-        "html": "<u><b>Tie, bow, lu</b></u>(v)—dinner was great, I'm so full!"
+        "html": "Undo my <u><b>tie, bow lu</b></u>(nch)—I ate so much at lunch I'm totally full!"
       },
       "slug": "phrase-031-i-m-so-full",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -477,7 +477,7 @@
       "english": "I'm hungry!",
       "category": "dining",
       "easy": {
-        "html": "<u><b>Whoa, uh, lu</b></u>(nch)—I'm so hungry!"
+        "html": "“<u><b>Whoa, uh—lu</b></u>(nch)time yet?” Stomach growling because I'm so hungry!"
       },
       "slug": "phrase-032-i-m-hungry",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -492,7 +492,7 @@
       "english": "I'm thirsty!",
       "category": "dining",
       "easy": {
-        "html": "<u><b>Whoa, cu</b></u>(p), <u><b>lu</b></u>(v)—I'm so thirsty!"
+        "html": "“<u><b>Whoa, cu</b></u>(p), <u><b>lu</b></u>(v)!” Reaching for a water cup because I'm so thirsty!"
       },
       "slug": "phrase-033-i-m-thirsty",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -507,7 +507,7 @@
       "english": "I'm lost!",
       "category": "travel",
       "easy": {
-        "html": "<u><b>Whoa, me, Lou, lu</b></u>(ck)—I'm totally lost!"
+        "html": "“<u><b>Whoa, me, Lou—lu</b></u>(ck) ran out on this map, I'm totally lost!”"
       },
       "slug": "phrase-034-i-m-lost",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -522,7 +522,7 @@
       "english": "Help me!",
       "category": "travel",
       "easy": {
-        "html": "<u><b>Bong, bong, whoa</b></u>—ring the bell and help me!"
+        "html": "“<u><b>Bong, bong—whoa</b></u>!” Ringing the emergency alarm bell to shout “Help me!”"
       },
       "slug": "phrase-035-help-me",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -537,7 +537,7 @@
       "english": "Where is it?",
       "category": "travel",
       "easy": {
-        "html": "<u><b>Sigh, nah, Lee</b></u>—where is it?"
+        "html": "“<u><b>Sigh—nah, Lee</b></u>, it's not in my pocket either—where is it?”"
       },
       "slug": "phrase-036-where-is-it",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -552,7 +552,7 @@
       "english": "Almost there!",
       "category": "travel",
       "easy": {
-        "html": "<u><b>Qui</b></u>(te) <u><b>dow</b></u>(n), <u><b>lu</b></u>(v)—we're almost there!"
+        "html": "“<u><b>Qui</b></u>(te) <u><b>dow</b></u>(n) the hill, <u><b>lu</b></u>(v)—the station is right ahead, we're almost there!”"
       },
       "slug": "phrase-037-almost-there",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -567,7 +567,7 @@
       "english": "Follow me!",
       "category": "travel",
       "easy": {
-        "html": "<u><b>Gun, whoa, lie</b></u>—don't panic, follow me!"
+        "html": "No starter <u><b>gun—whoa, lie</b></u>(s) aside, just follow me to the exit!"
       },
       "slug": "phrase-038-follow-me",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -582,7 +582,7 @@
       "english": "So close / Nearby!",
       "category": "travel",
       "easy": {
-        "html": "<u><b>Tie, Jean, lu</b></u>(v)—it's super close by!"
+        "html": "Grab your <u><b>tie, jean, lu</b></u>(v)—the café is just two steps away, so close!"
       },
       "slug": "phrase-039-so-close-nearby",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -597,7 +597,7 @@
       "english": "Wait for me!",
       "category": "travel",
       "easy": {
-        "html": "<u><b>Deng, whoa, bah</b></u>—hey, wait for me!"
+        "html": "“<u><b>Deng—whoa, bah</b></u>!” Dropping my shoe mid-sprint—hey, wait for me!"
       },
       "slug": "phrase-040-wait-for-me",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -612,7 +612,7 @@
       "english": "Safe travels!",
       "category": "travel",
       "easy": {
-        "html": "<u><b>E-Lou, ping on</b></u>—wishing you safe travels!"
+        "html": "“<u><b>E-Lou, ping on</b></u> arrival!” Text me when you land—wishing you safe travels!"
       },
       "slug": "phrase-041-safe-travels",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -627,7 +627,7 @@
       "english": "Awesome / Great!",
       "category": "reactions",
       "easy": {
-        "html": "<u><b>Tie! How lu</b></u>(cky)—that's awesome!"
+        "html": "“A <u><b>tie? How lu</b></u>(cky)!” Winning the exact tie you wanted—that's awesome!"
       },
       "slug": "phrase-042-awesome-great",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -642,7 +642,7 @@
       "english": "Amazing!",
       "category": "reactions",
       "easy": {
-        "html": "<u><b>Tie, bong, lu</b></u>(v)—that's amazing!"
+        "html": "<u><b>Tie, bong, lu</b></u>(v)—striking the victory gong in a bow tie, that's amazing!"
       },
       "slug": "phrase-043-amazing",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -657,7 +657,7 @@
       "english": "So beautiful!",
       "category": "reactions",
       "easy": {
-        "html": "<u><b>Tie, May, lu</b></u>(v)—it's so beautiful!"
+        "html": "<u><b>Tie, May, lu</b></u>(v)—spring blossoms in May look so beautiful!"
       },
       "slug": "phrase-044-so-beautiful",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -672,7 +672,7 @@
       "english": "So cool!",
       "category": "reactions",
       "easy": {
-        "html": "<u><b>Tie, coo</b></u>(l), <u><b>lu</b></u>(v)—that's so cool!"
+        "html": "A neon <u><b>tie—coo</b></u>(l), <u><b>lu</b></u>(v)! Wearing shades at night, that's so cool!"
       },
       "slug": "phrase-045-so-cool",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -687,7 +687,7 @@
       "english": "So tired!",
       "category": "reactions",
       "easy": {
-        "html": "<u><b>Tie, lay, lu</b></u>(llaby)—I'm so tired!"
+        "html": "Rip off your <u><b>tie, lay</b></u> down to a <u><b>lu</b></u>(llaby)—I'm way too tired!"
       },
       "slug": "phrase-046-so-tired",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -702,7 +702,7 @@
       "english": "Too cold!",
       "category": "reactions",
       "easy": {
-        "html": "<u><b>Tie, lung, lu</b></u>(v)—it's freezing, too cold!"
+        "html": "Shivering in a <u><b>tie, lung lu</b></u>(ngs) freezing—it's way too cold out here!"
       },
       "slug": "phrase-047-too-cold",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -717,7 +717,7 @@
       "english": "Too slow!",
       "category": "reactions",
       "easy": {
-        "html": "<u><b>Tie, man, lu</b></u>(ck)—this Wi-Fi is too slow!"
+        "html": "“Put on your <u><b>tie, man—lu</b></u>(ck)ily we left early, you're moving way too slow!”"
       },
       "slug": "phrase-048-too-slow",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -732,7 +732,7 @@
       "english": "Too hard / Difficult!",
       "category": "reactions",
       "easy": {
-        "html": "<u><b>Tie, non, lu</b></u>(cky)—this puzzle is too hard!"
+        "html": "“This <u><b>tie—non-lu</b></u>(cky) knot!” Struggling to tie a necktie because it's way too hard!"
       },
       "slug": "phrase-049-too-hard-difficult",
       "chapter_title": "Essential Everyday Survival Phrases"
@@ -747,7 +747,7 @@
       "english": "Don't be afraid!",
       "category": "reactions",
       "easy": {
-        "html": "<u><b>Bay, high, Pa</b></u>—don't be afraid up there!"
+        "html": "“Over the <u><b>bay, high, Pa</b></u>!” Dad holding you steady high above the bay—don't be afraid!"
       },
       "slug": "phrase-050-don-t-be-afraid",
       "chapter_title": "Essential Everyday Survival Phrases"

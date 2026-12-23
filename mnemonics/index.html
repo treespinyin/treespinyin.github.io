@@ -714,6 +714,93 @@
       .detail-en { font-size: 19px; }
       .detail-trick-box { font-size: 16px; }
     }
+
+    /* Essential Everyday Phrases Showcase inside Memory Hints */
+    .mn-phrases-box {
+      background: var(--surface);
+      border: 1.5px solid #cde5d2;
+      border-radius: 16px;
+      padding: 16px 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .mn-phrases-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .mn-phrases-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .mn-phrases-sub {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .mn-hp-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .mn-hp-tab {
+      border: 1px solid #c6e2cc;
+      background: #f8fcf9;
+      color: #1f3d28;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+    .mn-hp-tab:hover { background: #eef7f0; border-color: #16a34a; }
+    .mn-hp-tab.active { background: #1b5e20; border-color: #1b5e20; color: #ffffff; }
+    .mn-hp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mn-hp-card {
+      text-align: left;
+      background: #f9fdf9;
+      border: 1px solid #d5e8d9;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.14s, background 0.14s, transform 0.12s;
+      min-width: 0;
+    }
+    .mn-hp-card:hover { background: #effaf2; border-color: #22c55e; transform: translateY(-1px); }
+    .mn-hp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mn-hp-en { font-size: 14px; font-weight: 800; color: #0f172a; line-height: 1.3; }
+    .mn-hp-spk { flex-shrink: 0; font-size: 13px; opacity: 0.78; }
+    .mn-hp-mid { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .mn-hp-tp { font-size: 15px; font-weight: 900; font-style: italic; color: #15803d; }
+    .mn-hp-hz { font-size: 14px; font-weight: 700; color: #334155; }
+    .mn-hp-hint {
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: #475569;
+      border-top: 1px dashed #d8eadc;
+      padding-top: 5px;
+      margin-top: 1px;
+      word-break: break-word;
+    }
+    .mn-hp-hint u { text-decoration-color: #16a34a; text-underline-offset: 2px; color: #14532d; }
+    @media (max-width: 640px) {
+      .mn-hp-grid { grid-template-columns: 1fr; }
+      .mn-phrases-box { padding: 13px 12px; }
+    }
   </style>
 </head>
 <body>
@@ -722,7 +809,7 @@
     <nav class="tp-nav-links">
       <a class="tp-nav-item" href="../index.html" data-tp-nav="converter">🌳 Converter</a>
       <a class="tp-nav-item" href="../sounds/index.html" data-tp-nav="sounds">🔤 Sound Chart</a>
-      <a class="tp-nav-item active" href="./index.html" data-tp-nav="mnemonics">🃏 Memory Tricks</a>
+      <a class="tp-nav-item active" href="./index.html" data-tp-nav="mnemonics">🃏 Memory Hints</a>
       <a class="tp-nav-item" href="../dialogues/index.html" data-tp-nav="dialogues">💬 Dialogues</a>
       <a class="tp-nav-item" href="../kids/index.html" data-tp-nav="kids">🍎 Kids Cards</a>
       <a class="tp-nav-item" href="../stories/index.html" data-tp-nav="stories">📚 Storybooks</a>
@@ -745,8 +832,8 @@
             <span data-i18n-en="🌳 Trees Pinyin™ A–Z Mandarin Dictionary" data-i18n-zh-cn="🌳 Trees Pinyin™ A–Z 中文记忆词典" data-i18n-zh-tw="🌳 Trees Pinyin™ A–Z 中文記憶詞典">🌳 Trees Pinyin™ A–Z Mandarin Dictionary</span>
             <span id="totalBadge" class="count-pill">6,734 Words</span>
           </h1>
-          <p class="hero-sub" data-i18n-en="Look up any English word, Chinese character, Pinyin, or Trees Pinyin™ sound cue — click any card for audio, tone stories & memory tricks." data-i18n-zh-cn="搜索任意英文单词、汉字、拼音或 Trees Pinyin™ 音标——点击任意卡片立即朗读台湾女声并查看助记句与声调故事。" data-i18n-zh-tw="搜尋任意英文單字、漢字、拼音或 Trees Pinyin™ 音標——點擊任意卡片立即朗讀台灣女聲並查看助記句與聲調故事。">
-            Look up any English word, Chinese character, Pinyin, or Trees Pinyin™ sound cue — click any card for audio, tone stories &amp; memory tricks.
+          <p class="hero-sub" data-i18n-en="Look up any English word, Chinese character, Pinyin, or Trees Pinyin™ sound cue — click any card for audio, tone stories & memory hints." data-i18n-zh-cn="搜索任意英文单词、汉字、拼音或 Trees Pinyin™ 音标——点击任意卡片立即朗读台湾女声并查看参考记忆与声调故事。" data-i18n-zh-tw="搜尋任意英文單字、漢字、拼音或 Trees Pinyin™ 音標——點擊任意卡片立即朗讀台灣女聲並查看參考記憶與聲調故事。">
+            Look up any English word, Chinese character, Pinyin, or Trees Pinyin™ sound cue — click any card for audio, tone stories &amp; memory hints.
           </p>
         </div>
         <button id="openGuideBtn" class="guide-btn" type="button" data-i18n-en="📖 How to Read Trees Pinyin™" data-i18n-zh-cn="📖 Trees Pinyin™ 拼读规则说明" data-i18n-zh-tw="📖 Trees Pinyin™ 拼讀規則說明">
@@ -770,6 +857,23 @@
       </div>
 
       <nav class="az-bar" id="azBar" aria-label="A to Z Dictionary Index"></nav>
+    </section>
+
+    <!-- Essential Everyday Survival Phrases Showcase (50 Spoken Phrases) -->
+    <section class="mn-phrases-box" id="mnPhrasesBox" aria-label="Essential Everyday Mandarin Phrases">
+      <div class="mn-phrases-top">
+        <h2 class="mn-phrases-title">🗣️ Essential Everyday Phrases (50 Spoken Phrases)</h2>
+        <span class="mn-phrases-sub">Tap any phrase to hear Taiwan Mandarin &amp; remember it with vivid English sound-alike hints</span>
+      </div>
+      <div class="mn-hp-tabs" id="mnHpTabs" role="tablist" aria-label="Phrase categories">
+        <button type="button" class="mn-hp-tab active" data-hp-cat="greetings" role="tab" aria-selected="true">👋 Greetings</button>
+        <button type="button" class="mn-hp-tab" data-hp-cat="daily" role="tab" aria-selected="false">💬 Daily Talk</button>
+        <button type="button" class="mn-hp-tab" data-hp-cat="dining" role="tab" aria-selected="false">🍜 Dining</button>
+        <button type="button" class="mn-hp-tab" data-hp-cat="travel" role="tab" aria-selected="false">🧭 Travel</button>
+        <button type="button" class="mn-hp-tab" data-hp-cat="reactions" role="tab" aria-selected="false">✨ Reactions</button>
+        <button type="button" class="mn-hp-tab" data-hp-cat="all" role="tab" aria-selected="false">📋 All 50</button>
+      </div>
+      <div class="mn-hp-grid" id="mnHpGrid"></div>
     </section>
 
     <!-- Status & Top Pagination -->
@@ -829,7 +933,7 @@
         <div class="action-group">
           <button id="rateUpBtn" class="act-btn" type="button">👍 Great</button>
           <button id="rateDownBtn" class="act-btn" type="button">👎 Weak</button>
-          <button id="toggleSubmitBtn" class="act-btn primary" type="button">✍️ Submit My Own Trick</button>
+          <button id="toggleSubmitBtn" class="act-btn primary" type="button">✍️ Submit My Own Hint</button>
         </div>
         <a id="detailPermalink" class="permalink-link" href="#" style="display:none;">Full SEO Page ↗</a>
       </div>
@@ -912,5 +1016,86 @@
   <script src="../js/site-nav.js?v=20261219a"></script>
   <script src="../js/text-utils.js?v=20261218a"></script>
   <script src="./dictionary.js?v=20261219a"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById('mnHpGrid');
+      const tabs = document.getElementById('mnHpTabs');
+      if (!grid || !tabs) return;
+      let items = [];
+      let activeCat = 'greetings';
+
+      function getMode() {
+        return (window.TreesSiteNav && typeof window.TreesSiteNav.getScriptMode === 'function')
+          ? window.TreesSiteNav.getScriptMode()
+          : 'trad';
+      }
+
+      function speakPhrase(zh) {
+        if (!zh || typeof speechSynthesis === 'undefined') return;
+        try {
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(zh);
+          u.lang = 'zh-TW';
+          u.rate = 0.9;
+          const voices = speechSynthesis.getVoices() || [];
+          const tw = voices.find(v => /zh[-_]TW/i.test(v.lang) && /meijia|female|yating|hsiao/i.test(v.name))
+            || voices.find(v => /zh[-_]TW/i.test(v.lang))
+            || voices.find(v => /^zh/i.test(v.lang));
+          if (tw) u.voice = tw;
+          speechSynthesis.speak(u);
+        } catch {}
+      }
+
+      function render() {
+        if (!items.length) return;
+        const mode = getMode();
+        const filtered = activeCat === 'all' ? items : items.filter(it => it.category === activeCat);
+        grid.innerHTML = filtered.map((it) => {
+          const dispHz = mode === 'simp' ? it.hanzi : (it.trad || it.hanzi);
+          const hintHtml = (it.easy && it.easy.html) ? it.easy.html : '';
+          return `<button type="button" class="mn-hp-card" data-zh="${it.hanzi}">
+            <div class="mn-hp-card-top">
+              <span class="mn-hp-en">${it.english}</span>
+              <span class="mn-hp-spk" aria-hidden="true">🔊</span>
+            </div>
+            <div class="mn-hp-mid">
+              <span class="mn-hp-tp">${it.trees_pinyin}</span>
+              <span class="mn-hp-hz">${dispHz}</span>
+            </div>
+            ${hintHtml ? `<div class="mn-hp-hint">💡 ${hintHtml}</div>` : ''}
+          </button>`;
+        }).join('');
+      }
+
+      tabs.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.mn-hp-tab');
+        if (!btn) return;
+        activeCat = btn.dataset.hpCat || 'greetings';
+        tabs.querySelectorAll('.mn-hp-tab').forEach((b) => {
+          const on = b === btn;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        render();
+      });
+
+      grid.addEventListener('click', (ev) => {
+        const card = ev.target.closest('.mn-hp-card');
+        if (!card) return;
+        speakPhrase(card.dataset.zh || '');
+      });
+
+      fetch('../data/mnemonics.json')
+        .then(r => r.ok ? r.json() : null)
+        .then((d) => {
+          if (!d || !Array.isArray(d.items)) return;
+          items = d.items.filter(it => typeof it.id === 'string' && it.id.startsWith('PHRASE-'));
+          render();
+        })
+        .catch(() => {});
+
+      window.addEventListener('tp-lang-change', render);
+    })();
+  </script>
 </body>
 </html>

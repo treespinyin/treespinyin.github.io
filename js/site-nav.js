@@ -12,7 +12,7 @@
   const NAV_LABELS = {
     converter: { en: '🌳 Read Anything', 'zh-CN': '🌳 见词能读', 'zh-TW': '🌳 見詞能讀' },
     sounds:    { en: '🔤 Sound Chart',   'zh-CN': '🔤 发音表',   'zh-TW': '🔤 發音表' },
-    mnemonics: { en: '🃏 Memory Tricks', 'zh-CN': '🃏 记忆词典', 'zh-TW': '🃏 記憶詞典' },
+    mnemonics: { en: '🃏 Memory Hints',  'zh-CN': '🃏 参考记忆', 'zh-TW': '🃏 參考記憶' },
     dialogues: { en: '💬 Dialogues',     'zh-CN': '💬 口语对话', 'zh-TW': '💬 口語對話' },
     kids:      { en: '🍎 Kids Cards',    'zh-CN': '🍎 儿童卡片', 'zh-TW': '🍎 兒童卡片' },
     stories:   { en: '📚 Storybooks',    'zh-CN': '📚 动画绘本', 'zh-TW': '📚 動畫繪本' },

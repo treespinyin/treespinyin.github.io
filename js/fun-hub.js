@@ -1504,9 +1504,29 @@
     const simpChar = normHanziKey(charHz);
     const sentClauses = splitHanziClauses(fullSentenceZh);
 
-    // 1. 精確整詞/單字匹配（優先）
+    // 0. 若該字/雙字詞正好落在同一分句的「3+字高频短句」內（如點「沒」或「問題」於「沒問題」中），優先置頂整句記憶，再保留單字/雙字切換
+    let longPhraseHits = [];
+    if (sentClauses.length && simpChar.length >= 1 && simpChar.length <= 2) {
+      longPhraseHits = all.filter(item => {
+        if (!item.isOfficial) return false;
+        const sHz = normHanziKey(item.hanzi);
+        return sHz.length >= 3 && sHz.includes(simpChar) && sentClauses.some(cl => cl.includes(sHz));
+      }).sort((a, b) => normHanziKey(b.hanzi).length - normHanziKey(a.hanzi).length);
+    }
+
+    // 1. 精確整詞/單字匹配（優先；若有同分句 3+ 字短句命中則置頂於前）
     const exactHits = all.filter(item => normHanziKey(item.hanzi) === simpChar);
-    if (exactHits.length > 0) return exactHits;
+    if (longPhraseHits.length > 0 || exactHits.length > 0) {
+      const seenIds = new Set();
+      const merged = [];
+      for (const it of [...longPhraseHits, ...exactHits]) {
+        const key = it.id || (it.hanzi + '|' + (it.text || ''));
+        if (seenIds.has(key)) continue;
+        seenIds.add(key);
+        merged.push(it);
+      }
+      return merged;
+    }
 
     // 1.5 多字詞去尾綴虛詞（如 预订的 -> 预订）或詞內最長官方詞根匹配（優先於單字拆解，杜絕只出「的」）
     if (simpChar.length >= 2) {
