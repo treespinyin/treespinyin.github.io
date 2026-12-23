@@ -1952,6 +1952,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
   }
 
   let activeCharBarDrawerState = { trick: false, etym: false };
+  let activeCharBarHistory = [];
 
   function getCuratedPronForWord(zh) {
     const sk = normHanziKey(zh);
@@ -2062,6 +2063,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
       <div class="tp-cmb-main">
         ${sensePillsHtml}
         <div class="tp-cmb-en-row" style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; margin-bottom:3px;">
+          ${activeCharBarHistory.length > 0 ? `<button type="button" class="tp-pill-btn" id="tpBarBackBtn" style="padding:2px 9px; font-size:12px; font-weight:800; background:#dcfce7; color:#14532d; border-color:#86efac;" title="Return to previous character">← Back to ${esc(activeCharBarHistory[activeCharBarHistory.length - 1].charHz)}</button>` : ''}
           ${heroMeaning ? `<b class="tp-cmb-en" style="font-size:16px; font-weight:900; color:#0f172a;">${esc(heroMeaning)}</b>` : ''}
           <span style="font-size:11px;font-weight:800;color:#166534;background:#dcfce7;border:1px solid #bbf7d0;padding:1px 7px;border-radius:999px;">🌳 Trees Pinyin™</span>
           ${toneBtnHtml}
@@ -2086,6 +2088,13 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
       </div>
     `;
 
+    bar.querySelector('#tpBarBackBtn')?.addEventListener('click', () => {
+      const prev = activeCharBarHistory.pop();
+      if (!prev) return;
+      activeCharBarDrawerState.etym = true;
+      speakZh(prev.charHz, false);
+      showCharBar(prev.charHz, prev.treesStr, prev.stdPyStr, prev.fullSentenceZh, prev.prefillMeaning, prev.senses, { keepDrawers: true });
+    });
     const spBtn = bar.querySelector('#tpBarSpeakPhraseBtn');
     if (spBtn) spBtn.addEventListener('click', () => speakZh(targetHz, false));
     const slowBtn = bar.querySelector('#tpBarSlowPhraseBtn');
@@ -2168,6 +2177,16 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
         if (window.TreesEtymology && typeof window.TreesEtymology.renderAdultPanel === 'function') {
           window.TreesEtymology.renderAdultPanel(etymBox, etymTarget, {
             onSelectChar: (ch) => {
+              if (charHz && charHz !== ch) {
+                activeCharBarHistory.push({
+                  charHz,
+                  treesStr,
+                  stdPyStr,
+                  fullSentenceZh,
+                  prefillMeaning,
+                  senses: activeCharBarSenses.slice()
+                });
+              }
               activeCharBarDrawerState.etym = true;
               speakZh(ch, false);
               showCharBar(ch, compileHanziToTrees(ch), compileHanziToPinyin(ch), '', '', null, { keepDrawers: true });
@@ -2221,6 +2240,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
     activeCharBarExcluded = [];
     if (!opts || !opts.keepDrawers) {
       activeCharBarDrawerState = { trick: false, etym: false };
+      activeCharBarHistory = [];
     }
     activeCharBarSenses = Array.isArray(senseOptions) ? senseOptions.slice(0, 3) : [];
     const curated = getCuratedPronForWord(charHz);
