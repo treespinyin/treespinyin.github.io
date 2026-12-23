@@ -418,10 +418,10 @@ async function openSelectionMiniPopover(e) {
   popoverZhText = allZhOut.join('。');
   popoverEnText = allEnOut.join(' ');
 
-  // 劃選詞句點擊後同步於底部彈出社群記憶條（與點擊單字一致：顯示該詞記法或 No community trick yet + Write Your Trick）
-  const cleanSelHz = (popoverZhText || '').replace(/[^\u4e00-\u9fa5]/g, '').slice(0, 12);
-  if (cleanSelHz && window.TreesFunHub && typeof window.TreesFunHub.showCharBar === 'function') {
-    window.TreesFunHub.showCharBar(cleanSelHz, '', '', cleanSelHz, (popoverEnText || '').trim().slice(0, 60));
+  // 劃選 1~4 字短詞時才同步顯示底部單詞卡；長句僅在懸浮窗內清晰排版，避免兩個彈窗重疊且截斷長句
+  const fullCleanHz = (popoverZhText || '').replace(/[^\u4e00-\u9fa5]/g, '');
+  if (fullCleanHz.length >= 1 && fullCleanHz.length <= 4 && window.TreesFunHub && typeof window.TreesFunHub.showCharBar === 'function') {
+    window.TreesFunHub.showCharBar(fullCleanHz, '', '', fullCleanHz, (popoverEnText || '').trim().slice(0, 48));
   }
 }
 
