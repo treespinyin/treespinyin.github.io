@@ -330,10 +330,16 @@
       .map((t) => {
         const tpVal = getTreesValue(t);
         if (t.punct) {
+          const enP = String(t.hanzi || '')
+            .replace(/[，、]/g, ',').replace(/。/g, '.').replace(/！/g, '!').replace(/？/g, '?')
+            .replace(/：/g, ':').replace(/；/g, ';').replace(/[（【]/g, '(').replace(/[）】]/g, ')')
+            .replace(/[「」『』“”]/g, '"').replace(/[‘’]/g, "'").replace(/——/g, '—').replace(/……/g, '…');
+          const tpP = (tpVal && tpVal.trim()) ? tpVal : enP;
+          const pyP = (t.pinyin && t.pinyin.trim()) ? t.pinyin : enP;
           return `
             <span class="aligned-col punct">
-              <span class="col-tp">${tpVal}</span>
-              <span class="col-hp">${t.pinyin}</span>
+              <span class="col-tp">${tpP}</span>
+              <span class="col-hp">${pyP}</span>
               <span class="col-hz">${t.hanzi}</span>
             </span>
           `;

@@ -150,12 +150,11 @@
         });
       };
 
-      // 1. 優先載入站內最新版 data/mnemonics.json（0ms 同步最新詞庫），R2 作為備援
-      const urls = [
-        'data/mnemonics.json',
-        '../data/mnemonics.json',
-        'https://media.treespinyin.com/mnemonics/mnemonics.json'
-      ];
+      // 1. 優先載入站內最新版 data/mnemonics.json（自動依路徑深度選根路徑避免子目錄 404），R2 作為備援
+      const isHttp = typeof location !== 'undefined' && /^https?:$/i.test(location.protocol);
+      const urls = isHttp
+        ? ['/data/mnemonics.json', 'https://media.treespinyin.com/mnemonics/mnemonics.json']
+        : ['data/mnemonics.json', '../data/mnemonics.json', 'https://media.treespinyin.com/mnemonics/mnemonics.json'];
       for (const url of urls) {
         try {
           const ctrl = new AbortController();

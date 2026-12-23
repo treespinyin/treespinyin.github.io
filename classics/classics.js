@@ -279,7 +279,11 @@
     if (tok.punct) {
       const chTrad = tok.t || tok.s || '';
       const chSimp = tok.s || tok.t || '';
-      appendSingleCharCol(targetRow, chTrad, '', '', '');
+      const tpPunct = String(chTrad || chSimp)
+        .replace(/[，、]/g, ',').replace(/。/g, '.').replace(/！/g, '!').replace(/？/g, '?')
+        .replace(/：/g, ':').replace(/；/g, ';').replace(/[（【]/g, '(').replace(/[）】]/g, ')')
+        .replace(/[「」『』“”]/g, '"').replace(/[‘’]/g, "'").replace(/——/g, '—').replace(/……/g, '…');
+      appendSingleCharCol(targetRow, chTrad, tpPunct, tpPunct, '');
       const col = targetRow.lastElementChild;
       if (col) {
         col.classList.add('tp-punct-col');

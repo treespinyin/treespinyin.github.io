@@ -792,7 +792,11 @@
         const clean = String(tok || '');
         if (!clean) return '';
         if (!HAS_ZH.test(clean)) {
-          return `<span class="word-token punct"><span class="tok-hz">${escHtml(clean)}</span></span>`;
+          const tpPunct = clean
+            .replace(/[，、]/g, ',').replace(/。/g, '.').replace(/！/g, '!').replace(/？/g, '?')
+            .replace(/：/g, ':').replace(/；/g, ';').replace(/[（【]/g, '(').replace(/[）】]/g, ')')
+            .replace(/[「」『』“”]/g, '"').replace(/[‘’]/g, "'").replace(/——/g, '—').replace(/……/g, '…');
+          return `<span class="word-token punct"><span class="tok-tp">${escHtml(tpPunct)}</span><span class="tok-py">${escHtml(tpPunct)}</span><span class="tok-hz">${escHtml(clean)}</span></span>`;
         }
         const comp = compileZhToken(clean);
         const dispZh = convertDisplayScript(clean);

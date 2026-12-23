@@ -362,9 +362,16 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
             report.fail("4 Pinyin Trap Comparison Cards", f"pills={pills}, bad={bad_pills}")
 
         # Verify Centerpiece Instant Read-Aloud Box (scenes + bidirectional ZH & EN live translation + 🔊 / 🐢 0.75x / 🎤 controls)
-        page.click('#irbScenes [data-scene="coffee"]')
+        page.click('#irbScenes [data-scene="holiday"]')
         page.wait_for_timeout(300)
-        coffee_cols = page.locator("#instantRubyStage .irb-col").count()
+        holiday_cols = page.locator("#instantRubyStage .irb-col").count()
+        holiday_tp_punct = page.locator("#instantRubyStage .irb-tp-punct").count()
+        page.click('#irbScenes [data-scene="names"]')
+        page.wait_for_timeout(200)
+        page.fill("#irbNameInput", "Bruce Lee")
+        page.click("#irbNameGoBtn")
+        page.wait_for_timeout(200)
+        celeb_hz = "".join(page.locator("#instantRubyStage .irb-hz").all_inner_texts())
         page.click('#irbScenes [data-scene="custom"]')
         page.wait_for_timeout(200)
         # 1) Chinese custom input -> instant Trees Pinyin™ + English translation
@@ -407,7 +414,9 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
             and page.locator("#irbMicTestBtn").is_visible()
         )
         if (
-            coffee_cols >= 8
+            holiday_cols >= 12
+            and holiday_tp_punct >= 2
+            and "李小" in celeb_hz
             and custom_tps == ["seer4", "seer", "per-ng2", "yoh"]
             and bool(zh_to_en) and "Translating" not in zh_to_en
             and en_to_zh_cols >= 4
@@ -416,9 +425,9 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
             and en_word_clicked_bar
             and has_irb_btns
         ):
-            report.ok("Above-the-fold Instant Read-Aloud Box (English-first + clickable EN word -> memory bar)", f"ZH→EN='{zh_to_en}' | EN→ZH={en_to_zh_cols} chars | EN click->bar OK")
+            report.ok("Above-the-fold Instant Read-Aloud Box (Holiday, Say a Name, TP punctuation & EN-first)", f"Holiday={holiday_cols}ch/{holiday_tp_punct}punct | Bruce Lee={celeb_hz} | EN click->bar OK")
         else:
-            report.fail("Above-the-fold Instant Read-Aloud Box", f"coffee={coffee_cols}, zh_tps={custom_tps}, zh_to_en='{zh_to_en}', en_to_zh_cols={en_to_zh_cols}, en_above={en_above_ruby}, en_click={en_word_clicked_bar}")
+            report.fail("Above-the-fold Instant Read-Aloud Box", f"holiday={holiday_cols}/{holiday_tp_punct}, celeb={celeb_hz}, zh_tps={custom_tps}, zh_to_en='{zh_to_en}', en_to_zh_cols={en_to_zh_cols}, en_above={en_above_ruby}, en_click={en_word_clicked_bar}")
 
         # Test Quick Pinyin Converter with neutral tone & tone-1 chars
         page.fill("#userInput", "说是朱都头赏赐的")
