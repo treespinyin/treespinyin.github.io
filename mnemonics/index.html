@@ -1031,17 +1031,25 @@
       }
 
       function speakPhrase(zh) {
-        if (!zh || typeof speechSynthesis === 'undefined') return;
+        if (!zh) return;
+        if (window.TreesTextUtils && typeof window.TreesTextUtils.speakTaiwanFemale === 'function') {
+          window.TreesTextUtils.speakTaiwanFemale(zh);
+          return;
+        }
+        if (typeof speechSynthesis === 'undefined') return;
         try {
           speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(zh);
           u.lang = 'zh-TW';
-          u.rate = 0.9;
+          u.rate = 0.86;
+          u.pitch = 1.04;
           const voices = speechSynthesis.getVoices() || [];
-          const tw = voices.find(v => /zh[-_]TW/i.test(v.lang) && /meijia|female|yating|hsiao/i.test(v.name))
-            || voices.find(v => /zh[-_]TW/i.test(v.lang))
-            || voices.find(v => /^zh/i.test(v.lang));
-          if (tw) u.voice = tw;
+          const excludeRe = /\b(male|kangkang|yunxi|yunjian|yunyang|yunjhe|yun-jhe|zhiwei|danny|wanlung|eddy|reed|sandy|grandpa|grandma|flo|shelley|rocko|albert|fred|ralph|junior)\b|男聲|男声/i;
+          const isFemale = (v) => !excludeRe.test(`${v.name || ''} ${v.voiceURI || ''}`);
+          const tw = voices.find(v => /mei[- ]?jia|hsiaochen|hsiaoyu|google 國語/i.test(v.name || '') && isFemale(v))
+            || voices.find(v => /zh[-_]?tw|cmn[-_]?tw/i.test(v.lang || '') && isFemale(v))
+            || voices.find(v => /^zh/i.test(v.lang || '') && isFemale(v));
+          if (tw) { u.voice = tw; u.lang = tw.lang || 'zh-TW'; }
           speechSynthesis.speak(u);
         } catch {}
       }
