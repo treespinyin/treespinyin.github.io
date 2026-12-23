@@ -408,11 +408,59 @@
 
   // 智慧雙語分句（保護 Mr. / Dr. / U.S. / a.m. / p.m. / v5.0 / 3.14 與英文分號子句）
   const ABBREV_REGEX = /\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|Ave|Rd|vs|etc|Inc|Ltd|No|Fig|Vol|Ch|U\.S|U\.S\.A|U\.K|Ph\.D|a\.m|p\.m|e\.g|i\.e)$/i;
+  // 將過長的複句按逗號/冒號自然切為「大約一句一行」，方便西方人逐行對照朗讀
+  function wrapLongSentenceByClause(sent) {
+    const s = String(sent || '').trim();
+    if (!s) return [];
+    const zhCount = (s.match(/[\u4e00-\u9fff]/g) || []).length;
+    if (zhCount >= 4) {
+      if (zhCount <= 22 && s.length <= 36) return [s];
+      const clauses = s.split(/(?<=[，：:,;])\s*/g).map(c => c.trim()).filter(Boolean);
+      if (clauses.length <= 1) return [s];
+      const packed = [];
+      let cur = '';
+      for (const cl of clauses) {
+        if (!cur) { cur = cl; continue; }
+        const cand = cur + cl;
+        const candZh = (cand.match(/[\u4e00-\u9fff]/g) || []).length;
+        if (candZh <= 22 && cand.length <= 36) {
+          cur = cand;
+        } else {
+          packed.push(cur);
+          cur = cl;
+        }
+      }
+      if (cur) packed.push(cur);
+      return packed;
+    }
+    if (s.length <= 92) return [s];
+    const enClauses = s.split(/(?<=[,;:])\s+/g).map(c => c.trim()).filter(Boolean);
+    if (enClauses.length <= 1) return [s];
+    const packedEn = [];
+    let curEn = '';
+    for (const cl of enClauses) {
+      if (!curEn) { curEn = cl; continue; }
+      if ((curEn.length + 1 + cl.length) <= 92) {
+        curEn += ' ' + cl;
+      } else {
+        packedEn.push(curEn);
+        curEn = cl;
+      }
+    }
+    if (curEn) packedEn.push(curEn);
+    return packedEn;
+  }
+
   function splitSentences(rawText, maxCount = 80) {
     const clean = String(rawText || '').replace(/\r\n/g, '\n').trim();
     if (!clean) return [];
     const lines = clean.split(/\n+/).map(l => l.trim()).filter(Boolean);
     const out = [];
+    const pushWrapped = (sent) => {
+      for (const part of wrapLongSentenceByClause(sent)) {
+        if (part) out.push(part);
+      }
+    };
     for (const line of lines) {
       // 中文標點或英文完整句末標點切分（保留英文分號 ; 避免切碎上下文）
       const rough = line.split(/(?<=[。！？!?；])\s*|(?<=\.)\s+(?=[A-Z"'(「『])/g);
@@ -426,13 +474,13 @@
             buf += ' ' + piece;
             continue;
           }
-          out.push(buf);
+          pushWrapped(buf);
           buf = piece;
         } else {
           buf = piece;
         }
       }
-      if (buf) out.push(buf);
+      if (buf) pushWrapped(buf);
       if (out.length >= maxCount) break;
     }
     return out.slice(0, maxCount);
