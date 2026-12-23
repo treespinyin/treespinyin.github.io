@@ -787,12 +787,12 @@
     <!-- Right Main Stage: Control Bar + WeChat-Style Dialogue Bubbles -->
     <section id="stagePanel" class="stage-panel">
       <div class="dialogue-header">
-        <div id="dialogueBadges" class="dialogue-badges"></div>
+        <div id="dialogueBadges" class="dialogue-badges" style="display:none;"></div>
         <h1 class="dialogue-title">
           <span id="dialogueTitleEn">Loading…</span>
           <span id="dialogueTitleZh" class="dialogue-title-zh"></span>
         </h1>
-        <p id="dialogueScenario" class="dialogue-scenario"></p>
+        <p id="dialogueScenario" class="dialogue-scenario" style="display:none;"></p>
       </div>
 
       <!-- Top Control Bar -->
@@ -809,9 +809,7 @@
       </div>
 
       <!-- Chat Bubbles Stage -->
-      <div id="chatBody" class="chat-body" aria-live="polite">
-        <div class="chat-tip">💡 Tap any Chinese word to hear Taiwan Mandarin &amp; see its Trees Pinyin™ memory trick!</div>
-      </div>
+      <div id="chatBody" class="chat-body" aria-live="polite"></div>
     </section>
   </main>
 

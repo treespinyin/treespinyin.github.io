@@ -25,6 +25,7 @@
     const nav = document.querySelector('.tp-unified-topbar .tp-nav-links');
     if (!nav || nav.querySelector('.tp-nav-more-wrap')) return;
     const secondary = [
+      nav.querySelector('[data-tp-nav="sounds"]'),
       nav.querySelector('[data-tp-nav="mnemonics"]'),
       nav.querySelector('[data-tp-nav="funhub"]')
     ].filter(Boolean);

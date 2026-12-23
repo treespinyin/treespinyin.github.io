@@ -533,11 +533,6 @@
   <section class="hero">
     <div class="hero-eyebrow" data-i18n-en="Read Chinese Like English · 4K Free Family Edition" data-i18n-zh-cn="像读英文一样读中文 · 4K 免费家庭动画绘本" data-i18n-zh-tw="像讀英文一樣讀中文 · 4K 免費家庭動畫繪本">Read Chinese Like English · 4K Free Family Edition</div>
     <h1 data-i18n-en="Magical Chinese Myths & Tang Poetry" data-i18n-zh-cn="中华神话与唐诗 4K 互动绘本" data-i18n-zh-tw="中華神話與唐詩 4K 互動繪本">Magical Chinese Myths &amp; Tang Poetry</h1>
-    <p data-i18n-en="Tap any character to hear crystal-clear pronunciation, reveal English-phonics memory tricks, and watch every full 4K animated story free right here or on YouTube." data-i18n-zh-cn="点击任意汉字即可听标准台湾女声朗读、查看英文近音记忆条，全部 4K 动画绘本与 YouTube 完整视频免费开放。" data-i18n-zh-tw="點擊任意漢字即可聽標準台灣女聲朗讀、查看英文近音記憶條，全部 4K 動畫繪本與 YouTube 完整影片免費開放。">
-      Tap any character to hear crystal-clear pronunciation, reveal English-phonics memory tricks,
-      and watch every full 4K animated story free right here or on YouTube.
-    </p>
-    <div id="categoryBar" class="category-bar" role="tablist" aria-label="Storybook Categories"></div>
   </section>
 
   <main class="shelf-main">
@@ -590,6 +585,7 @@
       }
 
       function renderCategories() {
+        if (!categoryBar) return;
         const cats = (catalogData && catalogData.categories) || [{ id: 'all', label: 'All Stories' }];
         categoryBar.innerHTML = cats.map((c) => `
           <button type="button"

@@ -768,16 +768,10 @@
     const dlg = state.activeDialogue;
     if (!dlg) return;
 
-    const bookMeta = (state.catalog.books || []).find((b) => b.id === state.activeBookId);
-    const badges = [];
-    if (bookMeta) badges.push(`<span class="pill-tag">📖 ${escHtml(bookMeta.titleEn)}</span>`);
-    if (dlg.category) badges.push(`<span class="pill-tag">${escHtml(dlg.category)}</span>`);
-    if (dlg.level) badges.push(`<span class="pill-tag">${escHtml(dlg.level)}</span>`);
-    elBadges.innerHTML = badges.join('');
-
+    elBadges.innerHTML = '';
     elTitleEn.textContent = dlg.titleEn || '';
     elTitleZh.textContent = convertDisplayScript(dlg.titleZh || '');
-    elScenario.textContent = dlg.scenarioEn || '';
+    elScenario.textContent = '';
     elMobileMenuLabel.textContent = `☰ ${dlg.titleEn} (${convertDisplayScript(dlg.titleZh || '')})`;
 
     const lines = Array.isArray(dlg.lines) ? dlg.lines : [];
@@ -812,7 +806,6 @@
         <div class="msg-row speaker-${sp}" data-line-idx="${idx}">
           <div class="avatar" aria-hidden="true">${sp}</div>
           <div class="msg-content">
-            <div class="speaker-label">${escHtml(displayName)}</div>
             <div class="bubble-wrap">
               <div class="bubble">
                 <div class="bubble-en">${renderClickableEnglish(line.en || '', idx)}</div>
@@ -824,7 +817,7 @@
         </div>`;
     }).join('');
 
-    elChatBody.innerHTML = `<div class="chat-tip">💡 Tap any English or Chinese word for Taiwan Mandarin audio &amp; Trees Pinyin™ memory trick</div>${rowsHtml}`;
+    elChatBody.innerHTML = rowsHtml;
     syncVisibilityClasses();
   }
 

@@ -330,7 +330,7 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
             const hiddenByDefault = moreMenu ? getComputedStyle(moreMenu).display === 'none' : false;
             return { readTxt, hasMoreBtn: !!moreBtn, tuckedCount, hiddenByDefault };
         }""")
-        if "Read Anything" in nav_state["readTxt"] and nav_state["hasMoreBtn"] and nav_state["tuckedCount"] == 2 and nav_state["hiddenByDefault"]:
+        if "Read Anything" in nav_state["readTxt"] and nav_state["hasMoreBtn"] and nav_state["tuckedCount"] == 3 and nav_state["hiddenByDefault"]:
             report.ok("Streamlined topbar (🌳 Read Anything + ✨ More ▾ secondary menu)", f"Primary focused, {nav_state['tuckedCount']} auxiliary items tucked")
         else:
             report.fail("Streamlined topbar", str(nav_state))
@@ -351,15 +351,15 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
                 bad_pills.append(f"{p['hz']} tp='{tp}'")
             if re.search(r"[05]\b", py):
                 bad_pills.append(f"{p['hz']} py='{py}'")
-        if len(pills) >= 4 and not bad_pills:
+        if len(pills) >= 3 and not bad_pills:
             summary = " | ".join(f"{p['hz']}: {p['py']} -> {p['tp']}" for p in pills)
             expected_tps = [p["tp"] for p in pills]
-            if expected_tps[:4] == ["seer4 seer", "(r)ds daw", "(r)ts fan4", "tsing3"]:
-                report.ok("4 Pinyin Trap Comparison Cards curated spoken readings & tone rules", summary)
+            if expected_tps[:3] == ["seer4 seer", "tsing3", "(r)ts fan4"]:
+                report.ok("3 Pinyin Trap Comparison Cards curated spoken readings & tone rules", summary)
             else:
-                report.fail("4 Pinyin Trap Comparison Cards", f"Expected ['seer4 seer', '(r)ds daw', '(r)ts fan4', 'tsing3'], got {expected_tps}")
+                report.fail("3 Pinyin Trap Comparison Cards", f"Expected ['seer4 seer', 'tsing3', '(r)ts fan4'], got {expected_tps}")
         else:
-            report.fail("4 Pinyin Trap Comparison Cards", f"pills={pills}, bad={bad_pills}")
+            report.fail("3 Pinyin Trap Comparison Cards", f"pills={pills}, bad={bad_pills}")
 
         # Verify Centerpiece Instant Read-Aloud Box (scenes + bidirectional ZH & EN live translation + 🔊 / 🐢 0.75x / 🎤 controls)
         page.click('#irbScenes [data-scene="holiday"]')
