@@ -426,13 +426,11 @@
       }
     }
 
-    if (exactInSent && hasOfficial(exactInSent.word)) {
-      pushSense(exactInSent.word, 'in line 💡');
-      for (const h of exactHits) pushSense(h.hanzi, '💡');
-    } else {
-      for (const h of exactHits) pushSense(h.hanzi, '💡');
-      if (exactInSent) pushSense(exactInSent.word, 'in line');
+    // 句中已經精確對齊的詞（如 falling -> 落下）永遠置頂，避免一詞多義無關詞（如 fall -> 秋）搶佔第一位
+    if (exactInSent) {
+      pushSense(exactInSent.word, hasOfficial(exactInSent.word) ? 'in line 💡' : 'in line');
     }
+    for (const h of exactHits) pushSense(h.hanzi, '💡');
 
     if (dictRes.primary) pushSense(dictRes.primary, hasOfficial(dictRes.primary) ? '💡' : '');
     if (dictRes.twPrimary && toSimpStr(dictRes.twPrimary) !== toSimpStr(dictRes.primary)) {
