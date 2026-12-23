@@ -392,6 +392,48 @@
       align-items: center;
     }
     .irb-custom-row.open { display: flex; }
+    .irb-names-panel {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+    }
+    .irb-names-panel.open { display: flex; }
+    .irb-names-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .irb-names-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #166534;
+      margin-right: 2px;
+    }
+    .irb-name-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid #86efac;
+      background: #fff;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.12s, border-color 0.12s;
+    }
+    .irb-name-pill:hover { background: #dcfce7; border-color: #16a34a; transform: translateY(-1px); }
+    .irb-name-pill .np-py { color: #64748b; text-decoration: line-through; font-weight: 600; font-size: 11.5px; }
+    .irb-name-pill .np-tp { color: #15803d; font-style: italic; font-weight: 900; }
+    .irb-name-pill .np-hz { color: #1b5e20; font-weight: 800; }
+    .irb-name-input-row { display: flex; gap: 8px; }
     .irb-custom-input {
       flex: 1;
       min-width: 0;
@@ -1014,9 +1056,26 @@
           </div>
           <div class="irb-scenes" id="irbScenes">
             <button type="button" class="irb-scene-btn active" data-scene="greeting">👋 Greeting</button>
-            <button type="button" class="irb-scene-btn" data-scene="coffee">☕ Coffee</button>
-            <button type="button" class="irb-scene-btn" data-scene="taxi">🚕 Taxi</button>
+            <button type="button" class="irb-scene-btn" data-scene="holiday">🧧 Holiday</button>
+            <button type="button" class="irb-scene-btn" data-scene="names">🪪 Say a Name</button>
             <button type="button" class="irb-scene-btn" data-scene="custom">✍️ Type Your Own</button>
+          </div>
+        </div>
+        <div class="irb-names-panel" id="irbNamesPanel" aria-label="Chinese Name Pronunciation Helper">
+          <div class="irb-names-pills" id="irbNamesPills">
+            <span class="irb-names-lbl">Tricky surnames:</span>
+            <button type="button" class="irb-name-pill" data-nz="徐" data-np="Xu" data-ns="xu2"><span class="np-py">Xu</span>→<span class="np-tp">see(oo)2</span> <span class="np-hz">徐</span></button>
+            <button type="button" class="irb-name-pill" data-nz="钱" data-nt="錢" data-np="Qian" data-ns="qian2"><span class="np-py">Qian</span>→<span class="np-tp">tseean2</span> <span class="np-hz" data-np-disp>錢</span></button>
+            <button type="button" class="irb-name-pill" data-nz="崔" data-np="Cui" data-ns="cui1"><span class="np-py">Cui</span>→<span class="np-tp">tsooay</span> <span class="np-hz">崔</span></button>
+            <button type="button" class="irb-name-pill" data-nz="周" data-np="Zhou" data-ns="zhou1"><span class="np-py">Zhou</span>→<span class="np-tp">(r)dsoh</span> <span class="np-hz">周</span></button>
+            <button type="button" class="irb-name-pill" data-nz="张" data-nt="張" data-np="Zhang" data-ns="zhang1"><span class="np-py">Zhang</span>→<span class="np-tp">(r)dsang</span> <span class="np-hz" data-np-disp>張</span></button>
+            <button type="button" class="irb-name-pill" data-nz="谢" data-nt="謝" data-np="Xie" data-ns="xie4"><span class="np-py">Xie</span>→<span class="np-tp">seer4</span> <span class="np-hz" data-np-disp>謝</span></button>
+            <button type="button" class="irb-name-pill" data-nz="邱" data-np="Qiu" data-ns="qiu1"><span class="np-py">Qiu</span>→<span class="np-tp">tseeoh</span> <span class="np-hz">邱</span></button>
+            <button type="button" class="irb-name-pill" data-nz="朱" data-np="Zhu" data-ns="zhu1"><span class="np-py">Zhu</span>→<span class="np-tp">(r)dsoo</span> <span class="np-hz">朱</span></button>
+          </div>
+          <div class="irb-name-input-row">
+            <input type="text" id="irbNameInput" class="irb-custom-input" maxlength="60" placeholder='Type a colleague or friend’s Pinyin or Chinese name (e.g. "Qian Xu", "Gang Cui", "張偉")…' aria-label="Chinese or Pinyin name to pronounce">
+            <button type="button" id="irbNameGoBtn" class="irb-go-btn">🔊 Say Name</button>
           </div>
         </div>
         <div class="irb-custom-row" id="irbCustomRow">
@@ -1340,6 +1399,10 @@
       const irbCustomRow = document.getElementById('irbCustomRow');
       const irbCustomInput = document.getElementById('instantCustomInput');
       const irbGoBtn = document.getElementById('irbGoBtn');
+      const irbNamesPanel = document.getElementById('irbNamesPanel');
+      const irbNamesPills = document.getElementById('irbNamesPills');
+      const irbNameInput = document.getElementById('irbNameInput');
+      const irbNameGoBtn = document.getElementById('irbNameGoBtn');
       const irbStage = document.getElementById('instantRubyStage');
       const irbEnLine = document.getElementById('instantEnLine');
       const irbListenBtn = document.getElementById('irbListenBtn');
@@ -1355,15 +1418,85 @@
         '师傅': { tp: '(r)s foo', py: 'shī fu', pyNums: ['shi1', 'fu5'], pySyms: ['shī', 'fu'] },
         '什么': { tp: '(r)ser-n2 mer', py: 'shén me', pyNums: ['shen2', 'me5'], pySyms: ['shén', 'me'] },
         '喜欢': { tp: 'see3 hooan', py: 'xǐ huan', pyNums: ['xi3', 'huan5'], pySyms: ['xǐ', 'huan'] },
-        '朋友': { tp: 'per-ng2 yoh', py: 'péng you', pyNums: ['peng2', 'you5'], pySyms: ['péng', 'you'] }
+        '朋友': { tp: 'per-ng2 yoh', py: 'péng you', pyNums: ['peng2', 'you5'], pySyms: ['péng', 'you'] },
+        '车站': { tp: '(r)tser (r)dsan4', py: 'chē zhàn', pyNums: ['che1', 'zhan4'], pySyms: ['chē', 'zhàn'] }
       };
 
       const IRB_SCENES = {
         greeting: { simp: '你好，谢谢你！', trad: '你好，謝謝你！', en: 'Hello, thank you!' },
-        coffee:   { simp: '请给我一杯热美式咖啡。', trad: '請給我一杯熱美式咖啡。', en: 'One hot Americano, please.' },
-        taxi:     { simp: '师傅，请带我去台北车站。', trad: '師傅，請帶我去台北車站。', en: 'Driver, please take me to Taipei Main Station.' },
+        holiday:  { simp: '新年快乐！祝你和家人身体健康，万事如意！', trad: '新年快樂！祝你和家人身體健康，萬事如意！', en: 'Happy New Year! Wishing you and your family good health and all the best!' },
+        names:    { simp: '很高兴认识徐女士、崔先生和周先生！', trad: '很高興認識徐女士、崔先生和周先生！', en: 'Nice to meet you, Ms. Xu, Mr. Cui, and Mr. Zhou!' },
         custom:   { simp: '非常感谢你的帮助。', trad: '非常感謝你的幫助。', en: 'Thank you very much for your help.' }
       };
+
+      const PINYIN_NAME_MAP = {
+        xu: { zh: '徐', pyNum: 'xu2', pySym: 'Xú' },
+        qian: { zh: '钱', trad: '錢', pyNum: 'qian2', pySym: 'Qián' },
+        cui: { zh: '崔', pyNum: 'cui1', pySym: 'Cuī' },
+        zhou: { zh: '周', pyNum: 'zhou1', pySym: 'Zhōu' },
+        zhang: { zh: '张', trad: '張', pyNum: 'zhang1', pySym: 'Zhāng' },
+        xie: { zh: '谢', trad: '謝', pyNum: 'xie4', pySym: 'Xiè' },
+        qiu: { zh: '邱', pyNum: 'qiu1', pySym: 'Qiū' },
+        zhu: { zh: '朱', pyNum: 'zhu1', pySym: 'Zhū' },
+        xiao: { zh: '肖', pyNum: 'xiao1', pySym: 'Xiāo' },
+        zheng: { zh: '郑', trad: '鄭', pyNum: 'zheng4', pySym: 'Zhèng' },
+        zhao: { zh: '赵', trad: '趙', pyNum: 'zhao4', pySym: 'Zhào' },
+        chen: { zh: '陈', trad: '陳', pyNum: 'chen2', pySym: 'Chén' },
+        wang: { zh: '王', pyNum: 'wang2', pySym: 'Wáng' },
+        li: { zh: '李', pyNum: 'li3', pySym: 'Lǐ' },
+        liu: { zh: '刘', trad: '劉', pyNum: 'liu2', pySym: 'Liú' },
+        yang: { zh: '杨', trad: '楊', pyNum: 'yang2', pySym: 'Yáng' },
+        huang: { zh: '黄', trad: '黃', pyNum: 'huang2', pySym: 'Huáng' },
+        wu: { zh: '吴', trad: '吳', pyNum: 'wu2', pySym: 'Wú' },
+        lin: { zh: '林', pyNum: 'lin2', pySym: 'Lín' },
+        sun: { zh: '孙', trad: '孫', pyNum: 'sun1', pySym: 'Sūn' },
+        ma: { zh: '马', trad: '馬', pyNum: 'ma3', pySym: 'Mǎ' },
+        hu: { zh: '胡', pyNum: 'hu2', pySym: 'Hú' },
+        guo: { zh: '郭', pyNum: 'guo1', pySym: 'Guō' },
+        he: { zh: '何', pyNum: 'he2', pySym: 'Hé' },
+        gao: { zh: '高', pyNum: 'gao1', pySym: 'Gāo' },
+        luo: { zh: '罗', trad: '羅', pyNum: 'luo2', pySym: 'Luó' },
+        liang: { zh: '梁', pyNum: 'liang2', pySym: 'Liáng' },
+        song: { zh: '宋', pyNum: 'song4', pySym: 'Sòng' },
+        tang: { zh: '唐', pyNum: 'tang2', pySym: 'Táng' },
+        han: { zh: '韩', trad: '韓', pyNum: 'han2', pySym: 'Hán' },
+        deng: { zh: '邓', trad: '鄧', pyNum: 'deng4', pySym: 'Dèng' },
+        feng: { zh: '冯', trad: '馮', pyNum: 'feng2', pySym: 'Féng' },
+        cao: { zh: '曹', pyNum: 'cao2', pySym: 'Cáo' },
+        peng: { zh: '彭', pyNum: 'peng2', pySym: 'Péng' },
+        zeng: { zh: '曾', pyNum: 'zeng1', pySym: 'Zēng' },
+        cai: { zh: '蔡', pyNum: 'cai4', pySym: 'Cài' },
+        xue: { zh: '薛', pyNum: 'xue1', pySym: 'Xuē' },
+        ye: { zh: '叶', trad: '葉', pyNum: 'ye4', pySym: 'Yè' },
+        jiang: { zh: '蒋', trad: '蔣', pyNum: 'jiang3', pySym: 'Jiǎng' },
+        shen: { zh: '沈', pyNum: 'shen3', pySym: 'Shěn' },
+        qiao: { zh: '乔', trad: '喬', pyNum: 'qiao2', pySym: 'Qiáo' },
+        xiong: { zh: '熊', pyNum: 'xiong2', pySym: 'Xióng' },
+        qin: { zh: '秦', pyNum: 'qin2', pySym: 'Qín' },
+        zou: { zh: '邹', trad: '鄒', pyNum: 'zou1', pySym: 'Zōu' },
+        shao: { zh: '邵', pyNum: 'shao4', pySym: 'Shào' },
+        gang: { zh: '刚', trad: '剛', pyNum: 'gang1', pySym: 'Gāng' },
+        wei: { zh: '伟', trad: '偉', pyNum: 'wei3', pySym: 'Wěi' },
+        ming: { zh: '明', pyNum: 'ming2', pySym: 'Míng' },
+        jing: { zh: '静', trad: '靜', pyNum: 'jing4', pySym: 'Jìng' },
+        lei: { zh: '蕾', pyNum: 'lei3', pySym: 'Lěi' },
+        hua: { zh: '华', trad: '華', pyNum: 'hua2', pySym: 'Huá' },
+        jun: { zh: '军', trad: '軍', pyNum: 'jun1', pySym: 'Jūn' },
+        jie: { zh: '杰', trad: '傑', pyNum: 'jie2', pySym: 'Jié' },
+        hao: { zh: '浩', pyNum: 'hao4', pySym: 'Hào' },
+        yu: { zh: '宇', pyNum: 'yu3', pySym: 'Yǔ' },
+        xin: { zh: '欣', pyNum: 'xin1', pySym: 'Xīn' },
+        yan: { zh: '燕', pyNum: 'yan4', pySym: 'Yàn' },
+        fang: { zh: '芳', pyNum: 'fang1', pySym: 'Fāng' },
+        ping: { zh: '平', pyNum: 'ping2', pySym: 'Píng' },
+        qiang: { zh: '强', trad: '強', pyNum: 'qiang2', pySym: 'Qiáng' },
+        kai: { zh: '凯', trad: '凱', pyNum: 'kai3', pySym: 'Kǎi' },
+        rui: { zh: '瑞', pyNum: 'rui4', pySym: 'Ruì' },
+        zi: { zh: '子', pyNum: 'zi3', pySym: 'Zǐ' },
+        yi: { zh: '一', pyNum: 'yi1', pySym: 'Yī' },
+        xuan: { zh: '轩', trad: '軒', pyNum: 'xuan1', pySym: 'Xuān' }
+      };
+      let nameCustomState = null;
       let activeSceneKey = 'greeting';
       let activeRec = null;
       let customState = { raw: '', zh: '', en: '', translating: false };
@@ -1468,6 +1601,9 @@
 
       function getActiveSentenceZh() {
         const mode = getScriptMode();
+        if (activeSceneKey === 'names' && nameCustomState && nameCustomState.zh) {
+          return convertDisp(nameCustomState.zh);
+        }
         if (activeSceneKey === 'custom' && customState.raw) {
           return customState.zh ? convertDisp(customState.zh) : '';
         }
@@ -1479,6 +1615,7 @@
         if (!irbStage) return;
         const sc = IRB_SCENES[activeSceneKey] || IRB_SCENES.greeting;
         const isCustomActive = activeSceneKey === 'custom' && Boolean(customState.raw);
+        const isCustomName = activeSceneKey === 'names' && Boolean(nameCustomState);
         const text = getActiveSentenceZh();
 
         if (irbFeedback) {
@@ -1493,14 +1630,28 @@
         }
 
         if (irbEnLine) {
-          const enDisplay = isCustomActive
-            ? (customState.en || (customState.translating ? '⏳ Translating to English…' : customState.raw))
-            : sc.en;
+          const enDisplay = isCustomName
+            ? nameCustomState.en
+            : (isCustomActive
+              ? (customState.en || (customState.translating ? '⏳ Translating to English…' : customState.raw))
+              : sc.en);
           irbEnLine.dataset.tpEnBound = '0';
           irbEnLine.textContent = enDisplay;
           if (window.TreesWordLookup && typeof window.TreesWordLookup.enhanceEnglishContainer === 'function') {
             window.TreesWordLookup.enhanceEnglishContainer(irbEnLine, true);
           }
+        }
+
+        const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        if (isCustomName && Array.isArray(nameCustomState.pinyinCols) && nameCustomState.pinyinCols.length) {
+          irbStage.innerHTML = nameCustomState.pinyinCols.map((col) => {
+            const dispCh = convertDisp(col.ch);
+            return `<button type="button" class="irb-col" data-irb-ch="${esc(dispCh)}" data-irb-tp="${esc(col.tp)}" data-irb-py="${esc(col.py)}" data-irb-base="${esc(col.base)}" title="Tap to hear ${esc(dispCh)}">
+              <span class="irb-tp">${renderTpArrowsHtml(col.tp)}</span>
+              <span class="irb-hz">${esc(dispCh)}</span>
+            </button>`;
+          }).join('');
+          return;
         }
 
         const compiler = (typeof TreesCompiler !== 'undefined' ? TreesCompiler : window.TreesCompiler);
@@ -1538,7 +1689,6 @@
         }
 
         // Group non-Chinese chunks so English/numbers never get spaced out letter-by-letter
-        const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         const htmlParts = [];
         let zhCursor = 0;
         let nonZhBuf = '';
@@ -1554,9 +1704,14 @@
             continue;
           }
           flushNonZh();
-          const numSyl = String(nums[zhCursor] || '').trim();
-          const symSyl = String(syms[zhCursor] || '').trim().replace(/[05]$/g, '');
-          const baseSyl = String(toneless[zhCursor] || numSyl.replace(/[0-5]/g, '')).trim().toLowerCase();
+          let numSyl = String(nums[zhCursor] || '').trim();
+          let symSyl = String(syms[zhCursor] || '').trim().replace(/[05]$/g, '');
+          let baseSyl = String(toneless[zhCursor] || numSyl.replace(/[0-5]/g, '')).trim().toLowerCase();
+          if ((ch === '车' || ch === '車') && /^ju/i.test(numSyl)) {
+            numSyl = 'che1';
+            symSyl = 'chē';
+            baseSyl = 'che';
+          }
           zhCursor++;
           const tp = (compiler && typeof compiler.compile === 'function' && numSyl)
             ? (compiler.compile(numSyl) || numSyl)
@@ -1643,6 +1798,15 @@
             disp.textContent = mode === 'simp' ? simp : trad;
           });
         }
+        if (irbNamesPills) {
+          irbNamesPills.querySelectorAll('.irb-name-pill').forEach((btn) => {
+            const disp = btn.querySelector('[data-np-disp]');
+            if (!disp) return;
+            const simp = btn.dataset.nz || '';
+            const trad = btn.dataset.nt || simp;
+            disp.textContent = mode === 'simp' ? simp : trad;
+          });
+        }
         renderInstantStage();
       }
 
@@ -1690,16 +1854,93 @@
         } catch {}
       }
 
+      function handleNameLookup(rawName) {
+        const raw = String(rawName || '').trim();
+        if (!raw) {
+          nameCustomState = null;
+          renderInstantStage();
+          return;
+        }
+        const compiler = (typeof TreesCompiler !== 'undefined' ? TreesCompiler : window.TreesCompiler);
+        const hasZh = /[\u4e00-\u9fff]/.test(raw);
+        if (hasZh) {
+          nameCustomState = { zh: raw, en: `How to say "${raw}" in Mandarin` };
+          renderInstantStage();
+          speakDemo(raw, false);
+          return;
+        }
+        const tokens = raw.split(/[\s,·-]+/).map((t) => t.replace(/[^a-zA-Z0-9üÜ]/g, '')).filter(Boolean);
+        if (!tokens.length) return;
+        const cols = [];
+        const zhParts = [];
+        for (const tok of tokens) {
+          const low = tok.toLowerCase().replace(/[0-5]$/, '');
+          const hit = PINYIN_NAME_MAP[low];
+          if (hit) {
+            const tp = (compiler && typeof compiler.compile === 'function') ? (compiler.compile(hit.pyNum) || hit.pyNum) : hit.pyNum;
+            cols.push({ ch: hit.zh, tp, py: hit.pySym, base: low });
+            zhParts.push(hit.zh);
+          } else {
+            const compiled = (compiler && typeof compiler.compile === 'function') ? (compiler.compile(tok.toLowerCase()) || tok.toLowerCase()) : tok.toLowerCase();
+            cols.push({ ch: tok, tp: compiled, py: tok, base: low });
+          }
+        }
+        const speakTarget = zhParts.length ? zhParts.join('') : raw;
+        nameCustomState = {
+          zh: speakTarget,
+          en: `How to pronounce "${raw}"`,
+          pinyinCols: cols
+        };
+        renderInstantStage();
+        if (zhParts.length) speakDemo(speakTarget, false);
+      }
+
+      if (irbNamesPills) {
+        irbNamesPills.addEventListener('click', (ev) => {
+          const pill = ev.target.closest('.irb-name-pill');
+          if (!pill) return;
+          const simp = pill.dataset.nz || '';
+          const trad = pill.dataset.nt || simp;
+          const pyLabel = pill.dataset.np || '';
+          const numSyl = pill.dataset.ns || '';
+          const dispZh = getScriptMode() === 'simp' ? simp : trad;
+          const compiler = (typeof TreesCompiler !== 'undefined' ? TreesCompiler : window.TreesCompiler);
+          const tp = (compiler && typeof compiler.compile === 'function' && numSyl) ? compiler.compile(numSyl) : '';
+          nameCustomState = {
+            zh: dispZh,
+            en: `Chinese surname "${pyLabel}" (${dispZh})`,
+            pinyinCols: [{ ch: dispZh, tp, py: pyLabel, base: pyLabel.toLowerCase() }]
+          };
+          if (irbNameInput) irbNameInput.value = pyLabel;
+          renderInstantStage();
+          speakDemo(dispZh, false);
+        });
+      }
+
+      if (irbNameGoBtn && irbNameInput) {
+        irbNameGoBtn.addEventListener('click', () => handleNameLookup(irbNameInput.value));
+        irbNameInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            handleNameLookup(irbNameInput.value);
+          }
+        });
+      }
+
       if (irbScenesEl) {
         irbScenesEl.addEventListener('click', (ev) => {
           const btn = ev.target.closest('.irb-scene-btn');
           if (!btn || !btn.dataset.scene) return;
           activeSceneKey = btn.dataset.scene;
+          if (activeSceneKey === 'names') nameCustomState = null;
           irbScenesEl.querySelectorAll('.irb-scene-btn').forEach((b) => b.classList.toggle('active', b === btn));
           if (irbCustomRow) {
             const isCustom = activeSceneKey === 'custom';
             irbCustomRow.classList.toggle('open', isCustom);
             if (isCustom && irbCustomInput) setTimeout(() => irbCustomInput.focus(), 30);
+          }
+          if (irbNamesPanel) {
+            irbNamesPanel.classList.toggle('open', activeSceneKey === 'names');
           }
           renderInstantStage();
           if (activeSceneKey !== 'custom') speakDemo(getActiveSentenceZh(), false);
