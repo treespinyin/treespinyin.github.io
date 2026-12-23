@@ -1970,6 +1970,15 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
     return null;
   }
 
+  function getMemoryHintLabel() {
+    const lang = (global.TreesSiteNav && typeof global.TreesSiteNav.getLang === 'function')
+      ? global.TreesSiteNav.getLang()
+      : 'en';
+    if (lang === 'zh-CN') return '参考记忆';
+    if (lang === 'zh-TW') return '參考記憶';
+    return 'Memory Hint';
+  }
+
   function renderCharBarAtIndex(charHz, treesStr, stdPyStr, fullSentenceZh, prefillMeaning = '') {
     const bar = document.getElementById('tpCharMnemonicBar');
     if (!bar) return;
@@ -2077,7 +2086,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
         </div>
         ${buildPhonicsMicroTip(heroTrees)}
         <div class="tp-capsule-row">
-          ${hasVerifiedTrick ? `<button type="button" class="tp-capsule-btn${isTrickOpen ? ' open' : ''}" id="tpBarToggleTrickBtn" aria-expanded="${isTrickOpen ? 'true' : 'false'}">💡 Memory Trick ${isTrickOpen ? '▴' : '▾'}</button>` : ''}
+          ${hasVerifiedTrick ? `<button type="button" class="tp-capsule-btn${isTrickOpen ? ' open' : ''}" id="tpBarToggleTrickBtn" aria-expanded="${isTrickOpen ? 'true' : 'false'}">💡 ${getMemoryHintLabel()} ${isTrickOpen ? '▴' : '▾'}</button>` : ''}
           <button type="button" class="tp-capsule-btn${isEtymOpen ? ' open' : ''}" id="tpBarToggleEtymBtn" aria-expanded="${isEtymOpen ? 'true' : 'false'}" style="display:none;">🏛️ Origin ${isEtymOpen ? '▴' : '▾'}</button>
         </div>
         ${hasVerifiedTrick ? `<div id="tpBarTrickDrawer" class="tp-drawer-box" style="display:${isTrickOpen ? 'block' : 'none'};">${trickDrawerBodyHtml}</div>` : ''}
@@ -2111,7 +2120,7 @@ Return ONLY JSON: {"marked":"...","english":"concise gloss"}`;
         trickDrawer.style.display = nextOpen ? 'block' : 'none';
         trickToggleBtn.classList.toggle('open', nextOpen);
         trickToggleBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
-        trickToggleBtn.innerHTML = `💡 Memory Trick ${nextOpen ? '▴' : '▾'}`;
+        trickToggleBtn.innerHTML = `💡 ${getMemoryHintLabel()} ${nextOpen ? '▴' : '▾'}`;
       });
     }
 

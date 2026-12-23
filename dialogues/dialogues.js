@@ -574,7 +574,10 @@
       if (elWmToggleTrickBtn) {
         elWmToggleTrickBtn.style.display = 'inline-flex';
         elWmToggleTrickBtn.classList.remove('open');
-        elWmToggleTrickBtn.textContent = '💡 Memory Trick ▾';
+        const mhLbl = (window.TreesSiteNav && typeof window.TreesSiteNav.getLang === 'function')
+          ? (window.TreesSiteNav.getLang() === 'zh-CN' ? '参考记忆' : (window.TreesSiteNav.getLang() === 'zh-TW' ? '參考記憶' : 'Memory Hint'))
+          : 'Memory Hint';
+        elWmToggleTrickBtn.textContent = `💡 ${mhLbl} ▾`;
       }
     } else {
       elWmTrick.innerHTML = '';
@@ -964,7 +967,10 @@
       const nextOpen = elWmTrick.style.display === 'none';
       elWmTrick.style.display = nextOpen ? 'block' : 'none';
       elWmToggleTrickBtn.classList.toggle('open', nextOpen);
-      elWmToggleTrickBtn.textContent = nextOpen ? '💡 Memory Trick ▴' : '💡 Memory Trick ▾';
+      const mhLbl = (window.TreesSiteNav && typeof window.TreesSiteNav.getLang === 'function')
+        ? (window.TreesSiteNav.getLang() === 'zh-CN' ? '参考记忆' : (window.TreesSiteNav.getLang() === 'zh-TW' ? '參考記憶' : 'Memory Hint'))
+        : 'Memory Hint';
+      elWmToggleTrickBtn.textContent = nextOpen ? `💡 ${mhLbl} ▴` : `💡 ${mhLbl} ▾`;
     });
   }
   if (elWmToggleEtymBtn && elWmEtymologyDrawer) {
