@@ -1063,10 +1063,18 @@
         </div>
         <div class="irb-names-panel" id="irbNamesPanel" aria-label="Chinese Name Pronunciation Helper">
           <div class="irb-names-pills" id="irbNamesPills">
+            <span class="irb-names-lbl">Famous names:</span>
+            <button type="button" class="irb-name-pill" data-celeb="Bruce Lee"><span class="np-tp">Bruce Lee</span> <span class="np-hz" data-celeb-disp="李小龙" data-celeb-trad="李小龍">李小龍</span></button>
+            <button type="button" class="irb-name-pill" data-celeb="Jackie Chan"><span class="np-tp">Jackie Chan</span> <span class="np-hz" data-celeb-disp="成龙" data-celeb-trad="成龍">成龍</span></button>
+            <button type="button" class="irb-name-pill" data-celeb="Jensen Huang"><span class="np-tp">Jensen Huang</span> <span class="np-hz" data-celeb-disp="黄仁勋" data-celeb-trad="黃仁勳">黃仁勳</span></button>
+            <button type="button" class="irb-name-pill" data-celeb="Michelle Yeoh"><span class="np-tp">Michelle Yeoh</span> <span class="np-hz" data-celeb-disp="杨紫琼" data-celeb-trad="楊紫瓊">楊紫瓊</span></button>
+            <button type="button" class="irb-name-pill" data-celeb="Yo-Yo Ma"><span class="np-tp">Yo-Yo Ma</span> <span class="np-hz" data-celeb-disp="马友友" data-celeb-trad="馬友友">馬友友</span></button>
+          </div>
+          <div class="irb-names-pills" id="irbSurnamesPills">
             <span class="irb-names-lbl">Tricky surnames:</span>
             <button type="button" class="irb-name-pill" data-nz="徐" data-np="Xu" data-ns="xu2"><span class="np-py">Xu</span>→<span class="np-tp">see(oo)2</span> <span class="np-hz">徐</span></button>
             <button type="button" class="irb-name-pill" data-nz="钱" data-nt="錢" data-np="Qian" data-ns="qian2"><span class="np-py">Qian</span>→<span class="np-tp">tseean2</span> <span class="np-hz" data-np-disp>錢</span></button>
-            <button type="button" class="irb-name-pill" data-nz="崔" data-np="Cui" data-ns="cui1"><span class="np-py">Cui</span>→<span class="np-tp">tsooay</span> <span class="np-hz">崔</span></button>
+            <button type="button" class="irb-name-pill" data-nz="肖" data-np="Xiao" data-ns="xiao1"><span class="np-py">Xiao</span>→<span class="np-tp">seeaw</span> <span class="np-hz">肖</span></button>
             <button type="button" class="irb-name-pill" data-nz="周" data-np="Zhou" data-ns="zhou1"><span class="np-py">Zhou</span>→<span class="np-tp">(r)dsoh</span> <span class="np-hz">周</span></button>
             <button type="button" class="irb-name-pill" data-nz="张" data-nt="張" data-np="Zhang" data-ns="zhang1"><span class="np-py">Zhang</span>→<span class="np-tp">(r)dsang</span> <span class="np-hz" data-np-disp>張</span></button>
             <button type="button" class="irb-name-pill" data-nz="谢" data-nt="謝" data-np="Xie" data-ns="xie4"><span class="np-py">Xie</span>→<span class="np-tp">seer4</span> <span class="np-hz" data-np-disp>謝</span></button>
@@ -1074,7 +1082,7 @@
             <button type="button" class="irb-name-pill" data-nz="朱" data-np="Zhu" data-ns="zhu1"><span class="np-py">Zhu</span>→<span class="np-tp">(r)dsoo</span> <span class="np-hz">朱</span></button>
           </div>
           <div class="irb-name-input-row">
-            <input type="text" id="irbNameInput" class="irb-custom-input" maxlength="60" placeholder='Type a colleague or friend’s Pinyin or Chinese name (e.g. "Qian Xu", "Gang Cui", "張偉")…' aria-label="Chinese or Pinyin name to pronounce">
+            <input type="text" id="irbNameInput" class="irb-custom-input" maxlength="60" placeholder='Type a famous name, Pinyin, or Chinese name (e.g. "Bruce Lee", "Qian Xu", "張偉")…' aria-label="Chinese or Pinyin name to pronounce">
             <button type="button" id="irbNameGoBtn" class="irb-go-btn">🔊 Say Name</button>
             <button type="button" id="irbNameShareBtn" class="irb-btn" title="Copy a direct pronunciation link for your email signature or LinkedIn">🔗 Share Link</button>
           </div>
@@ -1427,8 +1435,39 @@
       const IRB_SCENES = {
         greeting: { simp: '你好，谢谢你！', trad: '你好，謝謝你！', en: 'Hello, thank you!' },
         holiday:  { simp: '新年快乐！祝你和家人身体健康，万事如意！', trad: '新年快樂！祝你和家人身體健康，萬事如意！', en: 'Happy New Year! Wishing you and your family good health and all the best!' },
-        names:    { simp: '很高兴认识徐女士、崔先生和周先生！', trad: '很高興認識徐女士、崔先生和周先生！', en: 'Nice to meet you, Ms. Xu, Mr. Cui, and Mr. Zhou!' },
+        names:    { simp: '很高兴认识徐女士、周先生和钱女士！', trad: '很高興認識徐女士、周先生和錢女士！', en: 'Nice to meet you, Ms. Xu, Mr. Zhou, and Ms. Qian!' },
         custom:   { simp: '非常感谢你的帮助。', trad: '非常感謝你的幫助。', en: 'Thank you very much for your help.' }
+      };
+
+      const CELEBRITY_NAME_MAP = {
+        'bruce lee':      { zh: '李小龙', trad: '李小龍', label: 'Bruce Lee' },
+        'jackie chan':    { zh: '成龙', trad: '成龍', label: 'Jackie Chan' },
+        'jet li':         { zh: '李连杰', trad: '李連杰', label: 'Jet Li' },
+        'michelle yeoh':  { zh: '杨紫琼', trad: '楊紫瓊', label: 'Michelle Yeoh' },
+        'jensen huang':   { zh: '黄仁勋', trad: '黃仁勳', label: 'Jensen Huang' },
+        'lisa su':        { zh: '苏姿丰', trad: '蘇姿丰', label: 'Lisa Su' },
+        'yo-yo ma':       { zh: '马友友', trad: '馬友友', label: 'Yo-Yo Ma' },
+        'yo yo ma':       { zh: '马友友', trad: '馬友友', label: 'Yo-Yo Ma' },
+        'yoyo ma':        { zh: '马友友', trad: '馬友友', label: 'Yo-Yo Ma' },
+        'yao ming':       { zh: '姚明', trad: '姚明', label: 'Yao Ming' },
+        'jeremy lin':     { zh: '林书豪', trad: '林書豪', label: 'Jeremy Lin' },
+        'jay chou':       { zh: '周杰伦', trad: '周杰倫', label: 'Jay Chou' },
+        'ang lee':        { zh: '李安', trad: '李安', label: 'Ang Lee' },
+        'donnie yen':     { zh: '甄子丹', trad: '甄子丹', label: 'Donnie Yen' },
+        'simu liu':       { zh: '刘思慕', trad: '劉思慕', label: 'Simu Liu' },
+        'eileen gu':      { zh: '谷爱凌', trad: '谷愛凌', label: 'Eileen Gu' },
+        'lang lang':      { zh: '郎朗', trad: '郎朗', label: 'Lang Lang' },
+        'chloe zhao':     { zh: '赵婷', trad: '趙婷', label: 'Chloé Zhao' },
+        'chloé zhao':     { zh: '赵婷', trad: '趙婷', label: 'Chloé Zhao' },
+        'im pei':         { zh: '贝聿铭', trad: '貝聿銘', label: 'I. M. Pei' },
+        'i m pei':        { zh: '贝聿铭', trad: '貝聿銘', label: 'I. M. Pei' },
+        'chow yun fat':   { zh: '周润发', trad: '周潤發', label: 'Chow Yun-fat' },
+        'chow yun-fat':   { zh: '周润发', trad: '周潤發', label: 'Chow Yun-fat' },
+        'confucius':      { zh: '孔子', trad: '孔子', label: 'Confucius' },
+        'laozi':          { zh: '老子', trad: '老子', label: 'Laozi' },
+        'lao tzu':        { zh: '老子', trad: '老子', label: 'Laozi' },
+        'sun tzu':        { zh: '孙子', trad: '孫子', label: 'Sun Tzu' },
+        'mulan':          { zh: '花木兰', trad: '花木蘭', label: 'Mulan' }
       };
 
       const PINYIN_NAME_MAP = {
@@ -1800,13 +1839,18 @@
             disp.textContent = mode === 'simp' ? simp : trad;
           });
         }
-        if (irbNamesPills) {
-          irbNamesPills.querySelectorAll('.irb-name-pill').forEach((btn) => {
+        if (irbNamesPanel) {
+          irbNamesPanel.querySelectorAll('.irb-name-pill').forEach((btn) => {
             const disp = btn.querySelector('[data-np-disp]');
-            if (!disp) return;
-            const simp = btn.dataset.nz || '';
-            const trad = btn.dataset.nt || simp;
-            disp.textContent = mode === 'simp' ? simp : trad;
+            if (disp) {
+              const simp = btn.dataset.nz || '';
+              const trad = btn.dataset.nt || simp;
+              disp.textContent = mode === 'simp' ? simp : trad;
+            }
+            const cDisp = btn.querySelector('[data-celeb-disp]');
+            if (cDisp) {
+              cDisp.textContent = mode === 'simp' ? cDisp.dataset.celebDisp : (cDisp.dataset.celebTrad || cDisp.dataset.celebDisp);
+            }
           });
         }
         renderInstantStage();
@@ -1856,7 +1900,7 @@
         } catch {}
       }
 
-      function handleNameLookup(rawName) {
+      function handleNameLookup(rawName, autoSpeak = true) {
         const raw = String(rawName || '').trim();
         if (!raw) {
           nameCustomState = null;
@@ -1864,11 +1908,20 @@
           return;
         }
         const compiler = (typeof TreesCompiler !== 'undefined' ? TreesCompiler : window.TreesCompiler);
+        const normEnKey = raw.toLowerCase().replace(/[.]/g, ' ').replace(/\s+/g, ' ').trim();
+        const celeb = CELEBRITY_NAME_MAP[normEnKey];
+        if (celeb) {
+          const dispZh = getScriptMode() === 'simp' ? celeb.zh : celeb.trad;
+          nameCustomState = { zh: dispZh, en: `${celeb.label} (${dispZh})` };
+          renderInstantStage();
+          if (autoSpeak) speakDemo(dispZh, false);
+          return;
+        }
         const hasZh = /[\u4e00-\u9fff]/.test(raw);
         if (hasZh) {
           nameCustomState = { zh: raw, en: `How to say "${raw}" in Mandarin` };
           renderInstantStage();
-          speakDemo(raw, false);
+          if (autoSpeak) speakDemo(raw, false);
           return;
         }
         const tokens = raw.split(/[\s,·-]+/).map((t) => t.replace(/[^a-zA-Z0-9üÜ]/g, '')).filter(Boolean);
@@ -1894,13 +1947,18 @@
           pinyinCols: cols
         };
         renderInstantStage();
-        if (zhParts.length) speakDemo(speakTarget, false);
+        if (autoSpeak && zhParts.length) speakDemo(speakTarget, false);
       }
 
-      if (irbNamesPills) {
-        irbNamesPills.addEventListener('click', (ev) => {
+      if (irbNamesPanel) {
+        irbNamesPanel.addEventListener('click', (ev) => {
           const pill = ev.target.closest('.irb-name-pill');
           if (!pill) return;
+          if (pill.dataset.celeb) {
+            if (irbNameInput) irbNameInput.value = pill.dataset.celeb;
+            handleNameLookup(pill.dataset.celeb, true);
+            return;
+          }
           const simp = pill.dataset.nz || '';
           const trad = pill.dataset.nt || simp;
           const pyLabel = pill.dataset.np || '';
@@ -1920,21 +1978,21 @@
       }
 
       if (irbNameGoBtn && irbNameInput) {
-        irbNameGoBtn.addEventListener('click', () => handleNameLookup(irbNameInput.value));
+        irbNameGoBtn.addEventListener('click', () => handleNameLookup(irbNameInput.value, true));
         irbNameInput.addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
-            handleNameLookup(irbNameInput.value);
+            handleNameLookup(irbNameInput.value, true);
           }
         });
       }
 
       if (irbNameShareBtn) {
         irbNameShareBtn.addEventListener('click', async () => {
-          const val = (irbNameInput && irbNameInput.value.trim()) || (nameCustomState && nameCustomState.zh) || 'Gang Cui';
+          const val = (irbNameInput && irbNameInput.value.trim()) || (nameCustomState && nameCustomState.zh) || 'Bruce Lee';
           if (irbNameInput && !irbNameInput.value.trim()) {
             irbNameInput.value = val;
-            handleNameLookup(val);
+            handleNameLookup(val, false);
           }
           const shareUrl = `${window.location.origin}${window.location.pathname}?name=${encodeURIComponent(val)}`;
           try {
@@ -1953,7 +2011,7 @@
         });
       }
 
-      // Auto-open Say a Name scene when visited via ?name=Gang+Cui or ?name=崔剛 (wait for compiler.js on DOMContentLoaded)
+      // Auto-open Say a Name scene when visited via ?name=Bruce+Lee or ?name=李小龍 (wait for compiler.js on load)
       function applyInitialNameParam() {
         try {
           const initNameParam = new URLSearchParams(window.location.search).get('name');
@@ -1964,7 +2022,7 @@
             }
             if (irbNamesPanel) irbNamesPanel.classList.add('open');
             if (irbNameInput) irbNameInput.value = initNameParam.trim();
-            handleNameLookup(initNameParam.trim());
+            handleNameLookup(initNameParam.trim(), false);
           }
         } catch (e) {}
       }
