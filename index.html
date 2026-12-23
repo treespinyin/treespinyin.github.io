@@ -1076,6 +1076,7 @@
           <div class="irb-name-input-row">
             <input type="text" id="irbNameInput" class="irb-custom-input" maxlength="60" placeholder='Type a colleague or friend’s Pinyin or Chinese name (e.g. "Qian Xu", "Gang Cui", "張偉")…' aria-label="Chinese or Pinyin name to pronounce">
             <button type="button" id="irbNameGoBtn" class="irb-go-btn">🔊 Say Name</button>
+            <button type="button" id="irbNameShareBtn" class="irb-btn" title="Copy a direct pronunciation link for your email signature or LinkedIn">🔗 Share Link</button>
           </div>
         </div>
         <div class="irb-custom-row" id="irbCustomRow">
@@ -1403,6 +1404,7 @@
       const irbNamesPills = document.getElementById('irbNamesPills');
       const irbNameInput = document.getElementById('irbNameInput');
       const irbNameGoBtn = document.getElementById('irbNameGoBtn');
+      const irbNameShareBtn = document.getElementById('irbNameShareBtn');
       const irbStage = document.getElementById('instantRubyStage');
       const irbEnLine = document.getElementById('instantEnLine');
       const irbListenBtn = document.getElementById('irbListenBtn');
@@ -1926,6 +1928,48 @@
           }
         });
       }
+
+      if (irbNameShareBtn) {
+        irbNameShareBtn.addEventListener('click', async () => {
+          const val = (irbNameInput && irbNameInput.value.trim()) || (nameCustomState && nameCustomState.zh) || 'Gang Cui';
+          if (irbNameInput && !irbNameInput.value.trim()) {
+            irbNameInput.value = val;
+            handleNameLookup(val);
+          }
+          const shareUrl = `${window.location.origin}${window.location.pathname}?name=${encodeURIComponent(val)}`;
+          try {
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+              await navigator.clipboard.writeText(shareUrl);
+            }
+          } catch (e) {}
+          try { window.history.replaceState(null, '', `?name=${encodeURIComponent(val)}`); } catch (e) {}
+          const origTxt = irbNameShareBtn.textContent;
+          irbNameShareBtn.textContent = '✅ Copied!';
+          if (irbFeedback) {
+            irbFeedback.className = 'irb-feedback ok';
+            irbFeedback.textContent = `Share link ready: ${shareUrl}`;
+          }
+          setTimeout(() => { irbNameShareBtn.textContent = origTxt; }, 1800);
+        });
+      }
+
+      // Auto-open Say a Name scene when visited via ?name=Gang+Cui or ?name=崔剛 (wait for compiler.js on DOMContentLoaded)
+      function applyInitialNameParam() {
+        try {
+          const initNameParam = new URLSearchParams(window.location.search).get('name');
+          if (initNameParam && initNameParam.trim()) {
+            activeSceneKey = 'names';
+            if (irbScenesEl) {
+              irbScenesEl.querySelectorAll('.irb-scene-btn').forEach((b) => b.classList.toggle('active', b.dataset.scene === 'names'));
+            }
+            if (irbNamesPanel) irbNamesPanel.classList.add('open');
+            if (irbNameInput) irbNameInput.value = initNameParam.trim();
+            handleNameLookup(initNameParam.trim());
+          }
+        } catch (e) {}
+      }
+      if (document.readyState === 'complete') applyInitialNameParam();
+      else window.addEventListener('load', applyInitialNameParam, { once: true });
 
       if (irbScenesEl) {
         irbScenesEl.addEventListener('click', (ev) => {
