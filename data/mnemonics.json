@@ -1,84 +1,9 @@
 {
   "version": "3.2-free-6351",
-  "total": 7210,
+  "total": 7195,
   "items": [
     {
       "id": "PHRASE-001",
-      "hanzi": "你好",
-      "trad": "你好",
-      "pinyin": "nǐ hǎo",
-      "trees_pinyin": "nee3 haw3",
-      "tones": "3, 3",
-      "english": "Hello / Hi",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Knee, how</b></u>?” checking on a friend's sore knee as you wave hello!"
-      },
-      "slug": "phrase-001-hello-hi",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-002",
-      "hanzi": "早上好",
-      "trad": "早上好",
-      "pinyin": "zǎo shàng hǎo",
-      "trees_pinyin": "dsaw3 (r)sang4 haw3",
-      "tones": "3, 4, 3",
-      "english": "Good morning!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Saw</b></u> the <u><b>sun—how</b></u> bright!” Greeting the sunrise with a cheerful good morning!"
-      },
-      "slug": "phrase-002-good-morning",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-003",
-      "hanzi": "晚上好",
-      "trad": "晚上好",
-      "pinyin": "wǎn shàng hǎo",
-      "trees_pinyin": "wan3 (r)sang4 haw3",
-      "tones": "3, 4, 3",
-      "english": "Good evening!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>One song—how</b></u> cozy!” Singing one evening song under the stars—good evening!"
-      },
-      "slug": "phrase-003-good-evening",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-004",
-      "hanzi": "早安啊",
-      "trad": "早安啊",
-      "pinyin": "zǎo ān a",
-      "trees_pinyin": "dsaw3 an ah",
-      "tones": "3, 1, 0",
-      "english": "Morning!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Saw on—ah</b></u>!” Watching the morning sun switch on—good morning!"
-      },
-      "slug": "phrase-004-morning",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-005",
-      "hanzi": "晚安吧",
-      "trad": "晚安吧",
-      "pinyin": "wǎn ān ba",
-      "trees_pinyin": "wan3 an bah",
-      "tones": "3, 1, 0",
-      "english": "Good night!",
-      "category": "greetings",
-      "easy": {
-        "html": "Wave a sleepy magic <u><b>wan</b></u>(d) <u><b>on, ba</b></u>(by)—lights out, good night!"
-      },
-      "slug": "phrase-005-good-night",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-006",
       "hanzi": "你好吗",
       "trad": "你好嗎",
       "pinyin": "nǐ hǎo ma",
@@ -89,11 +14,11 @@
       "easy": {
         "html": "“<u><b>Knee, how, Ma?</b></u>” asking Mom how her sore knee is—meaning “How are you?”"
       },
-      "slug": "phrase-006-how-are-you",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-001-how-are-you",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-007",
+      "id": "PHRASE-002",
       "hanzi": "我很好",
       "trad": "我很好",
       "pinyin": "wǒ hěn hǎo",
@@ -104,26 +29,11 @@
       "easy": {
         "html": "“<u><b>Whoa, hen, how</b></u>” happy the prize hen clucks—I'm feeling very good!"
       },
-      "slug": "phrase-007-i-m-very-good",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-002-i-m-very-good",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-008",
-      "hanzi": "谢谢你",
-      "trad": "謝謝你",
-      "pinyin": "xiè xiè nǐ",
-      "trees_pinyin": "seer4 seer4 nee3",
-      "tones": "4, 4, 3",
-      "english": "Thank you!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Share, share, knee</b></u>ling!” Sharing a gift and thanking someone warmly—thank you!"
-      },
-      "slug": "phrase-008-thank-you",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-009",
+      "id": "PHRASE-003",
       "hanzi": "不客气",
       "trad": "不客氣",
       "pinyin": "bú kè qì",
@@ -134,266 +44,11 @@
       "easy": {
         "html": "“<u><b>Book a chee</b></u>(se) plate on me—you're welcome!” says the generous host."
       },
-      "slug": "phrase-009-you-re-welcome",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-003-you-re-welcome",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-010",
-      "hanzi": "对不起",
-      "trad": "對不起",
-      "pinyin": "duì bù qǐ",
-      "trees_pinyin": "dooay4 boo4 tsee3",
-      "tones": "4, 4, 3",
-      "english": "I'm sorry!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Dway</b></u>(ne), <u><b>boo—chee</b></u>(r) up!” Bumping into Dwayne and apologizing—I'm so sorry!"
-      },
-      "slug": "phrase-010-i-m-sorry",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-011",
-      "hanzi": "没关系",
-      "trad": "沒關係",
-      "pinyin": "méi guān xì",
-      "trees_pinyin": "may2 gooan see4",
-      "tones": "2, 1, 4",
-      "english": "It's okay / Never mind",
-      "category": "greetings",
-      "easy": {
-        "html": "“You <u><b>may go on, see</b></u>—I'm not mad, it's totally okay!”"
-      },
-      "slug": "phrase-011-it-s-okay-never-mind",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-012",
-      "hanzi": "没问题",
-      "trad": "沒問題",
-      "pinyin": "méi wèn tí",
-      "trees_pinyin": "may2 wer-n4 tee2",
-      "tones": "2, 4, 2",
-      "english": "No problem",
-      "category": "greetings",
-      "easy": {
-        "html": "In <u><b>May, when tea</b></u> season starts, getting fresh leaves is no problem!"
-      },
-      "slug": "phrase-012-no-problem",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-013",
-      "hanzi": "再见吧",
-      "trad": "再見吧",
-      "pinyin": "zài jiàn ba",
-      "trees_pinyin": "dsie4 (y)jeean4 bah",
-      "tones": "4, 4, 0",
-      "english": "Goodbye / See you!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Sigh, Jen—ba</b></u>(ck) soon!” Waving goodbye to Jen until she's back!"
-      },
-      "slug": "phrase-013-goodbye-see-you",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-014",
-      "hanzi": "新年快乐",
-      "trad": "新年快樂",
-      "pinyin": "xīn nián kuài lè",
-      "trees_pinyin": "seen neean2 kooie4 Ler4",
-      "tones": "1, 2, 4, 4",
-      "english": "Happy New Year!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Seen neon? Qui</b></u>(te) <u><b>lu</b></u>(cky)!” Neon fireworks lighting up the midnight sky—Happy New Year!"
-      },
-      "slug": "phrase-014-happy-new-year",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-015",
-      "hanzi": "圣诞快乐",
-      "trad": "聖誕快樂",
-      "pinyin": "shèng dàn kuài lè",
-      "trees_pinyin": "(r)ser-ng4 dan4 kooie4 Ler4",
-      "tones": "4, 4, 4, 4",
-      "english": "Merry Christmas!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Sung, Don—qui</b></u>(te) <u><b>lu</b></u>(v)ly!” Carols sung by Don under the Christmas tree—Merry Christmas!"
-      },
-      "slug": "phrase-015-merry-christmas",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-016",
-      "hanzi": "生日快乐",
-      "trad": "生日快樂",
-      "pinyin": "shēng rì kuài lè",
-      "trees_pinyin": "(r)ser-ng (r)th4 kooie4 Ler4",
-      "tones": "1, 4, 4, 4",
-      "english": "Happy Birthday!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Sung, her—qui</b></u>(te) <u><b>lu</b></u>(cky)!” Birthday song sung for her over glowing candles—Happy Birthday!"
-      },
-      "slug": "phrase-016-happy-birthday",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-017",
-      "hanzi": "恭喜发财",
-      "trad": "恭喜發財",
-      "pinyin": "gōng xǐ fā cái",
-      "trees_pinyin": "ger-oong see3 fah tsie2",
-      "tones": "1, 3, 1, 2",
-      "english": "Wishing you prosperity!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Gong, see fa</b></u>(r) <u><b>sigh</b></u>(ts) of gold!” Ringing the New Year gong for wealth—wishing you prosperity!"
-      },
-      "slug": "phrase-017-wishing-you-prosperity",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-018",
-      "hanzi": "万事如意",
-      "trad": "萬事如意",
-      "pinyin": "wàn shì rú yì",
-      "trees_pinyin": "wan4 (r)s4 (r)thoo2 yee4",
-      "tones": "4, 4, 2, 4",
-      "english": "May all wishes come true!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>One sure roo</b></u>(t), <u><b>ea</b></u>(sy)!” Every wish takes root smoothly—may all your wishes come true!"
-      },
-      "slug": "phrase-018-may-all-wishes-come-true",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-019",
-      "hanzi": "周末愉快",
-      "trad": "週末愉快",
-      "pinyin": "zhōu mò yú kuài",
-      "trees_pinyin": "(r)dsoh mooer4 yee(oo)2 kooie4",
-      "tones": "1, 4, 2, 4",
-      "english": "Have a nice weekend!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Joe, more you—qui</b></u>(te) fun!” Wishing Joe more free time on Saturday—have a nice weekend!"
-      },
-      "slug": "phrase-019-have-a-nice-weekend",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-020",
-      "hanzi": "天天开心",
-      "trad": "天天開心",
-      "pinyin": "tiān tiān kāi xīn",
-      "trees_pinyin": "teean teean kie seen",
-      "tones": "1, 1, 1, 1",
-      "english": "Be happy every day!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Tea-on, tea-on, ki</b></u>(te) <u><b>seen</b></u>!” Sipping tea daily watching kites soar—be happy every day!"
-      },
-      "slug": "phrase-020-be-happy-every-day",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-021",
-      "hanzi": "一切顺利",
-      "trad": "一切順利",
-      "pinyin": "yí qiè shùn lì",
-      "trees_pinyin": "yee2 tseer4 soon4 Lee4",
-      "tones": "2, 4, 4, 4",
-      "english": "May all go smoothly!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>E-chair, soon Lee</b></u>!” Gliding smoothly into an easy chair—may everything go smoothly!"
-      },
-      "slug": "phrase-021-may-all-go-smoothly",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-022",
-      "hanzi": "好好休息",
-      "trad": "好好休息",
-      "pinyin": "hǎo hǎo xiū xi",
-      "trees_pinyin": "haw3 haw3 seeoh see",
-      "tones": "3, 3, 1, 0",
-      "english": "Have a good rest!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>How, how—show, see</b></u>!” Put your feet up to watch a quiet show and have a good rest!"
-      },
-      "slug": "phrase-022-have-a-good-rest",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-023",
-      "hanzi": "恭喜你",
-      "trad": "恭喜你",
-      "pinyin": "gōng xǐ nǐ",
-      "trees_pinyin": "ger-oong see3 nee3",
-      "tones": "1, 3, 3",
-      "english": "Congratulations!",
-      "category": "greetings",
-      "easy": {
-        "html": "Strike the victory <u><b>gong—see knee</b></u>ling champions! Congratulations!"
-      },
-      "slug": "phrase-023-congratulations",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-024",
-      "hanzi": "好久不见",
-      "trad": "好久不見",
-      "pinyin": "hǎo jiǔ bú jiàn",
-      "trees_pinyin": "haw3 (y)jeeoh3 boo2 (y)jeean4",
-      "tones": "3, 3, 2, 4",
-      "english": "Long time no see",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>How, Joe? Boo, Jen!</b></u>” jumping out to surprise old friends—long time no see!"
-      },
-      "slug": "phrase-024-long-time-no-see",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-025",
-      "hanzi": "你还好吗",
-      "trad": "你還好嗎",
-      "pinyin": "nǐ hái hǎo ma",
-      "trees_pinyin": "nee3 hie2 haw3 mah",
-      "tones": "3, 2, 3, 0",
-      "english": "Are you okay?",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Knee high, how, Ma?</b></u>” checking if Mom is okay wading through knee-high water!"
-      },
-      "slug": "phrase-025-are-you-okay",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-026",
-      "hanzi": "很高兴",
-      "trad": "很高興",
-      "pinyin": "hěn gāo xìng",
-      "trees_pinyin": "her-n3 gaw sing4",
-      "tones": "3, 1, 4",
-      "english": "Very happy / Glad",
-      "category": "greetings",
-      "easy": {
-        "html": "<u><b>Hen, gow</b></u>(n), <u><b>sing</b></u>—dressed up to sing at the party, I'm so very happy!"
-      },
-      "slug": "phrase-026-very-happy-glad",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-027",
+      "id": "PHRASE-004",
       "hanzi": "别客气",
       "trad": "別客氣",
       "pinyin": "bié kè qì",
@@ -404,11 +59,41 @@
       "easy": {
         "html": "“Go ahead, <u><b>bake a chee</b></u>(se) pie in my kitchen—make yourself at home!”"
       },
-      "slug": "phrase-027-make-yourself-at-home",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-004-make-yourself-at-home",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-028",
+      "id": "PHRASE-005",
+      "hanzi": "没问题",
+      "trad": "沒問題",
+      "pinyin": "méi wèn tí",
+      "trees_pinyin": "may2 wer-n4 tee2",
+      "tones": "2, 4, 2",
+      "english": "No problem",
+      "category": "greetings",
+      "easy": {
+        "html": "In <u><b>May, when tea</b></u> season starts, getting fresh leaves is no problem!"
+      },
+      "slug": "phrase-005-no-problem",
+      "chapter_title": "Essential Everyday Survival Phrases"
+    },
+    {
+      "id": "PHRASE-006",
+      "hanzi": "没关系",
+      "trad": "沒關係",
+      "pinyin": "méi guān xì",
+      "trees_pinyin": "may2 gooan see4",
+      "tones": "2, 1, 4",
+      "english": "It's okay / Never mind",
+      "category": "greetings",
+      "easy": {
+        "html": "“You <u><b>may go on, see</b></u>—I'm not mad, it's totally okay!”"
+      },
+      "slug": "phrase-006-it-s-okay-never-mind",
+      "chapter_title": "Essential Everyday Survival Phrases"
+    },
+    {
+      "id": "PHRASE-007",
       "hanzi": "不用谢",
       "trad": "不用謝",
       "pinyin": "bú yòng xiè",
@@ -419,11 +104,56 @@
       "easy": {
         "html": "“<u><b>Boo, young shea</b></u>(r)er!” laughs the sheep—no need to thank me for the wool!"
       },
-      "slug": "phrase-028-no-need-to-thank-me",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-007-no-need-to-thank-me",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-029",
+      "id": "PHRASE-008",
+      "hanzi": "好久不见",
+      "trad": "好久不見",
+      "pinyin": "hǎo jiǔ bú jiàn",
+      "trees_pinyin": "haw3 (y)jeeoh3 boo2 (y)jeean4",
+      "tones": "3, 3, 2, 4",
+      "english": "Long time no see",
+      "category": "greetings",
+      "easy": {
+        "html": "“<u><b>How, Joe? Boo, Jen!</b></u>” jumping out to surprise old friends—long time no see!"
+      },
+      "slug": "phrase-008-long-time-no-see",
+      "chapter_title": "Essential Everyday Survival Phrases"
+    },
+    {
+      "id": "PHRASE-009",
+      "hanzi": "你还好吗",
+      "trad": "你還好嗎",
+      "pinyin": "nǐ hái hǎo ma",
+      "trees_pinyin": "nee3 hie2 haw3 mah",
+      "tones": "3, 2, 3, 0",
+      "english": "Are you okay?",
+      "category": "greetings",
+      "easy": {
+        "html": "“<u><b>Knee high, how, Ma?</b></u>” checking if Mom is okay wading through knee-high water!"
+      },
+      "slug": "phrase-009-are-you-okay",
+      "chapter_title": "Essential Everyday Survival Phrases"
+    },
+    {
+      "id": "PHRASE-010",
+      "hanzi": "很高兴",
+      "trad": "很高興",
+      "pinyin": "hěn gāo xìng",
+      "trees_pinyin": "her-n3 gaw sing4",
+      "tones": "3, 1, 4",
+      "english": "Very happy / Glad",
+      "category": "greetings",
+      "easy": {
+        "html": "<u><b>Hen, gow</b></u>(n), <u><b>sing</b></u>—dressed up to sing at the party, I'm so very happy!"
+      },
+      "slug": "phrase-010-very-happy-glad",
+      "chapter_title": "Essential Everyday Survival Phrases"
+    },
+    {
+      "id": "PHRASE-011",
       "hanzi": "太客气了",
       "trad": "太客氣了",
       "pinyin": "tài kè qì le",
@@ -434,11 +164,11 @@
       "easy": {
         "html": "Bringing a <u><b>tie, cu</b></u>(p), <u><b>chee</b></u>(se) <u><b>lu</b></u>(nch) gift? You're way too polite!"
       },
-      "slug": "phrase-029-you-re-too-kind-too-polite",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-011-you-re-too-kind-too-polite",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-030",
+      "id": "PHRASE-012",
       "hanzi": "请慢用",
       "trad": "請慢用",
       "pinyin": "qǐng màn yòng",
@@ -449,11 +179,11 @@
       "easy": {
         "html": "“<u><b>Ching! Man, young</b></u> chef!” Clinking glasses with the chef—enjoy your meal!"
       },
-      "slug": "phrase-030-enjoy-your-meal",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-012-enjoy-your-meal",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-031",
+      "id": "PHRASE-013",
       "hanzi": "你好厉害",
       "trad": "你好厲害",
       "pinyin": "nǐ hǎo lì hài",
@@ -464,11 +194,11 @@
       "easy": {
         "html": "“<u><b>Knee, how Lee high</b></u>-kicked!” Watching Bruce Lee kick sky-high—you're amazing!"
       },
-      "slug": "phrase-031-you-re-amazing",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-013-you-re-amazing",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-032",
+      "id": "PHRASE-014",
       "hanzi": "请进吧",
       "trad": "請進吧",
       "pinyin": "qǐng jìn ba",
@@ -479,11 +209,11 @@
       "easy": {
         "html": "Doorbell rings “<u><b>Ching! Jean, ba</b></u>(g) inside!”—please come right in!"
       },
-      "slug": "phrase-032-please-come-in",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-014-please-come-in",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-033",
+      "id": "PHRASE-015",
       "hanzi": "辛苦了",
       "trad": "辛苦了",
       "pinyin": "xīn kǔ le",
@@ -494,11 +224,26 @@
       "easy": {
         "html": "“<u><b>Seen coo</b></u>(l) <u><b>lu</b></u>(ck)?” Handing a cool drink after hours of effort—thanks for your hard work!"
       },
-      "slug": "phrase-033-thanks-for-your-hard-work",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-015-thanks-for-your-hard-work",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-034",
+      "id": "PHRASE-016",
+      "hanzi": "对不起",
+      "trad": "對不起",
+      "pinyin": "duì bù qǐ",
+      "trees_pinyin": "dooay4 boo4 tsee3",
+      "tones": "4, 4, 3",
+      "english": "I'm sorry!",
+      "category": "greetings",
+      "easy": {
+        "html": "“<u><b>Dway</b></u>(ne), <u><b>boo—chee</b></u>(r) up!” Bumping into Dwayne and apologizing—I'm so sorry!"
+      },
+      "slug": "phrase-016-i-m-sorry",
+      "chapter_title": "Essential Everyday Survival Phrases"
+    },
+    {
+      "id": "PHRASE-017",
       "hanzi": "回头见",
       "trad": "回頭見",
       "pinyin": "huí tóu jiàn",
@@ -509,11 +254,41 @@
       "easy": {
         "html": "Turning back “<u><b>way, toe—Jen</b></u>!” waving over your shoulder—see you later!"
       },
-      "slug": "phrase-034-see-you-later",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-017-see-you-later",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-035",
+      "id": "PHRASE-018",
+      "hanzi": "晚安吧",
+      "trad": "晚安吧",
+      "pinyin": "wǎn ān ba",
+      "trees_pinyin": "wan3 an bah",
+      "tones": "3, 1, 0",
+      "english": "Good night!",
+      "category": "greetings",
+      "easy": {
+        "html": "Wave a sleepy magic <u><b>wan</b></u>(d) <u><b>on, ba</b></u>(by)—lights out, good night!"
+      },
+      "slug": "phrase-018-good-night",
+      "chapter_title": "Essential Everyday Survival Phrases"
+    },
+    {
+      "id": "PHRASE-019",
+      "hanzi": "恭喜你",
+      "trad": "恭喜你",
+      "pinyin": "gōng xǐ nǐ",
+      "trees_pinyin": "ger-oong see3 nee3",
+      "tones": "1, 3, 3",
+      "english": "Congratulations!",
+      "category": "greetings",
+      "easy": {
+        "html": "Strike the victory <u><b>gong—see knee</b></u>ling champions! Congratulations!"
+      },
+      "slug": "phrase-019-congratulations",
+      "chapter_title": "Essential Everyday Survival Phrases"
+    },
+    {
+      "id": "PHRASE-020",
       "hanzi": "慢慢来",
       "trad": "慢慢來",
       "pinyin": "màn màn lái",
@@ -524,11 +299,11 @@
       "easy": {
         "html": "“<u><b>Man, man, lie</b></u> back in the hammock and take your time!”"
       },
-      "slug": "phrase-035-take-your-time",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-020-take-your-time",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-036",
+      "id": "PHRASE-021",
       "hanzi": "听不懂",
       "trad": "聽不懂",
       "pinyin": "tīng bù dǒng",
@@ -539,11 +314,11 @@
       "easy": {
         "html": "All I hear is random bells going “<u><b>ting-boo-dong</b></u>”—I don't understand a word!"
       },
-      "slug": "phrase-036-i-don-t-understand",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-021-i-don-t-understand",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-037",
+      "id": "PHRASE-022",
       "hanzi": "我懂了",
       "trad": "我懂了",
       "pinyin": "wǒ dǒng le",
@@ -554,11 +329,11 @@
       "easy": {
         "html": "“<u><b>Whoa, dong—lu</b></u>(cky) lightbulb!” The bell dings in your head when you finally get it!"
       },
-      "slug": "phrase-037-i-got-it-i-understand",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-022-i-got-it-i-understand",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-038",
+      "id": "PHRASE-023",
       "hanzi": "我爱你",
       "trad": "我愛你",
       "pinyin": "wǒ ài nǐ",
@@ -569,11 +344,11 @@
       "easy": {
         "html": "“<u><b>Whoa, I nee</b></u>(d) you forever—I love you!”"
       },
-      "slug": "phrase-038-i-love-you",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-023-i-love-you",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-039",
+      "id": "PHRASE-024",
       "hanzi": "没办法",
       "trad": "沒辦法",
       "pinyin": "méi bàn fǎ",
@@ -584,11 +359,11 @@
       "easy": {
         "html": "The city <u><b>may ban fa</b></u>(r) parking—there's nothing I can do about it!"
       },
-      "slug": "phrase-039-nothing-i-can-do",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-024-nothing-i-can-do",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-040",
+      "id": "PHRASE-025",
       "hanzi": "怎么办",
       "trad": "怎麼辦",
       "pinyin": "zěn me bàn",
@@ -599,11 +374,11 @@
       "easy": {
         "html": "“Stay <u><b>Zen, ma—ban</b></u> panic!” calming down while figuring out what to do."
       },
-      "slug": "phrase-040-what-should-i-do",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-025-what-should-i-do",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-041",
+      "id": "PHRASE-026",
       "hanzi": "来不及",
       "trad": "來不及",
       "pinyin": "lái bù jí",
@@ -614,11 +389,11 @@
       "easy": {
         "html": "“No <u><b>lie—boo, gee</b></u>, the train just left! It's already too late!”"
       },
-      "slug": "phrase-041-too-late-won-t-make-it",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-026-too-late-won-t-make-it",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-042",
+      "id": "PHRASE-027",
       "hanzi": "看一看",
       "trad": "看一看",
       "pinyin": "kàn yi kàn",
@@ -629,11 +404,11 @@
       "easy": {
         "html": "“<u><b>Can ye can</b></u> the guesswork and just take a quick look?”"
       },
-      "slug": "phrase-042-take-a-look",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-027-take-a-look",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-043",
+      "id": "PHRASE-028",
       "hanzi": "我来了",
       "trad": "我來了",
       "pinyin": "wǒ lái le",
@@ -644,11 +419,11 @@
       "easy": {
         "html": "“<u><b>Whoa, lie lu</b></u>(ng)ing out of bed—hang on, I'm coming right now!”"
       },
-      "slug": "phrase-043-i-m-coming",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-028-i-m-coming",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-044",
+      "id": "PHRASE-029",
       "hanzi": "我走了",
       "trad": "我走了",
       "pinyin": "wǒ zǒu le",
@@ -659,11 +434,11 @@
       "easy": {
         "html": "“<u><b>Whoa, Zoe—lu</b></u>(ggage) is packed, I'm heading out now!”"
       },
-      "slug": "phrase-044-i-m-heading-out",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-029-i-m-heading-out",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-045",
+      "id": "PHRASE-030",
       "hanzi": "别担心",
       "trad": "別擔心",
       "pinyin": "bié dān xīn",
@@ -674,11 +449,11 @@
       "easy": {
         "html": "“By the <u><b>bay, Don—seen</b></u> calmer seas? The storm passed, don't worry!”"
       },
-      "slug": "phrase-045-don-t-worry",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-030-don-t-worry",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-046",
+      "id": "PHRASE-031",
       "hanzi": "我忘了",
       "trad": "我忘了",
       "pinyin": "wǒ wàng le",
@@ -689,11 +464,11 @@
       "easy": {
         "html": "“<u><b>Whoa, wan</b></u>(t) <u><b>lu</b></u>(nch)? Oops, I totally forgot my wallet!”"
       },
-      "slug": "phrase-046-i-forgot",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-031-i-forgot",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-047",
+      "id": "PHRASE-032",
       "hanzi": "没毛病",
       "trad": "沒毛病",
       "pinyin": "méi máo bìng",
@@ -704,11 +479,11 @@
       "easy": {
         "html": "In <u><b>May, mow—bing</b></u>! The lawn looks spot on, zero issues!"
       },
-      "slug": "phrase-047-spot-on-no-issue",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-032-spot-on-no-issue",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-048",
+      "id": "PHRASE-033",
       "hanzi": "不用了",
       "trad": "不用了",
       "pinyin": "bú yòng le",
@@ -719,11 +494,11 @@
       "easy": {
         "html": "“No <u><b>boo, young lu</b></u>(v)—no need to pay, I'm all good!”"
       },
-      "slug": "phrase-048-no-need-i-m-good",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-033-no-need-i-m-good",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-049",
+      "id": "PHRASE-034",
       "hanzi": "我同意",
       "trad": "我同意",
       "pinyin": "wǒ tóng yì",
@@ -734,11 +509,11 @@
       "easy": {
         "html": "“<u><b>Whoa, tong—ea</b></u>(sy)!” Grabbing the exact same dish with tongs—I totally agree!"
       },
-      "slug": "phrase-049-i-agree",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-034-i-agree",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-050",
+      "id": "PHRASE-035",
       "hanzi": "我明白",
       "trad": "我明白",
       "pinyin": "wǒ míng bái",
@@ -749,11 +524,11 @@
       "easy": {
         "html": "“<u><b>Whoa, ming</b></u>(le) <u><b>buy</b></u>!” Now I understand why everyone mingles at the sale!"
       },
-      "slug": "phrase-050-i-understand-got-it",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-035-i-understand-got-it",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-051",
+      "id": "PHRASE-036",
       "hanzi": "不开心",
       "trad": "不開心",
       "pinyin": "bù kāi xīn",
@@ -764,11 +539,11 @@
       "easy": {
         "html": "“<u><b>Boo! Ki</b></u>(te) <u><b>seen</b></u> stuck in a tree!” Losing your kite makes you so unhappy!"
       },
-      "slug": "phrase-051-unhappy-sad",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-036-unhappy-sad",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-052",
+      "id": "PHRASE-037",
       "hanzi": "很开心",
       "trad": "很開心",
       "pinyin": "hěn kāi xīn",
@@ -779,11 +554,11 @@
       "easy": {
         "html": "A <u><b>hen</b></u>'s <u><b>ki</b></u>(te) <u><b>seen</b></u> soaring high—everyone cheers and feels very happy!"
       },
-      "slug": "phrase-052-very-happy",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-037-very-happy",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-053",
+      "id": "PHRASE-038",
       "hanzi": "太开心了",
       "trad": "太開心了",
       "pinyin": "tài kāi xīn le",
@@ -794,11 +569,11 @@
       "easy": {
         "html": "<u><b>Tie</b></u> a <u><b>ki</b></u>(te) <u><b>seen lu</b></u>(cky) in the sky—I'm so happy!"
       },
-      "slug": "phrase-053-so-happy",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-038-so-happy",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-054",
+      "id": "PHRASE-039",
       "hanzi": "别难过",
       "trad": "別難過",
       "pinyin": "bié nán guò",
@@ -809,11 +584,11 @@
       "easy": {
         "html": "By the <u><b>bay, non-go</b></u>(ing) tears—wipe them away, don't be sad!"
       },
-      "slug": "phrase-054-don-t-be-sad",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-039-don-t-be-sad",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-055",
+      "id": "PHRASE-040",
       "hanzi": "别放弃",
       "trad": "別放棄",
       "pinyin": "bié fàng qì",
@@ -824,11 +599,11 @@
       "easy": {
         "html": "Across the <u><b>bay, fon</b></u>(d) <u><b>chee</b></u>(r)s keep you swimming—don't give up!"
       },
-      "slug": "phrase-055-don-t-give-up",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-040-don-t-give-up",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-056",
+      "id": "PHRASE-041",
       "hanzi": "没意思",
       "trad": "沒意思",
       "pinyin": "méi yì si",
@@ -839,11 +614,11 @@
       "easy": {
         "html": "In <u><b>May, ea</b></u>(sy) <u><b>s</b></u>(leep) hits during a dull lecture—it's so boring!"
       },
-      "slug": "phrase-056-boring-not-fun",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-041-boring-not-fun",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-057",
+      "id": "PHRASE-042",
       "hanzi": "有意思",
       "trad": "有意思",
       "pinyin": "yǒu yì sī",
@@ -854,11 +629,11 @@
       "easy": {
         "html": "“<u><b>Yo, ea</b></u>(sy) <u><b>s</b></u>(tory)!” Listening to a gripping tale—how interesting!"
       },
-      "slug": "phrase-057-interesting",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-042-interesting",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-058",
+      "id": "PHRASE-043",
       "hanzi": "我看看",
       "trad": "我看看",
       "pinyin": "wǒ kàn kàn",
@@ -869,11 +644,11 @@
       "easy": {
         "html": "“<u><b>Whoa, can-can</b></u> dancers!” Peeking into the theater—let me take a look!"
       },
-      "slug": "phrase-058-let-me-take-a-look",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-043-let-me-take-a-look",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-059",
+      "id": "PHRASE-044",
       "hanzi": "你猜猜",
       "trad": "你猜猜",
       "pinyin": "nǐ cāi cāi",
@@ -884,11 +659,11 @@
       "easy": {
         "html": "Tap your <u><b>knee, sigh-sigh</b></u>—hiding a surprise behind your back, take a guess!"
       },
-      "slug": "phrase-059-take-a-guess",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-044-take-a-guess",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-060",
+      "id": "PHRASE-045",
       "hanzi": "我帮你",
       "trad": "我幫你",
       "pinyin": "wǒ bāng nǐ",
@@ -899,11 +674,11 @@
       "easy": {
         "html": "“<u><b>Whoa, bong knee</b></u>!” Catching you when you bump your knee—let me help you!"
       },
-      "slug": "phrase-060-let-me-help-you",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-045-let-me-help-you",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-061",
+      "id": "PHRASE-046",
       "hanzi": "没空啊",
       "trad": "沒空啊",
       "pinyin": "méi kòng a",
@@ -914,11 +689,11 @@
       "easy": {
         "html": "“<u><b>May, Kong—ah</b></u>!” King Kong smashing your May calendar—I have no free time!"
       },
-      "slug": "phrase-061-no-free-time-i-m-busy",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-046-no-free-time-i-m-busy",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-062",
+      "id": "PHRASE-047",
       "hanzi": "来一杯",
       "trad": "來一杯",
       "pinyin": "lái yì bēi",
@@ -929,11 +704,11 @@
       "easy": {
         "html": "Waiter, no <u><b>lie—eBay</b></u> sells mugs, but bring me one cup right here!"
       },
-      "slug": "phrase-062-one-cup-glass-please",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-047-one-cup-glass-please",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-063",
+      "id": "PHRASE-048",
       "hanzi": "要一杯",
       "trad": "要一杯",
       "pinyin": "yào yì bēi",
@@ -944,11 +719,11 @@
       "easy": {
         "html": "“<u><b>Yow! eBay</b></u> mug? No, I'd like one real cup of coffee!”"
       },
-      "slug": "phrase-063-i-d-like-a-cup",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-048-i-d-like-a-cup",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-064",
+      "id": "PHRASE-049",
       "hanzi": "太辣了",
       "trad": "太辣了",
       "pinyin": "tài là le",
@@ -959,11 +734,11 @@
       "easy": {
         "html": "Loosening my <u><b>tie—la-la</b></u>! My tongue is singing from chili that's way too spicy!"
       },
-      "slug": "phrase-064-too-spicy",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-049-too-spicy",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-065",
+      "id": "PHRASE-050",
       "hanzi": "不要辣",
       "trad": "不要辣",
       "pinyin": "bú yào là",
@@ -974,11 +749,11 @@
       "easy": {
         "html": "“<u><b>Boo! Yow! La</b></u>(va)!” Pushing away lava-hot chili—no spicy food, please!"
       },
-      "slug": "phrase-065-no-spicy-please",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-050-no-spicy-please",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-066",
+      "id": "PHRASE-051",
       "hanzi": "打包吧",
       "trad": "打包吧",
       "pinyin": "dǎ bāo ba",
@@ -989,11 +764,11 @@
       "easy": {
         "html": "Tie <u><b>da bow, bah</b></u>—wrap the takeout box with a bow to pack it to go!"
       },
-      "slug": "phrase-066-let-s-pack-it-to-go",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-051-let-s-pack-it-to-go",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-067",
+      "id": "PHRASE-052",
       "hanzi": "买单吧",
       "trad": "買單吧",
       "pinyin": "mǎi dān ba",
@@ -1004,11 +779,11 @@
       "easy": {
         "html": "“<u><b>My Don, bah</b></u>—stop fighting over the dinner bill, let's pay the check!”"
       },
-      "slug": "phrase-067-check-please",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-052-check-please",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-068",
+      "id": "PHRASE-053",
       "hanzi": "太饱了",
       "trad": "太飽了",
       "pinyin": "tài bǎo le",
@@ -1019,11 +794,11 @@
       "easy": {
         "html": "Undo my <u><b>tie, bow lu</b></u>(nch)—I ate so much at lunch I'm totally full!"
       },
-      "slug": "phrase-068-i-m-so-full",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-053-i-m-so-full",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-069",
+      "id": "PHRASE-054",
       "hanzi": "我饿了",
       "trad": "我餓了",
       "pinyin": "wǒ è le",
@@ -1034,11 +809,11 @@
       "easy": {
         "html": "“<u><b>Whoa, uh—lu</b></u>(nch)time yet?” Stomach growling because I'm so hungry!"
       },
-      "slug": "phrase-069-i-m-hungry",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-054-i-m-hungry",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-070",
+      "id": "PHRASE-055",
       "hanzi": "我渴了",
       "trad": "我渴了",
       "pinyin": "wǒ kě le",
@@ -1049,11 +824,11 @@
       "easy": {
         "html": "“<u><b>Whoa, cu</b></u>(p), <u><b>lu</b></u>(v)!” Reaching for a water cup because I'm so thirsty!"
       },
-      "slug": "phrase-070-i-m-thirsty",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-055-i-m-thirsty",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-071",
+      "id": "PHRASE-056",
       "hanzi": "喝一杯吧",
       "trad": "喝一杯吧",
       "pinyin": "hē yì bēi ba",
@@ -1064,11 +839,11 @@
       "easy": {
         "html": "“<u><b>Huh, eBay ba</b></u>(r)?” Forget online shopping—let's grab a real drink!"
       },
-      "slug": "phrase-071-let-s-grab-a-drink",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-056-let-s-grab-a-drink",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-072",
+      "id": "PHRASE-057",
       "hanzi": "干杯吧",
       "trad": "乾杯吧",
       "pinyin": "gān bēi ba",
@@ -1079,11 +854,11 @@
       "easy": {
         "html": "“<u><b>Gone, bay ba</b></u>(r)!” Drinking by the bay until every glass is gone—cheers!"
       },
-      "slug": "phrase-072-cheers-bottoms-up",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-057-cheers-bottoms-up",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-073",
+      "id": "PHRASE-058",
       "hanzi": "不要冰",
       "trad": "不要冰",
       "pinyin": "bú yào bīng",
@@ -1094,11 +869,11 @@
       "easy": {
         "html": "“<u><b>Boo, yow—bing</b></u>!” Shivering at clinking ice cubes—no ice, please!"
       },
-      "slug": "phrase-073-no-ice-please",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-058-no-ice-please",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-074",
+      "id": "PHRASE-059",
       "hanzi": "要加冰",
       "trad": "要加冰",
       "pinyin": "yào jiā bīng",
@@ -1109,11 +884,11 @@
       "easy": {
         "html": "“<u><b>Yow, ja</b></u>(r) <u><b>bing</b></u>!” Ice cubes clinking in a frosty jar—add ice, please!"
       },
-      "slug": "phrase-074-with-ice-please",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-059-with-ice-please",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-075",
+      "id": "PHRASE-060",
       "hanzi": "太淡了",
       "trad": "太淡了",
       "pinyin": "tài dàn le",
@@ -1124,11 +899,11 @@
       "easy": {
         "html": "Unbuttoning your <u><b>tie—done lu</b></u>(nch) early because the soup is way too bland!"
       },
-      "slug": "phrase-075-too-bland",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-060-too-bland",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-076",
+      "id": "PHRASE-061",
       "hanzi": "给我看看",
       "trad": "給我看看",
       "pinyin": "gěi wǒ kàn kàn",
@@ -1139,11 +914,11 @@
       "easy": {
         "html": "“<u><b>Ga</b></u>(ve) <u><b>whoa, can-can</b></u>!” Holding up two shiny souvenir cans—let me see them!"
       },
-      "slug": "phrase-076-show-me-let-me-see",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-061-show-me-let-me-see",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-077",
+      "id": "PHRASE-062",
       "hanzi": "拿走吧",
       "trad": "拿走吧",
       "pinyin": "ná zǒu ba",
@@ -1154,11 +929,11 @@
       "easy": {
         "html": "“<u><b>Nah, Zoe, ba</b></u>(g) it up—go ahead and take it away, it's yours!”"
       },
-      "slug": "phrase-077-take-it-away-keep-it",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-062-take-it-away-keep-it",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-078",
+      "id": "PHRASE-063",
       "hanzi": "我请客",
       "trad": "我請客",
       "pinyin": "wǒ qǐng kè",
@@ -1169,11 +944,11 @@
       "easy": {
         "html": "“<u><b>Whoa, ching cu</b></u>(p)!” Cash register goes ching for your coffee—it's on me, my treat!"
       },
-      "slug": "phrase-078-it-s-on-me-my-treat",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-063-it-s-on-me-my-treat",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-079",
+      "id": "PHRASE-064",
       "hanzi": "太贵了吧",
       "trad": "太貴了吧",
       "pinyin": "tài guì le ba",
@@ -1184,11 +959,11 @@
       "easy": {
         "html": "“A <u><b>tie? G</b></u>(o a)<u><b>way, lu</b></u>(v), <u><b>ba</b></u>(h)!” Shocked at a $500 necktie—way too expensive!"
       },
-      "slug": "phrase-079-isn-t-that-too-expensive",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-064-isn-t-that-too-expensive",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-080",
+      "id": "PHRASE-065",
       "hanzi": "来一碗",
       "trad": "來一碗",
       "pinyin": "lái yì wǎn",
@@ -1199,26 +974,11 @@
       "easy": {
         "html": "No <u><b>lie—e-wan</b></u>(d) magic! Poof, bring me one steaming bowl of noodles!"
       },
-      "slug": "phrase-080-one-bowl-please",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-065-one-bowl-please",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-081",
-      "hanzi": "一路平安",
-      "trad": "一路平安",
-      "pinyin": "yí lù píng ān",
-      "trees_pinyin": "yee2 Loo4 ping2 an",
-      "tones": "2, 4, 2, 1",
-      "english": "Safe travels!",
-      "category": "travel",
-      "easy": {
-        "html": "“<u><b>E-Lou, ping on</b></u> arrival!” Text me when you land—wishing you safe travels!"
-      },
-      "slug": "phrase-081-safe-travels",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
-    },
-    {
-      "id": "PHRASE-082",
+      "id": "PHRASE-066",
       "hanzi": "我迷路了",
       "trad": "我迷路了",
       "pinyin": "wǒ mí lù le",
@@ -1229,11 +989,11 @@
       "easy": {
         "html": "“<u><b>Whoa, me, Lou—lu</b></u>(ck) ran out on this map, I'm totally lost!”"
       },
-      "slug": "phrase-082-i-m-lost",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-066-i-m-lost",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-083",
+      "id": "PHRASE-067",
       "hanzi": "帮帮我",
       "trad": "幫幫我",
       "pinyin": "bāng bāng wǒ",
@@ -1244,11 +1004,11 @@
       "easy": {
         "html": "“<u><b>Bong, bong—whoa</b></u>!” Ringing the emergency alarm bell to shout “Help me!”"
       },
-      "slug": "phrase-083-help-me",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-067-help-me",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-084",
+      "id": "PHRASE-068",
       "hanzi": "在哪里",
       "trad": "在哪裡",
       "pinyin": "zài nǎ lǐ",
@@ -1259,11 +1019,11 @@
       "easy": {
         "html": "“<u><b>Sigh—nah, Lee</b></u>, it's not in my pocket either—where is it?”"
       },
-      "slug": "phrase-084-where-is-it",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-068-where-is-it",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-085",
+      "id": "PHRASE-069",
       "hanzi": "快到了",
       "trad": "快到了",
       "pinyin": "kuài dào le",
@@ -1274,11 +1034,11 @@
       "easy": {
         "html": "“<u><b>Qui</b></u>(te) <u><b>dow</b></u>(n) the hill, <u><b>lu</b></u>(v)—the station is right ahead, we're almost there!”"
       },
-      "slug": "phrase-085-almost-there",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-069-almost-there",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-086",
+      "id": "PHRASE-070",
       "hanzi": "跟我来",
       "trad": "跟我來",
       "pinyin": "gēn wǒ lái",
@@ -1289,11 +1049,11 @@
       "easy": {
         "html": "No starter <u><b>gun—whoa, lie</b></u>(s) aside, just follow me to the exit!"
       },
-      "slug": "phrase-086-follow-me",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-070-follow-me",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-087",
+      "id": "PHRASE-071",
       "hanzi": "太近了",
       "trad": "太近了",
       "pinyin": "tài jìn le",
@@ -1304,11 +1064,11 @@
       "easy": {
         "html": "Grab your <u><b>tie, jean, lu</b></u>(v)—the café is just two steps away, so close!"
       },
-      "slug": "phrase-087-so-close-nearby",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-071-so-close-nearby",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-088",
+      "id": "PHRASE-072",
       "hanzi": "等我吧",
       "trad": "等我吧",
       "pinyin": "děng wǒ ba",
@@ -1319,11 +1079,26 @@
       "easy": {
         "html": "“<u><b>Deng—whoa, bah</b></u>!” Dropping my shoe mid-sprint—hey, wait for me!"
       },
-      "slug": "phrase-088-wait-for-me",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-072-wait-for-me",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-089",
+      "id": "PHRASE-073",
+      "hanzi": "一路平安",
+      "trad": "一路平安",
+      "pinyin": "yí lù píng ān",
+      "trees_pinyin": "yee2 Loo4 ping2 an",
+      "tones": "2, 4, 2, 1",
+      "english": "Safe travels!",
+      "category": "travel",
+      "easy": {
+        "html": "“<u><b>E-Lou, ping on</b></u> arrival!” Text me when you land—wishing you safe travels!"
+      },
+      "slug": "phrase-073-safe-travels",
+      "chapter_title": "Essential Everyday Survival Phrases"
+    },
+    {
+      "id": "PHRASE-074",
       "hanzi": "别跑了",
       "trad": "別跑了",
       "pinyin": "bié pǎo le",
@@ -1334,11 +1109,11 @@
       "easy": {
         "html": "Sprinting by the <u><b>bay—pow, lu</b></u>(ng)s burning! Stop running and catch your breath!"
       },
-      "slug": "phrase-089-stop-running",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-074-stop-running",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-090",
+      "id": "PHRASE-075",
       "hanzi": "跟我走",
       "trad": "跟我走",
       "pinyin": "gēn wǒ zǒu",
@@ -1349,11 +1124,11 @@
       "easy": {
         "html": "“Drop the water <u><b>gun—whoa, Zoe</b></u>, come with me right now!”"
       },
-      "slug": "phrase-090-come-with-me",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-075-come-with-me",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-091",
+      "id": "PHRASE-076",
       "hanzi": "带我走",
       "trad": "帶我走",
       "pinyin": "dài wǒ zǒu",
@@ -1364,11 +1139,11 @@
       "easy": {
         "html": "“I'll <u><b>die—whoa, Zoe</b></u>, don't leave me behind, take me with you!”"
       },
-      "slug": "phrase-091-take-me-with-you",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-076-take-me-with-you",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-092",
+      "id": "PHRASE-077",
       "hanzi": "我到了",
       "trad": "我到了",
       "pinyin": "wǒ dào le",
@@ -1379,11 +1154,11 @@
       "easy": {
         "html": "“<u><b>Whoa, dow</b></u>(n) goes the <u><b>lu</b></u>(ggage)!” Dropping your suitcase at the hotel—I've arrived!"
       },
-      "slug": "phrase-092-i-ve-arrived-i-m-here",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-077-i-ve-arrived-i-m-here",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-093",
+      "id": "PHRASE-078",
       "hanzi": "没网了",
       "trad": "沒網了",
       "pinyin": "méi wǎng le",
@@ -1394,11 +1169,11 @@
       "easy": {
         "html": "“<u><b>May wan</b></u>(d) <u><b>lu</b></u>(ck) save us!” Waving a magic wand at the router—we have no Wi-Fi!"
       },
-      "slug": "phrase-093-no-wi-fi-no-internet",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-078-no-wi-fi-no-internet",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-094",
+      "id": "PHRASE-079",
       "hanzi": "停一下",
       "trad": "停一下",
       "pinyin": "tíng yí xià",
@@ -1409,11 +1184,11 @@
       "easy": {
         "html": "Bell goes “<u><b>ting—ea</b></u>(sy), <u><b>Sha</b></u>(h)!” Pressing the bus stop button—stop for a second!"
       },
-      "slug": "phrase-094-stop-for-a-second",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-079-stop-for-a-second",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-095",
+      "id": "PHRASE-080",
       "hanzi": "别动啊",
       "trad": "別動啊",
       "pinyin": "bié dòng a",
@@ -1424,11 +1199,11 @@
       "easy": {
         "html": "“By the <u><b>bay—dong, ah</b></u>!” Camera snapping a photo by the bay—hold still, don't move!"
       },
-      "slug": "phrase-095-don-t-move-hold-still",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-080-don-t-move-hold-still",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-096",
+      "id": "PHRASE-081",
       "hanzi": "救命啊",
       "trad": "救命啊",
       "pinyin": "jiù mìng a",
@@ -1439,11 +1214,11 @@
       "easy": {
         "html": "“<u><b>Joe! Ming</b></u>(le) <u><b>ah</b></u>!” Shouting to Joe from rough ocean waves—Help! Save me!"
       },
-      "slug": "phrase-096-help-save-me",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-081-help-save-me",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-097",
+      "id": "PHRASE-082",
       "hanzi": "太好了",
       "trad": "太好了",
       "pinyin": "tài hǎo le",
@@ -1454,11 +1229,11 @@
       "easy": {
         "html": "“A <u><b>tie? How lu</b></u>(cky)!” Winning the exact tie you wanted—that's awesome!"
       },
-      "slug": "phrase-097-awesome-great",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-082-awesome-great",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-098",
+      "id": "PHRASE-083",
       "hanzi": "太棒了",
       "trad": "太棒了",
       "pinyin": "tài bàng le",
@@ -1469,11 +1244,11 @@
       "easy": {
         "html": "<u><b>Tie, bong, lu</b></u>(v)—striking the victory gong in a bow tie, that's amazing!"
       },
-      "slug": "phrase-098-amazing",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-083-amazing",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-099",
+      "id": "PHRASE-084",
       "hanzi": "太美了",
       "trad": "太美了",
       "pinyin": "tài měi le",
@@ -1484,11 +1259,11 @@
       "easy": {
         "html": "<u><b>Tie, May, lu</b></u>(v)—spring blossoms in May look so beautiful!"
       },
-      "slug": "phrase-099-so-beautiful",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-084-so-beautiful",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-100",
+      "id": "PHRASE-085",
       "hanzi": "太酷了",
       "trad": "太酷了",
       "pinyin": "tài kù le",
@@ -1499,11 +1274,11 @@
       "easy": {
         "html": "A neon <u><b>tie—coo</b></u>(l), <u><b>lu</b></u>(v)! Wearing shades at night, that's so cool!"
       },
-      "slug": "phrase-100-so-cool",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-085-so-cool",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-101",
+      "id": "PHRASE-086",
       "hanzi": "太累了",
       "trad": "太累了",
       "pinyin": "tài lèi le",
@@ -1514,11 +1289,11 @@
       "easy": {
         "html": "Rip off your <u><b>tie, lay</b></u> down to a <u><b>lu</b></u>(llaby)—I'm way too tired!"
       },
-      "slug": "phrase-101-so-tired",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-086-so-tired",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-102",
+      "id": "PHRASE-087",
       "hanzi": "太冷了",
       "trad": "太冷了",
       "pinyin": "tài lěng le",
@@ -1529,11 +1304,11 @@
       "easy": {
         "html": "Shivering in a <u><b>tie, lung lu</b></u>(ngs) freezing—it's way too cold out here!"
       },
-      "slug": "phrase-102-too-cold",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-087-too-cold",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-103",
+      "id": "PHRASE-088",
       "hanzi": "太慢了",
       "trad": "太慢了",
       "pinyin": "tài màn le",
@@ -1544,11 +1319,11 @@
       "easy": {
         "html": "“Put on your <u><b>tie, man—lu</b></u>(ck)ily we left early, you're moving way too slow!”"
       },
-      "slug": "phrase-103-too-slow",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-088-too-slow",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-104",
+      "id": "PHRASE-089",
       "hanzi": "太难了",
       "trad": "太難了",
       "pinyin": "tài nán le",
@@ -1559,11 +1334,11 @@
       "easy": {
         "html": "“This <u><b>tie—non-lu</b></u>(cky) knot!” Struggling to tie a necktie because it's way too hard!"
       },
-      "slug": "phrase-104-too-hard-difficult",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-089-too-hard-difficult",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-105",
+      "id": "PHRASE-090",
       "hanzi": "别害怕",
       "trad": "別害怕",
       "pinyin": "bié hài pà",
@@ -1574,11 +1349,11 @@
       "easy": {
         "html": "“Over the <u><b>bay, high, Pa</b></u>!” Dad holding you steady high above the bay—don't be afraid!"
       },
-      "slug": "phrase-105-don-t-be-afraid",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-090-don-t-be-afraid",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-106",
+      "id": "PHRASE-091",
       "hanzi": "太可惜了",
       "trad": "太可惜了",
       "pinyin": "tài kě xī le",
@@ -1589,8 +1364,8 @@
       "easy": {
         "html": "Coffee spilling on your best <u><b>tie—cu</b></u>(p) <u><b>see</b></u>(ms) <u><b>lu</b></u>(ck)less! What a pity!"
       },
-      "slug": "phrase-106-what-a-pity-too-bad",
-      "chapter_title": "Essential Everyday & Holiday Phrases"
+      "slug": "phrase-091-what-a-pity-too-bad",
+      "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
       "id": "GOLD-085",

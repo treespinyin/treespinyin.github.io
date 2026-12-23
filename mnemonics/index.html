@@ -862,16 +862,16 @@
     <!-- Essential Everyday Survival Phrases Showcase (50 Spoken Phrases) -->
     <section class="mn-phrases-box" id="mnPhrasesBox" aria-label="Essential Everyday Mandarin Phrases">
       <div class="mn-phrases-top">
-        <h2 class="mn-phrases-title" id="mnPhrasesTitle">🗣️ Essential Everyday &amp; Holiday Phrases (106 Spoken Phrases)</h2>
+        <h2 class="mn-phrases-title" id="mnPhrasesTitle">🗣️ Essential Everyday Phrases (91 Spoken Phrases)</h2>
         <span class="mn-phrases-sub">Tap any phrase to hear Taiwan Mandarin &amp; remember it with vivid English sound-alike hints</span>
       </div>
       <div class="mn-hp-tabs" id="mnHpTabs" role="tablist" aria-label="Phrase categories">
-        <button type="button" class="mn-hp-tab active" data-hp-cat="greetings" role="tab" aria-selected="true">👋 Greetings &amp; Holidays</button>
+        <button type="button" class="mn-hp-tab active" data-hp-cat="greetings" role="tab" aria-selected="true">👋 Greetings</button>
         <button type="button" class="mn-hp-tab" data-hp-cat="daily" role="tab" aria-selected="false">💬 Daily Talk</button>
         <button type="button" class="mn-hp-tab" data-hp-cat="dining" role="tab" aria-selected="false">🍜 Dining</button>
         <button type="button" class="mn-hp-tab" data-hp-cat="travel" role="tab" aria-selected="false">🧭 Travel</button>
         <button type="button" class="mn-hp-tab" data-hp-cat="reactions" role="tab" aria-selected="false">✨ Reactions</button>
-        <button type="button" class="mn-hp-tab" id="mnHpAllTab" data-hp-cat="all" role="tab" aria-selected="false">📋 All 106</button>
+        <button type="button" class="mn-hp-tab" id="mnHpAllTab" data-hp-cat="all" role="tab" aria-selected="false">📋 All 91</button>
       </div>
       <div class="mn-hp-grid" id="mnHpGrid"></div>
     </section>
@@ -1099,7 +1099,7 @@
           if (!d || !Array.isArray(d.items)) return;
           items = d.items.filter(it => typeof it.id === 'string' && it.id.startsWith('PHRASE-'));
           const titleEl = document.getElementById('mnPhrasesTitle');
-          if (titleEl) titleEl.textContent = `🗣️ Essential Everyday & Holiday Phrases (${items.length} Spoken Phrases)`;
+          if (titleEl) titleEl.textContent = `🗣️ Essential Everyday Phrases (${items.length} Spoken Phrases)`;
           const allTabEl = document.getElementById('mnHpAllTab');
           if (allTabEl) allTabEl.textContent = `📋 All ${items.length}`;
           render();
