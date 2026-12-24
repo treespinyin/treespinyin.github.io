@@ -74,6 +74,26 @@
     'last night', 'tomorrow morning', 'every morning', 'every night', 'all day', 'all night'
   ]);
 
+  // 雲端熱加載 data/en_phrases.json：日後擴充任何英文短語無需改 JS 代碼
+  (function syncCloudEnPhrases() {
+    try {
+      const url = (typeof location !== 'undefined' && /^https?:/i.test(location.protocol))
+        ? '/data/en_phrases.json'
+        : 'data/en_phrases.json';
+      fetch(url, { cache: 'no-cache' })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          if (d && Array.isArray(d.phrases)) {
+            d.phrases.forEach(p => {
+              const s = String(p || '').trim().toLowerCase().replace(/\s+/g, ' ');
+              if (s && s.includes(' ')) EN_MULTIWORD_PHRASES.add(s);
+            });
+          }
+        })
+        .catch(() => {});
+    } catch (e) {}
+  })();
+
   function tokenizeEnWithPhrases(text) {
     const rawParts = String(text || '').match(/[A-Za-z]+(?:'[A-Za-z]+)?|\s+|[^A-Za-z\s]+/g) || [String(text || '')];
     const isWordTok = (s) => /^[A-Za-z]+(?:'[A-Za-z]+)?$/.test(s);
