@@ -458,7 +458,8 @@
         ...(dictRes.candidates || []),
         ...exactHits.map(h => h.hanzi)
       ];
-      exactInSent = findExactZhColsInBlock(sentenceBlock, searchList, vocabSimpSet);
+      const exactHitSimpSet = new Set(exactHits.map(h => toSimpStr(h.hanzi)));
+      exactInSent = findExactZhColsInBlock(sentenceBlock, searchList, exactHitSimpSet);
       if (exactInSent && exactInSent.cols.length) {
         exactInSent.cols.forEach(c => c.classList.add('tp-word-active'));
       }
