@@ -1,6 +1,6 @@
 {
   "version": "3.2-free-6351",
-  "total": 7197,
+  "total": 7192,
   "items": [
     {
       "id": "CORE-LIKE-01",
@@ -196,21 +196,6 @@
       "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-012",
-      "hanzi": "请慢用",
-      "trad": "請慢用",
-      "pinyin": "qǐng màn yòng",
-      "trees_pinyin": "tsing3 man4 yer-oong4",
-      "tones": "3, 4, 4",
-      "english": "Enjoy your meal!",
-      "category": "greetings",
-      "easy": {
-        "html": "“<u><b>Ching! Man, young</b></u> chef!” Clinking glasses with the chef—enjoy your meal!"
-      },
-      "slug": "phrase-012-enjoy-your-meal",
-      "chapter_title": "Essential Everyday Survival Phrases"
-    },
-    {
       "id": "PHRASE-013",
       "hanzi": "你好厉害",
       "trad": "你好厲害",
@@ -223,21 +208,6 @@
         "html": "“<u><b>Knee, how Lee high</b></u>-kicked!” Watching Bruce Lee kick sky-high—you're amazing!"
       },
       "slug": "phrase-013-you-re-amazing",
-      "chapter_title": "Essential Everyday Survival Phrases"
-    },
-    {
-      "id": "PHRASE-014",
-      "hanzi": "请进吧",
-      "trad": "請進吧",
-      "pinyin": "qǐng jìn ba",
-      "trees_pinyin": "tsing3 (y)jeen4 bah",
-      "tones": "3, 4, 0",
-      "english": "Please come in!",
-      "category": "greetings",
-      "easy": {
-        "html": "Doorbell rings “<u><b>Ching! Jean, ba</b></u>(g) inside!”—please come right in!"
-      },
-      "slug": "phrase-014-please-come-in",
       "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
@@ -676,21 +646,6 @@
       "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-044",
-      "hanzi": "你猜猜",
-      "trad": "你猜猜",
-      "pinyin": "nǐ cāi cāi",
-      "trees_pinyin": "nee3 tsie tsie",
-      "tones": "3, 1, 1",
-      "english": "Take a guess!",
-      "category": "daily",
-      "easy": {
-        "html": "Tap your <u><b>knee, sigh-sigh</b></u>—hiding a surprise behind your back, take a guess!"
-      },
-      "slug": "phrase-044-take-a-guess",
-      "chapter_title": "Essential Everyday Survival Phrases"
-    },
-    {
       "id": "PHRASE-045",
       "hanzi": "我帮你",
       "trad": "我幫你",
@@ -961,21 +916,6 @@
       "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
-      "id": "PHRASE-063",
-      "hanzi": "我请客",
-      "trad": "我請客",
-      "pinyin": "wǒ qǐng kè",
-      "trees_pinyin": "wer3 tsing3 ker4",
-      "tones": "3, 3, 4",
-      "english": "It's on me / My treat!",
-      "category": "dining",
-      "easy": {
-        "html": "“<u><b>Whoa, ching cu</b></u>(p)!” Cash register goes ching for your coffee—it's on me, my treat!"
-      },
-      "slug": "phrase-063-it-s-on-me-my-treat",
-      "chapter_title": "Essential Everyday Survival Phrases"
-    },
-    {
       "id": "PHRASE-064",
       "hanzi": "太贵了吧",
       "trad": "太貴了吧",
@@ -1033,21 +973,6 @@
         "html": "“<u><b>Bong, bong—whoa</b></u>!” Ringing the emergency alarm bell to shout “Help me!”"
       },
       "slug": "phrase-067-help-me",
-      "chapter_title": "Essential Everyday Survival Phrases"
-    },
-    {
-      "id": "PHRASE-068",
-      "hanzi": "在哪里",
-      "trad": "在哪裡",
-      "pinyin": "zài nǎ lǐ",
-      "trees_pinyin": "dsie4 nah3 Lee3",
-      "tones": "4, 3, 3",
-      "english": "Where is it?",
-      "category": "travel",
-      "easy": {
-        "html": "“<u><b>Sigh—nah, Lee</b></u>, it's not in my pocket either—where is it?”"
-      },
-      "slug": "phrase-068-where-is-it",
       "chapter_title": "Essential Everyday Survival Phrases"
     },
     {
