@@ -1,7 +1,35 @@
 {
   "version": "3.2-free-6351",
-  "total": 7195,
+  "total": 7197,
   "items": [
+    {
+      "id": "CORE-LIKE-01",
+      "hanzi": "像",
+      "trad": "像",
+      "pinyin": "xiàng",
+      "trees_pinyin": "seeang4",
+      "tones": "4",
+      "english": "Like / Resemble",
+      "easy": {
+        "html": "<u><b>See young</b></u> twins who look just like each other!"
+      },
+      "slug": "xiang-like-resemble",
+      "chapter_title": "Core High-Frequency Words"
+    },
+    {
+      "id": "CORE-SAME-01",
+      "hanzi": "一样",
+      "trad": "一樣",
+      "pinyin": "yí yàng",
+      "trees_pinyin": "yee2 yang4",
+      "tones": "2, 4",
+      "english": "Same / Alike",
+      "easy": {
+        "html": "<u><b>Ea</b></u>(sy) <u><b>young</b></u> twins wearing the exact same outfit!"
+      },
+      "slug": "yi-yang-same-alike",
+      "chapter_title": "Core High-Frequency Words"
+    },
     {
       "id": "PHRASE-001",
       "hanzi": "你好吗",

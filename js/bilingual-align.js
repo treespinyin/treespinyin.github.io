@@ -217,10 +217,11 @@
       const set = new Set();
       if (primary) set.add(primary);
       if (Array.isArray(d) && Array.isArray(d[1])) {
-        for (const posBlock of d[1]) {
-          if (Array.isArray(posBlock) && Array.isArray(posBlock[1])) {
-            for (const syn of posBlock[1].slice(0, 8)) {
-              const s = String(syn || '').replace(/[^\u4e00-\u9fa5]/g, '');
+        // 跨詞性輪詢（先取每個詞性的第 1 常用譯詞，再取第 2、第 3…）
+        for (let rank = 0; rank < 6; rank++) {
+          for (const posBlock of d[1]) {
+            if (Array.isArray(posBlock) && Array.isArray(posBlock[1]) && posBlock[1][rank]) {
+              const s = String(posBlock[1][rank] || '').replace(/[^\u4e00-\u9fa5]/g, '');
               if (s) set.add(s);
             }
           }
