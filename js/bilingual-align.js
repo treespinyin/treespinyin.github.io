@@ -36,9 +36,108 @@
     does: 'do', did: 'do', done: 'do'
   };
 
+  const EN_MULTIWORD_PHRASES = new Set([
+    'excuse me', 'thank you', 'thanks a lot', 'no problem', "you're welcome", 'never mind',
+    'of course', 'good morning', 'good afternoon', 'good evening', 'good night', 'see you',
+    'see you later', 'see you tomorrow', 'nice to meet you', 'long time no see', 'take care',
+    'take your time', 'happy birthday', 'happy new year', 'merry christmas', 'not at all',
+    "i'm sorry", 'pardon me', 'bless you', 'good luck', 'good idea', 'good job', 'well done',
+    'no worries', "don't worry", 'same here', 'me too', 'no way',
+    'how much', 'how many', 'how long', 'how far', 'how old', 'what time',
+    'a little', 'a little bit', 'a bit', 'a lot', 'a lot of', 'too much', 'too many',
+    'so much', 'so many', 'at least', 'at most', 'in total', 'each other', 'every day',
+    'right now', 'just now', 'so far', 'by the way', 'in fact', 'for example', 'for sure',
+    'as soon as', 'at first', 'at last', 'in time', 'on time', 'all right', 'kind of',
+    'sort of', 'instead of', 'because of', 'according to', 'up to', 'once more', 'once again',
+    'fitting room', 'changing room', 'credit card', 'debit card', 'gift card',
+    'boarding pass', 'boarding gate', 'check in', 'check out', 'carry on', 'duty free',
+    'tax free', 'price tag', 'return policy', 'check please', 'bill please', 'to go',
+    'take out', 'ice cream', 'ice water', 'hot water', 'warm water', 'green tea', 'black tea',
+    'milk tea', 'bubble tea', 'soy sauce', 'fried rice', 'spring roll', 'hot pot', 'dim sum',
+    'fast food', 'street food', 'no ice', 'less ice', 'no sugar', 'less sugar', 'no spicy',
+    'bus stop', 'train station', 'subway station', 'metro station', 'gas station',
+    'police station', 'post office', 'parking lot', 'traffic light', 'city center',
+    'turn left', 'turn right', 'go straight', 'next stop', 'one way', 'round trip',
+    'room key', 'front desk', 'air conditioning', 'for free', 'on sale', 'sold out', 'out of stock',
+    'wake up', 'get up', 'sit down', 'stand up', 'lie down', 'calm down', 'slow down',
+    'hurry up', 'give up', 'grow up', 'pick up', 'put down', 'put on', 'take off',
+    'turn on', 'turn off', 'come in', 'come back', 'go out', 'go back', 'go home',
+    'get on', 'get off', 'get in', 'get out', 'get lost', 'look for', 'look at',
+    'look after', 'look up', 'look forward to', 'wait for', 'wait a second', 'wait a minute',
+    'just a moment', 'just a second', 'hold on', 'hang on', 'find out', 'figure out',
+    'work out', 'run out', 'make sure', 'make sense', 'pay attention', 'take a look',
+    'take a break', 'take a photo', 'take a picture', 'have fun', 'have a seat', 'be careful',
+    'cell phone', 'mobile phone', 'power bank', 'phone number', 'email address',
+    'living room', 'dining room', 'high school', 'middle school', 'elementary school',
+    'next week', 'last week', 'this week', 'next month', 'last month', 'this month',
+    'next year', 'last year', 'this year', 'this morning', 'this afternoon', 'this evening',
+    'last night', 'tomorrow morning', 'every morning', 'every night', 'all day', 'all night'
+  ]);
+
+  function tokenizeEnWithPhrases(text) {
+    const rawParts = String(text || '').match(/[A-Za-z]+(?:'[A-Za-z]+)?|\s+|[^A-Za-z\s]+/g) || [String(text || '')];
+    const isWordTok = (s) => /^[A-Za-z]+(?:'[A-Za-z]+)?$/.test(s);
+    const isSpaceTok = (s) => /^\s+$/.test(s);
+    const out = [];
+    let i = 0;
+    while (i < rawParts.length) {
+      if (isWordTok(rawParts[i])) {
+        let matched = null;
+        for (const nWords of [4, 3, 2]) {
+          const endIdx = i + (nWords - 1) * 2;
+          if (endIdx < rawParts.length) {
+            let valid = true;
+            const words = [];
+            for (let k = 0; k < nWords; k++) {
+              const w = rawParts[i + k * 2];
+              if (!isWordTok(w)) { valid = false; break; }
+              words.push(w);
+              if (k < nWords - 1 && !isSpaceTok(rawParts[i + k * 2 + 1])) { valid = false; break; }
+            }
+            if (valid && EN_MULTIWORD_PHRASES.has(words.join(' ').toLowerCase())) {
+              matched = { text: words.join(' '), isWord: true, isPhrase: true, step: endIdx - i + 1 };
+              break;
+            }
+          }
+        }
+        if (matched) {
+          out.push(matched);
+          i += matched.step;
+          continue;
+        }
+        out.push({ text: rawParts[i], isWord: true, isPhrase: false });
+      } else {
+        out.push({ text: rawParts[i], isWord: false, isPhrase: false });
+      }
+      i++;
+    }
+    return out;
+  }
+
+  function getAdjacentEnWord(spanEl, dir) {
+    if (!spanEl) return null;
+    let cur = dir > 0 ? spanEl.nextSibling : spanEl.previousSibling;
+    while (cur) {
+      if (cur.nodeType === 3) {
+        if (/^\s+$/.test(cur.nodeValue || '')) {
+          cur = dir > 0 ? cur.nextSibling : cur.previousSibling;
+          continue;
+        }
+        return null;
+      }
+      if (cur.nodeType === 1 && cur.classList && cur.classList.contains('tp-en-word')) {
+        return cur;
+      }
+      return null;
+    }
+    return null;
+  }
+
   function lemmatizeEnglish(rawWord) {
-    const w = String(rawWord || '').toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, '');
-    if (!w) return [];
+    const trimmed = String(rawWord || '').trim().toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, '');
+    if (!trimmed) return [];
+    if (/\s+/.test(trimmed)) return [trimmed.replace(/\s+/g, ' ')];
+    const w = trimmed;
     const cands = [w];
     const add = (x) => { if (x && x.length >= 2 && !cands.includes(x)) cands.push(x); };
 
@@ -403,7 +502,8 @@
 
     const candidates = lemmatizeEnglish(cleanWord);
     if (!candidates.length) return;
-    const isContentEn = !STOP_EN.has(candidates[0]);
+    const isPhraseQuery = /\s+/.test(cleanWord);
+    const isContentEn = isPhraseQuery || !STOP_EN.has(candidates[0]);
     const sentenceBlock = activeEl && activeEl.closest ? activeEl.closest('.sentence-block, #instantReadBox') : null;
 
     // 1. 查詢 Cloudflare 核心詞庫（僅精確匹配）+ 並行查詢簡體/台灣繁體谷歌詞典
@@ -453,15 +553,36 @@
     };
 
     let exactInSent = null;
+    let matchedPhraseLabel = cleanWord;
     if (sentenceBlock && isContentEn) {
       const searchList = [
         ...(dictRes.candidates || []),
         ...exactHits.map(h => h.hanzi)
       ];
-      const exactHitSimpSet = new Set(exactHits.map(h => toSimpStr(h.hanzi)));
+      const exactHitSimpSet = new Set([...exactHits.map(h => toSimpStr(h.hanzi)), ...(dictRes.candidates || []).map(z => toSimpStr(z))]);
       exactInSent = findExactZhColsInBlock(sentenceBlock, searchList, exactHitSimpSet);
       if (exactInSent && exactInSent.cols.length) {
         exactInSent.cols.forEach(c => c.classList.add('tp-word-active'));
+      } else if (!isPhraseQuery && activeEl && activeEl.classList && activeEl.classList.contains('tp-en-word')) {
+        // 方案二：單字未命中句中中文時，自動嘗試左右相鄰 2 詞滑窗拼接
+        const rightSp = getAdjacentEnWord(activeEl, 1);
+        const leftSp = getAdjacentEnWord(activeEl, -1);
+        const tryPairs = [];
+        if (rightSp) tryPairs.push({ spans: [activeEl, rightSp], phrase: `${cleanWord} ${rightSp.textContent.trim()}` });
+        if (leftSp) tryPairs.push({ spans: [leftSp, activeEl], phrase: `${leftSp.textContent.trim()} ${cleanWord}` });
+        for (const pair of tryPairs) {
+          const pDict = await translateEnToZhCandidates(pair.phrase.toLowerCase());
+          const pList = pDict.candidates || [];
+          if (!pList.length) continue;
+          const pMatch = findExactZhColsInBlock(sentenceBlock, pList, new Set(pList.map(z => toSimpStr(z))));
+          if (pMatch && pMatch.cols.length) {
+            exactInSent = pMatch;
+            matchedPhraseLabel = pair.phrase;
+            pair.spans.forEach(sp => sp.classList.add('tp-word-active'));
+            pMatch.cols.forEach(c => c.classList.add('tp-word-active'));
+            break;
+          }
+        }
       }
     }
 
@@ -494,7 +615,7 @@
     }
     speakZhClean(first.zh);
     if (global.TreesFunHub && typeof global.TreesFunHub.showCharBar === 'function') {
-      global.TreesFunHub.showCharBar(first.zh, treesStr, pyStr, '', cleanWord, senses);
+      global.TreesFunHub.showCharBar(first.zh, treesStr, pyStr, '', matchedPhraseLabel, senses);
     }
   }
 
@@ -519,21 +640,24 @@
       }
       textNodes.forEach(tn => {
         const frag = document.createDocumentFragment();
-        const parts = tn.nodeValue.match(/[A-Za-z]+(?:'[A-Za-z]+)?|\s+|[^A-Za-z\s]+/g) || [tn.nodeValue];
-        parts.forEach(tok => {
-          if (/^[A-Za-z]+(?:'[A-Za-z]+)?$/.test(tok)) {
+        const parts = tokenizeEnWithPhrases(tn.nodeValue);
+        parts.forEach(tokObj => {
+          if (tokObj.isWord) {
             const sp = document.createElement('span');
-            sp.className = 'tp-en-word';
-            sp.dataset.word = tok.toLowerCase();
-            sp.textContent = tok;
-            sp.title = 'Click to look up Chinese, Trees Pinyin & Memory Trick';
+            sp.className = 'tp-en-word' + (tokObj.isPhrase ? ' tp-en-phrase' : '');
+            sp.dataset.word = tokObj.text.toLowerCase();
+            sp.textContent = tokObj.text;
+            if (tokObj.isPhrase) sp.style.borderBottom = '1px dotted rgba(21,128,61,0.5)';
+            sp.title = tokObj.isPhrase
+              ? `Phrase "${tokObj.text}" — click for Chinese, Trees Pinyin & Memory Hint`
+              : 'Click to look up Chinese, Trees Pinyin & Memory Hint';
             sp.addEventListener('click', (e) => {
               e.stopPropagation();
-              lookupEnglishWord(tok, sp);
+              lookupEnglishWord(tokObj.text, sp);
             });
             frag.appendChild(sp);
           } else {
-            frag.appendChild(document.createTextNode(tok));
+            frag.appendChild(document.createTextNode(tokObj.text));
           }
         });
         tn.parentNode.replaceChild(frag, tn);
