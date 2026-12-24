@@ -74,13 +74,26 @@
     'last night', 'tomorrow morning', 'every morning', 'every night', 'all day', 'all night'
   ]);
 
-  // 雲端熱加載 data/en_phrases.json：日後擴充任何英文短語無需改 JS 代碼
+  // 雲端熱加載 data/en_phrases.json 並自動從 mnemonics.json 提取 2~4 詞英文固定搭配（1,200+ 條，零手工維護）
+  function extractEnPhrasesFromVocab(items) {
+    if (!Array.isArray(items)) return;
+    items.forEach(it => {
+      const en = (it && (it.english || it.en || it.meaning)) || '';
+      if (!en) return;
+      String(en).split(/[\/,;]+/).forEach(part => {
+        const clean = part.replace(/\([^)]*\)/g, '').trim().toLowerCase().replace(/^(to|a|an|the)\s+/i, '').replace(/\s+/g, ' ').trim();
+        const words = clean.split(' ');
+        if (words.length >= 2 && words.length <= 4 && words.every(w => /^[a-z]+(?:'[a-z]+)?$/.test(w))) {
+          EN_MULTIWORD_PHRASES.add(clean);
+        }
+      });
+    });
+  }
+
   (function syncCloudEnPhrases() {
     try {
-      const url = (typeof location !== 'undefined' && /^https?:/i.test(location.protocol))
-        ? '/data/en_phrases.json'
-        : 'data/en_phrases.json';
-      fetch(url, { cache: 'no-cache' })
+      const base = (typeof location !== 'undefined' && /^https?:/i.test(location.protocol)) ? '/data/' : 'data/';
+      fetch(base + 'en_phrases.json', { cache: 'no-cache' })
         .then(r => r.ok ? r.json() : null)
         .then(d => {
           if (d && Array.isArray(d.phrases)) {
@@ -89,6 +102,13 @@
               if (s && s.includes(' ')) EN_MULTIWORD_PHRASES.add(s);
             });
           }
+        })
+        .catch(() => {});
+      fetch(base + 'mnemonics.json', { cache: 'no-cache' })
+        .then(r => r.ok ? r.json() : null)
+        .then(d => {
+          const arr = Array.isArray(d) ? d : (d && Array.isArray(d.items) ? d.items : []);
+          extractEnPhrasesFromVocab(arr);
         })
         .catch(() => {});
     } catch (e) {}
