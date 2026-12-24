@@ -214,20 +214,33 @@
         ? d[0].map(x => (x && x[0]) ? x[0] : '').join('').trim()
         : '';
       const primary = raw.replace(/[^\u4e00-\u9fa5]/g, '');
-      const set = new Set();
-      if (primary) set.add(primary);
+      // 利用谷歌詞典 posBlock[2] 真實語料頻率分 (entry[3]) 跨詞性全局排序，只保留最高頻常用譯詞
+      const scoredMap = new Map();
+      const addScored = (word, score) => {
+        const s = String(word || '').replace(/[^\u4e00-\u9fa5]/g, '');
+        if (!s) return;
+        const prev = scoredMap.get(s) || 0;
+        if (score > prev) scoredMap.set(s, score);
+      };
+      if (primary) addScored(primary, 10.0);
       if (Array.isArray(d) && Array.isArray(d[1])) {
-        // 跨詞性輪詢（先取每個詞性的第 1 常用譯詞，再取第 2、第 3…）
-        for (let rank = 0; rank < 6; rank++) {
-          for (const posBlock of d[1]) {
-            if (Array.isArray(posBlock) && Array.isArray(posBlock[1]) && posBlock[1][rank]) {
-              const s = String(posBlock[1][rank] || '').replace(/[^\u4e00-\u9fa5]/g, '');
-              if (s) set.add(s);
-            }
+        for (const posBlock of d[1]) {
+          if (Array.isArray(posBlock) && Array.isArray(posBlock[2]) && posBlock[2].length) {
+            posBlock[2].forEach((entry, idx) => {
+              if (!Array.isArray(entry) || !entry[0]) return;
+              const freq = (typeof entry[3] === 'number' && !isNaN(entry[3])) ? entry[3] : (0.05 / (idx + 1));
+              addScored(entry[0], freq);
+            });
+          } else if (Array.isArray(posBlock) && Array.isArray(posBlock[1])) {
+            posBlock[1].slice(0, 3).forEach((syn, idx) => addScored(syn, 0.05 / (idx + 1)));
           }
         }
       }
-      return { primary, candidates: Array.from(set).slice(0, 12) };
+      const candidates = Array.from(scoredMap.entries())
+        .sort((a, b) => b[1] - a[1])
+        .map(([w]) => w)
+        .slice(0, 8);
+      return { primary, candidates };
     } catch (e) {
       return { primary: '', candidates: [] };
     }
@@ -442,8 +455,8 @@
     let exactInSent = null;
     if (sentenceBlock && isContentEn) {
       const searchList = [
-        ...exactHits.map(h => h.hanzi),
-        ...(dictRes.candidates || [])
+        ...(dictRes.candidates || []),
+        ...exactHits.map(h => h.hanzi)
       ];
       exactInSent = findExactZhColsInBlock(sentenceBlock, searchList, vocabSimpSet);
       if (exactInSent && exactInSent.cols.length) {
@@ -451,20 +464,19 @@
       }
     }
 
-    // 句中已經精確對齊的詞（如 falling -> 落下）永遠置頂，避免一詞多義無關詞（如 fall -> 秋）搶佔第一位
+    // 句中已經精確對齊的詞永遠置頂；其餘嚴格按「谷歌真實語料最高頻譯詞」排序（如 like: 喜歡 -> 像）
     if (exactInSent) {
       pushSense(exactInSent.word, hasOfficial(exactInSent.word) ? 'in line 💡' : 'in line');
     }
-    for (const h of exactHits) pushSense(h.hanzi, '💡');
-
     if (dictRes.primary) pushSense(dictRes.primary, hasOfficial(dictRes.primary) ? '💡' : '');
     if (dictRes.twPrimary && toSimpStr(dictRes.twPrimary) !== toSimpStr(dictRes.primary)) {
       pushSense(dictRes.twPrimary, hasOfficial(dictRes.twPrimary) ? 'TW 💡' : 'TW');
     }
-    for (const c of (dictRes.candidates || [])) {
+    for (const c of (dictRes.candidates || []).slice(0, 4)) {
       if (c.length === 1 && ZH_PARTICLES.has(c)) continue;
       pushSense(c, hasOfficial(c) ? '💡' : '');
     }
+    for (const h of exactHits) pushSense(h.hanzi, '💡');
 
     if (!senses.length) return;
 
