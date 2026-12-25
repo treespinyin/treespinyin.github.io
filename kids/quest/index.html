@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3-Minute Card Quest &amp; My Album — Trees Pinyin™ Kids</title>
+  <meta name="description" content="Play a free 3-minute Mandarin picture card quest for kids! Listen & pick, speak aloud with Trees Pinyin™, earn gold stars, and unlock all 36 illustrated cards in My Album.">
+  <link rel="canonical" href="https://treespinyin.com/kids/quest/">
+  <link rel="icon" type="image/png" href="../../icon.png">
+  <link rel="stylesheet" href="../../css/site-nav.css?v=20261219a">
+  <style>
+    :root {
+      --bg-top: #edf8ff;
+      --bg-bot: #fffdf7;
+      --surface: #ffffff;
+      --brand: #34D399;
+      --brand-dark: #059669;
+      --brand-deep: #065f46;
+      --brand-soft: #ecfdf5;
+      --gold: #F59E0B;
+      --gold-soft: #fffbeb;
+      --sky-border: #bae6fd;
+      --border: #d8eee3;
+      --text: #0f172a;
+      --muted: #475569;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --shadow-card: 0 10px 28px rgba(15, 45, 35, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; overflow-x: hidden; }
+    body {
+      font-family: "Nunito", "Quicksand", "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 58%, #f0fdf4 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .quest-wrap {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+      flex: 1;
+    }
+
+    /* Top HUD & Back Link */
+    .quest-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--surface);
+      border: 2px solid #c7f0df;
+      border-radius: 22px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+    }
+    .hud-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .back-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--brand-deep);
+      background: var(--brand-soft);
+      border: 1.5px solid #a7f3d0;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: transform 0.12s, background 0.12s;
+    }
+    .back-pill:hover { background: #d1fae5; transform: translateY(-1px); }
+    .quest-heading {
+      margin: 0;
+      font-size: clamp(18px, 3vw, 22px);
+      font-weight: 900;
+      color: var(--brand-deep);
+      letter-spacing: -0.01em;
+    }
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+      border: 1.5px solid transparent;
+    }
+    .stat-stars { background: var(--gold-soft); border-color: #fde68a; color: #b45309; }
+    .stat-streak { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+    .stat-album { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+
+    /* Mode Switcher Tabs: Quest vs My Album */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .mode-tab {
+      border: 2px solid #cbd5e1;
+      background: var(--surface);
+      color: #334155;
+      border-radius: 18px;
+      padding: 13px 16px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .mode-tab:hover { border-color: var(--brand); transform: translateY(-1px); }
+    .mode-tab.active {
+      background: linear-gradient(135deg, #10b981, #34d399);
+      border-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.28);
+    }
+    .tab-badge {
+      font-size: 12.5px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    .mode-tab.active .tab-badge {
+      background: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    /* Topic Picker Row */
+    .topic-picker {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .topic-chip {
+      border: 2px solid #bae6fd;
+      background: var(--surface);
+      color: #0f172a;
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .topic-chip:hover { border-color: var(--brand-dark); background: var(--brand-soft); }
+    .topic-chip.active {
+      background: var(--brand-deep);
+      border-color: var(--brand-deep);
+      color: #ffffff;
+    }
+
+    /* Main Stage Card */
+    .stage-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 20px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* 5-Star Progress Bar */
+    .progress-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 10px 16px;
+    }
+    .stars-track {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .star-slot {
+      font-size: 26px;
+      line-height: 1;
+      filter: grayscale(1) opacity(0.32);
+      transform: scale(0.92);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .star-slot.lit {
+      filter: none;
+      transform: scale(1.12);
+      text-shadow: 0 2px 10px rgba(245, 158, 11, 0.45);
+    }
+    .step-counter {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--brand-deep);
+      background: var(--brand-soft);
+      border: 1px solid #a7f3d0;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Listen & Pick Prompt */
+    .listen-hero {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .listen-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .listen-btns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .big-play-btn {
+      border: none;
+      background: linear-gradient(135deg, #059669, #34d399);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 14px 28px;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.32);
+      transition: transform 0.14s, filter 0.14s;
+      min-height: 54px;
+    }
+    .big-play-btn:hover { filter: brightness(1.05); transform: translateY(-2px); }
+    .big-play-btn:active { transform: scale(0.97); }
+    .slow-play-btn {
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 52px;
+      transition: all 0.14s;
+    }
+    .slow-play-btn:hover { border-color: var(--brand-dark); color: var(--brand-deep); background: var(--brand-soft); }
+
+    .nudge-msg {
+      min-height: 26px;
+      margin-top: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #d97706;
+    }
+    .nudge-msg.good { color: #059669; }
+
+    /* 3-Choice Picture Grid */
+    .choices-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .choice-card {
+      background: #ffffff;
+      border: 3px solid #e2e8f0;
+      border-radius: 22px;
+      padding: 14px 12px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+      min-width: 0;
+    }
+    .choice-card:hover {
+      border-color: var(--brand);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.16);
+    }
+    .choice-card.correct {
+      border-color: #10b981;
+      background: #ecfdf5;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.35);
+      transform: scale(1.03);
+    }
+    .choice-card.wrong {
+      border-color: #fbbf24;
+      background: #fffbeb;
+      animation: gentleShake 0.42s ease;
+    }
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .card-art-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-width: 190px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #f8fafc, #eff6ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-art-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-art-emoji {
+      font-size: 64px;
+      line-height: 1;
+    }
+
+    /* Unified Site-Wide Card Typography: English -> Bold-Italic Trees Pinyin -> Large Hanzi */
+    .tp-card-en {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+    .tp-card-tp {
+      font-size: 18px;
+      font-weight: 900;
+      font-style: italic;
+      color: var(--brand-dark);
+      line-height: 1.2;
+    }
+    .tp-card-hz {
+      font-size: 32px;
+      font-weight: 900;
+      color: #1e293b;
+      line-height: 1.15;
+    }
+
+    /* Step B: Tap & Repeat Celebration Card */
+    .repeat-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      padding: 8px 0 4px;
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .repeat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold-soft);
+      border: 1.5px solid #fcd34d;
+      color: #b45309;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .repeat-card-box {
+      width: 100%;
+      max-width: 360px;
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+      border: 3px solid var(--brand);
+      border-radius: 26px;
+      padding: 20px 18px;
+      box-shadow: 0 14px 34px rgba(16, 185, 129, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .repeat-card-box .card-art-box { max-width: 210px; }
+    .repeat-card-box .tp-card-en { font-size: 21px; }
+    .repeat-card-box .tp-card-tp { font-size: 25px; }
+    .repeat-card-box .tp-card-hz { font-size: 46px; }
+    .repeat-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .next-btn {
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 14px 30px;
+      font-size: 18px;
+      font-weight: 900;
+      cursor: pointer;
+      min-height: 54px;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.34);
+      transition: transform 0.14s, filter 0.14s;
+    }
+    .next-btn:hover { filter: brightness(1.05); transform: translateY(-2px); }
+
+    /* Round Complete Celebration */
+    .complete-stage {
+      text-align: center;
+      padding: 10px 4px;
+      animation: popIn 0.32s ease;
+    }
+    .complete-trophy { font-size: 64px; line-height: 1; margin-bottom: 8px; }
+    .complete-title { margin: 0 0 6px; font-size: 28px; font-weight: 900; color: var(--brand-deep); }
+    .complete-sub { margin: 0 0 18px; font-size: 16px; font-weight: 700; color: var(--muted); }
+    .unlocked-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .mini-unlocked {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      border-radius: 16px;
+      padding: 8px 6px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.14s;
+    }
+    .mini-unlocked:hover { transform: translateY(-2px); }
+    .mini-unlocked .card-art-box { max-width: 96px; border-radius: 10px; }
+    .mini-unlocked .tp-card-en { font-size: 12.5px; }
+    .mini-unlocked .tp-card-tp { font-size: 13px; }
+    .mini-unlocked .tp-card-hz { font-size: 20px; }
+    .new-pill {
+      position: absolute;
+      top: -8px;
+      right: -6px;
+      background: var(--gold);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.4);
+    }
+
+    /* My Album Panel */
+    .album-panel { display: none; }
+    .album-panel.active { display: block; }
+    .quest-panel { display: block; }
+    .quest-panel.hidden { display: none; }
+
+    .album-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .album-progress-bar {
+      flex: 1 1 220px;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .album-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .album-card {
+      background: #ffffff;
+      border: 2px solid #d1fae5;
+      border-radius: 20px;
+      padding: 12px 10px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.14s, box-shadow 0.14s, border-color 0.14s;
+      position: relative;
+      min-width: 0;
+    }
+    .album-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-dark);
+      box-shadow: 0 10px 22px rgba(16, 185, 129, 0.14);
+    }
+    .album-card.playing {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28);
+    }
+    .album-card.locked {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      cursor: default;
+    }
+    .album-card.locked:hover { transform: none; box-shadow: none; border-color: #cbd5e1; }
+    .album-card.locked .card-art-box img {
+      filter: brightness(0) opacity(0.24);
+    }
+    .album-card.locked .card-art-emoji {
+      filter: brightness(0) opacity(0.24);
+    }
+    .lock-qmark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+    }
+    .album-card .card-art-box { max-width: 148px; }
+    .album-card .tp-card-en { font-size: 15px; }
+    .album-card .tp-card-tp { font-size: 16px; }
+    .album-card .tp-card-hz { font-size: 26px; }
+    .locked-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #64748b;
+      padding: 6px 0;
+    }
+    .album-spk-dot {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--brand-soft);
+      border: 1px solid #a7f3d0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .site-footer {
+      max-width: 980px;
+      width: 100%;
+      margin: 0 auto 24px;
+      padding: 14px 16px;
+      border-top: 1px solid #dbece2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    @media (max-width: 780px) {
+      .album-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .unlocked-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .quest-wrap { padding: 12px 10px 36px; }
+      .quest-hud { padding: 10px 12px; }
+      .stage-card { padding: 16px 12px 18px; }
+      .choices-grid { grid-template-columns: 1fr; gap: 10px; }
+      .choice-card {
+        flex-direction: row;
+        text-align: left;
+        padding: 10px 14px;
+        gap: 14px;
+      }
+      .choice-card .card-art-box {
+        width: 86px;
+        min-width: 86px;
+        max-width: 86px;
+        height: 86px;
+      }
+      .choice-card .card-art-emoji { font-size: 42px; }
+      .album-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .unlocked-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mode-tab { font-size: 14.5px; padding: 11px 10px; }
+      .big-play-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <header class="tp-unified-topbar">
+    <a class="tp-brand" href="../../index.html"><img src="../../icon.png" alt="Trees Pinyin"><span>Trees Pinyin™</span></a>
+    <nav class="tp-nav-links">
+      <a class="tp-nav-item" href="../../index.html" data-tp-nav="converter">🌳 Converter</a>
+      <a class="tp-nav-item" href="../../sounds/index.html" data-tp-nav="sounds">🔤 Sound Chart</a>
+      <a class="tp-nav-item" href="../../mnemonics/index.html" data-tp-nav="mnemonics">🃏 Memory Hints</a>
+      <a class="tp-nav-item" href="../../dialogues/index.html" data-tp-nav="dialogues">💬 Dialogues</a>
+      <a class="tp-nav-item active" href="../index.html" data-tp-nav="kids">🍎 Kids Cards</a>
+      <a class="tp-nav-item" href="../../stories/index.html" data-tp-nav="stories">📚 Storybooks</a>
+      <a class="tp-nav-item" href="../../classics/index.html" data-tp-nav="classics">📜 Classics</a>
+      <a class="tp-nav-item" href="../../index.html?tab=funhub" data-tp-nav="funhub">🔥 Challenges</a>
+      <select id="tpGlobalLangSelect" class="tp-lang-select" aria-label="Language">
+        <option value="en">🌐 English</option>
+        <option value="zh-CN">🌐 简体中文</option>
+        <option value="zh-TW">🌐 繁體中文</option>
+      </select>
+    </nav>
+  </header>
+
+  <main class="quest-wrap">
+    <!-- Top HUD -->
+    <section class="quest-hud" aria-label="Quest Stats">
+      <div class="hud-left">
+        <a class="back-pill" href="../index.html">← Kids Cards</a>
+        <h1 class="quest-heading" data-i18n-en="🏆 3-Minute Card Quest" data-i18n-zh-cn="🏆 3 分钟闯关集卡" data-i18n-zh-tw="🏆 3 分鐘闖關集卡">🏆 3-Minute Card Quest</h1>
+      </div>
+      <div class="hud-stats">
+        <span class="stat-pill stat-stars" title="Total Gold Stars">⭐ <span id="hudStars">0</span></span>
+        <span class="stat-pill stat-streak" title="Daily Streak">🔥 <span id="hudStreak">0</span>d</span>
+        <span class="stat-pill stat-album" title="Unlocked Cards">🃏 <span id="hudAlbumCount">0/36</span></span>
+      </div>
+    </section>
+
+    <!-- Mode Tabs: Quest vs My Album -->
+    <div class="mode-tabs" role="tablist" aria-label="Quest Mode Switcher">
+      <button id="tabQuestBtn" class="mode-tab active" type="button" role="tab" aria-selected="true">
+        <span>🎮</span>
+        <span data-i18n-en="3-Min Quest" data-i18n-zh-cn="3 分钟闯关" data-i18n-zh-tw="3 分鐘闖關">3-Min Quest</span>
+      </button>
+      <button id="tabAlbumBtn" class="mode-tab" type="button" role="tab" aria-selected="false">
+        <span>📖</span>
+        <span data-i18n-en="My Album" data-i18n-zh-cn="我的集卡册" data-i18n-zh-tw="我的集卡冊">My Album</span>
+        <span id="tabAlbumBadge" class="tab-badge">0/36</span>
+      </button>
+    </div>
+
+    <!-- PANEL 1: 3-Minute Quest Game -->
+    <section id="questPanel" class="quest-panel">
+      <div id="questTopicPicker" class="topic-picker" aria-label="Choose Quest Topic"></div>
+
+      <div class="stage-card">
+        <div class="progress-bar-wrap">
+          <div id="starsTrack" class="stars-track" aria-label="Quest Progress">
+            <span class="star-slot">⭐</span>
+            <span class="star-slot">⭐</span>
+            <span class="star-slot">⭐</span>
+            <span class="star-slot">⭐</span>
+            <span class="star-slot">⭐</span>
+          </div>
+          <span id="stepCounter" class="step-counter">Word 1 / 5</span>
+        </div>
+
+        <div id="questStageBody" aria-live="polite">
+          <p style="text-align:center;color:#64748b;font-weight:700;padding:32px 0;">Loading cards…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: My Album Collection -->
+    <section id="albumPanel" class="album-panel">
+      <div class="stage-card">
+        <div class="album-header">
+          <strong id="albumSummaryText" style="font-size:17px;color:#065f46;">📖 My Card Album · 0 / 36 Unlocked</strong>
+          <div class="album-progress-bar" aria-hidden="true">
+            <div id="albumProgressFill" class="album-progress-fill"></div>
+          </div>
+        </div>
+        <div id="albumFilterRow" class="topic-picker" style="justify-content:flex-start;margin-bottom:16px;"></div>
+        <div id="albumGrid" class="album-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>Trees Pinyin™ Kids Quest</strong> · 100% Free · Saved Automatically on This Device</div>
+    <div><a href="../index.html" style="color:#059669;font-weight:800;text-decoration:none;">🍎 All Kids Cards</a> · <a href="../worksheet/index.html" style="color:#059669;font-weight:800;text-decoration:none;">🖨️ Printable Worksheets</a></div>
+  </footer>
+
+  <!-- Official Trees Pinyin Core Modules -->
+  <script src="../../js/site-nav.js?v=20261223a"></script>
+  <script src="../../js/pinyin-pro.js"></script>
+  <script src="../../js/compiler.js"></script>
+  <script src="../../js/text-utils.js?v=20261218a"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      const CATALOG_URL = '../data/catalog.json';
+      const STORAGE_KEY = 'tp_kids_quest_v1';
+      const ROUND_SIZE = 5;
+
+      const state = {
+        mediaBaseUrl: 'https://media.treespinyin.com/kids/cards/',
+        imageExt: '.webp',
+        topics: [],
+        allCards: [], // { id, zh, en, emoji, topicId, topicIcon, audioUrl_zh, tp, imgUrl }
+        activeTopic: 'mix', // 'mix' or topicId
+        albumFilter: 'all',
+        activeTab: 'quest', // 'quest' | 'album'
+        // Active Round
+        roundCards: [],
+        roundIdx: 0,
+        phase: 'pick', // 'pick' | 'repeat' | 'complete'
+        choices: [],
+        newlyUnlocked: [],
+        // Audio
+        audioCtx: null,
+        activeAudioEl: null,
+        // Persistent Save
+        save: loadSave()
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function todayIso() {
+        return new Date().toISOString().slice(0, 10);
+      }
+
+      function yesterdayIso() {
+        const d = new Date();
+        d.setDate(d.getDate() - 1);
+        return d.toISOString().slice(0, 10);
+      }
+
+      function loadSave() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          return {
+            unlockedIds: Array.isArray(raw.unlockedIds) ? raw.unlockedIds : [],
+            totalStars: Number(raw.totalStars) || 0,
+            streakDays: Number(raw.streakDays) || 0,
+            lastPlayedDate: String(raw.lastPlayedDate || ''),
+            roundsCompleted: Number(raw.roundsCompleted) || 0
+          };
+        } catch {
+          return { unlockedIds: [], totalStars: 0, streakDays: 0, lastPlayedDate: '', roundsCompleted: 0 };
+        }
+      }
+
+      function persistSave() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.save)); } catch {}
+      }
+
+      function getScriptMode() {
+        return (window.TreesSiteNav && typeof window.TreesSiteNav.getScriptMode === 'function')
+          ? window.TreesSiteNav.getScriptMode()
+          : 'trad';
+      }
+
+      function formatZh(zh) {
+        const mode = getScriptMode();
+        if (mode === 'simp') return zh;
+        if (window.TreesTextUtils && typeof window.TreesTextUtils.toTraditional === 'function') {
+          return window.TreesTextUtils.toTraditional(zh);
+        }
+        return zh;
+      }
+
+      function compileTreesPinyin(zh) {
+        try {
+          if (window.pinyinPro && window.TreesCompiler) {
+            const arr = window.pinyinPro.pinyin(zh, { toneType: 'num', type: 'array', v: true });
+            return arr.map(s => window.TreesCompiler.compile(s)).join(' ');
+          }
+        } catch {}
+        return '';
+      }
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // === Web Audio API Synthesized Cheerful Sounds (0 Cost, Zero External Audio Files) ===
+      function getAudioCtx() {
+        if (!state.audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) state.audioCtx = new AC();
+        }
+        if (state.audioCtx && state.audioCtx.state === 'suspended') {
+          state.audioCtx.resume().catch(() => {});
+        }
+        return state.audioCtx;
+      }
+
+      function playChimeSuccess() {
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.065);
+            gain.gain.setValueAtTime(0.001, now + i * 0.065);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + i * 0.065 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.065 + 0.26);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.065);
+            osc.stop(now + i * 0.065 + 0.28);
+          });
+        } catch {}
+      }
+
+      function playSoftNudge() {
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.16);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        } catch {}
+      }
+
+      function playVictoryFanfare() {
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const melody = [
+            { f: 523.25, t: 0.00, d: 0.14 },
+            { f: 659.25, t: 0.12, d: 0.14 },
+            { f: 783.99, t: 0.24, d: 0.14 },
+            { f: 1046.5, t: 0.38, d: 0.42 }
+          ];
+          melody.forEach((n) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(n.f, now + n.t);
+            gain.gain.setValueAtTime(0.001, now + n.t);
+            gain.gain.exponentialRampToValueAtTime(0.22, now + n.t + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + n.t);
+            osc.stop(now + n.t + n.d + 0.05);
+          });
+        } catch {}
+      }
+
+      // === Canvas Confetti Celebration ===
+      let confettiParticles = [];
+      let confettiRaf = null;
+      function launchConfetti(count = 55) {
+        const canvas = $('confettiCanvas');
+        if (!canvas) return;
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const ctx = canvas.getContext('2d');
+        const colors = ['#34D399', '#F59E0B', '#38BDF8', '#FB7185', '#A78BFA', '#FACC15'];
+        for (let i = 0; i < count; i++) {
+          confettiParticles.push({
+            x: window.innerWidth * (0.2 + Math.random() * 0.6),
+            y: window.innerHeight * 0.22,
+            vx: (Math.random() - 0.5) * 11,
+            vy: -Math.random() * 9 - 3,
+            size: 6 + Math.random() * 6,
+            color: colors[i % colors.length],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.22,
+            life: 1.0
+          });
+        }
+        if (confettiRaf) return;
+        const tick = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          confettiParticles = confettiParticles.filter(p => p.life > 0.02 && p.y < canvas.height + 30);
+          for (const p of confettiParticles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.34;
+            p.rot += p.vrot;
+            p.life -= 0.014;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+          if (confettiParticles.length > 0) {
+            confettiRaf = requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            confettiRaf = null;
+          }
+        };
+        confettiRaf = requestAnimationFrame(tick);
+      }
+
+      // === Unified Taiwan Female Mandarin Audio (R2 audioUrl_zh first -> TreesTextUtils.speakTaiwanFemale) ===
+      function speakCard(card, slow = false) {
+        if (!card) return;
+        if (state.activeAudioEl) {
+          try { state.activeAudioEl.pause(); } catch {}
+          state.activeAudioEl = null;
+        }
+        if (card.audioUrl_zh) {
+          try {
+            const a = new Audio(card.audioUrl_zh);
+            a.playbackRate = slow ? 0.75 : 1.0;
+            state.activeAudioEl = a;
+            a.play().catch(() => speakFallbackTts(card.zh, slow));
+            return;
+          } catch {}
+        }
+        speakFallbackTts(card.zh, slow);
+      }
+
+      function speakFallbackTts(zh, slow = false) {
+        if (!zh) return;
+        if (!slow && window.TreesTextUtils && typeof window.TreesTextUtils.speakTaiwanFemale === 'function') {
+          window.TreesTextUtils.speakTaiwanFemale(zh);
+          return;
+        }
+        if (!('speechSynthesis' in window)) return;
+        try {
+          const synth = window.speechSynthesis;
+          synth.cancel();
+          const clean = String(zh).trim();
+          const u = new SpeechSynthesisUtterance(clean.length === 1 ? `${clean}。` : clean);
+          const voices = synth.getVoices() || [];
+          const excludeRe = /\b(male|kangkang|yunxi|yunjian|yunyang|yunjhe|yun-jhe|zhiwei|danny|wanlung|eddy|reed|sandy|grandpa|grandma|flo|shelley|rocko)\b|男聲|男声/i;
+          const isF = (v) => !excludeRe.test(`${v.name || ''} ${v.voiceURI || ''}`);
+          const tw = voices.find(v => /mei[- ]?jia|hsiaochen|hsiaoyu|google 國語/i.test(v.name || '') && isF(v))
+            || voices.find(v => /zh[-_]?tw|cmn[-_]?tw/i.test(v.lang || '') && isF(v))
+            || voices.find(v => /^zh/i.test(v.lang || '') && isF(v));
+          if (tw) { u.voice = tw; u.lang = tw.lang || 'zh-TW'; } else { u.lang = 'zh-TW'; }
+          u.rate = slow ? 0.65 : 0.88;
+          u.pitch = 1.04;
+          synth.speak(u);
+        } catch {}
+      }
+
+      // === Helpers ===
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function artHtml(card, altText) {
+        return `<div class="card-art-box">
+          <img src="${esc(card.imgUrl)}" alt="${esc(altText || card.en)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <span class="card-art-emoji" style="display:none;">${esc(card.emoji || '🌟')}</span>
+        </div>`;
+      }
+
+      function updateHud() {
+        const total = state.allCards.length || 36;
+        const unlocked = state.save.unlockedIds.length;
+        $('hudStars').textContent = String(state.save.totalStars);
+        $('hudStreak').textContent = String(state.save.streakDays);
+        $('hudAlbumCount').textContent = `${unlocked}/${total}`;
+        $('tabAlbumBadge').textContent = `${unlocked}/${total}`;
+      }
+
+      function renderTopicPickers() {
+        const qPicker = $('questTopicPicker');
+        const aFilter = $('albumFilterRow');
+        const questChips = [
+          { id: 'mix', label: '🎲 Mix Quest (5 Words)' },
+          ...state.topics.map(t => ({ id: t.id, label: `${t.icon} ${t.titleEn}` }))
+        ];
+        qPicker.innerHTML = questChips.map(c =>
+          `<button type="button" class="topic-chip${state.activeTopic === c.id ? ' active' : ''}" data-qtopic="${esc(c.id)}">${esc(c.label)}</button>`
+        ).join('');
+
+        const albumChips = [
+          { id: 'all', label: `📚 All (${state.allCards.length})` },
+          ...state.topics.map(t => ({ id: t.id, label: `${t.icon} ${t.titleEn}` }))
+        ];
+        aFilter.innerHTML = albumChips.map(c =>
+          `<button type="button" class="topic-chip${state.albumFilter === c.id ? ' active' : ''}" data-afilter="${esc(c.id)}">${esc(c.label)}</button>`
+        ).join('');
+      }
+
+      // === Start a 5-Word Round (prioritizes uncollected cards so kids fill My Album!) ===
+      function startRound(autoSpeak = false) {
+        const pool = state.activeTopic === 'mix'
+          ? state.allCards
+          : state.allCards.filter(c => c.topicId === state.activeTopic);
+        if (pool.length < 3) return;
+
+        const unlockedSet = new Set(state.save.unlockedIds);
+        const locked = shuffle(pool.filter(c => !unlockedSet.has(c.id)));
+        const unlocked = shuffle(pool.filter(c => unlockedSet.has(c.id)));
+        const picked = [...locked, ...unlocked].slice(0, Math.min(ROUND_SIZE, pool.length));
+
+        state.roundCards = picked;
+        state.roundIdx = 0;
+        state.phase = 'pick';
+        state.newlyUnlocked = [];
+        prepareChoicesForCurrent();
+        renderQuestStage(autoSpeak);
+      }
+
+      function prepareChoicesForCurrent() {
+        const target = state.roundCards[state.roundIdx];
+        const othersPool = state.allCards.filter(c => c.id !== target.id && (state.activeTopic === 'mix' || c.topicId === state.activeTopic));
+        const distractors = shuffle(othersPool.length >= 2 ? othersPool : state.allCards.filter(c => c.id !== target.id)).slice(0, 2);
+        state.choices = shuffle([target, ...distractors]);
+      }
+
+      function updateProgressBar() {
+        const slots = Array.from(document.querySelectorAll('#starsTrack .star-slot'));
+        const completedCount = state.phase === 'complete'
+          ? ROUND_SIZE
+          : (state.phase === 'repeat' ? state.roundIdx + 1 : state.roundIdx);
+        slots.forEach((s, idx) => s.classList.toggle('lit', idx < completedCount));
+        $('stepCounter').textContent = state.phase === 'complete'
+          ? '🎉 5 / 5 Done!'
+          : `Word ${state.roundIdx + 1} / ${state.roundCards.length}`;
+      }
+
+      function renderQuestStage(autoSpeak = false) {
+        updateProgressBar();
+        const body = $('questStageBody');
+        if (!state.roundCards.length) return;
+
+        if (state.phase === 'pick') {
+          const target = state.roundCards[state.roundIdx];
+          body.innerHTML = `
+            <div class="listen-hero">
+              <div class="listen-label">👂 Listen carefully and tap the matching card!</div>
+              <div class="listen-btns">
+                <button type="button" id="questSpeakBtn" class="big-play-btn">🔊 Listen to Word</button>
+                <button type="button" id="questSlowBtn" class="slow-play-btn">🐢 0.75x Slow</button>
+              </div>
+              <div id="questNudge" class="nudge-msg"></div>
+            </div>
+            <div class="choices-grid" id="choicesGrid">
+              ${state.choices.map((c) => `
+                <button type="button" class="choice-card" data-cid="${esc(c.id)}">
+                  ${artHtml(c, c.en)}
+                  <div>
+                    <div class="tp-card-en">${esc(c.en)}</div>
+                    <div class="tp-card-tp">${esc(c.tp)}</div>
+                    <div class="tp-card-hz">${esc(formatZh(c.zh))}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          `;
+          $('questSpeakBtn').addEventListener('click', () => speakCard(target, false));
+          $('questSlowBtn').addEventListener('click', () => speakCard(target, true));
+          $('choicesGrid').addEventListener('click', (ev) => {
+            const btn = ev.target.closest('.choice-card');
+            if (!btn || state.phase !== 'pick') return;
+            handleChoicePick(btn, btn.dataset.cid, target);
+          });
+          if (autoSpeak) setTimeout(() => speakCard(target, false), 220);
+          return;
+        }
+
+        if (state.phase === 'repeat') {
+          const card = state.roundCards[state.roundIdx];
+          const isLast = state.roundIdx >= state.roundCards.length - 1;
+          body.innerHTML = `
+            <div class="repeat-stage">
+              <span class="repeat-badge">⭐ +1 Star! Tap the card &amp; say it out loud!</span>
+              <div id="repeatCardTap" class="repeat-card-box" role="button" tabindex="0" title="Tap to hear pronunciation">
+                ${artHtml(card, card.en)}
+                <div class="tp-card-en">${esc(card.en)}</div>
+                <div class="tp-card-tp">${esc(card.tp)}</div>
+                <div class="tp-card-hz">${esc(formatZh(card.zh))}</div>
+              </div>
+              <div class="repeat-actions">
+                <button type="button" id="repeatSpeakBtn" class="big-play-btn">🔊 Say It Again</button>
+                <button type="button" id="repeatSlowBtn" class="slow-play-btn">🐢 0.75x</button>
+                <button type="button" id="nextWordBtn" class="next-btn">${isLast ? '🎁 Claim Cards!' : 'Next Word →'}</button>
+              </div>
+            </div>
+          `;
+          $('repeatCardTap').addEventListener('click', () => speakCard(card, false));
+          $('repeatSpeakBtn').addEventListener('click', () => speakCard(card, false));
+          $('repeatSlowBtn').addEventListener('click', () => speakCard(card, true));
+          $('nextWordBtn').addEventListener('click', () => {
+            if (isLast) {
+              finishRound();
+            } else {
+              state.roundIdx++;
+              state.phase = 'pick';
+              prepareChoicesForCurrent();
+              renderQuestStage(true);
+            }
+          });
+          return;
+        }
+
+        if (state.phase === 'complete') {
+          const newSet = new Set(state.newlyUnlocked);
+          body.innerHTML = `
+            <div class="complete-stage">
+              <div class="complete-trophy">🏆</div>
+              <h2 class="complete-title">Awesome Quest Complete!</h2>
+              <p class="complete-sub">You earned <strong>+5 ⭐ Gold Stars</strong> and lit up these cards in My Album!</p>
+              <div class="unlocked-row" id="unlockedRow">
+                ${state.roundCards.map(c => `
+                  <button type="button" class="mini-unlocked" data-ucid="${esc(c.id)}">
+                    ${newSet.has(c.id) ? '<span class="new-pill">NEW ✨</span>' : ''}
+                    ${artHtml(c, c.en)}
+                    <div class="tp-card-en">${esc(c.en)}</div>
+                    <div class="tp-card-tp">${esc(c.tp)}</div>
+                    <div class="tp-card-hz">${esc(formatZh(c.zh))}</div>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="repeat-actions">
+                <button type="button" id="playAgainBtn" class="big-play-btn">🚀 Play Next 5 Words</button>
+                <button type="button" id="goAlbumBtn" class="next-btn">📖 Open My Album</button>
+              </div>
+            </div>
+          `;
+          $('unlockedRow').addEventListener('click', (ev) => {
+            const btn = ev.target.closest('.mini-unlocked');
+            if (!btn) return;
+            const c = state.allCards.find(x => x.id === btn.dataset.ucid);
+            if (c) speakCard(c, false);
+          });
+          $('playAgainBtn').addEventListener('click', () => startRound(true));
+          $('goAlbumBtn').addEventListener('click', () => switchTab('album'));
+        }
+      }
+
+      function handleChoicePick(btn, pickedId, target) {
+        const nudge = $('questNudge');
+        if (pickedId === target.id) {
+          btn.classList.add('correct');
+          if (nudge) {
+            nudge.className = 'nudge-msg good';
+            nudge.textContent = '🎉 Yay! Great listening!';
+          }
+          playChimeSuccess();
+          launchConfetti(42);
+          state.save.totalStars += 1;
+          persistSave();
+          updateHud();
+          setTimeout(() => {
+            state.phase = 'repeat';
+            renderQuestStage(false);
+            speakCard(target, false);
+          }, 560);
+        } else {
+          // Gentle zero-penalty retry: shake + soft nudge + replay target audio
+          btn.classList.remove('wrong');
+          void btn.offsetWidth;
+          btn.classList.add('wrong');
+          playSoftNudge();
+          if (nudge) {
+            nudge.className = 'nudge-msg';
+            nudge.textContent = '😊 Almost! Listen again and try another card 👂';
+          }
+          setTimeout(() => speakCard(target, false), 320);
+        }
+      }
+
+      function finishRound() {
+        const unlockedSet = new Set(state.save.unlockedIds);
+        const newly = [];
+        for (const c of state.roundCards) {
+          if (!unlockedSet.has(c.id)) {
+            unlockedSet.add(c.id);
+            newly.push(c.id);
+          }
+        }
+        state.save.unlockedIds = Array.from(unlockedSet);
+        state.save.totalStars += 5; // Round completion bonus
+        state.save.roundsCompleted += 1;
+
+        const t = todayIso();
+        if (state.save.lastPlayedDate !== t) {
+          state.save.streakDays = (state.save.lastPlayedDate === yesterdayIso())
+            ? (state.save.streakDays + 1)
+            : 1;
+          state.save.lastPlayedDate = t;
+        }
+        persistSave();
+        state.newlyUnlocked = newly;
+        state.phase = 'complete';
+        updateHud();
+        renderAlbum();
+        renderQuestStage(false);
+        playVictoryFanfare();
+        launchConfetti(95);
+      }
+
+      // === My Album Renderer ===
+      function renderAlbum() {
+        const unlockedSet = new Set(state.save.unlockedIds);
+        const total = state.allCards.length;
+        const count = state.save.unlockedIds.length;
+        const pct = total ? Math.round((count / total) * 100) : 0;
+
+        $('albumSummaryText').textContent = `📖 My Card Album · ${count} / ${total} Unlocked (${pct}%)`;
+        $('albumProgressFill').style.width = `${pct}%`;
+
+        const list = state.albumFilter === 'all'
+          ? state.allCards
+          : state.allCards.filter(c => c.topicId === state.albumFilter);
+
+        $('albumGrid').innerHTML = list.map((c) => {
+          const isUnlocked = unlockedSet.has(c.id);
+          if (!isUnlocked) {
+            return `
+              <div class="album-card locked" data-aid="${esc(c.id)}" aria-label="Locked card">
+                <div class="card-art-box">
+                  <img src="${esc(c.imgUrl)}" alt="Locked card" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+                  <span class="card-art-emoji" style="display:none;">${esc(c.emoji || '🌟')}</span>
+                  <span class="lock-qmark" aria-hidden="true">?</span>
+                </div>
+                <div class="locked-label">🔒 Play Quest to Unlock</div>
+              </div>
+            `;
+          }
+          return `
+            <button type="button" class="album-card" data-aid="${esc(c.id)}" title="Tap to hear Mandarin pronunciation">
+              <span class="album-spk-dot" aria-hidden="true">🔊</span>
+              ${artHtml(c, c.en)}
+              <div class="tp-card-en">${esc(c.en)}</div>
+              <div class="tp-card-tp">${esc(c.tp)}</div>
+              <div class="tp-card-hz">${esc(formatZh(c.zh))}</div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function switchTab(tab) {
+        state.activeTab = tab;
+        const isQuest = tab === 'quest';
+        $('tabQuestBtn').classList.toggle('active', isQuest);
+        $('tabQuestBtn').setAttribute('aria-selected', isQuest ? 'true' : 'false');
+        $('tabAlbumBtn').classList.toggle('active', !isQuest);
+        $('tabAlbumBtn').setAttribute('aria-selected', !isQuest ? 'true' : 'false');
+        $('questPanel').classList.toggle('hidden', !isQuest);
+        $('albumPanel').classList.toggle('active', !isQuest);
+        if (!isQuest) renderAlbum();
+      }
+
+      // === Event Wiring ===
+      $('tabQuestBtn').addEventListener('click', () => switchTab('quest'));
+      $('tabAlbumBtn').addEventListener('click', () => switchTab('album'));
+
+      $('questTopicPicker').addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.topic-chip');
+        if (!btn) return;
+        state.activeTopic = btn.dataset.qtopic || 'mix';
+        renderTopicPickers();
+        startRound(true);
+      });
+
+      $('albumFilterRow').addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.topic-chip');
+        if (!btn) return;
+        state.albumFilter = btn.dataset.afilter || 'all';
+        renderTopicPickers();
+        renderAlbum();
+      });
+
+      $('albumGrid').addEventListener('click', (ev) => {
+        const cardBtn = ev.target.closest('button.album-card');
+        if (!cardBtn) return;
+        const c = state.allCards.find(x => x.id === cardBtn.dataset.aid);
+        if (!c) return;
+        document.querySelectorAll('.album-card.playing').forEach(el => el.classList.remove('playing'));
+        cardBtn.classList.add('playing');
+        setTimeout(() => cardBtn.classList.remove('playing'), 900);
+        speakCard(c, false);
+      });
+
+      window.addEventListener('tp-lang-change', () => {
+        renderQuestStage(false);
+        renderAlbum();
+      });
+
+      // === Boot: Load Existing Kids Catalog & Topic JSONs ===
+      async function init() {
+        try {
+          const catRes = await fetch(CATALOG_URL);
+          const catalog = await catRes.json();
+          state.mediaBaseUrl = catalog.mediaBaseUrl || state.mediaBaseUrl;
+          state.imageExt = catalog.imageExt || '.webp';
+          state.topics = Array.isArray(catalog.topics) ? catalog.topics : [];
+
+          const topicJsons = await Promise.all(
+            state.topics.map(t => fetch('../' + String(t.dataUrl || '').replace(/^\.\//, '')).then(r => r.json()))
+          );
+          const cards = [];
+          topicJsons.forEach((tj, idx) => {
+            const topic = state.topics[idx];
+            (tj.cards || []).forEach(c => {
+              cards.push({
+                id: c.id,
+                zh: c.zh,
+                en: c.en,
+                emoji: c.emoji || '🌟',
+                topicId: topic.id,
+                topicIcon: topic.icon,
+                audioUrl_zh: c.audioUrl_zh || '',
+                tp: compileTreesPinyin(c.zh),
+                imgUrl: `${state.mediaBaseUrl}${c.id}${state.imageExt}`
+              });
+            });
+          });
+          state.allCards = cards;
+          updateHud();
+          renderTopicPickers();
+          renderAlbum();
+          startRound(false);
+        } catch (err) {
+          $('questStageBody').innerHTML = '<p style="text-align:center;color:#dc2626;font-weight:700;">Could not load kids cards. Please refresh.</p>';
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
