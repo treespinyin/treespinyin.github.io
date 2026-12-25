@@ -4,7 +4,19 @@
   const CATALOG_URL = '../data/dialogues/catalog.json';
   const LEXICON_URL = '../data/mnemonics.json';
   const TONE_CHAINS_URL = '../data/tone_chains.json';
+  const MASTERED_KEY = 'tp_dialogues_mastered_v1';
   const HAS_ZH = /[\u4e00-\u9fff]/;
+
+  function loadMasteredScenes() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(MASTERED_KEY) || '{}');
+      return (raw && typeof raw === 'object') ? raw : {};
+    } catch { return {}; }
+  }
+
+  function saveMasteredScenes(obj) {
+    try { localStorage.setItem(MASTERED_KEY, JSON.stringify(obj)); } catch {}
+  }
 
   const state = {
     catalog: null,
@@ -20,6 +32,14 @@
     isPlayingAll: false,
     playSessionId: 0,
     activeAudioEl: null,
+    // Sight-Read & Roleplay Challenge Mode
+    mode: 'study', // 'study' | 'sight-read' | 'roleplay'
+    revealedLines: new Set(),
+    nailedLines: new Set(),
+    roleplayRunning: false,
+    roleplayPausedIdx: -1,
+    celebratedSceneKey: '',
+    mastered: loadMasteredScenes(),
     // Lexicon & tone chains (lazy loaded)
     lexiconMap: null, // hanzi (simp & trad) -> entry
     enLexiconMap: null, // normalized english word -> entry[]
@@ -47,6 +67,16 @@
   const elTogglePyBtn = $('togglePyBtn');
   const elToggleEnBtn = $('toggleEnBtn');
   const elChatBody = $('chatBody');
+  const elModeBar = $('dialogueModeBar');
+  const elModeProgressPill = $('modeProgressPill');
+  const elSceneMasteredBadge = $('sceneMasteredBadge');
+  const elSrCompleteModal = $('srCompleteModal');
+  const elCloseSrCompleteModal = $('closeSrCompleteModal');
+  const elSrCompleteTitle = $('srCompleteTitle');
+  const elSrCompleteSub = $('srCompleteSub');
+  const elSrShareBtn = $('srShareBtn');
+  const elSrNextSceneBtn = $('srNextSceneBtn');
+  const elSrDoneBtn = $('srDoneBtn');
 
   // Word Modal refs
   const elWordModal = $('wordModal');
@@ -391,6 +421,8 @@
   function stopPlayback() {
     state.playSessionId++;
     state.isPlayingAll = false;
+    state.roleplayRunning = false;
+    state.roleplayPausedIdx = -1;
     if (state.activeAudioEl) {
       try {
         state.activeAudioEl.pause();
@@ -401,13 +433,25 @@
     if ('speechSynthesis' in window) {
       try { window.speechSynthesis.cancel(); } catch {}
     }
-    elChatBody.querySelectorAll('.msg-row.active-speaking').forEach((row) => {
-      row.classList.remove('active-speaking');
+    elChatBody.querySelectorAll('.msg-row.active-speaking, .msg-row.roleplay-turn').forEach((row) => {
+      row.classList.remove('active-speaking', 'roleplay-turn');
     });
     updatePlayAllButton();
   }
 
   function updatePlayAllButton() {
+    if (state.mode === 'roleplay') {
+      if (state.roleplayRunning || state.roleplayPausedIdx >= 0) {
+        elPlayAllBtn.textContent = '⏹ Stop Roleplay';
+        elPlayAllBtn.classList.remove('primary');
+        elPlayAllBtn.classList.add('playing');
+      } else {
+        elPlayAllBtn.textContent = '🎭 Start Roleplay (Act as B)';
+        elPlayAllBtn.classList.remove('playing');
+        elPlayAllBtn.classList.add('primary');
+      }
+      return;
+    }
     if (state.isPlayingAll) {
       elPlayAllBtn.textContent = '⏹ Stop Playback';
       elPlayAllBtn.classList.remove('primary');
@@ -496,7 +540,52 @@
     }
   }
 
+  async function runRoleplayFrom(startIdx) {
+    const dlg = state.activeDialogue;
+    if (!dlg || !Array.isArray(dlg.lines) || !dlg.lines.length) return;
+    const mySession = ++state.playSessionId;
+    state.roleplayRunning = true;
+    state.roleplayPausedIdx = -1;
+    updatePlayAllButton();
+
+    for (let i = startIdx; i < dlg.lines.length; i++) {
+      if (mySession !== state.playSessionId || state.mode !== 'roleplay') return;
+      const sp = String(dlg.lines[i].speaker || 'A').toUpperCase() === 'B' ? 'B' : 'A';
+      if (sp === 'A') {
+        await playLineAsync(dlg.lines[i], i, mySession);
+        if (mySession !== state.playSessionId) return;
+        await new Promise((r) => setTimeout(r, 340));
+      } else {
+        // Pause on B's turn and spotlight their Trees Pinyin card
+        state.roleplayPausedIdx = i;
+        updatePlayAllButton();
+        renderActiveDialogue();
+        const rowEl = elChatBody.querySelector(`.msg-row[data-line-idx="${i}"]`);
+        if (rowEl && typeof rowEl.scrollIntoView === 'function') {
+          rowEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        return;
+      }
+    }
+
+    if (mySession === state.playSessionId) {
+      state.roleplayRunning = false;
+      state.roleplayPausedIdx = -1;
+      updatePlayAllButton();
+      checkSceneCompletion();
+    }
+  }
+
   async function playFullDialogue() {
+    if (state.mode === 'roleplay') {
+      if (state.roleplayRunning || state.roleplayPausedIdx >= 0) {
+        stopPlayback();
+        renderActiveDialogue();
+        return;
+      }
+      runRoleplayFrom(0);
+      return;
+    }
     if (state.isPlayingAll) {
       stopPlayback();
       return;
@@ -740,9 +829,10 @@
 
       const itemsHtml = scenes.map((d) => {
         const isActive = book.id === state.activeBookId && d.id === state.activeDialogueId;
+        const isDone = Boolean(state.mastered[`${book.id}/${d.id}`]);
         return `
           <button class="scene-item${isActive ? ' active' : ''}" type="button" data-book-id="${escHtml(book.id)}" data-dlg-id="${escHtml(d.id)}">
-            <span class="scene-cat">${escHtml(d.category || d.level || '')}</span>
+            <span class="scene-cat">${escHtml(d.category || d.level || '')}${isDone ? '<span class="scene-mastered-dot" title="Sight-Read Cleared">🏆</span>' : ''}</span>
             <span class="scene-en">${escHtml(d.titleEn)}</span>
             <span class="scene-zh">${escHtml(convertDisplayScript(d.titleZh || ''))}</span>
           </button>`;
@@ -763,6 +853,92 @@
       : '<p style="font-size:13px;color:#64748b;text-align:center;padding:16px 0;">No matching dialogues found.</p>';
   }
 
+  function getCurrentSceneKey() {
+    return (state.activeBookId && state.activeDialogueId) ? `${state.activeBookId}/${state.activeDialogueId}` : '';
+  }
+
+  function getTargetLineIndices() {
+    const lines = (state.activeDialogue && Array.isArray(state.activeDialogue.lines)) ? state.activeDialogue.lines : [];
+    if (state.mode === 'roleplay') {
+      const bIdx = lines.map((l, i) => (String(l.speaker || 'A').toUpperCase() === 'B' ? i : -1)).filter(i => i >= 0);
+      return bIdx.length ? bIdx : lines.map((_, i) => i);
+    }
+    return lines.map((_, i) => i);
+  }
+
+  function updateModeProgressUI() {
+    const key = getCurrentSceneKey();
+    const isMastered = Boolean(key && state.mastered[key]);
+    if (elSceneMasteredBadge) {
+      elSceneMasteredBadge.style.display = isMastered ? 'inline-flex' : 'none';
+    }
+    if (elModeBar) {
+      elModeBar.querySelectorAll('.mode-pill').forEach((btn) => {
+        const on = btn.dataset.dmode === state.mode;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    elStagePanel.classList.toggle('mode-sight-read', state.mode === 'sight-read');
+    elStagePanel.classList.toggle('mode-roleplay', state.mode === 'roleplay');
+
+    if (elModeProgressPill) {
+      if (state.mode === 'study') {
+        elModeProgressPill.classList.remove('visible');
+      } else {
+        const targets = getTargetLineIndices();
+        const done = targets.filter(i => state.nailedLines.has(i)).length;
+        const lbl = state.mode === 'roleplay' ? `🎭 B-Lines: ${done} / ${targets.length}` : `✅ ${done} / ${targets.length}`;
+        elModeProgressPill.textContent = lbl;
+        elModeProgressPill.classList.add('visible');
+      }
+    }
+    updatePlayAllButton();
+  }
+
+  function checkSceneCompletion() {
+    if (state.mode === 'study') return;
+    const targets = getTargetLineIndices();
+    if (!targets.length) return;
+    const done = targets.filter(i => state.nailedLines.has(i)).length;
+    if (done < targets.length) return;
+
+    const key = getCurrentSceneKey();
+    if (!key) return;
+    state.mastered[key] = { mode: state.mode, ts: Date.now() };
+    saveMasteredScenes(state.mastered);
+    updateModeProgressUI();
+    renderCatalog(elSceneSearch.value);
+
+    if (state.celebratedSceneKey !== `${key}|${state.mode}`) {
+      state.celebratedSceneKey = `${key}|${state.mode}`;
+      if (elSrCompleteTitle) {
+        elSrCompleteTitle.textContent = state.mode === 'roleplay'
+          ? 'You just roleplayed this whole Mandarin dialogue as Speaker B!'
+          : 'You just spoke this whole Mandarin dialogue by sight!';
+      }
+      if (elSrCompleteSub) {
+        const title = state.activeDialogue ? state.activeDialogue.titleEn : '';
+        elSrCompleteSub.textContent = `${title} · ${done}/${targets.length} nailed · 🏆 Scene badge saved on this device!`;
+      }
+      if (elSrCompleteModal) elSrCompleteModal.classList.add('open');
+    }
+  }
+
+  function goToNextScene() {
+    if (!state.catalog || !Array.isArray(state.catalog.books)) return;
+    const flat = [];
+    for (const b of state.catalog.books) {
+      for (const d of (b.dialogues || [])) flat.push({ bookId: b.id, dlgId: d.id });
+    }
+    const curIdx = flat.findIndex(x => x.bookId === state.activeBookId && x.dlgId === state.activeDialogueId);
+    const next = flat[(curIdx + 1) % flat.length];
+    if (next) {
+      if (elSrCompleteModal) elSrCompleteModal.classList.remove('open');
+      selectDialogue(next.bookId, next.dlgId);
+    }
+  }
+
   // Render Dialogue Chat Bubbles
   function renderActiveDialogue() {
     const dlg = state.activeDialogue;
@@ -777,7 +953,11 @@
     const lines = Array.isArray(dlg.lines) ? dlg.lines : [];
     const rowsHtml = lines.map((line, idx) => {
       const sp = String(line.speaker || 'A').toUpperCase() === 'B' ? 'B' : 'A';
-      const displayName = line.name ? `${sp} · ${line.name}` : `Speaker ${sp}`;
+      const isInteractiveLine = state.mode === 'sight-read' || (state.mode === 'roleplay' && sp === 'B');
+      const isRevealed = !isInteractiveLine || state.revealedLines.has(idx);
+      const isNailed = state.nailedLines.has(idx);
+      const isRpTurn = state.mode === 'roleplay' && state.roleplayPausedIdx === idx;
+
       const tokens = (Array.isArray(line.words) && line.words.length > 0)
         ? line.words
         : segmentChineseLine(line.zh || '');
@@ -795,21 +975,47 @@
         const comp = compileZhToken(clean);
         const dispZh = convertDisplayScript(clean);
         return `
-          <button class="word-token" type="button" data-word="${escHtml(clean)}" title="Tap for audio & memory trick">
+          <button class="word-token" type="button" data-word="${escHtml(clean)}" title="Tap for audio & memory hint">
             <span class="tok-tp">${escHtml(comp.tp)}</span>
             <span class="tok-py">${escHtml(comp.py)}</span>
             <span class="tok-hz">${escHtml(dispZh)}</span>
           </button>`;
       }).join('');
 
+      const rowClasses = [
+        'msg-row',
+        `speaker-${sp}`,
+        isInteractiveLine ? (isRevealed ? 'revealed' : 'masked') : '',
+        isNailed ? 'nailed' : '',
+        isRpTurn ? 'roleplay-turn' : ''
+      ].filter(Boolean).join(' ');
+
+      const rpBannerHtml = isRpTurn
+        ? `<div class="roleplay-turn-banner">🎤 Your turn (Speaker B)! Read Trees Pinyin aloud, then tap Check Audio</div>`
+        : '';
+
+      let srActionsHtml = '';
+      if (isInteractiveLine) {
+        const nailedLabel = isNailed
+          ? '✅ Nailed!'
+          : (isRpTurn ? '✅ Nailed it! → Continue' : '✅ Nailed it!');
+        srActionsHtml = `
+          <div class="sr-actions-row">
+            <button type="button" class="sr-btn check-audio" data-sr-check="${idx}">🔊 Check Audio</button>
+            ${isRevealed ? `<button type="button" class="sr-btn nailed-btn${isNailed ? ' done' : ''}" data-sr-nail="${idx}">${nailedLabel}</button>` : ''}
+          </div>`;
+      }
+
       return `
-        <div class="msg-row speaker-${sp}" data-line-idx="${idx}">
+        <div class="${rowClasses}" data-line-idx="${idx}">
           <div class="avatar" aria-hidden="true">${sp}</div>
           <div class="msg-content">
+            ${rpBannerHtml}
             <div class="bubble-wrap">
               <div class="bubble">
                 <div class="bubble-en">${renderClickableEnglish(line.en || '', idx)}</div>
-                <div class="ruby-line">${tokensHtml}</div>
+                <div class="ruby-line" data-reveal-idx="${idx}">${tokensHtml}</div>
+                ${srActionsHtml}
               </div>
               <button class="line-play-btn" type="button" data-play-idx="${idx}" title="Play this line">🔊</button>
             </div>
@@ -819,6 +1025,7 @@
 
     elChatBody.innerHTML = rowsHtml;
     syncVisibilityClasses();
+    updateModeProgressUI();
   }
 
   function syncVisibilityClasses() {
@@ -855,6 +1062,10 @@
     state.activeBookId = bookId;
     state.activeDialogueId = dlg.id;
     state.activeDialogue = dlg;
+    state.revealedLines = new Set();
+    state.nailedLines = new Set();
+    state.roleplayPausedIdx = -1;
+    state.celebratedSceneKey = '';
 
     renderCatalog(elSceneSearch.value);
     renderActiveDialogue();
@@ -908,7 +1119,103 @@
     syncVisibilityClasses();
   });
 
+  if (elModeBar) {
+    elModeBar.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('.mode-pill[data-dmode]');
+      if (!btn) return;
+      const nextMode = btn.dataset.dmode;
+      if (nextMode === state.mode) return;
+      stopPlayback();
+      state.mode = nextMode;
+      state.revealedLines = new Set();
+      state.nailedLines = new Set();
+      state.roleplayPausedIdx = -1;
+      state.celebratedSceneKey = '';
+      if (nextMode !== 'study') {
+        state.showTp = true;
+        state.showEn = true;
+      }
+      renderActiveDialogue();
+    });
+  }
+
+  if (elCloseSrCompleteModal) elCloseSrCompleteModal.addEventListener('click', () => elSrCompleteModal.classList.remove('open'));
+  if (elSrDoneBtn) elSrDoneBtn.addEventListener('click', () => elSrCompleteModal.classList.remove('open'));
+  if (elSrCompleteModal) {
+    elSrCompleteModal.addEventListener('click', (ev) => {
+      if (ev.target === elSrCompleteModal) elSrCompleteModal.classList.remove('open');
+    });
+  }
+  if (elSrNextSceneBtn) elSrNextSceneBtn.addEventListener('click', goToNextScene);
+  if (elSrShareBtn) {
+    elSrShareBtn.addEventListener('click', () => {
+      const title = state.activeDialogue ? state.activeDialogue.titleEn : 'Mandarin Dialogue';
+      const txt = `🌳 I just spoke "${title}" in Mandarin by sight using Trees Pinyin™! Try it free: ${window.location.href}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => {
+          elSrShareBtn.textContent = '✅ Copied!';
+          setTimeout(() => { elSrShareBtn.textContent = '📤 Share'; }, 2000);
+        }).catch(() => {});
+      }
+    });
+  }
+
   elChatBody.addEventListener('click', (ev) => {
+    // Sight-Read / Roleplay: Check Audio button -> play audio + auto-reveal Hanzi
+    const srCheckBtn = ev.target.closest('[data-sr-check]');
+    if (srCheckBtn) {
+      const idx = Number(srCheckBtn.dataset.srCheck);
+      const line = state.activeDialogue && state.activeDialogue.lines && state.activeDialogue.lines[idx];
+      if (line) {
+        const keepRpIdx = state.roleplayPausedIdx;
+        const keepRpRun = state.roleplayRunning;
+        stopPlayback();
+        if (state.mode === 'roleplay' && keepRpIdx === idx) {
+          state.roleplayPausedIdx = keepRpIdx;
+          state.roleplayRunning = keepRpRun;
+        }
+        state.revealedLines.add(idx);
+        renderActiveDialogue();
+        const mySession = ++state.playSessionId;
+        playLineAsync(line, idx, mySession);
+      }
+      return;
+    }
+
+    // Sight-Read / Roleplay: Nailed it! check-in button
+    const srNailBtn = ev.target.closest('[data-sr-nail]');
+    if (srNailBtn) {
+      const idx = Number(srNailBtn.dataset.srNail);
+      const wasRpTurn = (state.mode === 'roleplay' && state.roleplayPausedIdx === idx);
+      if (wasRpTurn) {
+        state.nailedLines.add(idx);
+        state.roleplayPausedIdx = -1;
+        renderActiveDialogue();
+        checkSceneCompletion();
+        if (state.activeDialogue && idx + 1 < state.activeDialogue.lines.length) {
+          runRoleplayFrom(idx + 1);
+        }
+      } else {
+        if (state.nailedLines.has(idx)) {
+          state.nailedLines.delete(idx);
+        } else {
+          state.nailedLines.add(idx);
+        }
+        renderActiveDialogue();
+        checkSceneCompletion();
+      }
+      return;
+    }
+
+    // Clicking blurred Hanzi/Pinyin line reveals it first before opening word lookup
+    const maskedRow = ev.target.closest('.msg-row.masked');
+    if (maskedRow && ev.target.closest('.ruby-line')) {
+      const idx = Number(maskedRow.dataset.lineIdx);
+      state.revealedLines.add(idx);
+      renderActiveDialogue();
+      return;
+    }
+
     const playBtn = ev.target.closest('.line-play-btn');
     if (playBtn) {
       const idx = Number(playBtn.dataset.playIdx);

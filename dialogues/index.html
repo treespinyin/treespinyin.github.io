@@ -744,6 +744,187 @@
       .tok-hz { font-size: 19px; }
       .control-bar { top: 52px; padding: 10px 12px; }
     }
+
+    /* === Sight-Read Challenge & Roleplay Mode Styles === */
+    .mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 10px;
+      padding: 8px 12px;
+      background: #f8fcf9;
+      border: 1.5px solid #cde5d2;
+      border-radius: 14px;
+    }
+    .mode-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mode-pill {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mode-pill:hover { border-color: #16a34a; color: #14532d; background: #f0fdf4; }
+    .mode-pill.active {
+      background: linear-gradient(135deg, #15803d, #22c55e);
+      border-color: #15803d;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+    }
+    .mode-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mode-progress-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #065f46;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .mode-progress-pill.visible { display: inline-flex; }
+    .mastered-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      color: #b45309;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .scene-mastered-dot {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 13px;
+      vertical-align: middle;
+    }
+
+    /* Sight-Read & Roleplay blurred Hanzi/Pinyin + Spotlight Trees Pinyin */
+    .stage-panel.mode-sight-read .tok-tp,
+    .stage-panel.mode-roleplay .msg-row.speaker-B .tok-tp {
+      font-size: 16.5px;
+      font-weight: 900;
+      font-style: italic;
+      color: #059669;
+    }
+    .msg-row.masked .tok-hz,
+    .msg-row.masked .tok-py {
+      filter: blur(5.5px);
+      opacity: 0.42;
+      user-select: none;
+      transition: filter 0.22s ease, opacity 0.22s ease;
+    }
+    .msg-row.masked .ruby-line {
+      cursor: pointer;
+    }
+    .msg-row.revealed .tok-hz,
+    .msg-row.revealed .tok-py {
+      filter: none;
+      opacity: 1;
+      transition: filter 0.22s ease, opacity 0.22s ease;
+    }
+    .msg-row.nailed .bubble {
+      border-color: #34d399;
+      background: #f0fdf4;
+    }
+    .msg-row.roleplay-turn .bubble {
+      border: 2.5px solid #f59e0b;
+      background: #fffbeb;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+    }
+    .roleplay-turn-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .sr-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.12);
+    }
+    .sr-btn {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+    .sr-btn:hover { border-color: #16a34a; background: #f0fdf4; color: #14532d; }
+    .sr-btn.check-audio {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+    .sr-btn.check-audio:hover { background: #dbeafe; border-color: #3b82f6; }
+    .sr-btn.nailed-btn {
+      background: linear-gradient(135deg, #10b981, #34d399);
+      border-color: #059669;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.24);
+    }
+    .sr-btn.nailed-btn.done {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+      box-shadow: none;
+    }
+
+    /* Completion Celebration Modal */
+    .sr-complete-card {
+      max-width: 440px;
+      text-align: center;
+      padding: 28px 24px 24px;
+    }
+    .sr-complete-icon { font-size: 54px; line-height: 1; margin-bottom: 10px; }
+    .sr-complete-title { margin: 0 0 8px; font-size: 21px; font-weight: 900; color: #065f46; line-height: 1.3; }
+    .sr-complete-sub { margin: 0 0 18px; font-size: 14.5px; color: #475569; font-weight: 600; }
+    .sr-complete-btns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
@@ -791,8 +972,21 @@
         <h1 class="dialogue-title">
           <span id="dialogueTitleEn">Loading…</span>
           <span id="dialogueTitleZh" class="dialogue-title-zh"></span>
+          <span id="sceneMasteredBadge" class="mastered-badge" style="display:none;">🏆 Cleared</span>
         </h1>
         <p id="dialogueScenario" class="dialogue-scenario" style="display:none;"></p>
+      </div>
+
+      <!-- Mode Switcher Bar: Study / Sight-Read / Roleplay -->
+      <div class="mode-bar" id="dialogueModeBar" role="tablist" aria-label="Practice Mode">
+        <div class="mode-pills">
+          <button type="button" class="mode-pill active" data-dmode="study" role="tab" aria-selected="true">📖 Study</button>
+          <button type="button" class="mode-pill" data-dmode="sight-read" role="tab" aria-selected="false">👀 Sight-Read</button>
+          <button type="button" class="mode-pill" data-dmode="roleplay" role="tab" aria-selected="false">🎭 Roleplay (B)</button>
+        </div>
+        <div class="mode-progress-wrap">
+          <span id="modeProgressPill" class="mode-progress-pill">✅ 0 / 0</span>
+        </div>
       </div>
 
       <!-- Top Control Bar -->
@@ -848,6 +1042,21 @@
     </div>
   </div>
 
+  <!-- Sight-Read / Roleplay Scene Completion Celebration Modal -->
+  <div id="srCompleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="srCompleteTitle">
+    <div class="modal-card sr-complete-card">
+      <button id="closeSrCompleteModal" class="modal-close" type="button" aria-label="Close">×</button>
+      <div class="sr-complete-icon">🎉</div>
+      <h2 id="srCompleteTitle" class="sr-complete-title">You just spoke this whole Mandarin dialogue by sight!</h2>
+      <p id="srCompleteSub" class="sr-complete-sub">Scene badge saved on this device.</p>
+      <div class="sr-complete-btns">
+        <button id="srShareBtn" class="sr-btn check-audio" type="button">📤 Share</button>
+        <button id="srNextSceneBtn" class="sr-btn nailed-btn" type="button">➡ Next Scene</button>
+        <button id="srDoneBtn" class="sr-btn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div><strong>Copyright © 2026 Trees Pinyin™ / Cui Gang.</strong> All rights reserved.</div>
     <div style="margin-top:4px;font-size:12px;color:#64748b;">Character stroke &amp; etymology data powered by open-source <a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener noreferrer" style="color:#1b5e20;">Make Me a Hanzi</a> &amp; <a href="https://github.com/dong-chinese/chinese-lexicon" target="_blank" rel="noopener noreferrer" style="color:#1b5e20;">Dong Chinese chinese-lexicon</a>.</div>
@@ -859,6 +1068,6 @@
   <script src="../js/text-utils.js?v=20261218a"></script>
   <script src="../js/compiler.js"></script>
   <script src="../js/etymology-loader.js?v=20261219b"></script>
-  <script src="./dialogues.js?v=20261223a"></script>
+  <script src="./dialogues.js?v=20261225a"></script>
 </body>
 </html>
