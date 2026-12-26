@@ -17,6 +17,7 @@
     kids:      { en: '🍎 Kids Cards',    'zh-CN': '🍎 儿童卡片', 'zh-TW': '🍎 兒童卡片' },
     stories:   { en: '📚 Storybooks',    'zh-CN': '📚 动画绘本', 'zh-TW': '📚 動畫繪本' },
     classics:  { en: '📜 Classics',      'zh-CN': '📜 古诗经典', 'zh-TW': '📜 古詩經典' },
+    videos:    { en: '🎬 Videos',        'zh-CN': '🎬 视频教程', 'zh-TW': '🎬 影片教學' },
     funhub:    { en: '🔥 Challenges',    'zh-CN': '🔥 趣味挑战', 'zh-TW': '🔥 趣味挑戰' },
     more:      { en: '✨ More ▾',        'zh-CN': '✨ 更多 ▾',   'zh-TW': '✨ 更多 ▾' }
   };
