@@ -5,9 +5,9 @@
   "count": 31,
   "categories": {
     "Start Here": 4,
-    "Daily & Holidays": 21,
-    "Kids & Stories": 3,
-    "Memory & Vocab": 3
+    "Daily & Holidays": 5,
+    "Kids & Stories": 6,
+    "Memory & Vocab": 16
   },
   "videos": [
     {
@@ -20,7 +20,7 @@
       "id": "Y5A84WuFvSc",
       "title": "Say \"Merry Christmas\" & \"Happy New Year\" in Chinese in 3 Seconds! 🎄✨ #shorts",
       "published": "2026-12-25T23:39:38+00:00",
-      "category": "Start Here"
+      "category": "Daily & Holidays"
     },
     {
       "id": "dssC7Z9Tsng",
@@ -44,25 +44,25 @@
       "id": "ZmCi2H9U7Ok",
       "title": "ChangeFliesToTheMoon Full 16x9",
       "published": "2026-12-19T01:48:04+00:00",
-      "category": "Daily & Holidays"
+      "category": "Kids & Stories"
     },
     {
       "id": "nmpHMZfHdJ4",
       "title": "HavocInThePeachGarden Full 16x9",
       "published": "2026-12-19T01:29:19+00:00",
-      "category": "Daily & Holidays"
+      "category": "Kids & Stories"
     },
     {
       "id": "aX6xHiPBoSI",
       "title": "NuwaMendsTheSky Full 16x9",
       "published": "2026-12-19T01:22:36+00:00",
-      "category": "Daily & Holidays"
+      "category": "Kids & Stories"
     },
     {
       "id": "cx4Yj0b4Qk0",
       "title": "NezhaConquersTheSea Full 16x9",
       "published": "2026-12-12T20:51:27+00:00",
-      "category": "Daily & Holidays"
+      "category": "Kids & Stories"
     },
     {
       "id": "wd5CTLP5mpc",
@@ -86,19 +86,19 @@
       "id": "DX1Mr3fxec4",
       "title": "You can say Chinese with Trees Pinyin.",
       "published": "2026-09-13T02:59:52+00:00",
-      "category": "Daily & Holidays"
+      "category": "Start Here"
     },
     {
       "id": "YVrgvZhO9Os",
       "title": "Happy kids are quite lovely.",
       "published": "2026-09-10T20:29:14+00:00",
-      "category": "Kids & Stories"
+      "category": "Memory & Vocab"
     },
     {
       "id": "PKLR3BPRgYw",
       "title": "Another type video of 'Tired IN Chinese'.",
       "published": "2026-09-08T23:08:52+00:00",
-      "category": "Daily & Holidays"
+      "category": "Memory & Vocab"
     },
     {
       "id": "SM0stZu6iVU",
@@ -116,13 +116,13 @@
       "id": "vs2cMTwP_Do",
       "title": "'your /yours' IN Chinese.",
       "published": "",
-      "category": "Daily & Holidays"
+      "category": "Memory & Vocab"
     },
     {
       "id": "7w7yth4Pbyg",
       "title": "It/He/She/Him/Her IN Chinese.",
       "published": "",
-      "category": "Daily & Holidays"
+      "category": "Memory & Vocab"
     },
     {
       "id": "vZNSkUIqLXs",
@@ -134,13 +134,13 @@
       "id": "sIGHiP3e9tY",
       "title": "Like",
       "published": "",
-      "category": "Daily & Holidays"
+      "category": "Memory & Vocab"
     },
     {
       "id": "G2_BAxsqrT0",
       "title": "BBQ in Chinese",
       "published": "",
-      "category": "Daily & Holidays"
+      "category": "Memory & Vocab"
     },
     {
       "id": "0JSQNLfxo40",
@@ -152,13 +152,13 @@
       "id": "RRNgDysqTxU",
       "title": "Use sound in 'kawaii' to practice Chinese pronunciation 'May' .",
       "published": "",
-      "category": "Daily & Holidays"
+      "category": "Memory & Vocab"
     },
     {
       "id": "pa5ACu3qLP8",
       "title": "Cute",
       "published": "",
-      "category": "Daily & Holidays"
+      "category": "Memory & Vocab"
     },
     {
       "id": "SMxT127EQng",
@@ -170,31 +170,31 @@
       "id": "7q1XnNE5d_k",
       "title": "Mapo Tofu video created by google Flow",
       "published": "",
-      "category": "Daily & Holidays"
+      "category": "Memory & Vocab"
     },
     {
       "id": "I5YgHEkPmRk",
       "title": "Learn Mapo Tofu with one easy sentence.",
       "published": "",
-      "category": "Daily & Holidays"
+      "category": "Memory & Vocab"
     },
     {
       "id": "TU_BZCe9sqU",
       "title": "Mapo Tofu",
       "published": "",
-      "category": "Daily & Holidays"
+      "category": "Memory & Vocab"
     },
     {
       "id": "luzMTiJW14o",
       "title": "From",
       "published": "",
-      "category": "Daily & Holidays"
+      "category": "Memory & Vocab"
     },
     {
       "id": "DczmHNl3Sx0",
       "title": "You can speak Chinese already. From",
       "published": "",
-      "category": "Daily & Holidays"
+      "category": "Memory & Vocab"
     }
   ]
 }

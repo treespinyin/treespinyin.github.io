@@ -37,13 +37,25 @@ CAT_DAILY = "Daily & Holidays"
 
 def classify_video(title: str) -> str:
     t = (title or "").lower()
-    if any(k in t for k in ("kids", "story", "stories", "bedtime", "deer", "monkey", "legend")):
+    # 1. Animated Kids Stories & Classic Myths
+    if any(k in t for k in (
+        "bedtime", "story", "stories", "myth", "myths", "deer", "monkey", "legend",
+        "nezha", "nuwa", "changefliestothemoon", "peachgarden", "cartoon", "animation", "storybook"
+    )):
         return CAT_KIDS
-    if any(k in t for k in ("sounds like", "mnemonic", "memory", "vocab")):
-        return CAT_MEMORY
-    if any(k in t for k in ("3 seconds", "60 seconds", "master", "tone", "hack", "beginner")):
+    # 2. Holidays & Daily Greetings
+    if any(k in t for k in (
+        "christmas", "new year", "holiday", "festival", "good morning", "good night",
+        "hello", "你好", "每逢佳节", "thank you"
+    )):
+        return CAT_DAILY
+    # 3. Core Onboarding / Start Here
+    if any(k in t for k in ("3 seconds", "60 seconds", "master trees pinyin", "tone", "hack", "beginner", "with trees pinyin")):
         return CAT_START
-    return CAT_DAILY
+    # 4. Digital-Human Vocabulary & Sound-Alike Memory Explanations (default for word lessons)
+    if any(k in t for k in ("sounds like", "mnemonic", "memory", "vocab", "in chinese", "pronunciation", "tofu", "sentence")):
+        return CAT_MEMORY
+    return CAT_MEMORY
 
 
 def load_existing() -> dict:
