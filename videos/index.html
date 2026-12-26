@@ -218,6 +218,52 @@
       box-shadow: 0 8px 20px rgba(220, 38, 38, 0.24);
     }
 
+    /* Filter Tabs for Latest Videos Wall */
+    .vid-filter-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 0 0 18px;
+    }
+    .vid-filter-tab {
+      border: 1.5px solid #cde3d3;
+      background: #f8fcf9;
+      color: #1f3d28;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.14s ease;
+    }
+    .vid-filter-tab:hover {
+      border-color: var(--green-bright);
+      background: #eef7f0;
+      color: var(--green-dark);
+    }
+    .vid-filter-tab.active {
+      background: linear-gradient(135deg, #1b5e20, #2e7d32);
+      border-color: #1b5e20;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.22);
+    }
+    .vid-tab-cnt {
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.08);
+    }
+    .vid-filter-tab.active .vid-tab-cnt {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
     /* Auto-Sync Latest Videos 3-Column Lite Embed Wall */
     .latest-wall-grid {
       display: grid;
@@ -353,6 +399,8 @@
         <h2 class="vid-title" data-i18n-en="Latest Videos" data-i18n-zh-cn="最新视频" data-i18n-zh-tw="最新影片">Latest Videos</h2>
       </div>
 
+      <div class="vid-filter-tabs" id="videoFilterTabs" role="tablist" aria-label="Filter videos by category"></div>
+
       <div class="latest-wall-grid" id="latestVideosGrid" aria-live="polite">
         <p style="grid-column:1/-1;text-align:center;color:#64748b;font-weight:600;padding:24px 0;">Loading latest videos…</p>
       </div>
@@ -427,34 +475,85 @@
         wrap.appendChild(iframe);
       });
 
-      // 2. Load data/youtube-feed.json (auto-updated daily by GitHub Actions) into 3-column Lite Embed wall
+      // 2. Load data/youtube-feed.json (all historical + daily RSS) into 3-column Lite Embed wall with instant Category Filter Tabs
       const latestGrid = document.getElementById('latestVideosGrid');
+      const filterTabsEl = document.getElementById('videoFilterTabs');
+      const CATEGORY_ORDER = [
+        { id: 'All', label: 'All' },
+        { id: 'Start Here', label: 'Start Here' },
+        { id: 'Memory & Vocab', label: 'Memory & Vocab' },
+        { id: 'Daily & Holidays', label: 'Daily & Holidays' },
+        { id: 'Kids & Stories', label: 'Kids & Stories' }
+      ];
+      let allFeedVideos = [];
+      let activeCategory = 'All';
+
+      function renderVideoFilterTabs() {
+        if (!filterTabsEl) return;
+        const counts = { All: allFeedVideos.length };
+        allFeedVideos.forEach((v) => {
+          const c = v.category || 'Daily & Holidays';
+          counts[c] = (counts[c] || 0) + 1;
+        });
+        filterTabsEl.innerHTML = CATEGORY_ORDER.map((cat) => {
+          const n = counts[cat.id] || 0;
+          const on = activeCategory === cat.id;
+          return `<button type="button" class="vid-filter-tab${on ? ' active' : ''}" data-vcat="${esc(cat.id)}" role="tab" aria-selected="${on ? 'true' : 'false'}">
+            <span>${esc(cat.label)}</span>
+            <span class="vid-tab-cnt">${n}</span>
+          </button>`;
+        }).join('');
+      }
+
+      function renderLatestVideosWall() {
+        if (!latestGrid) return;
+        const filtered = activeCategory === 'All'
+          ? allFeedVideos
+          : allFeedVideos.filter((v) => (v.category || 'Daily & Holidays') === activeCategory);
+        if (!filtered.length) {
+          latestGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;font-weight:600;padding:18px 0;">No videos in this category yet.</p>';
+          return;
+        }
+        latestGrid.innerHTML = filtered.map((v) => {
+          const id = String(v.id || '').trim();
+          const title = String(v.title || 'Trees Pinyin Video').trim();
+          const dateStr = v.published ? String(v.published).slice(0, 10) : '';
+          return `
+            <article class="vid-card">
+              <div class="embed-16x9" data-yt-id="${esc(id)}" data-yt-title="${esc(title)}">
+                <button type="button" class="lite-poster-btn" aria-label="Play ${esc(title)}">
+                  <img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg" alt="${esc(title)}" loading="lazy">
+                  <span class="lite-play-circle" aria-hidden="true"></span>
+                </button>
+              </div>
+              <h3 class="vid-card-title" title="${esc(title)}">${esc(title)}</h3>
+              ${dateStr ? `<div class="vid-card-date">${esc(dateStr)}</div>` : ''}
+            </article>
+          `;
+        }).join('');
+      }
+
+      if (filterTabsEl) {
+        filterTabsEl.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('.vid-filter-tab[data-vcat]');
+          if (!btn) return;
+          activeCategory = btn.dataset.vcat || 'All';
+          renderVideoFilterTabs();
+          renderLatestVideosWall();
+        });
+      }
+
       if (latestGrid) {
         fetch('../data/youtube-feed.json', { cache: 'no-cache' })
           .then((r) => (r.ok ? r.json() : null))
           .then((data) => {
-            const list = (data && Array.isArray(data.videos)) ? data.videos : [];
-            if (!list.length) {
+            allFeedVideos = (data && Array.isArray(data.videos)) ? data.videos : [];
+            if (!allFeedVideos.length) {
               latestGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;">Visit our YouTube channel below to watch all videos.</p>';
               return;
             }
-            latestGrid.innerHTML = list.map((v) => {
-              const id = String(v.id || '').trim();
-              const title = String(v.title || 'Trees Pinyin Video').trim();
-              const dateStr = v.published ? String(v.published).slice(0, 10) : '';
-              return `
-                <article class="vid-card">
-                  <div class="embed-16x9" data-yt-id="${esc(id)}" data-yt-title="${esc(title)}">
-                    <button type="button" class="lite-poster-btn" aria-label="Play ${esc(title)}">
-                      <img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg" alt="${esc(title)}" loading="lazy">
-                      <span class="lite-play-circle" aria-hidden="true"></span>
-                    </button>
-                  </div>
-                  <h3 class="vid-card-title" title="${esc(title)}">${esc(title)}</h3>
-                  ${dateStr ? `<div class="vid-card-date">${esc(dateStr)}</div>` : ''}
-                </article>
-              `;
-            }).join('');
+            renderVideoFilterTabs();
+            renderLatestVideosWall();
           })
           .catch(() => {
             latestGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;">Visit our YouTube channel below to watch all videos.</p>';
