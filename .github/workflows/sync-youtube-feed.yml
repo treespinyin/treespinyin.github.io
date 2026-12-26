@@ -1,0 +1,37 @@
+name: Sync YouTube Videos RSS Feed
+
+on:
+  schedule:
+    # Run once every day at 08:00 UTC
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Fetch YouTube RSS to data/youtube-feed.json
+        run: python3 scripts/fetch_youtube_feed.py
+
+      - name: Commit and push if videos changed
+        run: |
+          if git diff --quiet data/youtube-feed.json; then
+            echo "No new YouTube videos."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/youtube-feed.json
+          git commit -m "Auto-sync YouTube RSS feed (data/youtube-feed.json)"
+          git push

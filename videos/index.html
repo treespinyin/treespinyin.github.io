@@ -218,17 +218,39 @@
       box-shadow: 0 8px 20px rgba(220, 38, 38, 0.24);
     }
 
-    /* Auto-Sync Latest Videos Playlist */
-    .latest-player-wrap {
-      max-width: 820px;
-      margin: 0 auto;
+    /* Auto-Sync Latest Videos 3-Column Lite Embed Wall */
+    .latest-wall-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
-    .playlist-tip {
-      margin: 12px 0 0;
-      text-align: center;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--muted);
+    .latest-wall-grid .vid-card {
+      padding: 10px 10px 13px;
+      gap: 9px;
+    }
+    .latest-wall-grid .lite-play-circle {
+      width: 52px;
+      height: 52px;
+    }
+    .latest-wall-grid .lite-play-circle::after {
+      border-top-width: 9px;
+      border-bottom-width: 9px;
+      border-left-width: 15px;
+    }
+    .latest-wall-grid .vid-card-title {
+      font-size: 14.5px;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .vid-card-date {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      padding: 0 2px;
+      margin-top: auto;
     }
 
     /* Optional Extra Topic Playlists (auto-rendered when configured in EXTRA_PLAYLISTS) */
@@ -255,10 +277,13 @@
     .site-footer a { color: var(--green-dark); text-decoration: none; font-weight: 700; }
     .site-footer a:hover { text-decoration: underline; }
 
+    @media (max-width: 900px) {
+      .latest-wall-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 720px) {
       .videos-wrap { padding: 0 12px 44px; margin-top: 14px; }
       .vid-section { padding: 18px 14px 20px; border-radius: 18px; }
-      .start-grid, .extra-playlists-grid { grid-template-columns: 1fr; gap: 14px; }
+      .start-grid, .latest-wall-grid, .extra-playlists-grid { grid-template-columns: 1fr; gap: 14px; }
       .cta-btn { width: 100%; font-size: 14.5px; padding: 12px 18px; }
     }
   </style>
@@ -321,27 +346,15 @@
       </div>
     </section>
 
-    <!-- Section 2: Latest Videos (Zero-Maintenance Auto-Sync YouTube Uploads Playlist) -->
+    <!-- Section 2: Latest Videos (Auto-Synced Daily via GitHub Actions RSS -> data/youtube-feed.json) -->
     <section class="vid-section" aria-label="Latest Videos">
       <div class="vid-sec-hdr">
-        <div class="vid-eyebrow" data-i18n-en="📺 Auto-Updated Channel Feed" data-i18n-zh-cn="📺 频道自动同步" data-i18n-zh-tw="📺 頻道自動同步">📺 Auto-Updated Channel Feed</div>
+        <div class="vid-eyebrow" data-i18n-en="📺 Auto-Updated Channel Feed" data-i18n-zh-cn="📺 每日自动同步" data-i18n-zh-tw="📺 每日自動同步">📺 Auto-Updated Channel Feed</div>
         <h2 class="vid-title" data-i18n-en="Latest Videos" data-i18n-zh-cn="最新视频" data-i18n-zh-tw="最新影片">Latest Videos</h2>
       </div>
 
-      <div class="latest-player-wrap">
-        <div class="embed-16x9">
-          <iframe
-            src="https://www.youtube.com/embed/videoseries?list=UUP4hwf2HxtAgRvm_rhcglkw&rel=0&modestbranding=1"
-            title="Trees Pinyin Latest Videos Playlist"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
-        </div>
-        <p class="playlist-tip" data-i18n-en="Click the playlist icon in the top-right corner of the player to browse all videos." data-i18n-zh-cn="点击播放器右上角的播放列表图标，即可浏览频道全部视频。" data-i18n-zh-tw="點擊播放器右上角的播放清單圖示，即可瀏覽頻道全部影片。">
-          Click the playlist icon in the top-right corner of the player to browse all videos.
-        </p>
+      <div class="latest-wall-grid" id="latestVideosGrid" aria-live="polite">
+        <p style="grid-column:1/-1;text-align:center;color:#64748b;font-weight:600;padding:24px 0;">Loading latest videos…</p>
       </div>
 
       <div class="cta-row">
@@ -388,28 +401,67 @@
         // 在这里按上面的格式添加 { title: '...', listId: 'PL...' } 即可自动生效
       ];
 
-      // 1. Lite Embed click-to-play handler (instant page load, zero YouTube chrome until clicked)
-      const coreGrid = document.getElementById('coreVideosGrid');
-      if (coreGrid) {
-        coreGrid.addEventListener('click', (ev) => {
-          const btn = ev.target.closest('.lite-poster-btn');
-          if (!btn) return;
-          const wrap = btn.closest('.embed-16x9[data-yt-id]');
-          if (!wrap) return;
-          const ytId = wrap.dataset.ytId;
-          const ytTitle = wrap.dataset.ytTitle || 'Trees Pinyin Video';
-          const iframe = document.createElement('iframe');
-          iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`;
-          iframe.title = ytTitle;
-          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-          iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-          iframe.allowFullscreen = true;
-          wrap.innerHTML = '';
-          wrap.appendChild(iframe);
-        });
+      // 1. Unified Lite Embed click-to-play handler for both Start Here & Latest Videos wall
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
-      // 2. Auto-render any configured EXTRA_PLAYLISTS
+      document.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('.lite-poster-btn');
+        if (!btn) return;
+        const wrap = btn.closest('.embed-16x9[data-yt-id]');
+        if (!wrap) return;
+        const ytId = wrap.dataset.ytId;
+        const ytTitle = wrap.dataset.ytTitle || 'Trees Pinyin Video';
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1`;
+        iframe.title = ytTitle;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.allowFullscreen = true;
+        wrap.innerHTML = '';
+        wrap.appendChild(iframe);
+      });
+
+      // 2. Load data/youtube-feed.json (auto-updated daily by GitHub Actions) into 3-column Lite Embed wall
+      const latestGrid = document.getElementById('latestVideosGrid');
+      if (latestGrid) {
+        fetch('../data/youtube-feed.json', { cache: 'no-cache' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            const list = (data && Array.isArray(data.videos)) ? data.videos : [];
+            if (!list.length) {
+              latestGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;">Visit our YouTube channel below to watch all videos.</p>';
+              return;
+            }
+            latestGrid.innerHTML = list.map((v) => {
+              const id = String(v.id || '').trim();
+              const title = String(v.title || 'Trees Pinyin Video').trim();
+              const dateStr = v.published ? String(v.published).slice(0, 10) : '';
+              return `
+                <article class="vid-card">
+                  <div class="embed-16x9" data-yt-id="${esc(id)}" data-yt-title="${esc(title)}">
+                    <button type="button" class="lite-poster-btn" aria-label="Play ${esc(title)}">
+                      <img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg" alt="${esc(title)}" loading="lazy">
+                      <span class="lite-play-circle" aria-hidden="true"></span>
+                    </button>
+                  </div>
+                  <h3 class="vid-card-title" title="${esc(title)}">${esc(title)}</h3>
+                  ${dateStr ? `<div class="vid-card-date">${esc(dateStr)}</div>` : ''}
+                </article>
+              `;
+            }).join('');
+          })
+          .catch(() => {
+            latestGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;">Visit our YouTube channel below to watch all videos.</p>';
+          });
+      }
+
+      // 3. Auto-render any configured EXTRA_PLAYLISTS
       if (Array.isArray(EXTRA_PLAYLISTS) && EXTRA_PLAYLISTS.length > 0) {
         const sec = document.getElementById('extraPlaylistsSection');
         const grid = document.getElementById('extraPlaylistsGrid');
