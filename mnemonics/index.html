@@ -715,7 +715,7 @@
       .detail-trick-box { font-size: 16px; }
     }
 
-    /* Essential Everyday Phrases Showcase inside Memory Hints */
+    /* 365 Daily Mandarin Phrases Showcase inside Memory Hints */
     .mn-phrases-box {
       background: var(--surface);
       border: 1.5px solid #cde5d2;
@@ -726,11 +726,17 @@
     }
     .mn-phrases-top {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 10px;
+    }
+    .mn-phrases-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .mn-phrases-title {
       margin: 0;
@@ -738,10 +744,91 @@
       font-weight: 800;
       color: var(--green);
     }
-    .mn-phrases-sub {
-      font-size: 13px;
-      color: var(--muted);
+    .mn-d365-prog {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #166534;
+      background: #e8f7ec;
+      border: 1px solid #bbf7d0;
+      border-radius: 999px;
+      padding: 2px 9px;
     }
+    .mn-d365-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 220px;
+      max-width: 300px;
+    }
+    .mn-d365-search {
+      width: 100%;
+      padding: 6px 11px;
+      border: 1px solid #c6e2cc;
+      border-radius: 999px;
+      background: #f9fdf9;
+      font-size: 13px;
+      color: #0f172a;
+      outline: none;
+    }
+    .mn-d365-search:focus { border-color: #16a34a; background: #ffffff; }
+    .mn-today-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(135deg, #f0fdf4 0%, #fefce8 100%);
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+    }
+    .mn-today-info { flex: 1 1 260px; min-width: 0; }
+    .mn-today-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #b45309;
+      margin-bottom: 2px;
+    }
+    .mn-today-main {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .mn-today-en { font-size: 14.5px; font-weight: 800; color: #0f172a; }
+    .mn-today-tp { font-size: 15px; font-weight: 900; font-style: italic; color: #15803d; }
+    .mn-today-hz { font-size: 14.5px; font-weight: 700; color: #334155; }
+    .mn-today-hint {
+      font-size: 12.5px;
+      color: #475569;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+    .mn-today-hint u { text-decoration-color: #16a34a; text-underline-offset: 2px; color: #14532d; }
+    .mn-today-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .mn-today-btn {
+      border: 1px solid #bbf7d0;
+      background: #ffffff;
+      color: #166534;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mn-today-btn:hover { background: #dcfce7; border-color: #16a34a; }
+    .mn-today-btn.done { background: #16a34a; color: #ffffff; border-color: #16a34a; }
     .mn-hp-tabs {
       display: flex;
       align-items: center;
@@ -781,25 +868,86 @@
       min-width: 0;
     }
     .mn-hp-card:hover { background: #effaf2; border-color: #22c55e; transform: translateY(-1px); }
-    .mn-hp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .mn-hp-card.learned { background: #f2fbf4; border-color: #86efac; }
+    .mn-hp-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .mn-hp-card-left { display: flex; align-items: baseline; gap: 6px; min-width: 0; flex-wrap: wrap; }
+    .mn-hp-day {
+      font-size: 11px;
+      font-weight: 800;
+      color: #15803d;
+      background: #dcfce7;
+      border-radius: 6px;
+      padding: 1px 5px;
+      flex-shrink: 0;
+    }
     .mn-hp-en { font-size: 14px; font-weight: 800; color: #0f172a; line-height: 1.3; }
+    .mn-hp-card-acts { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .mn-hp-check {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #64748b;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mn-hp-check:hover { border-color: #16a34a; color: #166534; }
+    .mn-hp-check.done { background: #16a34a; border-color: #16a34a; color: #ffffff; }
     .mn-hp-spk { flex-shrink: 0; font-size: 13px; opacity: 0.78; }
     .mn-hp-mid { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .mn-hp-tp { font-size: 15px; font-weight: 900; font-style: italic; color: #15803d; }
     .mn-hp-hz { font-size: 14px; font-weight: 700; color: #334155; }
+    .mn-hp-py { font-size: 12px; color: #64748b; }
+    .mn-hp-hint-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      border-top: 1px dashed #d8eadc;
+      padding-top: 5px;
+      margin-top: 1px;
+    }
     .mn-hp-hint {
       font-size: 12.5px;
       line-height: 1.42;
       color: #475569;
-      border-top: 1px dashed #d8eadc;
-      padding-top: 5px;
-      margin-top: 1px;
       word-break: break-word;
+      flex: 1 1 auto;
     }
     .mn-hp-hint u { text-decoration-color: #16a34a; text-underline-offset: 2px; color: #14532d; }
+    .mn-hp-ed-btn {
+      flex-shrink: 0;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mn-hp-ed-btn:hover { border-color: #16a34a; color: #15803d; }
+    .mn-hp-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .mn-hp-more-btn {
+      border: 1px solid #16a34a;
+      background: #ffffff;
+      color: #166534;
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mn-hp-more-btn:hover { background: #16a34a; color: #ffffff; }
     @media (max-width: 640px) {
       .mn-hp-grid { grid-template-columns: 1fr; }
       .mn-phrases-box { padding: 13px 12px; }
+      .mn-d365-search-wrap { max-width: 100%; }
     }
   </style>
 </head>
@@ -860,21 +1008,33 @@
       <nav class="az-bar" id="azBar" aria-label="A to Z Dictionary Index"></nav>
     </section>
 
-    <!-- Essential Everyday Survival Phrases Showcase (50 Spoken Phrases) -->
-    <section class="mn-phrases-box" id="mnPhrasesBox" aria-label="Essential Everyday Mandarin Phrases">
+    <!-- 365 Daily Mandarin Phrases Showcase -->
+    <section class="mn-phrases-box" id="mnPhrasesBox" aria-label="365 Daily Mandarin Phrases">
       <div class="mn-phrases-top">
-        <h2 class="mn-phrases-title" id="mnPhrasesTitle">🗣️ Essential Everyday Phrases (86 Spoken Phrases)</h2>
-        <span class="mn-phrases-sub">Tap any phrase to hear Taiwan Mandarin &amp; remember it with vivid English sound-alike hints</span>
+        <div class="mn-phrases-title-wrap">
+          <h2 class="mn-phrases-title" id="mnPhrasesTitle">🗓️ 365 Daily Mandarin Phrases</h2>
+          <span class="mn-d365-prog" id="mnD365Prog">✅ 0 / 365 Learned</span>
+        </div>
+        <div class="mn-d365-search-wrap">
+          <input type="search" id="mnD365Search" class="mn-d365-search" placeholder="Search 365 phrases, 汉字, or #001..." aria-label="Search 365 daily phrases">
+        </div>
       </div>
-      <div class="mn-hp-tabs" id="mnHpTabs" role="tablist" aria-label="Phrase categories">
+      <div class="mn-today-bar" id="mnTodayBar" style="display:none;"></div>
+      <div class="mn-hp-tabs" id="mnHpTabs" role="tablist" aria-label="Daily 365 categories">
         <button type="button" class="mn-hp-tab active" data-hp-cat="greetings" role="tab" aria-selected="true">👋 Greetings</button>
         <button type="button" class="mn-hp-tab" data-hp-cat="daily" role="tab" aria-selected="false">💬 Daily Talk</button>
         <button type="button" class="mn-hp-tab" data-hp-cat="dining" role="tab" aria-selected="false">🍜 Dining</button>
-        <button type="button" class="mn-hp-tab" data-hp-cat="travel" role="tab" aria-selected="false">🧭 Travel</button>
-        <button type="button" class="mn-hp-tab" data-hp-cat="reactions" role="tab" aria-selected="false">✨ Reactions</button>
-        <button type="button" class="mn-hp-tab" id="mnHpAllTab" data-hp-cat="all" role="tab" aria-selected="false">📋 All 86</button>
+        <button type="button" class="mn-hp-tab" data-hp-cat="shopping" role="tab" aria-selected="false">🛍️ Shopping</button>
+        <button type="button" class="mn-hp-tab" data-hp-cat="travel" role="tab" aria-selected="false">🧭 Travel &amp; Hotel</button>
+        <button type="button" class="mn-hp-tab" data-hp-cat="feelings" role="tab" aria-selected="false">😊 Feelings</button>
+        <button type="button" class="mn-hp-tab" data-hp-cat="help" role="tab" aria-selected="false">🆘 Help</button>
+        <button type="button" class="mn-hp-tab" data-hp-cat="wishes" role="tab" aria-selected="false">🎉 Wishes</button>
+        <button type="button" class="mn-hp-tab" id="mnHpAllTab" data-hp-cat="all" role="tab" aria-selected="false">📋 All 365</button>
       </div>
       <div class="mn-hp-grid" id="mnHpGrid"></div>
+      <div class="mn-hp-more-wrap" id="mnHpMoreWrap" style="display:none;">
+        <button type="button" class="mn-hp-more-btn" id="mnHpMoreBtn">Show More</button>
+      </div>
     </section>
 
     <!-- Status & Top Pagination -->
@@ -1021,14 +1181,49 @@
     (function () {
       const grid = document.getElementById('mnHpGrid');
       const tabs = document.getElementById('mnHpTabs');
+      const searchEl = document.getElementById('mnD365Search');
+      const progEl = document.getElementById('mnD365Prog');
+      const todayBar = document.getElementById('mnTodayBar');
+      const moreWrap = document.getElementById('mnHpMoreWrap');
+      const moreBtn = document.getElementById('mnHpMoreBtn');
       if (!grid || !tabs) return;
+
+      const LEARNED_KEY = 'tp_daily365_learned_v1';
+      const PAGE_SIZE = 24;
       let items = [];
       let activeCat = 'greetings';
+      let queryText = '';
+      let visibleLimit = PAGE_SIZE;
+      let todayDay = 1;
+      const editionState = new Map(); // id -> 'strict' | 'easy'
+
+      function loadLearned() {
+        try {
+          const arr = JSON.parse(localStorage.getItem(LEARNED_KEY) || '[]');
+          return new Set(Array.isArray(arr) ? arr : []);
+        } catch { return new Set(); }
+      }
+      const learnedSet = loadLearned();
+      function saveLearned() {
+        try { localStorage.setItem(LEARNED_KEY, JSON.stringify(Array.from(learnedSet))); } catch {}
+      }
+
+      function escHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
 
       function getMode() {
         return (window.TreesSiteNav && typeof window.TreesSiteNav.getScriptMode === 'function')
           ? window.TreesSiteNav.getScriptMode()
           : 'trad';
+      }
+
+      function getDayOfYear() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const diff = now - start;
+        const day = Math.floor(diff / 86400000);
+        return Math.max(1, Math.min(365, day || 1));
       }
 
       function speakPhrase(zh) {
@@ -1055,31 +1250,104 @@
         } catch {}
       }
 
+      function updateProgress() {
+        if (progEl) progEl.textContent = `✅ ${learnedSet.size} / ${items.length || 365} Learned`;
+      }
+
+      function renderToday() {
+        if (!todayBar || !items.length) return;
+        const item = items.find(it => it.day === todayDay) || items[0];
+        if (!item) return;
+        const mode = getMode();
+        const dispHz = mode === 'simp' ? item.hanzi : (item.hanzi_trad || item.hanzi);
+        const hintHtml = (item.strict && item.strict.html) || (item.easy && item.easy.html) || '';
+        const isDone = learnedSet.has(item.id);
+        const dayStr = String(item.day).padStart(3, '0');
+        todayBar.style.display = 'flex';
+        todayBar.innerHTML = `
+          <div class="mn-today-info">
+            <div class="mn-today-kicker">🌟 Today's Phrase · Day #${dayStr} of ${items.length}</div>
+            <div class="mn-today-main">
+              <span class="mn-today-en">${escHtml(item.english)}</span>
+              <span class="mn-today-tp">${escHtml(item.trees_pinyin)}</span>
+              <span class="mn-today-hz">${escHtml(dispHz)}</span>
+            </div>
+            ${hintHtml ? `<div class="mn-today-hint">💡 ${hintHtml}</div>` : ''}
+          </div>
+          <div class="mn-today-actions">
+            <button type="button" class="mn-today-btn" data-today-act="speak" data-zh="${escHtml(item.hanzi)}">🔊 Listen</button>
+            <button type="button" class="mn-today-btn${isDone ? ' done' : ''}" data-today-act="toggle" data-id="${escHtml(item.id)}">${isDone ? '✅ Learned' : '○ Mark Learned'}</button>
+            <button type="button" class="mn-today-btn" data-today-act="random" title="Show another daily phrase">🎲</button>
+          </div>`;
+      }
+
       function render() {
         if (!items.length) return;
         const mode = getMode();
-        const filtered = activeCat === 'all' ? items : items.filter(it => it.category === activeCat);
-        grid.innerHTML = filtered.map((it) => {
-          const dispHz = mode === 'simp' ? it.hanzi : (it.trad || it.hanzi);
-          const hintHtml = (it.easy && it.easy.html) ? it.easy.html : '';
-          return `<button type="button" class="mn-hp-card" data-zh="${it.hanzi}">
+        const q = queryText.trim().toLowerCase();
+        const filtered = items.filter((it) => {
+          if (!q && activeCat !== 'all' && it.category !== activeCat) return false;
+          if (!q) return true;
+          const dayNum = `#${String(it.day).padStart(3, '0')} ${it.day}`;
+          const hay = `${dayNum} ${it.english} ${it.hanzi} ${it.hanzi_trad || ''} ${it.pinyin || ''} ${it.trees_pinyin || ''} ${it.scene || ''}`.toLowerCase();
+          return hay.includes(q);
+        });
+
+        const shown = filtered.slice(0, visibleLimit);
+        if (!shown.length) {
+          grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:#64748b;padding:18px 0;font-size:13.5px;">No matching phrases found in 365 Daily Phrases.</div>`;
+          if (moreWrap) moreWrap.style.display = 'none';
+          return;
+        }
+
+        grid.innerHTML = shown.map((it) => {
+          const dispHz = mode === 'simp' ? it.hanzi : (it.hanzi_trad || it.hanzi);
+          const curEd = editionState.get(it.id) || 'strict';
+          const hintHtml = (curEd === 'easy' && it.easy && it.easy.html)
+            ? it.easy.html
+            : ((it.strict && it.strict.html) || (it.easy && it.easy.html) || '');
+          const isDone = learnedSet.has(it.id);
+          const dayStr = String(it.day).padStart(3, '0');
+          const hasAltEd = !it.same_as_strict && it.easy && it.strict && it.easy.html !== it.strict.html;
+          const edBtnHtml = hasAltEd
+            ? `<button type="button" class="mn-hp-ed-btn" data-ed-id="${escHtml(it.id)}" title="Switch Strict / Easy memory hint">${curEd === 'strict' ? 'Strict ⇄' : 'Easy ⇄'}</button>`
+            : '';
+          return `<div class="mn-hp-card${isDone ? ' learned' : ''}" role="button" tabindex="0" data-zh="${escHtml(it.hanzi)}" data-id="${escHtml(it.id)}">
             <div class="mn-hp-card-top">
-              <span class="mn-hp-en">${it.english}</span>
-              <span class="mn-hp-spk" aria-hidden="true">🔊</span>
+              <div class="mn-hp-card-left">
+                <span class="mn-hp-day">#${dayStr}</span>
+                <span class="mn-hp-en">${escHtml(it.english)}</span>
+              </div>
+              <div class="mn-hp-card-acts">
+                <button type="button" class="mn-hp-check${isDone ? ' done' : ''}" data-check-id="${escHtml(it.id)}" title="Mark as learned">${isDone ? '✓' : '○'}</button>
+                <span class="mn-hp-spk" aria-hidden="true">🔊</span>
+              </div>
             </div>
             <div class="mn-hp-mid">
-              <span class="mn-hp-tp">${it.trees_pinyin}</span>
-              <span class="mn-hp-hz">${dispHz}</span>
+              <span class="mn-hp-tp">${escHtml(it.trees_pinyin)}</span>
+              <span class="mn-hp-hz">${escHtml(dispHz)}</span>
+              ${it.pinyin ? `<span class="mn-hp-py">${escHtml(it.pinyin)}</span>` : ''}
             </div>
-            ${hintHtml ? `<div class="mn-hp-hint">💡 ${hintHtml}</div>` : ''}
-          </button>`;
+            ${hintHtml ? `<div class="mn-hp-hint-row"><div class="mn-hp-hint">💡 ${hintHtml}</div>${edBtnHtml}</div>` : ''}
+          </div>`;
         }).join('');
+
+        if (moreWrap && moreBtn) {
+          const remaining = filtered.length - shown.length;
+          if (remaining > 0) {
+            moreWrap.style.display = 'flex';
+            moreBtn.textContent = `Show More (${remaining} remaining)`;
+          } else {
+            moreWrap.style.display = 'none';
+          }
+        }
       }
 
       tabs.addEventListener('click', (ev) => {
         const btn = ev.target.closest('.mn-hp-tab');
         if (!btn) return;
         activeCat = btn.dataset.hpCat || 'greetings';
+        visibleLimit = PAGE_SIZE;
         tabs.querySelectorAll('.mn-hp-tab').forEach((b) => {
           const on = b === btn;
           b.classList.toggle('active', on);
@@ -1088,26 +1356,98 @@
         render();
       });
 
+      if (searchEl) {
+        searchEl.addEventListener('input', () => {
+          queryText = searchEl.value || '';
+          visibleLimit = PAGE_SIZE;
+          render();
+        });
+      }
+
+      if (moreBtn) {
+        moreBtn.addEventListener('click', () => {
+          visibleLimit += PAGE_SIZE;
+          render();
+        });
+      }
+
+      if (todayBar) {
+        todayBar.addEventListener('click', (ev) => {
+          const btn = ev.target.closest('[data-today-act]');
+          if (!btn) return;
+          const act = btn.dataset.todayAct;
+          if (act === 'speak') {
+            speakPhrase(btn.dataset.zh || '');
+          } else if (act === 'toggle') {
+            const id = btn.dataset.id;
+            if (learnedSet.has(id)) learnedSet.delete(id);
+            else learnedSet.add(id);
+            saveLearned();
+            updateProgress();
+            renderToday();
+            render();
+          } else if (act === 'random' && items.length > 1) {
+            let nextDay = todayDay;
+            while (nextDay === todayDay) nextDay = Math.floor(Math.random() * items.length) + 1;
+            todayDay = nextDay;
+            renderToday();
+          }
+        });
+      }
+
       grid.addEventListener('click', (ev) => {
+        const edBtn = ev.target.closest('.mn-hp-ed-btn[data-ed-id]');
+        if (edBtn) {
+          ev.stopPropagation();
+          const id = edBtn.dataset.edId;
+          editionState.set(id, (editionState.get(id) || 'strict') === 'strict' ? 'easy' : 'strict');
+          render();
+          return;
+        }
+        const chkBtn = ev.target.closest('.mn-hp-check[data-check-id]');
+        if (chkBtn) {
+          ev.stopPropagation();
+          const id = chkBtn.dataset.checkId;
+          if (learnedSet.has(id)) learnedSet.delete(id);
+          else learnedSet.add(id);
+          saveLearned();
+          updateProgress();
+          renderToday();
+          render();
+          return;
+        }
         const card = ev.target.closest('.mn-hp-card');
         if (!card) return;
         speakPhrase(card.dataset.zh || '');
       });
 
-      fetch('../data/mnemonics.json')
+      fetch('../data/daily365.json')
         .then(r => r.ok ? r.json() : null)
         .then((d) => {
           if (!d || !Array.isArray(d.items)) return;
-          items = d.items.filter(it => typeof it.id === 'string' && it.id.startsWith('PHRASE-'));
-          const titleEl = document.getElementById('mnPhrasesTitle');
-          if (titleEl) titleEl.textContent = `🗣️ Essential Everyday Phrases (${items.length} Spoken Phrases)`;
-          const allTabEl = document.getElementById('mnHpAllTab');
-          if (allTabEl) allTabEl.textContent = `📋 All ${items.length}`;
+          items = d.items;
+          todayDay = getDayOfYear();
+          const counts = {};
+          items.forEach(it => { counts[it.category] = (counts[it.category] || 0) + 1; });
+          tabs.querySelectorAll('.mn-hp-tab').forEach((b) => {
+            const c = b.dataset.hpCat;
+            if (c === 'all') {
+              b.textContent = `📋 All ${items.length}`;
+            } else if (counts[c]) {
+              const base = b.textContent.replace(/\s*\(\d+\)$/, '');
+              b.textContent = `${base} (${counts[c]})`;
+            }
+          });
+          updateProgress();
+          renderToday();
           render();
         })
         .catch(() => {});
 
-      window.addEventListener('tp-lang-change', render);
+      window.addEventListener('tp-lang-change', () => {
+        renderToday();
+        render();
+      });
     })();
   </script>
 </body>
