@@ -3,9 +3,21 @@
 
   const CATALOG_URL = '../data/dialogues/catalog.json';
   const LEXICON_URL = '../data/mnemonics.json';
+  const EN_PHRASES_URL = '../data/en_phrases.json';
   const TONE_CHAINS_URL = '../data/tone_chains.json';
   const MASTERED_KEY = 'tp_dialogues_mastered_v1';
   const HAS_ZH = /[\u4e00-\u9fff]/;
+
+  const CORE_EN_PHRASES = [
+    'excuse me', 'how much', 'how much money', 'how many', 'how are you', 'how long', 'how far',
+    'thank you', 'thanks a lot', 'you are welcome', "you're welcome", 'no problem', 'never mind',
+    'a bit', 'a little', 'a bit cheaper', 'too expensive', 'try on', 'fitting room', 'shopping bag',
+    'pay by card', 'credit card', 'in total', 'give as a gift', 'check out', 'check in',
+    'good morning', 'good afternoon', 'good evening', 'good night', 'see you', 'see you tomorrow',
+    'nice to meet you', 'happy new year', 'merry christmas', 'happy birthday', 'take care',
+    'of course', 'right now', 'just a moment', 'wait a moment', 'hold on', 'come in', 'sit down',
+    'get up', 'wake up', 'go home', 'go out', 'look for', 'turn left', 'turn right', 'go straight'
+  ];
 
   function loadMasteredScenes() {
     try {
@@ -42,7 +54,8 @@
     mastered: loadMasteredScenes(),
     // Lexicon & tone chains (lazy loaded)
     lexiconMap: null, // hanzi (simp & trad) -> entry
-    enLexiconMap: null, // normalized english word -> entry[]
+    enLexiconMap: null, // normalized english word/phrase -> entry[]
+    enPhraseSet: new Set(CORE_EN_PHRASES), // 2-4 word English multi-word phrases
     lexiconPromise: null,
     toneChains: null,
     modalEntry: null,
@@ -293,9 +306,26 @@
   };
 
   function getEnglishCandidates(rawWord) {
-    const w = String(rawWord || '').toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, '');
-    if (!w) return [];
-    const cands = [w];
+    const trimmed = String(rawWord || '').toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, '').replace(/\s+/g, ' ').trim();
+    if (!trimmed) return [];
+    const cands = [trimmed];
+    if (trimmed.includes(' ')) {
+      const strippedArticle = trimmed.replace(/^(to|a|an|the)\s+/i, '').trim();
+      if (strippedArticle && strippedArticle !== trimmed) cands.push(strippedArticle);
+      const words = trimmed.split(' ');
+      // Also lemmatize the first or last word of a phrase (e.g. "trying on" -> "try on", "fitting rooms" -> "fitting room")
+      const firstCands = getEnglishCandidates(words[0]);
+      for (const fc of firstCands) {
+        if (fc !== words[0]) cands.push([fc, ...words.slice(1)].join(' '));
+      }
+      const lastIdx = words.length - 1;
+      const lastCands = getEnglishCandidates(words[lastIdx]);
+      for (const lc of lastCands) {
+        if (lc !== words[lastIdx]) cands.push([...words.slice(0, lastIdx), lc].join(' '));
+      }
+      return Array.from(new Set(cands));
+    }
+    const w = trimmed;
     if (IRREGULAR_LEMMAS[w]) cands.push(IRREGULAR_LEMMAS[w]);
     if (w.endsWith('ies') && w.length > 4) cands.push(w.slice(0, -3) + 'y');
     if (w.endsWith('es') && w.length > 3) { cands.push(w.slice(0, -2)); cands.push(w.slice(0, -1)); }
@@ -320,34 +350,107 @@
     return Array.from(new Set(cands));
   }
 
-  function renderClickableEnglish(enText, lineIdx) {
-    const str = String(enText || '');
-    // Split keeping alphabetic words (including apostrophes like I'm, don't) separate from punctuation/spaces
-    const parts = str.split(/([A-Za-z]+(?:'[A-Za-z]+)?)/g);
-    return parts.map((p) => {
-      if (!p) return '';
-      if (/^[A-Za-z]+(?:'[A-Za-z]+)?$/.test(p)) {
-        return `<button class="en-word-btn" type="button" data-en-word="${escHtml(p)}" data-line-idx="${lineIdx}" title="Click for Mandarin & memory trick">${escHtml(p)}</button>`;
+  function tokenizeEnglishWithPhrases(enText) {
+    const rawParts = String(enText || '').match(/[A-Za-z]+(?:'[A-Za-z]+)?|\s+|[^A-Za-z\s]+/g) || [String(enText || '')];
+    const isWordTok = (s) => /^[A-Za-z]+(?:'[A-Za-z]+)?$/.test(s);
+    const isSpaceTok = (s) => /^\s+$/.test(s);
+    const phraseSet = state.enPhraseSet;
+    const out = [];
+    let i = 0;
+    while (i < rawParts.length) {
+      if (isWordTok(rawParts[i])) {
+        let matched = null;
+        for (const nWords of [4, 3, 2]) {
+          const endIdx = i + (nWords - 1) * 2;
+          if (endIdx < rawParts.length) {
+            let valid = true;
+            const words = [];
+            for (let k = 0; k < nWords; k++) {
+              const w = rawParts[i + k * 2];
+              if (!isWordTok(w)) { valid = false; break; }
+              words.push(w);
+              if (k < nWords - 1 && !isSpaceTok(rawParts[i + k * 2 + 1])) { valid = false; break; }
+            }
+            if (valid) {
+              const joined = words.join(' ').toLowerCase();
+              let isHit = phraseSet.has(joined);
+              if (!isHit) {
+                // Check lemmatized phrase (e.g. "trying on" -> "try on")
+                const firstCands = getEnglishCandidates(words[0]);
+                for (const fc of firstCands) {
+                  if (phraseSet.has([fc, ...words.slice(1).map((x) => x.toLowerCase())].join(' '))) {
+                    isHit = true;
+                    break;
+                  }
+                }
+              }
+              if (isHit) {
+                matched = { text: words.join(' '), isWord: true, isPhrase: true, step: endIdx - i + 1 };
+                break;
+              }
+            }
+          }
+        }
+        if (matched) {
+          out.push(matched);
+          i += matched.step;
+          continue;
+        }
+        out.push({ text: rawParts[i], isWord: true, isPhrase: false });
+      } else {
+        out.push({ text: rawParts[i], isWord: false, isPhrase: false });
       }
-      return escHtml(p);
+      i++;
+    }
+    return out;
+  }
+
+  function renderClickableEnglish(enText, lineIdx) {
+    const tokens = tokenizeEnglishWithPhrases(enText);
+    return tokens.map((tok) => {
+      if (!tok.text) return '';
+      if (tok.isWord) {
+        const cls = tok.isPhrase ? 'en-word-btn en-phrase-btn' : 'en-word-btn';
+        const tip = tok.isPhrase
+          ? `Phrase "${tok.text}" — click for Mandarin & memory hint`
+          : 'Click for Mandarin & memory hint';
+        return `<button class="${cls}" type="button" data-en-word="${escHtml(tok.text)}" data-line-idx="${lineIdx}" title="${escHtml(tip)}">${escHtml(tok.text)}</button>`;
+      }
+      return escHtml(tok.text);
     }).join('');
   }
 
-  // Lazy-load 6,734-word lexicon for instant tap-to-learn Chinese & English word cards
+  // Lazy-load 6,734-word lexicon + multi-word English phrase bank for instant tap-to-learn cards
   async function ensureLexicon() {
     if (state.lexiconMap && state.enLexiconMap) return state.lexiconMap;
     if (state.lexiconPromise) return state.lexiconPromise;
-    state.lexiconPromise = fetch(LEXICON_URL)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
+    state.lexiconPromise = Promise.all([
+      fetch(LEXICON_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch(EN_PHRASES_URL).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+    ])
+      .then(([data, phraseData]) => {
         const map = new Map();
         const enMap = new Map();
+        if (phraseData && Array.isArray(phraseData.phrases)) {
+          for (const p of phraseData.phrases) {
+            const s = String(p || '').trim().toLowerCase().replace(/\s+/g, ' ');
+            if (s && s.includes(' ')) state.enPhraseSet.add(s);
+          }
+        }
         const addEnKey = (k, it) => {
-          const clean = k.toLowerCase().replace(/\([^)]*\)/g, '').replace(/^(to|a|an|the)\s+/i, '').replace(/[^a-z\s-]/g, '').replace(/\s+/g, ' ').trim();
-          if (!clean || clean.split(' ').length > 2) return;
-          if (!enMap.has(clean)) enMap.set(clean, []);
-          const arr = enMap.get(clean);
-          if (arr.length < 6 && !arr.some((x) => x.hanzi === it.hanzi)) arr.push(it);
+          const base = k.toLowerCase().replace(/\([^)]*\)/g, '').replace(/[^a-z'\s-]/g, '').replace(/\s+/g, ' ').trim();
+          const stripped = base.replace(/^(to|a|an|the)\s+/i, '').trim();
+          const keys = base === stripped ? [base] : [base, stripped];
+          for (const clean of keys) {
+            const words = clean ? clean.split(' ') : [];
+            if (!clean || words.length > 4) continue;
+            if (!enMap.has(clean)) enMap.set(clean, []);
+            const arr = enMap.get(clean);
+            if (arr.length < 8 && !arr.some((x) => x.hanzi === it.hanzi)) arr.push(it);
+            if (words.length >= 2 && words.length <= 4 && words.every((w) => /^[a-z]+(?:'[a-z]+)?$/.test(w))) {
+              state.enPhraseSet.add(clean);
+            }
+          }
         };
         const items = (data && Array.isArray(data.items)) ? data.items : [];
         for (const it of items) {
@@ -732,31 +835,92 @@
     renderWordModalContent(clean, hit, lex, [], 0, opts);
   }
 
-  async function openEnglishWordModal(rawEnWord, lineZhContext) {
+  function getAdjacentEnBtn(btn, dir) {
+    if (!btn) return null;
+    let cur = dir > 0 ? btn.nextSibling : btn.previousSibling;
+    while (cur) {
+      if (cur.nodeType === 3) {
+        if (/^\s+$/.test(cur.nodeValue || '')) {
+          cur = dir > 0 ? cur.nextSibling : cur.previousSibling;
+          continue;
+        }
+        return null;
+      }
+      if (cur.nodeType === 1 && cur.classList && cur.classList.contains('en-word-btn')) {
+        return cur;
+      }
+      return null;
+    }
+    return null;
+  }
+
+  async function openEnglishWordModal(rawEnWord, lineZhContext, clickedBtn = null) {
     const word = String(rawEnWord || '').trim();
     if (!word) return;
     const lex = await ensureLexicon();
     const enMap = state.enLexiconMap || new Map();
-    const cands = getEnglishCandidates(word);
+    const ctxSimp = toSimp(lineZhContext || '');
 
-    const found = [];
-    const seenHz = new Set();
-    for (const c of cands) {
-      const hits = enMap.get(c) || [];
-      for (const it of hits) {
-        if (!seenHz.has(it.hanzi)) {
-          seenHz.add(it.hanzi);
-          found.push(it);
+    const collectHits = (query) => {
+      const cands = getEnglishCandidates(query);
+      const hitsOut = [];
+      const seen = new Set();
+      for (const c of cands) {
+        for (const it of (enMap.get(c) || [])) {
+          if (!seen.has(it.hanzi)) {
+            seen.add(it.hanzi);
+            hitsOut.push(it);
+          }
+        }
+      }
+      // Also match multi-word entries starting with this phrase when the Chinese appears in the current line
+      // (e.g., clicking "how much" in "打扰一下，这个多少钱？" finds "多少钱 / How much money")
+      if (query.includes(' ') && ctxSimp) {
+        const qNorm = cands[0] || '';
+        if (qNorm) {
+          for (const [k, arr] of enMap.entries()) {
+            if (k !== qNorm && k.startsWith(qNorm + ' ')) {
+              for (const it of arr) {
+                if (!seen.has(it.hanzi) && ctxSimp.includes(toSimp(it.hanzi))) {
+                  seen.add(it.hanzi);
+                  hitsOut.push(it);
+                }
+              }
+            }
+          }
+        }
+      }
+      return hitsOut;
+    };
+
+    let found = collectHits(word);
+
+    // 2-word sliding-window fallback when a single word didn't align with the current Chinese line
+    const hasInLine = (arr) => ctxSimp && arr.some((it) => ctxSimp.includes(toSimp(it.hanzi)));
+    if (!word.includes(' ') && clickedBtn && !hasInLine(found)) {
+      const rightBtn = getAdjacentEnBtn(clickedBtn, 1);
+      const leftBtn = getAdjacentEnBtn(clickedBtn, -1);
+      const tryPairs = [];
+      if (rightBtn) tryPairs.push(`${word} ${rightBtn.dataset.enWord || rightBtn.textContent || ''}`.trim());
+      if (leftBtn) tryPairs.push(`${leftBtn.dataset.enWord || leftBtn.textContent || ''} ${word}`.trim());
+      for (const pair of tryPairs) {
+        const pairHits = collectHits(pair);
+        if (hasInLine(pairHits)) {
+          found = pairHits;
+          break;
         }
       }
     }
 
     // Prioritize matches whose Chinese appears in the current dialogue sentence!
-    const ctxSimp = toSimp(lineZhContext || '');
     found.sort((a, b) => {
       const aIn = ctxSimp && ctxSimp.includes(toSimp(a.hanzi)) ? 0 : 1;
       const bIn = ctxSimp && ctxSimp.includes(toSimp(b.hanzi)) ? 0 : 1;
       if (aIn !== bIn) return aIn - bIn;
+      // When both appear in the sentence (e.g., "多少" vs "多少钱" for "how much"), prefer the longer phrase match
+      if (aIn === 0 && bIn === 0 && word.includes(' ')) {
+        return (b.hanzi.length || 0) - (a.hanzi.length || 0);
+      }
       return (a.hanzi.length || 9) - (b.hanzi.length || 9);
     });
 
@@ -1232,7 +1396,7 @@
     if (enBtn) {
       const idx = Number(enBtn.dataset.lineIdx);
       const line = state.activeDialogue && state.activeDialogue.lines && state.activeDialogue.lines[idx];
-      openEnglishWordModal(enBtn.dataset.enWord, line ? line.zh : '');
+      openEnglishWordModal(enBtn.dataset.enWord, line ? line.zh : '', enBtn);
       return;
     }
 

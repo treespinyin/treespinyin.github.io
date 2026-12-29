@@ -93,7 +93,7 @@
   (function syncCloudEnPhrases() {
     try {
       const base = (typeof location !== 'undefined' && /^https?:/i.test(location.protocol)) ? '/data/' : 'data/';
-      fetch(base + 'en_phrases.json', { cache: 'no-cache' })
+      const p1 = fetch(base + 'en_phrases.json', { cache: 'no-cache' })
         .then(r => r.ok ? r.json() : null)
         .then(d => {
           if (d && Array.isArray(d.phrases)) {
@@ -104,13 +104,29 @@
           }
         })
         .catch(() => {});
-      fetch(base + 'mnemonics.json', { cache: 'no-cache' })
+      const p2 = fetch(base + 'mnemonics.json', { cache: 'no-cache' })
         .then(r => r.ok ? r.json() : null)
         .then(d => {
           const arr = Array.isArray(d) ? d : (d && Array.isArray(d.items) ? d.items : []);
           extractEnPhrasesFromVocab(arr);
         })
         .catch(() => {});
+      Promise.all([p1, p2]).then(() => {
+        if (typeof document === 'undefined') return;
+        document.querySelectorAll('.tp-line-en[data-tp-en-bound="1"]').forEach(el => {
+          const toks = tokenizeEnWithPhrases(el.textContent || '');
+          if (toks.some(t => t.isPhrase)) {
+            // Unwrap old single-word spans cleanly before re-binding with full phrase bank
+            el.querySelectorAll('.tp-en-word').forEach(sp => {
+              sp.replaceWith(document.createTextNode(sp.textContent || ''));
+            });
+            el.normalize();
+            el.dataset.tpEnBound = '0';
+            enhanceEnglishContainer(el, true);
+          }
+        });
+        enhanceStorybookWords(true);
+      });
     } catch (e) {}
   })();
 
@@ -165,7 +181,7 @@
         }
         return null;
       }
-      if (cur.nodeType === 1 && cur.classList && cur.classList.contains('tp-en-word')) {
+      if (cur.nodeType === 1 && cur.classList && (cur.classList.contains('tp-en-word') || cur.classList.contains('word-token'))) {
         return cur;
       }
       return null;
@@ -429,14 +445,14 @@
   // 高置信度實詞比對：嚴格只在「單一無標點分句內」找精確連續命中，絕不跨逗號、絕不盲猜
   function findExactZhColsInBlock(block, zhCandidates, officialSet = null) {
     if (!block || !zhCandidates || !zhCandidates.length) return null;
-    const cols = Array.from(block.querySelectorAll('.tp-char-col, .irb-col'));
+    const cols = Array.from(block.querySelectorAll('.tp-char-col, .irb-col, .aligned-col'));
     if (!cols.length) return null;
 
     // 按標點切分成完全獨立的分句陣列，杜絕跨逗號拼接（如絕不把「太平，山」拼成「太平山」）
     const clauses = [];
     let cur = [];
     cols.forEach(col => {
-      const hzEl = col.querySelector('.tp-cell-hz, .irb-hz');
+      const hzEl = col.querySelector('.tp-cell-hz, .irb-hz, .col-hz');
       const raw = (hzEl ? hzEl.textContent : '') || '';
       const ch = raw.replace(/[^\u4e00-\u9fa5]/g, '');
       if (ch) {
@@ -544,7 +560,7 @@
     if (!candidates.length) return;
     const isPhraseQuery = /\s+/.test(cleanWord);
     const isContentEn = isPhraseQuery || !STOP_EN.has(candidates[0]);
-    const sentenceBlock = activeEl && activeEl.closest ? activeEl.closest('.sentence-block, #instantReadBox') : null;
+    const sentenceBlock = activeEl && activeEl.closest ? activeEl.closest('.sentence-block, #instantReadBox, .aligned-block') : null;
 
     // 1. 查詢 Cloudflare 核心詞庫（僅精確匹配）+ 並行查詢簡體/台灣繁體谷歌詞典
     const vocab = await loadCoreVocab();
@@ -603,7 +619,7 @@
       exactInSent = findExactZhColsInBlock(sentenceBlock, searchList, exactHitSimpSet);
       if (exactInSent && exactInSent.cols.length) {
         exactInSent.cols.forEach(c => c.classList.add('tp-word-active'));
-      } else if (!isPhraseQuery && activeEl && activeEl.classList && activeEl.classList.contains('tp-en-word')) {
+      } else if (!isPhraseQuery && activeEl && activeEl.classList && (activeEl.classList.contains('tp-en-word') || activeEl.classList.contains('word-token'))) {
         // 方案二：單字未命中句中中文時，自動嘗試左右相鄰 2 詞滑窗拼接
         const rightSp = getAdjacentEnWord(activeEl, 1);
         const leftSp = getAdjacentEnWord(activeEl, -1);
@@ -646,8 +662,8 @@
     let treesStr = '';
     let pyStr = '';
     if (exactInSent && first.zh === exactInSent.word) {
-      treesStr = exactInSent.cols.map(c => (c.dataset && c.dataset.irbTp) || (c.querySelector('.tp-cell-trees, .irb-tp') || {}).textContent || '').filter(Boolean).join(' ');
-      pyStr = exactInSent.cols.map(c => (c.dataset && c.dataset.irbPy) || (c.querySelector('.tp-cell-py') || {}).textContent || '').filter(Boolean).join(' ');
+      treesStr = exactInSent.cols.map(c => (c.dataset && c.dataset.irbTp) || (c.querySelector('.tp-cell-trees, .irb-tp, .col-tp') || {}).textContent || '').filter(Boolean).join(' ');
+      pyStr = exactInSent.cols.map(c => (c.dataset && c.dataset.irbPy) || (c.querySelector('.tp-cell-py, .col-hp') || {}).textContent || '').filter(Boolean).join(' ');
     } else {
       const phon = compileZhToPhonetics(first.zh);
       treesStr = phon.trees;
@@ -705,12 +721,51 @@
     });
   }
 
-  function enhanceStorybookWords() {
+  function enhanceStorybookWords(forceRegroup = false) {
+    document.querySelectorAll('.en-words').forEach(rowEl => {
+      if (forceRegroup || rowEl.dataset.tpPhraseGrouped !== '1') {
+        const toks = Array.from(rowEl.querySelectorAll(':scope > .word-token[data-en-word]'));
+        if (toks.length >= 2) {
+          let i = 0;
+          while (i < toks.length) {
+            let merged = false;
+            for (const n of [4, 3, 2]) {
+              if (i + n > toks.length) continue;
+              const slice = toks.slice(i, i + n);
+              // Do not merge across sentence punctuation at the end of a non-final word
+              let hasMidPunct = false;
+              for (let k = 0; k < n - 1; k++) {
+                if (/[.,!?;:]$/.test((slice[k].textContent || '').trim())) { hasMidPunct = true; break; }
+              }
+              if (hasMidPunct) continue;
+              const words = slice.map(el => (el.dataset.enWord || '').trim().toLowerCase());
+              if (words.some(w => !w || !/^[a-z]+(?:'[a-z]+)?$/.test(w))) continue;
+              const joined = words.join(' ');
+              if (EN_MULTIWORD_PHRASES.has(joined)) {
+                const first = slice[0];
+                first.textContent = slice.map(el => (el.textContent || '').trim()).join(' ');
+                first.dataset.enWord = joined;
+                first.classList.add('tp-en-phrase');
+                first.style.borderBottom = '1px dotted rgba(21,128,61,0.5)';
+                first.title = `Phrase "${joined}" — click for Chinese, Trees Pinyin & Memory Hint`;
+                for (let k = 1; k < n; k++) slice[k].remove();
+                i += n;
+                merged = true;
+                break;
+              }
+            }
+            if (!merged) i++;
+          }
+        }
+        rowEl.dataset.tpPhraseGrouped = '1';
+      }
+    });
+
     document.querySelectorAll('.en-words .word-token[data-en-word]').forEach(tokEl => {
       if (tokEl.dataset.tpEnBound === '1') return;
       tokEl.dataset.tpEnBound = '1';
       tokEl.style.cursor = 'pointer';
-      tokEl.title = 'Click to look up Chinese, Trees Pinyin & Memory Trick';
+      if (!tokEl.title) tokEl.title = 'Click to look up Chinese, Trees Pinyin & Memory Hint';
       tokEl.addEventListener('click', (e) => {
         e.stopPropagation();
         lookupEnglishWord(tokEl.dataset.enWord || tokEl.textContent || '', tokEl);
@@ -744,7 +799,7 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startObserver);
   else startObserver();
 
-  const api = { lookupEnglishWord, lemmatizeEnglish, enhanceEnglishContainer, enhanceSentenceBlock, scanAll };
+  const api = { lookupEnglishWord, lemmatizeEnglish, tokenizeEnWithPhrases, enhanceEnglishContainer, enhanceSentenceBlock, scanAll };
   global.TreesWordLookup = api;
   global.TreesBilingualAlign = api; // 向後兼容既有調用
 })(typeof window !== 'undefined' ? window : self);
