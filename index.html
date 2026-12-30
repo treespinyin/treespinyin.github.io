@@ -2100,17 +2100,28 @@
       function pickInitialOriginCharIdx(item) {
         const simpChars = Array.from((item && item.hanzi) || '').filter((c) => HAS_ZH.test(c));
         if (!simpChars.length) return Promise.resolve(0);
-        if (!window.TreesEtymology || typeof window.TreesEtymology.ensureIndex !== 'function') {
+        if (!window.TreesEtymology || typeof window.TreesEtymology.fetchCharData !== 'function') {
           return Promise.resolve(0);
         }
-        return window.TreesEtymology.ensureIndex().then((idxMap) => {
-          if (idxMap && typeof idxMap.has === 'function') {
-            for (let i = 0; i < simpChars.length; i++) {
-              const ch = simpChars[i];
-              if (idxMap.has(ch) || idxMap.has(toSimp(ch))) return i;
+        return Promise.all(
+          simpChars.map((ch) => window.TreesEtymology.fetchCharData(ch).catch(() => null))
+        ).then((datas) => {
+          let bestIdx = 0;
+          let bestScore = -1;
+          datas.forEach((d, idx) => {
+            if (!d) return;
+            const evos = Array.isArray(d.evolution) ? d.evolution.filter((e) => e && e.svg) : [];
+            const stages = new Set(evos.map((e) => String(e.stage || '').toLowerCase()));
+            let score = 1 + evos.length * 10;
+            if (stages.has('oracle')) score += 100;
+            if (stages.has('bronze')) score += 40;
+            if (stages.has('seal')) score += 20;
+            if (score > bestScore) {
+              bestScore = score;
+              bestIdx = idx;
             }
-          }
-          return 0;
+          });
+          return bestIdx;
         }).catch(() => 0);
       }
 
