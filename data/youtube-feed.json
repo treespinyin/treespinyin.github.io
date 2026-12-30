@@ -1,15 +1,21 @@
 {
   "channel_id": "UCP4hwf2HxtAgRvm_rhcglkw",
   "channel_title": "Trees Pinyin - Easy Mandarin",
-  "updated_at": "2026-12-29T16:22:32Z",
-  "count": 32,
+  "updated_at": "2026-12-30T15:56:12Z",
+  "count": 33,
   "categories": {
+    "Memory & Vocab": 17,
     "Daily & Holidays": 6,
     "Start Here": 4,
-    "Kids & Stories": 6,
-    "Memory & Vocab": 16
+    "Kids & Stories": 6
   },
   "videos": [
+    {
+      "id": "yHS3hPngt5U",
+      "title": "Want More Views? Speak Chinese in 5 Seconds! 🤯 #shorts",
+      "published": "2026-12-30T00:42:02+00:00",
+      "category": "Memory & Vocab"
+    },
     {
       "id": "r5VADC-Tp0A",
       "title": "How to memorize 'hello' in Chinese?",
