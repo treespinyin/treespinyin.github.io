@@ -345,29 +345,55 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
         else:
             report.fail("Streamlined site-wide topbar", str(nav_state))
 
-        # Verify Phrase of the Day (365 Daily Phrases: Left 4-row + Memory Hint, Right character breakdown + tone anchors + etymology)
-        page.wait_for_selector("#dailyPhraseSection .dp-char-card", timeout=8000)
+        # Verify Phrase of the Day (Left 4-row + direct Memory Hint | Right Accordion: 1st expanded unified card, others collapsed, Memory Hint & Origin collapsed until clicked)
+        page.wait_for_selector("#dpRightList .dp-uc-card", timeout=8000)
         dp_state = page.evaluate("""() => {
             const hasRemoved = !!(document.getElementById('hubCompareStrip') || document.getElementById('instantReadBox'));
             const en = (document.querySelector('#dpLeftCol .dp-en')?.textContent || '').trim();
             const tp = (document.querySelector('#dpLeftCol .dp-tp')?.textContent || '').trim();
-            const py = (document.querySelector('#dpLeftCol .dp-py')?.textContent || '').trim();
             const hz = (document.querySelector('#dpLeftCol .dp-hz')?.textContent || '').trim();
-            const hint = (document.querySelector('#dpLeftCol .dp-hint-body')?.textContent || '').trim();
-            const chars = document.querySelectorAll('#dpRightList .dp-char-card').length;
-            const tones = document.querySelectorAll('#dpRightList .dp-c-tone').length;
-            return { hasRemoved, en, tp, py, hz, hintLen: hint.length, chars, tones };
+            const wholeHintVisible = !!document.querySelector('#dpLeftCol .dp-hint-body')?.offsetParent;
+            const expandedCards = document.querySelectorAll('#dpRightList .dp-uc-card').length;
+            const collapsedRows = document.querySelectorAll('#dpRightList .dp-char-collapsed').length;
+            const hintHiddenInit = !document.querySelector('#dpCharHintDrawer.open');
+            const originHiddenInit = !document.querySelector('#dpCharOriginDrawer.open');
+            return { hasRemoved, en, tp, hz, wholeHintVisible, expandedCards, collapsedRows, hintHiddenInit, originHiddenInit };
         }""")
+        # Click Memory Hint + Origin on 1st char, then click 2nd collapsed char to expand it
+        if page.locator('[data-uc-act="toggle-hint"]').count() > 0:
+            page.locator('[data-uc-act="toggle-hint"]').first.click()
+            page.wait_for_timeout(120)
+        hint_opened = page.locator('#dpCharHintDrawer.open').count() > 0 or page.locator('[data-uc-act="toggle-hint"]').count() == 0
+        page.locator('[data-uc-act="toggle-origin"]').first.click()
+        try:
+            page.wait_for_selector('#dpCharOriginDrawer.open .tp-etym-panel', timeout=5000)
+            origin_opened = True
+        except Exception:
+            origin_opened = page.locator('#dpCharOriginDrawer.open').count() > 0
+        # Click 2nd collapsed row -> expands 2nd char & resets drawers closed
+        second_char_ok = True
+        if dp_state["collapsedRows"] >= 1:
+            first_ch = page.locator('#dpRightList .dp-uc-card').first.get_attribute('data-dp-expanded-char')
+            page.locator('#dpRightList .dp-char-collapsed').first.click()
+            page.wait_for_timeout(150)
+            next_ch = page.locator('#dpRightList .dp-uc-card').first.get_attribute('data-dp-expanded-char')
+            second_char_ok = (next_ch != first_ch) and (page.locator('#dpCharOriginDrawer.open').count() == 0)
+
         if (
             not dp_state["hasRemoved"]
             and dp_state["en"] and dp_state["tp"] and dp_state["hz"]
-            and dp_state["hintLen"] > 5
-            and dp_state["chars"] >= 2
-            and dp_state["tones"] == dp_state["chars"]
+            and dp_state["wholeHintVisible"]
+            and dp_state["expandedCards"] == 1
+            and dp_state["collapsedRows"] >= 1
+            and dp_state["hintHiddenInit"] and dp_state["originHiddenInit"]
+            and hint_opened and origin_opened and second_char_ok
         ):
-            report.ok("Homepage Phrase of the Day (Left 4-row + Hint | Right Breakdown + Tone Anchors)", f"{dp_state['hz']} ({dp_state['tp']}) · {dp_state['chars']} chars")
+            report.ok(
+                "Homepage Phrase of the Day (Unified Card Accordion + Clickable Memory Hint & Origin)",
+                f"{dp_state['hz']} · 1 expanded + {dp_state['collapsedRows']} collapsed · Hint/Origin click OK"
+            )
         else:
-            report.fail("Homepage Phrase of the Day", str(dp_state))
+            report.fail("Homepage Phrase of the Day", f"{dp_state} | hint_opened={hint_opened} origin_opened={origin_opened} second_ok={second_char_ok}")
 
         # Test Quick Pinyin Converter with neutral tone & tone-1 chars
         page.fill("#userInput", "说是朱都头赏赐的")

@@ -445,7 +445,7 @@
   // 高置信度實詞比對：嚴格只在「單一無標點分句內」找精確連續命中，絕不跨逗號、絕不盲猜
   function findExactZhColsInBlock(block, zhCandidates, officialSet = null) {
     if (!block || !zhCandidates || !zhCandidates.length) return null;
-    const cols = Array.from(block.querySelectorAll('.tp-char-col, .irb-col, .aligned-col'));
+    const cols = Array.from(block.querySelectorAll('.tp-char-col, .irb-col, .aligned-col, .dp-hz-char-btn'));
     if (!cols.length) return null;
 
     // 按標點切分成完全獨立的分句陣列，杜絕跨逗號拼接（如絕不把「太平，山」拼成「太平山」）
@@ -453,7 +453,7 @@
     let cur = [];
     cols.forEach(col => {
       const hzEl = col.querySelector('.tp-cell-hz, .irb-hz, .col-hz');
-      const raw = (hzEl ? hzEl.textContent : '') || '';
+      const raw = (hzEl ? hzEl.textContent : col.textContent) || '';
       const ch = raw.replace(/[^\u4e00-\u9fa5]/g, '');
       if (ch) {
         cur.push({ col, ch, simp: toSimpStr(ch) });
@@ -560,7 +560,7 @@
     if (!candidates.length) return;
     const isPhraseQuery = /\s+/.test(cleanWord);
     const isContentEn = isPhraseQuery || !STOP_EN.has(candidates[0]);
-    const sentenceBlock = activeEl && activeEl.closest ? activeEl.closest('.sentence-block, #instantReadBox, .aligned-block') : null;
+    const sentenceBlock = activeEl && activeEl.closest ? activeEl.closest('.sentence-block, #instantReadBox, .aligned-block, #dpLeftCol') : null;
 
     // 1. 查詢 Cloudflare 核心詞庫（僅精確匹配）+ 並行查詢簡體/台灣繁體谷歌詞典
     const vocab = await loadCoreVocab();

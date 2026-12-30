@@ -1368,7 +1368,7 @@
       document.addEventListener('mousedown', (e) => {
         if (!bar || bar.style.display === 'none' || !bar.style.display) return;
         const t = e.target;
-        if (t && t.closest && t.closest('#tpCharMnemonicBar, #tpHubToneModal, #tpSubmitMemeModal, #tpContribTermsModal, .demo-char-card, .compare-pill, .irb-col, .tp-en-word, .en-word-btn, .word-token, .char-col, .tp-char-col, .hz-char, .ruby-char, .char-item')) {
+        if (t && t.closest && t.closest('#tpCharMnemonicBar, #tpHubToneModal, #tpSubmitMemeModal, #tpContribTermsModal, .demo-char-card, .compare-pill, .irb-col, .tp-en-word, .en-word-btn, .word-token, .char-col, .tp-char-col, .hz-char, .ruby-char, .char-item, .dp-hz-char-btn, .tp-etym-comp-btn, .tp-etym-fam-btn')) {
           return;
         }
         bar.style.display = 'none';
