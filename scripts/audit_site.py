@@ -300,10 +300,10 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
         page.wait_for_timeout(1800)
 
         h1_text = (page.locator(".hub-hero h1").inner_text() or "").strip()
-        if "Trees Pinyin" in h1_text:
-            report.ok("Homepage Hero spotlights Trees Pinyin™", f'"{h1_text}"')
+        if h1_text == "Read Mandarin Like English":
+            report.ok("Homepage Hero clean title", f'"{h1_text}"')
         else:
-            report.fail("Homepage Hero spotlights Trees Pinyin™", f'Got "{h1_text}"')
+            report.fail("Homepage Hero clean title", f'Expected "Read Mandarin Like English", got "{h1_text}"')
 
         # Navbar must NOT have visible API Key button
         api_key_visible = page.evaluate("""() => {
@@ -321,113 +321,53 @@ def audit_module_2_json_and_rules(report: AuditReport, context, base_url: str):
         else:
             report.fail("Top navbar clean (no visible API Key button)", "Found visible API Key in .tp-unified-topbar")
 
-        # Verify streamlined See-It-Say-It navbar (Read Anything + More ▾ dropdown tucking Memory Tricks & Challenges)
+        # Verify minimal site-wide topbar: Read Anything + More ▾ (with Dialogues/Kids/Stories/Classics/Videos on top) + Language selector
         nav_state = page.evaluate("""() => {
-            const readTxt = (document.querySelector('[data-tp-nav="converter"]')?.textContent || '').trim();
+            const nav = document.querySelector('.tp-unified-topbar .tp-nav-links');
+            const readTxt = (nav?.querySelector('[data-tp-nav="converter"]')?.textContent || '').trim();
             const moreBtn = document.getElementById('tpNavMoreBtn');
             const moreMenu = document.getElementById('tpNavMoreMenu');
-            const tuckedCount = moreMenu ? moreMenu.querySelectorAll('[data-tp-nav]').length : 0;
+            const tuckedOrder = moreMenu ? Array.from(moreMenu.querySelectorAll('[data-tp-nav]')).map(e => e.getAttribute('data-tp-nav')) : [];
             const hiddenByDefault = moreMenu ? getComputedStyle(moreMenu).display === 'none' : false;
-            return { readTxt, hasMoreBtn: !!moreBtn, tuckedCount, hiddenByDefault };
+            const topDirectItems = nav ? Array.from(nav.children).filter(el => el.matches('.tp-nav-item, .tp-nav-more-wrap, #tpGlobalLangSelect')).length : 0;
+            return { readTxt, hasMoreBtn: !!moreBtn, tuckedOrder, hiddenByDefault, topDirectItems };
         }""")
-        if "Read Anything" in nav_state["readTxt"] and nav_state["hasMoreBtn"] and nav_state["tuckedCount"] == 3 and nav_state["hiddenByDefault"]:
-            report.ok("Streamlined topbar (🌳 Read Anything + ✨ More ▾ secondary menu)", f"Primary focused, {nav_state['tuckedCount']} auxiliary items tucked")
-        else:
-            report.fail("Streamlined topbar", str(nav_state))
-
-        # Check 4-Pinyin-Trap comparison strip Trees Pinyin™ output rules
-        pills = page.evaluate("""() => {
-            return Array.from(document.querySelectorAll('#hubCompareStrip .compare-pill')).map(p => ({
-                hz: (p.querySelector('[data-cmp-disp]')?.textContent || '').trim(),
-                py: (p.querySelector('[data-cmp-py]')?.textContent || '').trim(),
-                tp: (p.querySelector('[data-cmp-tp]')?.textContent || '').trim()
-            }));
-        }""")
-        bad_pills = []
-        for p in pills:
-            tp = p["tp"]
-            py = p["py"]
-            if not tp or re.search(r"[015]\b", tp) or re.search(r"\b(xie|zhi|chi|shi|de|qing)\d", tp, re.I):
-                bad_pills.append(f"{p['hz']} tp='{tp}'")
-            if re.search(r"[05]\b", py):
-                bad_pills.append(f"{p['hz']} py='{py}'")
-        if len(pills) >= 3 and not bad_pills:
-            summary = " | ".join(f"{p['hz']}: {p['py']} -> {p['tp']}" for p in pills)
-            expected_tps = [p["tp"] for p in pills]
-            if expected_tps[:3] == ["seer4 seer", "tsing3", "(r)ts fan4"]:
-                report.ok("3 Pinyin Trap Comparison Cards curated spoken readings & tone rules", summary)
-            else:
-                report.fail("3 Pinyin Trap Comparison Cards", f"Expected ['seer4 seer', 'tsing3', '(r)ts fan4'], got {expected_tps}")
-        else:
-            report.fail("3 Pinyin Trap Comparison Cards", f"pills={pills}, bad={bad_pills}")
-
-        # Verify Centerpiece Instant Read-Aloud Box (scenes + bidirectional ZH & EN live translation + 🔊 / 🐢 0.75x / 🎤 controls)
-        page.click('#irbScenes [data-scene="holiday"]')
-        page.wait_for_timeout(300)
-        holiday_cols = page.locator("#instantRubyStage .irb-col").count()
-        holiday_tp_punct = page.locator("#instantRubyStage .irb-tp-punct").count()
-        page.click('#irbScenes [data-scene="names"]')
-        page.wait_for_timeout(200)
-        page.fill("#irbNameInput", "Bruce Lee")
-        page.click("#irbNameGoBtn")
-        page.wait_for_timeout(200)
-        celeb_hz = "".join(page.locator("#instantRubyStage .irb-hz").all_inner_texts())
-        page.click('#irbScenes [data-scene="custom"]')
-        page.wait_for_timeout(200)
-        # 1) Chinese custom input -> instant Trees Pinyin™ + English translation
-        page.fill("#instantCustomInput", "谢谢朋友")
-        page.click("#irbGoBtn")
-        try:
-            page.wait_for_function("() => { const t = (document.getElementById('instantEnLine')?.innerText || '').trim(); return t.length > 0 && !t.includes('Translating'); }", timeout=8000)
-        except Exception:
-            pass
-        custom_tps = page.evaluate("() => Array.from(document.querySelectorAll('#instantRubyStage .irb-tp')).map(e => e.textContent.trim())")
-        zh_to_en = (page.locator("#instantEnLine").inner_text() or "").strip()
-        # 2) English custom input -> Chinese translation + Trees Pinyin™ ruby columns
-        page.fill("#instantCustomInput", "Thank you very much for your help.")
-        page.click("#irbGoBtn")
-        try:
-            page.wait_for_function("() => document.querySelectorAll('#instantRubyStage .irb-col').length >= 4", timeout=8000)
-        except Exception:
-            pass
-        en_to_zh_cols = page.locator("#instantRubyStage .irb-col").count()
-        en_to_zh_tps = page.evaluate("() => Array.from(document.querySelectorAll('#instantRubyStage .irb-tp')).map(e => e.textContent.trim()).join(' ')")
-        en_line_after = (page.locator("#instantEnLine").inner_text() or "").strip()
-        # 3) Verify English-First Hierarchy (Layer 1: English ABOVE Layer 2/3: Trees Pinyin + Hanzi) & English word click opens #tpCharMnemonicBar
-        en_above_ruby = page.evaluate("""() => {
-            const enRect = document.getElementById('instantEnLine')?.getBoundingClientRect();
-            const rbRect = document.getElementById('instantRubyStage')?.getBoundingClientRect();
-            return !!(enRect && rbRect && enRect.top < rbRect.top);
-        }""")
-        en_word_clicked_bar = False
-        en_words = page.locator("#instantEnLine .tp-en-word")
-        if en_words.count() > 0:
-            en_words.first.click()
-            try:
-                page.wait_for_function("() => { const b = document.getElementById('tpCharMnemonicBar'); return !!(b && getComputedStyle(b).display !== 'none' && b.querySelector('.tp-cmb-en')); }", timeout=5000)
-                en_word_clicked_bar = True
-            except Exception:
-                pass
-        has_irb_btns = (
-            page.locator("#irbListenBtn").is_visible()
-            and page.locator("#irbSlowBtn").is_visible()
-            and page.locator("#irbMicTestBtn").is_visible()
-        )
+        expected_prefix = ["dialogues", "kids", "stories", "classics", "videos"]
         if (
-            holiday_cols >= 12
-            and holiday_tp_punct >= 2
-            and "李小" in celeb_hz
-            and custom_tps == ["seer4", "seer", "per-ng2", "yoh"]
-            and bool(zh_to_en) and "Translating" not in zh_to_en
-            and en_to_zh_cols >= 4
-            and "Thank you very much" in en_line_after
-            and en_above_ruby
-            and en_word_clicked_bar
-            and has_irb_btns
+            "Read Anything" in nav_state["readTxt"]
+            and nav_state["hasMoreBtn"]
+            and nav_state["tuckedOrder"][:5] == expected_prefix
+            and len(nav_state["tuckedOrder"]) == 8
+            and nav_state["hiddenByDefault"]
+            and nav_state["topDirectItems"] == 3
         ):
-            report.ok("Above-the-fold Instant Read-Aloud Box (Holiday, Say a Name, TP punctuation & EN-first)", f"Holiday={holiday_cols}ch/{holiday_tp_punct}punct | Bruce Lee={celeb_hz} | EN click->bar OK")
+            report.ok("Streamlined site-wide topbar (Read Anything + More ▾ + Language)", f"8 items in More ▾ starting with {expected_prefix}")
         else:
-            report.fail("Above-the-fold Instant Read-Aloud Box", f"holiday={holiday_cols}/{holiday_tp_punct}, celeb={celeb_hz}, zh_tps={custom_tps}, zh_to_en='{zh_to_en}', en_to_zh_cols={en_to_zh_cols}, en_above={en_above_ruby}, en_click={en_word_clicked_bar}")
+            report.fail("Streamlined site-wide topbar", str(nav_state))
+
+        # Verify Phrase of the Day (365 Daily Phrases: Left 4-row + Memory Hint, Right character breakdown + tone anchors + etymology)
+        page.wait_for_selector("#dailyPhraseSection .dp-char-card", timeout=8000)
+        dp_state = page.evaluate("""() => {
+            const hasRemoved = !!(document.getElementById('hubCompareStrip') || document.getElementById('instantReadBox'));
+            const en = (document.querySelector('#dpLeftCol .dp-en')?.textContent || '').trim();
+            const tp = (document.querySelector('#dpLeftCol .dp-tp')?.textContent || '').trim();
+            const py = (document.querySelector('#dpLeftCol .dp-py')?.textContent || '').trim();
+            const hz = (document.querySelector('#dpLeftCol .dp-hz')?.textContent || '').trim();
+            const hint = (document.querySelector('#dpLeftCol .dp-hint-body')?.textContent || '').trim();
+            const chars = document.querySelectorAll('#dpRightList .dp-char-card').length;
+            const tones = document.querySelectorAll('#dpRightList .dp-c-tone').length;
+            return { hasRemoved, en, tp, py, hz, hintLen: hint.length, chars, tones };
+        }""")
+        if (
+            not dp_state["hasRemoved"]
+            and dp_state["en"] and dp_state["tp"] and dp_state["hz"]
+            and dp_state["hintLen"] > 5
+            and dp_state["chars"] >= 2
+            and dp_state["tones"] == dp_state["chars"]
+        ):
+            report.ok("Homepage Phrase of the Day (Left 4-row + Hint | Right Breakdown + Tone Anchors)", f"{dp_state['hz']} ({dp_state['tp']}) · {dp_state['chars']} chars")
+        else:
+            report.fail("Homepage Phrase of the Day", str(dp_state))
 
         # Test Quick Pinyin Converter with neutral tone & tone-1 chars
         page.fill("#userInput", "说是朱都头赏赐的")

@@ -25,11 +25,19 @@
   function setupStreamlinedNav() {
     const nav = document.querySelector('.tp-unified-topbar .tp-nav-links');
     if (!nav || nav.querySelector('.tp-nav-more-wrap')) return;
-    const secondary = [
-      nav.querySelector('[data-tp-nav="sounds"]'),
+    const topMoved = [
+      nav.querySelector('[data-tp-nav="dialogues"]'),
+      nav.querySelector('[data-tp-nav="kids"]'),
+      nav.querySelector('[data-tp-nav="stories"]'),
+      nav.querySelector('[data-tp-nav="classics"]'),
+      nav.querySelector('[data-tp-nav="videos"]')
+    ].filter(Boolean);
+    const auxItems = [
       nav.querySelector('[data-tp-nav="mnemonics"]'),
+      nav.querySelector('[data-tp-nav="sounds"]'),
       nav.querySelector('[data-tp-nav="funhub"]')
     ].filter(Boolean);
+    const secondary = [...topMoved, ...auxItems];
     if (secondary.length === 0) return;
 
     const wrap = document.createElement('div');
@@ -54,7 +62,14 @@
       nav.appendChild(wrap);
     }
 
-    secondary.forEach((item) => menu.appendChild(item));
+    topMoved.forEach((item) => menu.appendChild(item));
+    if (topMoved.length && auxItems.length) {
+      const divider = document.createElement('div');
+      divider.className = 'tp-nav-more-divider';
+      divider.style.cssText = 'height:1px;background:#e5e7eb;margin:4px 6px;';
+      menu.appendChild(divider);
+    }
+    auxItems.forEach((item) => menu.appendChild(item));
     wrap.appendChild(btn);
     wrap.appendChild(menu);
 

@@ -874,6 +874,323 @@
     .hero-contrast {
       display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px;
     }
+
+    /* Phrase of the Day (365 Daily Phrases — Left Whole Phrase + Right Character Breakdown) */
+    .daily-phrase-box {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #cde5d2;
+      border-radius: 18px;
+      padding: 18px 20px 20px;
+      margin: 0 auto 18px;
+      box-shadow: 0 4px 18px rgba(27, 94, 32, 0.06);
+    }
+    .dp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e6f2e8;
+    }
+    .dp-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dp-kicker {
+      font-size: 15px;
+      font-weight: 800;
+      color: #14532d;
+      margin: 0;
+    }
+    .dp-day-pill {
+      font-size: 12px;
+      font-weight: 800;
+      color: #166534;
+      background: #dcfce7;
+      border: 1px solid #bbf7d0;
+      border-radius: 999px;
+      padding: 2px 9px;
+    }
+    .dp-nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .dp-nav-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+    .dp-nav-btn:hover { background: #e8f5e9; border-color: #16a34a; color: #14532d; }
+    .dp-nav-btn.all-link { background: #f0fdf4; border-color: #86efac; color: #15803d; }
+
+    .dp-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .dp-left {
+      background: linear-gradient(180deg, #f9fdf9 0%, #f3faf4 100%);
+      border: 1px solid #d5e8d9;
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .dp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-align: left;
+    }
+    .dp-en {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.35;
+    }
+    .dp-tp {
+      font-size: 27px;
+      font-weight: 900;
+      font-style: italic;
+      color: #15803d;
+      line-height: 1.25;
+      letter-spacing: 0.01em;
+      word-break: break-word;
+    }
+    .dp-py-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dp-py {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .dp-tones-badge {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      border-radius: 999px;
+      padding: 1px 8px;
+    }
+    .dp-hz-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+    .dp-hz {
+      font-size: 28px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+    }
+    .dp-audio-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dp-audio-btn {
+      border: 1px solid #86efac;
+      background: #ffffff;
+      color: #166534;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .dp-audio-btn:hover { background: #16a34a; color: #ffffff; border-color: #16a34a; }
+    .dp-audio-btn.primary { background: #15803d; color: #ffffff; border-color: #15803d; }
+    .dp-audio-btn.primary:hover { background: #166534; }
+
+    .dp-hint-card {
+      background: #ffffff;
+      border: 1px dashed #86efac;
+      border-radius: 11px;
+      padding: 11px 13px;
+    }
+    .dp-hint-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .dp-hint-lbl {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #15803d;
+    }
+    .dp-hint-switch {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #166534;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dp-hint-switch:hover { border-color: #16a34a; background: #ecfdf5; }
+    .dp-hint-body {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: #1e293b;
+      word-break: break-word;
+    }
+    .dp-hint-body u { text-decoration-color: #16a34a; text-underline-offset: 2px; color: #14532d; }
+
+    /* Right Column: Character-by-Character Breakdown */
+    .dp-right {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+    }
+    .dp-right-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #475569;
+      margin: 0 0 2px 2px;
+    }
+    .dp-char-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .dp-char-card {
+      background: #fbfdfb;
+      border: 1px solid #dce9df;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .dp-char-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dp-char-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .dp-c-en { font-size: 12.5px; font-weight: 700; color: #334155; }
+    .dp-c-tp { font-size: 16.5px; font-weight: 900; font-style: italic; color: #15803d; line-height: 1.2; }
+    .dp-c-py { font-size: 11.5px; font-weight: 600; color: #64748b; }
+    .dp-c-hz { font-size: 20px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+    .dp-char-right-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .dp-c-spk {
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #166534;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dp-c-spk:hover { background: #dcfce7; border-color: #16a34a; }
+    .dp-c-tone {
+      font-size: 11px;
+      font-weight: 700;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+    .dp-c-hint {
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: #334155;
+      border-top: 1px dashed #e2ede4;
+      padding-top: 5px;
+      word-break: break-word;
+    }
+    .dp-c-hint u { text-decoration-color: #16a34a; text-underline-offset: 2px; color: #14532d; }
+    .dp-c-etym {
+      font-size: 12px;
+      line-height: 1.42;
+      color: #475569;
+      background: #f5f9f6;
+      border-radius: 8px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .dp-c-etym-comps {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .dp-c-comp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #ffffff;
+      border: 1px solid #d5e5d8;
+      border-radius: 6px;
+      padding: 1px 6px;
+      font-size: 11.5px;
+      color: #1e293b;
+      font-weight: 600;
+    }
+    .dp-c-struct {
+      font-size: 11px;
+      font-weight: 700;
+      color: #15803d;
+    }
+
+    @media (max-width: 860px) {
+      .dp-layout { grid-template-columns: 1fr; }
+      .daily-phrase-box { padding: 14px 13px; }
+      .dp-tp { font-size: 23px; }
+      .dp-hz { font-size: 24px; }
+    }
     .contrast-pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
       border: 1px solid #c8e6c9; background: #fff; color: #1b241e; font-size: 13px; cursor: pointer;
@@ -1193,76 +1510,33 @@
 
       <!-- 1. Hero Section -->
       <section class="hub-hero no-print" aria-label="Welcome">
-        <h1>Read Mandarin Like English — with Trees Pinyin™</h1>
+        <h1>Read Mandarin Like English</h1>
       </section>
 
-      <!-- 1.5. 3 Pinyin Trap Comparison Strip (Single Clean Row: Thank you · Please · Eat) -->
-      <section class="hub-compare-strip no-print" id="hubCompareStrip" aria-label="Standard Pinyin vs Trees Pinyin Comparison">
-        <span class="hub-compare-label">Pinyin Traps → Trees Pinyin™</span>
-        <div class="hub-compare-items">
-          <button type="button" class="compare-pill" data-cmp-zh="谢谢" data-cmp-trad="謝謝" data-cmp-en="Thank you" title="Click to hear &amp; view reading card">
-            <span class="compare-en">Thank you</span>
-            <span class="compare-old" data-cmp-py>xiè xie</span>
-            <span class="compare-arrow">→</span>
-            <span class="compare-new" data-cmp-tp>seer4 seer</span>
-            <span class="compare-hz" data-cmp-disp>謝謝</span>
-            <span class="compare-spk" aria-hidden="true">🔊</span>
-          </button>
-          <button type="button" class="compare-pill" data-cmp-zh="请" data-cmp-trad="請" data-cmp-en="Please" title="Click to hear &amp; view reading card">
-            <span class="compare-en">Please</span>
-            <span class="compare-old" data-cmp-py>qǐng</span>
-            <span class="compare-arrow">→</span>
-            <span class="compare-new" data-cmp-tp>tsing3</span>
-            <span class="compare-hz" data-cmp-disp>請</span>
-            <span class="compare-spk" aria-hidden="true">🔊</span>
-          </button>
-          <button type="button" class="compare-pill" data-cmp-zh="吃饭" data-cmp-trad="吃飯" data-cmp-en="Eat" title="Click to hear &amp; view reading card">
-            <span class="compare-en">Eat</span>
-            <span class="compare-old" data-cmp-py>chī fàn</span>
-            <span class="compare-arrow">→</span>
-            <span class="compare-new" data-cmp-tp>(r)ts fan4</span>
-            <span class="compare-hz" data-cmp-disp>吃飯</span>
-            <span class="compare-spk" aria-hidden="true">🔊</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- 1.8. Centerpiece Above-the-Fold: Instant Read-Aloud Box (English Layer 1 → Trees Pinyin™ → Hanzi) -->
-      <section class="instant-read-box no-print" id="instantReadBox" aria-label="Instant Read-Aloud Box">
-        <div class="irb-top">
-          <div class="irb-title-wrap">
-            <h2 class="irb-title">⚡ Try Reading a Full Sentence Right Now</h2>
+      <!-- 1.5. Phrase of the Day (365 Daily Mandarin Phrases — Whole Phrase Left + Character Breakdown Right) -->
+      <section class="daily-phrase-box no-print" id="dailyPhraseSection" aria-label="Phrase of the Day">
+        <div class="dp-header">
+          <div class="dp-header-left">
+            <h2 class="dp-kicker">🌟 Phrase of the Day</h2>
+            <span class="dp-day-pill" id="dpDayPill">Day #001 / 365</span>
           </div>
-          <div class="irb-scenes" id="irbScenes">
-            <button type="button" class="irb-scene-btn active" data-scene="greeting">👋 Greeting</button>
-            <button type="button" class="irb-scene-btn" data-scene="holiday">🧧 Holiday</button>
-            <button type="button" class="irb-scene-btn" data-scene="names">🪪 Say a Name</button>
-            <button type="button" class="irb-scene-btn" data-scene="custom">✍️ Type Your Own</button>
+          <div class="dp-nav-controls">
+            <button type="button" class="dp-nav-btn" id="dpPrevBtn" title="Previous day">← Prev</button>
+            <button type="button" class="dp-nav-btn" id="dpTodayBtn" title="Jump to today">Today</button>
+            <button type="button" class="dp-nav-btn" id="dpNextBtn" title="Next day">Next →</button>
+            <button type="button" class="dp-nav-btn" id="dpRandBtn" title="Random phrase">🎲</button>
+            <a class="dp-nav-btn all-link" href="mnemonics/index.html">All 365 →</a>
           </div>
         </div>
-        <div class="irb-names-panel" id="irbNamesPanel" aria-label="Chinese Name Pronunciation Helper">
-          <div class="irb-name-input-row">
-            <input type="text" id="irbNameInput" class="irb-custom-input" maxlength="60" placeholder='Type a famous name, Pinyin, or Chinese name (e.g. "Bruce Lee", "Qian Xu", "張偉")…' aria-label="Chinese or Pinyin name to pronounce">
-            <button type="button" id="irbNameGoBtn" class="irb-go-btn">🔊 Say Name</button>
-            <button type="button" id="irbNameShareBtn" class="irb-btn" title="Copy a direct pronunciation link for your email signature or LinkedIn">🔗 Share Link</button>
+        <div class="dp-layout">
+          <div class="dp-left" id="dpLeftCol">
+            <div style="color:#64748b;font-size:14px;">Loading today's phrase…</div>
+          </div>
+          <div class="dp-right">
+            <div class="dp-right-title">🧩 Character Breakdown · Tone Anchors &amp; Etymology</div>
+            <div class="dp-char-list" id="dpRightList"></div>
           </div>
         </div>
-        <div class="irb-custom-row" id="irbCustomRow">
-          <input type="text" id="instantCustomInput" class="irb-custom-input" maxlength="120" placeholder='Type English or Chinese (e.g. "Thank you very much for your help." or "我今天很開心")…' aria-label="Custom English or Chinese sentence to translate and read">
-          <button type="button" id="irbGoBtn" class="irb-go-btn">→ Read</button>
-        </div>
-        <div class="irb-stage">
-          <div class="irb-en tp-line-en" id="instantEnLine">Hello, thank you!</div>
-          <div class="irb-ruby-row" id="instantRubyStage"></div>
-        </div>
-        <div class="irb-controls">
-          <div class="irb-audio-btns">
-            <button type="button" class="irb-btn primary" id="irbListenBtn">🔊 Listen</button>
-            <button type="button" class="irb-btn" id="irbSlowBtn">🐢 0.75x Slow</button>
-            <button type="button" class="irb-btn" id="irbMicTestBtn" title="Read aloud into your mic — free browser check!">🎤 Test My Reading</button>
-          </div>
-        </div>
-        <div id="irbFeedback" class="irb-feedback" role="status" aria-live="polite"></div>
       </section>
 
       <!-- 1.9. Start here: Clean Click-to-Play Onboarding Videos -->
@@ -1582,7 +1856,311 @@
   <script defer src="studio.js"></script>
   <script defer src="js/trees-home.js?v=20261210e"></script>
   <script defer src="js/bilingual-align.js?v=20261228a"></script>
-  <script src="js/site-nav.js?v=20261225a"></script>
+  <script src="js/site-nav.js?v=20261230a"></script>
+  <script>
+    /* Phrase of the Day Controller (data/daily365.json + data/mnemonics.json + TreesEtymology) */
+    (function () {
+      const section = document.getElementById('dailyPhraseSection');
+      const leftEl = document.getElementById('dpLeftCol');
+      const rightEl = document.getElementById('dpRightList');
+      const dayPill = document.getElementById('dpDayPill');
+      const prevBtn = document.getElementById('dpPrevBtn');
+      const todayBtn = document.getElementById('dpTodayBtn');
+      const nextBtn = document.getElementById('dpNextBtn');
+      const randBtn = document.getElementById('dpRandBtn');
+      if (!section || !leftEl || !rightEl) return;
+
+      const HAS_ZH = /[\u4e00-\u9fff]/;
+      const TONE_ANCHOR_MAP = {
+        '*':  { num: '*',  label: '* · High flat ("Do me a favor")' },
+        '1':  { num: '*',  label: '* · High flat ("Do me a favor")' },
+        '5':  { num: '5',  label: '5 · Low dip ("Do you like…?")' },
+        '3':  { num: '5',  label: '5 · Low dip ("Do you like…?")' },
+        '10': { num: '10', label: '10 · Rising ("Will it do?")' },
+        '2':  { num: '10', label: '10 · Rising ("Will it do?")' },
+        '4':  { num: '4',  label: '4 · Sharp fall ("Yes, I do!")' },
+        '0':  { num: '*',  label: '* · Light neutral' }
+      };
+
+      let dailyItems = [];
+      let singleCharMap = new Map(); // simp or trad single char -> entry
+      let curDay = 1;
+      let curHintIdx = 0;
+
+      function escHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function getScriptMode() {
+        return (window.TreesSiteNav && typeof window.TreesSiteNav.getScriptMode === 'function')
+          ? window.TreesSiteNav.getScriptMode()
+          : 'trad';
+      }
+
+      function toSimp(s) {
+        return (window.TreesTextUtils && typeof window.TreesTextUtils.toSimplified === 'function')
+          ? window.TreesTextUtils.toSimplified(String(s || ''))
+          : String(s || '');
+      }
+
+      function toTrad(s) {
+        return (window.TreesTextUtils && typeof window.TreesTextUtils.toTraditional === 'function')
+          ? window.TreesTextUtils.toTraditional(String(s || ''))
+          : String(s || '');
+      }
+
+      function getDayOfYear() {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const day = Math.floor((now - start) / 86400000);
+        return Math.max(1, Math.min(365, day || 1));
+      }
+
+      function speakZh(text, slow = false) {
+        if (!text) return;
+        const clean = toTrad(String(text).trim());
+        if (window.TreesTextUtils && typeof window.TreesTextUtils.speakTaiwanFemale === 'function') {
+          window.TreesTextUtils.speakTaiwanFemale(clean, { rate: slow ? 0.62 : 0.86 });
+          return;
+        }
+        if (typeof speechSynthesis === 'undefined') return;
+        try {
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(clean);
+          u.lang = 'zh-TW';
+          u.rate = slow ? 0.62 : 0.86;
+          u.pitch = 1.04;
+          const vs = speechSynthesis.getVoices() || [];
+          const ex = /\b(male|kangkang|yunxi|yunjian|yunyang|yunjhe|yun-jhe|zhiwei|danny|wanlung|eddy|reed|sandy|grandpa|grandma|flo|shelley|rocko)\b|男聲|男声/i;
+          const isF = (v) => !ex.test(`${v.name || ''} ${v.voiceURI || ''}`);
+          const v = vs.find(x => /mei[- ]?jia|hsiaochen|hsiaoyu|國語/i.test(x.name || '') && isF(x))
+            || vs.find(x => /zh[-_]?tw|cmn[-_]?tw/i.test(x.lang || '') && isF(x))
+            || vs.find(x => /^zh/i.test(x.lang || '') && isF(x));
+          if (v) { u.voice = v; u.lang = v.lang || 'zh-TW'; }
+          speechSynthesis.speak(u);
+        } catch {}
+      }
+
+      function getHints(item) {
+        const list = [];
+        const seen = new Set();
+        const push = (html) => {
+          const h = String(html || '').trim();
+          if (!h) return;
+          const k = h.replace(/<[^>]+>/g, '').trim().toLowerCase();
+          if (!k || seen.has(k)) return;
+          seen.add(k);
+          list.push(h);
+        };
+        if (item.strict && item.strict.html) push(item.strict.html);
+        if (item.easy && item.easy.html) push(item.easy.html);
+        if (Array.isArray(item.alts)) item.alts.forEach((a) => push(a.html || ''));
+        return list;
+      }
+
+      function compileSingleChar(ch) {
+        const simp = toSimp(ch);
+        const hit = singleCharMap.get(ch) || singleCharMap.get(simp) || null;
+        let py = hit && hit.pinyin ? hit.pinyin : '';
+        let tp = hit && (hit.trees_pinyin || hit.trees) ? (hit.trees_pinyin || hit.trees) : '';
+        let toneKey = '*';
+        if (window.pinyinPro && typeof window.pinyinPro.pinyin === 'function') {
+          try {
+            const numPy = window.pinyinPro.pinyin(ch, { toneType: 'num' }) || '';
+            const symPy = window.pinyinPro.pinyin(ch, { toneType: 'symbol' }) || '';
+            if (!py) py = symPy || numPy;
+            if (!tp && numPy && window.TreesCompiler && typeof window.TreesCompiler.compile === 'function') {
+              tp = window.TreesCompiler.compile(numPy);
+            }
+            const m = numPy.match(/[1-5]$/);
+            if (m) toneKey = m[0];
+          } catch {}
+        }
+        if (hit && hit.tones) {
+          const firstTone = String(hit.tones).split(',')[0].trim();
+          if (TONE_ANCHOR_MAP[firstTone]) toneKey = firstTone;
+        }
+        return {
+          en: hit ? (hit.english || hit.meaning || '') : '',
+          tp,
+          py,
+          tone: TONE_ANCHOR_MAP[toneKey] || TONE_ANCHOR_MAP['*'],
+          hintHtml: hit ? ((hit.strict && hit.strict.html) || (hit.easy && hit.easy.html) || '') : ''
+        };
+      }
+
+      function renderCurrent() {
+        if (!dailyItems.length) return;
+        const item = dailyItems.find((x) => x.day === curDay) || dailyItems[0];
+        if (!item) return;
+
+        const mode = getScriptMode();
+        const dispHz = mode === 'simp' ? item.hanzi : (item.hanzi_trad || toTrad(item.hanzi));
+        const dayStr = String(item.day).padStart(3, '0');
+        if (dayPill) dayPill.textContent = `Day #${dayStr} / ${dailyItems.length}`;
+
+        const hints = getHints(item);
+        const safeIdx = curHintIdx % Math.max(1, hints.length);
+        const activeHint = hints[safeIdx] || '';
+        const switchBtn = hints.length > 1
+          ? `<button type="button" class="dp-hint-switch" id="dpHintSwitchBtn">💡 ${safeIdx + 1}/${hints.length} ⇄</button>`
+          : '';
+
+        leftEl.innerHTML = `
+          <div class="dp-stack">
+            <div class="dp-en">${escHtml(item.english)}</div>
+            <div class="dp-tp">${escHtml(item.trees_pinyin)}</div>
+            <div class="dp-py-row">
+              <span class="dp-py">${escHtml(item.pinyin || '')}</span>
+              ${item.tones ? `<span class="dp-tones-badge">🎵 ${escHtml(item.tones)}</span>` : ''}
+            </div>
+            <div class="dp-hz-row">
+              <div class="dp-hz">${escHtml(dispHz)}</div>
+              <div class="dp-audio-group">
+                <button type="button" class="dp-audio-btn primary" id="dpListenBtn">🔊 Listen</button>
+                <button type="button" class="dp-audio-btn" id="dpSlowBtn">🐢 0.75x</button>
+              </div>
+            </div>
+          </div>
+          ${activeHint ? `
+            <div class="dp-hint-card">
+              <div class="dp-hint-top">
+                <span class="dp-hint-lbl">💡 Memory Hint</span>
+                ${switchBtn}
+              </div>
+              <div class="dp-hint-body">${activeHint}</div>
+            </div>` : ''}
+        `;
+
+        const listenBtn = document.getElementById('dpListenBtn');
+        const slowBtn = document.getElementById('dpSlowBtn');
+        const swBtn = document.getElementById('dpHintSwitchBtn');
+        if (listenBtn) listenBtn.addEventListener('click', () => speakZh(item.hanzi, false));
+        if (slowBtn) slowBtn.addEventListener('click', () => speakZh(item.hanzi, true));
+        if (swBtn) swBtn.addEventListener('click', () => { curHintIdx = (safeIdx + 1) % hints.length; renderCurrent(); });
+
+        // Build right-column character-by-character breakdown
+        const simpChars = Array.from(item.hanzi || '').filter((c) => HAS_ZH.test(c));
+        const tradChars = Array.from(item.hanzi_trad || toTrad(item.hanzi || '')).filter((c) => HAS_ZH.test(c));
+        const pyTokens = String(item.pinyin || '').trim().split(/\s+/).filter(Boolean);
+        const tpTokens = String(item.trees_pinyin || '').trim().split(/\s+/).filter(Boolean);
+        const toneTokens = String(item.tones || '').split(',').map((t) => t.trim()).filter(Boolean);
+
+        rightEl.innerHTML = simpChars.map((ch, idx) => {
+          const dispCh = mode === 'simp' ? ch : (tradChars[idx] || toTrad(ch));
+          const info = compileSingleChar(ch);
+          const charTp = tpTokens[idx] || info.tp || '';
+          const charPy = pyTokens[idx] || info.py || '';
+          const rawTone = toneTokens[idx];
+          const toneObj = (rawTone && TONE_ANCHOR_MAP[rawTone]) ? TONE_ANCHOR_MAP[rawTone] : info.tone;
+          return `
+            <div class="dp-char-card" data-dp-char="${escHtml(ch)}">
+              <div class="dp-char-top">
+                <div class="dp-char-stack">
+                  ${info.en ? `<div class="dp-c-en">${escHtml(info.en)}</div>` : ''}
+                  <div class="dp-c-tp">${escHtml(charTp)}</div>
+                  <div class="dp-c-py">${escHtml(charPy)}</div>
+                  <div class="dp-c-hz">${escHtml(dispCh)}</div>
+                </div>
+                <div class="dp-char-right-meta">
+                  <button type="button" class="dp-c-spk" data-spk-ch="${escHtml(ch)}" title="Hear ${escHtml(dispCh)}">🔊</button>
+                  <span class="dp-c-tone">🎵 ${escHtml(toneObj.label)}</span>
+                </div>
+              </div>
+              ${info.hintHtml ? `<div class="dp-c-hint">💡 ${info.hintHtml}</div>` : ''}
+              <div class="dp-c-etym" data-etym-slot="${idx}" style="display:none;"></div>
+            </div>`;
+        }).join('');
+
+        // Hydrate character shape / etymology decomposition via TreesEtymology
+        if (window.TreesEtymology && typeof window.TreesEtymology.fetchCharData === 'function') {
+          simpChars.forEach((ch, idx) => {
+            window.TreesEtymology.fetchCharData(ch).then((d) => {
+              const slot = rightEl.querySelector(`[data-etym-slot="${idx}"]`);
+              if (!slot || !d) return;
+              const struct = d.structure ? window.TreesEtymology.mapStructure(d.structure) : '';
+              const comps = Array.isArray(d.components) ? d.components.filter((c) => c && c.char) : [];
+              const hint = d.hint || d.etymology || '';
+              if (!struct && !comps.length && !hint) return;
+              const dispFn = (c) => (getScriptMode() === 'simp' ? toSimp(c) : toTrad(c));
+              const compsHtml = comps.length
+                ? `<div class="dp-c-etym-comps">
+                    ${struct ? `<span class="dp-c-struct">🧩 ${escHtml(struct)}</span>` : '<span>🧩</span>'}
+                    ${comps.map((c) => `<span class="dp-c-comp-pill"><strong>${escHtml(dispFn(c.char))}</strong>${c.gloss ? ` ${escHtml(c.gloss)}` : ''}</span>`).join('')}
+                  </div>`
+                : (struct ? `<div class="dp-c-struct">🧩 ${escHtml(struct)}</div>` : '');
+              const hintLine = hint ? `<div>${escHtml(hint)}</div>` : '';
+              slot.innerHTML = compsHtml + hintLine;
+              slot.style.display = 'flex';
+            }).catch(() => {});
+          });
+        }
+      }
+
+      rightEl.addEventListener('click', (ev) => {
+        const spk = ev.target.closest('[data-spk-ch]');
+        if (spk) {
+          speakZh(spk.dataset.spkCh || '', false);
+          return;
+        }
+        const hz = ev.target.closest('.dp-c-hz');
+        if (hz) {
+          const card = hz.closest('[data-dp-char]');
+          if (card) speakZh(card.dataset.dpChar || '', false);
+        }
+      });
+
+      if (prevBtn) prevBtn.addEventListener('click', () => {
+        if (!dailyItems.length) return;
+        curDay = curDay <= 1 ? dailyItems.length : curDay - 1;
+        curHintIdx = 0;
+        renderCurrent();
+      });
+      if (nextBtn) nextBtn.addEventListener('click', () => {
+        if (!dailyItems.length) return;
+        curDay = curDay >= dailyItems.length ? 1 : curDay + 1;
+        curHintIdx = 0;
+        renderCurrent();
+      });
+      if (todayBtn) todayBtn.addEventListener('click', () => {
+        curDay = getDayOfYear();
+        curHintIdx = 0;
+        renderCurrent();
+      });
+      if (randBtn) randBtn.addEventListener('click', () => {
+        if (dailyItems.length < 2) return;
+        let next = curDay;
+        while (next === curDay) next = Math.floor(Math.random() * dailyItems.length) + 1;
+        curDay = next;
+        curHintIdx = 0;
+        renderCurrent();
+      });
+
+      Promise.all([
+        fetch('data/daily365.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+        fetch('data/mnemonics.json').then((r) => (r.ok ? r.json() : null)).catch(() => null)
+      ]).then(([d365, mn]) => {
+        if (mn && Array.isArray(mn.items)) {
+          for (const it of mn.items) {
+            if (!it || !it.hanzi) continue;
+            const hz = String(it.hanzi).trim();
+            if (Array.from(hz).length === 1) {
+              const s = toSimp(hz);
+              if (!singleCharMap.has(hz)) singleCharMap.set(hz, it);
+              if (s && !singleCharMap.has(s)) singleCharMap.set(s, it);
+            }
+          }
+        }
+        if (d365 && Array.isArray(d365.items) && d365.items.length) {
+          dailyItems = d365.items;
+          curDay = getDayOfYear();
+          renderCurrent();
+        }
+      });
+
+      window.addEventListener('tp-lang-change', renderCurrent);
+    })();
+  </script>
   <script>
     (function () {
       const grid = document.getElementById('hubDemoGrid');
