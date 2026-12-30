@@ -14,3 +14,7 @@ venv/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Local generated exports & Anki binary packages (do not commit large binaries)
+exports/
+
