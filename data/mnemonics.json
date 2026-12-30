@@ -67,7 +67,14 @@
       "same_as_strict": true,
       "hanzi_trad": "我很好",
       "daily365_day": 188,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, hen, how</b></u>” happy the prize hen clucks—I'm feeling very good!",
+          "plain": "“Whoa, hen, how” happy the prize hen clucks—I'm feeling very good!"
+        }
+      ]
     },
     {
       "id": "PHRASE-003",
@@ -91,7 +98,19 @@
       "same_as_strict": true,
       "hanzi_trad": "不客氣",
       "daily365_day": 4,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Book a chee</b></u>(se) plate on me—you're welcome!” says the generous host.",
+          "plain": "“Book a cheese plate on me—you're welcome!” says the generous host."
+        },
+        {
+          "label": "Classic",
+          "html": "You're welcome—this <u><b>boo</b></u> <u><b>cu</b>(p)</u> of <u><b>chee</b>(se)</u> is free!",
+          "plain": "You're welcome—this boo cup of cheese is free!"
+        }
+      ]
     },
     {
       "id": "PHRASE-004",
@@ -115,7 +134,24 @@
       "same_as_strict": true,
       "hanzi_trad": "別客氣",
       "daily365_day": 179,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“Go ahead, <u><b>bake a chee</b></u>(se) pie in my kitchen—make yourself at home!”",
+          "plain": "“Go ahead, bake a cheese pie in my kitchen—make yourself at home!”"
+        },
+        {
+          "label": "Classic",
+          "html": "You&#x27;re welcome—have a <u><b>beer</b></u>, grab a <u><b>cu</b></u>(p), (le)<u><b>t&#x27;s see</b></u>!",
+          "plain": "You&#x27;re welcome—have a beer, grab a cup, let&#x27;s see!"
+        },
+        {
+          "label": "Classic",
+          "html": "You&#x27;re welcome: warm (am)<u><b>bie</b></u>(nt) vibe, a <u><b>cu</b></u>(p), and <u><b>chee</b></u>(se)!",
+          "plain": "You&#x27;re welcome: warm ambient vibe, a cup, and cheese!"
+        }
+      ]
     },
     {
       "id": "PHRASE-005",
@@ -127,19 +163,36 @@
       "english": "No problem",
       "category": "greetings",
       "easy": {
-        "html": "【版1】Ask as you <u><b>may</b></u>—<u><b>when</b></u> our <u><b>tea</b></u>(m) steps in, it's handled!\n【版2】No problem—visit in <u><b>May</b></u> <u><b>when</b></u> <u><b>tea</b></u> is fresh!",
-        "plain": "【版1】Ask as you may—when our team steps in, it's handled!\n【版2】No problem—visit in May when tea is fresh!"
+        "html": "Ask as you <u><b>may</b></u>—<u><b>when</b></u> our <u><b>tea</b></u>(m) steps in, it's handled!",
+        "plain": "Ask as you may—when our team steps in, it's handled!"
       },
       "slug": "phrase-005-no-problem",
       "chapter_title": "Essential Everyday Survival Phrases",
       "strict": {
-        "html": "【版1】Ask as you <u><b>may</b></u>—<u><b>when</b></u> our <u><b>tea</b></u>(m) steps in, it's handled!\n【版2】No problem—visit in <u><b>May</b></u> <u><b>when</b></u> <u><b>tea</b></u> is fresh!",
-        "plain": "【版1】Ask as you may—when our team steps in, it's handled!\n【版2】No problem—visit in May when tea is fresh!"
+        "html": "Ask as you <u><b>may</b></u>—<u><b>when</b></u> our <u><b>tea</b></u>(m) steps in, it's handled!",
+        "plain": "Ask as you may—when our team steps in, it's handled!"
       },
       "same_as_strict": true,
       "hanzi_trad": "沒問題",
       "daily365_day": 23,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "No problem—visit in <u><b>May</b></u> <u><b>when</b></u> <u><b>tea</b></u> is fresh!",
+          "plain": "No problem—visit in May when tea is fresh!"
+        },
+        {
+          "label": "Classic",
+          "html": "In <u><b>May, when tea</b></u> season starts, getting fresh leaves is no problem!",
+          "plain": "In May, when tea season starts, getting fresh leaves is no problem!"
+        },
+        {
+          "label": "Classic",
+          "html": "No problem—<u><b>may</b></u> I help <u><b>when</b></u>(ever) over <u><b>tea</b></u>?",
+          "plain": "No problem—may I help whenever over tea?"
+        }
+      ]
     },
     {
       "id": "PHRASE-006",
@@ -163,7 +216,24 @@
       "same_as_strict": false,
       "hanzi_trad": "沒關係",
       "daily365_day": 6,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "\"Sorry!\" — \"You <u><b>may</b></u> <u><b>go on</b></u>, <u><b>see</b></u>? It's okay!\"",
+          "plain": "\"Sorry!\" — \"You may go on, see? It's okay!\""
+        },
+        {
+          "label": "Classic",
+          "html": "“You <u><b>may go on, see</b></u>—I'm not mad, it's totally okay!”",
+          "plain": "“You may go on, see—I'm not mad, it's totally okay!”"
+        },
+        {
+          "label": "Classic",
+          "html": "No problem—<u><b>May</b></u>'s (i)<u><b>guan</b></u>(a) can <u><b>see</b></u> fine!",
+          "plain": "No problem—May's iguana can see fine!"
+        }
+      ]
     },
     {
       "id": "PHRASE-007",
@@ -187,7 +257,19 @@
       "same_as_strict": false,
       "hanzi_trad": "不用謝",
       "daily365_day": 19,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Boo</b></u>, <u><b>yo</b>(u)<b> won'</b></u>(t) owe me—<u><b>see ya</b></u> soon!",
+          "plain": "Boo, you won't owe me—see ya soon!"
+        },
+        {
+          "label": "Classic",
+          "html": "“<u><b>Boo, young shea</b></u>(r)er!” laughs the sheep—no need to thank me for the wool!",
+          "plain": "“Boo, young shearer!” laughs the sheep—no need to thank me for the wool!"
+        }
+      ]
     },
     {
       "id": "PHRASE-008",
@@ -211,7 +293,24 @@
       "same_as_strict": true,
       "hanzi_trad": "好久不見",
       "daily365_day": 206,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>How, Joe? Boo, Jen!</b></u>” jumping out to surprise old friends—long time no see!",
+          "plain": "“How, Joe? Boo, Jen!” jumping out to surprise old friends—long time no see!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>How</b></u> long, <u><b>Joe</b></u>! <u><b>Boo</b></u> to distance—<u><b>gee, an</b></u> old friend, long time no see!",
+          "plain": "How long, Joe! Boo to distance—gee, an old friend, long time no see!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>How</b></u> long, <u><b>gee, oh</b></u>!&quot; <u><b>Boo</b></u> distance—<u><b>gee, en</b></u>(ter), long time no see!",
+          "plain": "&quot;How long, gee, oh!&quot; Boo distance—gee, enter, long time no see!"
+        }
+      ]
     },
     {
       "id": "PHRASE-009",
@@ -283,19 +382,36 @@
       "english": "Thanks for your hard work!",
       "category": "greetings",
       "easy": {
-        "html": "【版1】I've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—sink into that (p)<u><b>lu</b></u>(sh) chair!\n【版2】We've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—<u><b>lo</b></u>(ve) your hard work!",
-        "plain": "【版1】I've seen your cool grit—sink into that plush chair!\n【版2】We've seen your cool grit—love your hard work!"
+        "html": "I've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—sink into that (p)<u><b>lu</b></u>(sh) chair!",
+        "plain": "I've seen your cool grit—sink into that plush chair!"
       },
       "slug": "phrase-015-thanks-for-your-hard-work",
       "chapter_title": "Essential Everyday Survival Phrases",
       "strict": {
-        "html": "【版1】I've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—sink into that (p)<u><b>lu</b></u>(sh) chair!\n【版2】We've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—<u><b>lo</b></u>(ve) your hard work!",
-        "plain": "【版1】I've seen your cool grit—sink into that plush chair!\n【版2】We've seen your cool grit—love your hard work!"
+        "html": "I've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—sink into that (p)<u><b>lu</b></u>(sh) chair!",
+        "plain": "I've seen your cool grit—sink into that plush chair!"
       },
       "same_as_strict": true,
       "hanzi_trad": "辛苦了",
       "daily365_day": 20,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "We've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—<u><b>lo</b></u>(ve) your hard work!",
+          "plain": "We've seen your cool grit—love your hard work!"
+        },
+        {
+          "label": "Classic",
+          "html": "“<u><b>Seen coo</b></u>(l) <u><b>lu</b></u>(ck)?” Handing a cool drink after hours of effort—thanks for your hard work!",
+          "plain": "“Seen cool luck?” Handing a cool drink after hours of effort—thanks for your hard work!"
+        },
+        {
+          "label": "Classic",
+          "html": "Thanks for your hard work—<u><b>seen</b></u> your <u><b>coo</b></u>(l) effort, <u><b>lo</b></u>(ve)!",
+          "plain": "Thanks for your hard work—seen your cool effort, love!"
+        }
+      ]
     },
     {
       "id": "PHRASE-016",
@@ -319,7 +435,24 @@
       "same_as_strict": false,
       "hanzi_trad": "對不起",
       "daily365_day": 5,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Sorry, <u><b>Dway</b></u>(ne), I <u><b>boo</b></u>(ked) a <u><b>chea</b></u>(p) room.",
+          "plain": "Sorry, Dwayne, I booked a cheap room."
+        },
+        {
+          "label": "Classic",
+          "html": "“<u><b>Dway</b></u>(ne), <u><b>boo—chee</b></u>(r) up!” Bumping into Dwayne and apologizing—I'm so sorry!",
+          "plain": "“Dwayne, boo—cheer up!” Bumping into Dwayne and apologizing—I'm so sorry!"
+        },
+        {
+          "label": "Classic",
+          "html": "Sorry I stepped on <u><b>Dway</b>(ne)</u>'s <u><b>boo</b>(t)</u> and <u><b>chee</b>(se)</u>!",
+          "plain": "Sorry I stepped on Dwayne's boot and cheese!"
+        }
+      ]
     },
     {
       "id": "PHRASE-017",
@@ -343,7 +476,14 @@
       "same_as_strict": true,
       "hanzi_trad": "回頭見",
       "daily365_day": 209,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Turning back “<u><b>way, toe—Jen</b></u>!” waving over your shoulder—see you later!",
+          "plain": "Turning back “way, toe—Jen!” waving over your shoulder—see you later!"
+        }
+      ]
     },
     {
       "id": "PHRASE-018",
@@ -397,7 +537,14 @@
       "same_as_strict": true,
       "hanzi_trad": "慢慢來",
       "daily365_day": 171,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Man, man, lie</b></u> back in the hammock and take your time!”",
+          "plain": "“Man, man, lie back in the hammock and take your time!”"
+        }
+      ]
     },
     {
       "id": "PHRASE-021",
@@ -451,7 +598,14 @@
       "same_as_strict": true,
       "hanzi_trad": "我愛你",
       "daily365_day": 239,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, I nee</b></u>(d) you forever—I love you!”",
+          "plain": "“Whoa, I need you forever—I love you!”"
+        }
+      ]
     },
     {
       "id": "PHRASE-024",
@@ -475,7 +629,14 @@
       "same_as_strict": true,
       "hanzi_trad": "沒辦法",
       "daily365_day": 40,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "The city <u><b>may ban fa</b></u>(r) parking—there's nothing I can do about it!",
+          "plain": "The city may ban far parking—there's nothing I can do about it!"
+        }
+      ]
     },
     {
       "id": "PHRASE-025",
@@ -499,7 +660,14 @@
       "same_as_strict": true,
       "hanzi_trad": "怎麼辦？",
       "daily365_day": 242,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“Stay <u><b>Zen, ma—ban</b></u> panic!” calming down while figuring out what to do.",
+          "plain": "“Stay Zen, ma—ban panic!” calming down while figuring out what to do."
+        }
+      ]
     },
     {
       "id": "PHRASE-026",
@@ -583,7 +751,14 @@
       "same_as_strict": true,
       "hanzi_trad": "別擔心",
       "daily365_day": 204,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“By the <u><b>bay, Don—seen</b></u> calmer seas? The storm passed, don't worry!”",
+          "plain": "“By the bay, Don—seen calmer seas? The storm passed, don't worry!”"
+        }
+      ]
     },
     {
       "id": "PHRASE-031",
@@ -607,7 +782,14 @@
       "same_as_strict": true,
       "hanzi_trad": "我忘了",
       "daily365_day": 195,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, wan</b></u>(t) <u><b>lu</b></u>(nch)? Oops, I totally forgot my wallet!”",
+          "plain": "“Whoa, want lunch? Oops, I totally forgot my wallet!”"
+        }
+      ]
     },
     {
       "id": "PHRASE-032",
@@ -646,7 +828,14 @@
       "same_as_strict": true,
       "hanzi_trad": "不用了",
       "daily365_day": 126,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“No <u><b>boo, young lu</b></u>(v)—no need to pay, I'm all good!”",
+          "plain": "“No boo, young luv—no need to pay, I'm all good!”"
+        }
+      ]
     },
     {
       "id": "PHRASE-034",
@@ -685,7 +874,14 @@
       "same_as_strict": true,
       "hanzi_trad": "我明白",
       "daily365_day": 167,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, ming</b></u>(le) <u><b>buy</b></u>!” Now I understand why everyone mingles at the sale!",
+          "plain": "“Whoa, mingle buy!” Now I understand why everyone mingles at the sale!"
+        }
+      ]
     },
     {
       "id": "PHRASE-036",
@@ -784,7 +980,14 @@
       "same_as_strict": true,
       "hanzi_trad": "沒意思",
       "daily365_day": 181,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "In <u><b>May, ea</b></u>(sy) <u><b>s</b></u>(leep) hits during a dull lecture—it's so boring!",
+          "plain": "In May, easy sleep hits during a dull lecture—it's so boring!"
+        }
+      ]
     },
     {
       "id": "PHRASE-042",
@@ -808,7 +1011,19 @@
       "same_as_strict": true,
       "hanzi_trad": "有意思",
       "daily365_day": 142,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Yo, ea</b></u>(sy) <u><b>s</b></u>(tory)!” Listening to a gripping tale—how interesting!",
+          "plain": "“Yo, easy story!” Listening to a gripping tale—how interesting!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>You</b></u> smile—<u><b>ea</b></u>(sy), (ye)<u><b>s</b></u>, so interesting!",
+          "plain": "You smile—easy, yes, so interesting!"
+        }
+      ]
     },
     {
       "id": "PHRASE-043",
@@ -907,7 +1122,14 @@
       "same_as_strict": true,
       "hanzi_trad": "太辣了",
       "daily365_day": 302,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Loosening my <u><b>tie—la-la</b></u>! My tongue is singing from chili that's way too spicy!",
+          "plain": "Loosening my tie—la-la! My tongue is singing from chili that's way too spicy!"
+        }
+      ]
     },
     {
       "id": "PHRASE-050",
@@ -931,7 +1153,14 @@
       "same_as_strict": true,
       "hanzi_trad": "不要辣",
       "daily365_day": 43,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Boo! Yow! La</b></u>(va)!” Pushing away lava-hot chili—no spicy food, please!",
+          "plain": "“Boo! Yow! Lava!” Pushing away lava-hot chili—no spicy food, please!"
+        }
+      ]
     },
     {
       "id": "PHRASE-051",
@@ -1000,7 +1229,14 @@
       "same_as_strict": true,
       "hanzi_trad": "我餓了",
       "daily365_day": 129,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, uh—lu</b></u>(nch)time yet?” Stomach growling because I'm so hungry!",
+          "plain": "“Whoa, uh—lunchtime yet?” Stomach growling because I'm so hungry!"
+        }
+      ]
     },
     {
       "id": "PHRASE-055",
@@ -1024,7 +1260,14 @@
       "same_as_strict": true,
       "hanzi_trad": "我渴了",
       "daily365_day": 134,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, cu</b></u>(p), <u><b>lu</b></u>(v)!” Reaching for a water cup because I'm so thirsty!",
+          "plain": "“Whoa, cup, luv!” Reaching for a water cup because I'm so thirsty!"
+        }
+      ]
     },
     {
       "id": "PHRASE-056",
@@ -1183,7 +1426,19 @@
       "same_as_strict": false,
       "hanzi_trad": "我迷路了",
       "daily365_day": 102,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Wa</b></u>(tch) <u><b>me</b></u> <u><b>loo</b></u>(p)—<u><b>lu</b></u>(ck) ran out, I'm lost!",
+          "plain": "Watch me loop—luck ran out, I'm lost!"
+        },
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, me, Lou—lu</b></u>(ck) ran out on this map, I'm totally lost!”",
+          "plain": "“Whoa, me, Lou—luck ran out on this map, I'm totally lost!”"
+        }
+      ]
     },
     {
       "id": "PHRASE-067",
@@ -1207,7 +1462,14 @@
       "same_as_strict": true,
       "hanzi_trad": "幫幫我",
       "daily365_day": 101,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Bong, bong—whoa</b></u>!” Ringing the emergency alarm bell to shout “Help me!”",
+          "plain": "“Bong, bong—whoa!” Ringing the emergency alarm bell to shout “Help me!”"
+        }
+      ]
     },
     {
       "id": "PHRASE-069",
@@ -1231,7 +1493,14 @@
       "same_as_strict": true,
       "hanzi_trad": "快到了",
       "daily365_day": 143,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Qui</b></u>(te) <u><b>dow</b></u>(n) the hill, <u><b>lu</b></u>(v)—the station is right ahead, we're almost there!”",
+          "plain": "“Quite down the hill, luv—the station is right ahead, we're almost there!”"
+        }
+      ]
     },
     {
       "id": "PHRASE-070",
@@ -1255,7 +1524,14 @@
       "same_as_strict": true,
       "hanzi_trad": "跟我來",
       "daily365_day": 335,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "No starter <u><b>gun—whoa, lie</b></u>(s) aside, just follow me to the exit!",
+          "plain": "No starter gun—whoa, lies aside, just follow me to the exit!"
+        }
+      ]
     },
     {
       "id": "PHRASE-071",
@@ -1309,7 +1585,14 @@
       "same_as_strict": true,
       "hanzi_trad": "一路平安",
       "daily365_day": 258,
-      "daily365_cat": "wishes"
+      "daily365_cat": "wishes",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>E-Lou, ping on</b></u> arrival!” Text me when you land—wishing you safe travels!",
+          "plain": "“E-Lou, ping on arrival!” Text me when you land—wishing you safe travels!"
+        }
+      ]
     },
     {
       "id": "PHRASE-074",
@@ -1378,7 +1661,14 @@
       "same_as_strict": true,
       "hanzi_trad": "我到了",
       "daily365_day": 359,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, dow</b></u>(n) goes the <u><b>lu</b></u>(ggage)!” Dropping your suitcase at the hotel—I've arrived!",
+          "plain": "“Whoa, down goes the luggage!” Dropping your suitcase at the hotel—I've arrived!"
+        }
+      ]
     },
     {
       "id": "PHRASE-078",
@@ -1417,7 +1707,14 @@
       "same_as_strict": true,
       "hanzi_trad": "停一下",
       "daily365_day": 64,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Bell goes “<u><b>ting—ea</b></u>(sy), <u><b>Sha</b></u>(h)!” Pressing the bus stop button—stop for a second!",
+          "plain": "Bell goes “ting—easy, Shah!” Pressing the bus stop button—stop for a second!"
+        }
+      ]
     },
     {
       "id": "PHRASE-080",
@@ -1471,7 +1768,19 @@
       "same_as_strict": true,
       "hanzi_trad": "太好了",
       "daily365_day": 25,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“A <u><b>tie? How lu</b></u>(cky)!” Winning the exact tie you wanted—that's awesome!",
+          "plain": "“A tie? How lucky!” Winning the exact tie you wanted—that's awesome!"
+        },
+        {
+          "label": "Classic",
+          "html": "What a <u><b>tie</b></u>—<u><b>how</b></u> <u><b>lo</b></u>(vely), that&#x27;s great!",
+          "plain": "What a tie—how lovely, that&#x27;s great!"
+        }
+      ]
     },
     {
       "id": "PHRASE-083",
@@ -1495,7 +1804,14 @@
       "same_as_strict": true,
       "hanzi_trad": "太棒了",
       "daily365_day": 198,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Tie, bong, lu</b></u>(v)—striking the victory gong in a bow tie, that's amazing!",
+          "plain": "Tie, bong, luv—striking the victory gong in a bow tie, that's amazing!"
+        }
+      ]
     },
     {
       "id": "PHRASE-084",
@@ -1519,7 +1835,14 @@
       "same_as_strict": true,
       "hanzi_trad": "太美了",
       "daily365_day": 238,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Tie, May, lu</b></u>(v)—spring blossoms in May look so beautiful!",
+          "plain": "Tie, May, luv—spring blossoms in May look so beautiful!"
+        }
+      ]
     },
     {
       "id": "PHRASE-085",
@@ -1543,7 +1866,14 @@
       "same_as_strict": true,
       "hanzi_trad": "太酷了",
       "daily365_day": 137,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A neon <u><b>tie—coo</b></u>(l), <u><b>lu</b></u>(v)! Wearing shades at night, that's so cool!",
+          "plain": "A neon tie—cool, luv! Wearing shades at night, that's so cool!"
+        }
+      ]
     },
     {
       "id": "PHRASE-086",
@@ -1582,7 +1912,14 @@
       "same_as_strict": true,
       "hanzi_trad": "太冷了",
       "daily365_day": 131,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Shivering in a <u><b>tie, lung lu</b></u>(ngs) freezing—it's way too cold out here!",
+          "plain": "Shivering in a tie, lung lungs freezing—it's way too cold out here!"
+        }
+      ]
     },
     {
       "id": "PHRASE-088",
@@ -1606,7 +1943,14 @@
       "same_as_strict": true,
       "hanzi_trad": "太慢了",
       "daily365_day": 154,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“Put on your <u><b>tie, man—lu</b></u>(ck)ily we left early, you're moving way too slow!”",
+          "plain": "“Put on your tie, man—luckily we left early, you're moving way too slow!”"
+        }
+      ]
     },
     {
       "id": "PHRASE-089",
@@ -1630,7 +1974,14 @@
       "same_as_strict": true,
       "hanzi_trad": "太難了",
       "daily365_day": 173,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“This <u><b>tie—non-lu</b></u>(cky) knot!” Struggling to tie a necktie because it's way too hard!",
+          "plain": "“This tie—non-lucky knot!” Struggling to tie a necktie because it's way too hard!"
+        }
+      ]
     },
     {
       "id": "PHRASE-090",
@@ -1669,7 +2020,14 @@
       "same_as_strict": true,
       "hanzi_trad": "太可惜了",
       "daily365_day": 176,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Coffee spilling on your best <u><b>tie—cu</b></u>(p) <u><b>see</b></u>(ms) <u><b>lu</b></u>(ck)less! What a pity!",
+          "plain": "Coffee spilling on your best tie—cup seems luckless! What a pity!"
+        }
+      ]
     },
     {
       "id": "GOLD-085",
@@ -2451,7 +2809,19 @@
       "hanzi_trad": "袋子",
       "trad": "袋子",
       "daily365_day": 94,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Carry colorful <u><b>dyes</b></u> in a canvas bag!",
+          "plain": "Carry colorful dyes in a canvas bag!"
+        },
+        {
+          "label": "Classic",
+          "html": "A <u><b>dye</b></u>(d) shopping bag for your (goo)<u><b>ds</b></u>!",
+          "plain": "A dyed shopping bag for your goods!"
+        }
+      ]
     },
     {
       "id": "GOLD-023",
@@ -3679,7 +4049,19 @@
       "hanzi_trad": "保重",
       "trad": "保重",
       "daily365_day": 184,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Take care—a parting <u><b>bow</b></u>, a caring <u><b>drone</b></u> checks you&#x27;re well!",
+          "plain": "Take care—a parting bow, a caring drone checks you&#x27;re well!"
+        },
+        {
+          "label": "Classic",
+          "html": "Take care—a parting <u><b>bow</b></u>, a caring <u><b>drone</b></u> watches!",
+          "plain": "Take care—a parting bow, a caring drone watches!"
+        }
+      ]
     },
     {
       "id": "B46-V33",
@@ -5888,7 +6270,14 @@
       "hanzi_trad": "洗衣服",
       "trad": "洗衣服",
       "daily365_day": 323,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Do laundry—<u><b>see</b></u> suds give an <u><b>ea</b></u>(sy) rinse to <u><b>foo</b></u>(d) stains!",
+          "plain": "Do laundry—see suds give an easy rinse to food stains!"
+        }
+      ]
     },
     {
       "id": "B30-V28",
@@ -5953,7 +6342,14 @@
       "hanzi_trad": "洗碗",
       "trad": "洗碗",
       "daily365_day": 324,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Wash dishes—<u><b>see</b></u> greasy plates and scrub every <u><b>one</b></u>!",
+          "plain": "Wash dishes—see greasy plates and scrub every one!"
+        }
+      ]
     },
     {
       "id": "B30-V32",
@@ -6034,7 +6430,14 @@
       "hanzi_trad": "鎖門",
       "trad": "鎖門",
       "daily365_day": 325,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Lock the door—bolt it <u><b>sure</b></u> to keep <u><b>men</b></u> out!",
+          "plain": "Lock the door—bolt it sure to keep men out!"
+        }
+      ]
     },
     {
       "id": "B30-V37",
@@ -6073,7 +6476,14 @@
       "hanzi_trad": "開門",
       "trad": "開門",
       "daily365_day": 306,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Open the door—a <u><b>ki</b></u>(nd) host welcomes <u><b>men</b></u>!",
+          "plain": "Open the door—a kind host welcomes men!"
+        }
+      ]
     },
     {
       "id": "B30-V39",
@@ -6257,7 +6667,14 @@
       "hanzi_trad": "曬太陽",
       "trad": "曬太陽",
       "daily365_day": 343,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Sunbathe—stay <u><b>shy</b></u> of shade, no <u><b>tie</b></u>, enjoy the <u><b>young</b></u> sun!",
+          "plain": "Sunbathe—stay shy of shade, no tie, enjoy the young sun!"
+        }
+      ]
     },
     {
       "id": "B16-V01",
@@ -6635,7 +7052,24 @@
       "hanzi_trad": "當然",
       "trad": "當然",
       "daily365_day": 31,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Of course—that <u><b>don</b></u>(key) (mo)<u><b>r</b>(e)<b> than</b></u> earned it!",
+          "plain": "Of course—that donkey more than earned it!"
+        },
+        {
+          "label": "Classic",
+          "html": "Of course—all <u><b>d</b>(ay)<b> </b>(al)<b>ong</b></u>, (mo)<u><b>r</b>(e)<b> than</b></u> sure!",
+          "plain": "Of course—all day along, more than sure!"
+        },
+        {
+          "label": "Classic",
+          "html": "Of course it chimes &#x27;<u><b>dong</b></u>&#x27;—never <u><b>wrong</b></u>!",
+          "plain": "Of course it chimes &#x27;dong&#x27;—never wrong!"
+        }
+      ]
     },
     {
       "id": "B16-V27",
@@ -6671,7 +7105,24 @@
       "hanzi_trad": "隨便",
       "trad": "隨便",
       "daily365_day": 39,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Sway</b></u> any way—<u><b>be an</b></u> easygoing guest, whatever you like!",
+          "plain": "Sway any way—be an easygoing guest, whatever you like!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Sway</b></u> casually like an (amphi)<u><b>bian</b></u>—whatever you like!",
+          "plain": "Sway casually like an amphibian—whatever you like!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Sway</b></u>, <u><b>be an</b></u> easy guest—dress casually!",
+          "plain": "Sway, be an easy guest—dress casually!"
+        }
+      ]
     },
     {
       "id": "B16-V29",
@@ -6723,7 +7174,14 @@
       "hanzi_trad": "差不多",
       "trad": "差不多",
       "daily365_day": 229,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Skip the <u><b>cha</b></u>(rge)—no <u><b>boo</b></u>(s), every <u><b>doer</b></u> agrees it&#x27;s about the same!",
+          "plain": "Skip the charge—no boos, every doer agrees it&#x27;s about the same!"
+        }
+      ]
     },
     {
       "id": "B16-V32",
@@ -6733,20 +7191,37 @@
       "tones": "10, 4, 10",
       "english": "No problem",
       "easy": {
-        "html": "【版1】Ask as you <u><b>may</b></u>—<u><b>when</b></u> our <u><b>tea</b></u>(m) steps in, it's handled!\n【版2】No problem—visit in <u><b>May</b></u> <u><b>when</b></u> <u><b>tea</b></u> is fresh!",
-        "plain": "【版1】Ask as you may—when our team steps in, it's handled!\n【版2】No problem—visit in May when tea is fresh!"
+        "html": "Ask as you <u><b>may</b></u>—<u><b>when</b></u> our <u><b>tea</b></u>(m) steps in, it's handled!",
+        "plain": "Ask as you may—when our team steps in, it's handled!"
       },
       "chapter_title": "Connectors & Logic Flow Words",
       "slug": "mei-wen-ti-no-problem",
       "strict": {
-        "html": "【版1】Ask as you <u><b>may</b></u>—<u><b>when</b></u> our <u><b>tea</b></u>(m) steps in, it's handled!\n【版2】No problem—visit in <u><b>May</b></u> <u><b>when</b></u> <u><b>tea</b></u> is fresh!",
-        "plain": "【版1】Ask as you may—when our team steps in, it's handled!\n【版2】No problem—visit in May when tea is fresh!"
+        "html": "Ask as you <u><b>may</b></u>—<u><b>when</b></u> our <u><b>tea</b></u>(m) steps in, it's handled!",
+        "plain": "Ask as you may—when our team steps in, it's handled!"
       },
       "same_as_strict": true,
       "hanzi_trad": "沒問題",
       "trad": "沒問題",
       "daily365_day": 23,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "No problem—visit in <u><b>May</b></u> <u><b>when</b></u> <u><b>tea</b></u> is fresh!",
+          "plain": "No problem—visit in May when tea is fresh!"
+        },
+        {
+          "label": "Classic",
+          "html": "In <u><b>May, when tea</b></u> season starts, getting fresh leaves is no problem!",
+          "plain": "In May, when tea season starts, getting fresh leaves is no problem!"
+        },
+        {
+          "label": "Classic",
+          "html": "No problem—<u><b>may</b></u> I help <u><b>when</b></u>(ever) over <u><b>tea</b></u>?",
+          "plain": "No problem—may I help whenever over tea?"
+        }
+      ]
     },
     {
       "id": "B16-V33",
@@ -6769,7 +7244,19 @@
       "hanzi_trad": "太好了",
       "trad": "太好了",
       "daily365_day": 25,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“A <u><b>tie? How lu</b></u>(cky)!” Winning the exact tie you wanted—that's awesome!",
+          "plain": "“A tie? How lucky!” Winning the exact tie you wanted—that's awesome!"
+        },
+        {
+          "label": "Classic",
+          "html": "What a <u><b>tie</b></u>—<u><b>how</b></u> <u><b>lo</b></u>(vely), that&#x27;s great!",
+          "plain": "What a tie—how lovely, that&#x27;s great!"
+        }
+      ]
     },
     {
       "id": "B40-V01",
@@ -7393,7 +7880,19 @@
       "hanzi_trad": "點菜",
       "trad": "點菜",
       "daily365_day": 261,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "At <u><b>the en</b></u>(d), (i)<u><b>t&#x27;s I</b></u> who order dishes!",
+          "plain": "At the end, it&#x27;s I who order dishes!"
+        },
+        {
+          "label": "Classic",
+          "html": "Order dishes by (ingre)<u><b>dien</b></u>(t), plus hot <u><b>chai</b></u>!",
+          "plain": "Order dishes by ingredient, plus hot chai!"
+        }
+      ]
     },
     {
       "id": "B05-V02",
@@ -7454,14 +7953,31 @@
       "chapter_title": "Dining Out & Ordering Food",
       "slug": "da-bao-pack-to-go",
       "strict": {
-        "html": "【版1】<u><b>Da</b></u>(d's) <u><b>bou</b></u>(nd) to pack these leftovers to go!\n【版2】To go—pack that (so)<u><b>da</b></u>, <u><b>bou</b></u>(nd) for home!",
-        "plain": "【版1】Dad's bound to pack these leftovers to go!\n【版2】To go—pack that soda, bound for home!"
+        "html": "<u><b>Da</b></u>(d's) <u><b>bou</b></u>(nd) to pack these leftovers to go!",
+        "plain": "Dad's bound to pack these leftovers to go!"
       },
       "same_as_strict": false,
       "hanzi_trad": "打包",
       "trad": "打包",
       "daily365_day": 46,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "To go—pack that (so)<u><b>da</b></u>, <u><b>bou</b></u>(nd) for home!",
+          "plain": "To go—pack that soda, bound for home!"
+        },
+        {
+          "label": "Easy",
+          "html": "To go—pack that (so)<u><b>da</b></u> and rice <u><b>ball</b></u>!",
+          "plain": "To go—pack that soda and rice ball!"
+        },
+        {
+          "label": "Classic",
+          "html": "Pack to go—wrap the <u><b>do</b></u>(ggie) bag with a <u><b>bow</b></u>!",
+          "plain": "Pack to go—wrap the doggie bag with a bow!"
+        }
+      ]
     },
     {
       "id": "B05-V06",
@@ -7558,7 +8074,19 @@
       "hanzi_trad": "米飯",
       "trad": "米飯",
       "daily365_day": 56,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Me</b></u>? I'm <u><b>fon</b></u>(d) of hot cooked rice!",
+          "plain": "Me? I'm fond of hot cooked rice!"
+        },
+        {
+          "label": "Classic",
+          "html": "Pass <u><b>me</b></u> steaming rice—I'm <u><b>fon</b></u>(d) of every bowl!",
+          "plain": "Pass me steaming rice—I'm fond of every bowl!"
+        }
+      ]
     },
     {
       "id": "B05-V12",
@@ -7581,7 +8109,24 @@
       "hanzi_trad": "麵條",
       "trad": "麵條",
       "daily365_day": 57,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Bring <u><b>me an</b></u>(d) Dad <u><b>tea, awe</b></u>(some) noodles!",
+          "plain": "Bring me and Dad tea, awesome noodles!"
+        },
+        {
+          "label": "Classic",
+          "html": "Give <u><b>me an</b></u>(d) Dad noodles—pour <u><b>tea ou</b></u>(t)!",
+          "plain": "Give me and Dad noodles—pour tea out!"
+        },
+        {
+          "label": "Classic",
+          "html": "Slurp hot noodle soup: <u><b>me an</b></u>(d) broth, <u><b>tea ou</b></u>(t) chopsticks!",
+          "plain": "Slurp hot noodle soup: me and broth, tea out chopsticks!"
+        }
+      ]
     },
     {
       "id": "B05-V13",
@@ -7766,7 +8311,14 @@
       "hanzi_trad": "奶茶",
       "trad": "奶茶",
       "daily365_day": 54,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Creamy milk tea in a <u><b>ni</b></u>(ce) (mat)<u><b>cha</b></u> latte!",
+          "plain": "Creamy milk tea in a nice matcha latte!"
+        }
+      ]
     },
     {
       "id": "B05-V26",
@@ -7828,7 +8380,19 @@
       "hanzi_trad": "冰水",
       "trad": "冰水",
       "daily365_day": 52,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Ice water—<u><b>bing</b></u>(o), ice cubes <u><b>sway</b></u>!",
+          "plain": "Ice water—bingo, ice cubes sway!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Bing</b></u>! Ice cubes <u><b>sway</b></u> in cold ice water!",
+          "plain": "Bing! Ice cubes sway in cold ice water!"
+        }
+      ]
     },
     {
       "id": "B05-V30",
@@ -7877,7 +8441,14 @@
       "hanzi_trad": "好喝",
       "trad": "好喝",
       "daily365_day": 265,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>How</b></u> delicious <u><b>her</b></u> drink tastes!",
+          "plain": "How delicious her drink tastes!"
+        }
+      ]
     },
     {
       "id": "B05-V33",
@@ -9287,7 +9858,19 @@
       "hanzi_trad": "密碼",
       "trad": "密碼",
       "daily365_day": 103,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Only <u><b>me</b></u> and <u><b>Ma</b></u> know the password!",
+          "plain": "Only me and Ma know the password!"
+        },
+        {
+          "label": "Classic",
+          "html": "Trust <u><b>me</b></u>, <u><b>ma</b></u>(rk) down your password safely!",
+          "plain": "Trust me, mark down your password safely!"
+        }
+      ]
     },
     {
       "id": "B01-V03",
@@ -9323,7 +9906,24 @@
       "hanzi_trad": "現金",
       "trad": "現金",
       "daily365_day": 88,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>See an</b></u> old <u><b>jean</b></u> jacket hiding forgotten cash.",
+          "plain": "See an old jean jacket hiding forgotten cash."
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>See an</b></u> old <u><b>jean</b></u> jacket hiding forgotten cash!",
+          "plain": "See an old jean jacket hiding forgotten cash!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>See an</b></u> ATM—grab <u><b>jean</b></u>(s) and cash!",
+          "plain": "See an ATM—grab jeans and cash!"
+        }
+      ]
     },
     {
       "id": "B01-V05",
@@ -9404,7 +10004,19 @@
       "hanzi_trad": "袋子",
       "trad": "袋子",
       "daily365_day": 94,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Carry colorful <u><b>dyes</b></u> in a canvas bag!",
+          "plain": "Carry colorful dyes in a canvas bag!"
+        },
+        {
+          "label": "Classic",
+          "html": "A <u><b>dye</b></u>(d) shopping bag for your (goo)<u><b>ds</b></u>!",
+          "plain": "A dyed shopping bag for your goods!"
+        }
+      ]
     },
     {
       "id": "B01-V10",
@@ -9627,7 +10239,19 @@
       "hanzi_trad": "打折",
       "trad": "打折",
       "daily365_day": 89,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Buy a <u><b>doze</b></u>(n) for a discount!",
+          "plain": "Buy a dozen for a discount!"
+        },
+        {
+          "label": "Classic",
+          "html": "Get a discount—<u><b>do</b></u>(llar) prices <u><b>ju</b></u>(st) dropped!",
+          "plain": "Get a discount—dollar prices just dropped!"
+        }
+      ]
     },
     {
       "id": "B01-V25",
@@ -9776,7 +10400,24 @@
       "hanzi_trad": "發票",
       "trad": "發票",
       "daily365_day": 90,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "No matter how <u><b>fa</b></u>(r) you travel, keep the <u><b>peel</b></u>-off invoice!",
+          "plain": "No matter how far you travel, keep the peel-off invoice!"
+        },
+        {
+          "label": "Classic",
+          "html": "Travel <u><b>fa</b></u>(r), but keep your <u><b>peel</b></u>-off invoice!",
+          "plain": "Travel far, but keep your peel-off invoice!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Fa</b></u>(r) side—<u><b>pea</b>(s) <b>ou</b></u>(t) of stock, check the invoice!",
+          "plain": "Far side—peas out of stock, check the invoice!"
+        }
+      ]
     },
     {
       "id": "B01-V35",
@@ -9825,7 +10466,19 @@
       "hanzi_trad": "手機",
       "trad": "手機",
       "daily365_day": 96,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "My phone can <u><b>show</b></u> <u><b>G</b></u>(PS) maps!",
+          "plain": "My phone can show GPS maps!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Show</b></u> me your 5<u><b>G</b></u> mobile phone!",
+          "plain": "Show me your 5G mobile phone!"
+        }
+      ]
     },
     {
       "id": "B01-V38",
@@ -9877,12 +10530,12 @@
       "tones": "10, *, 5",
       "english": "A bit cheaper",
       "easy": {
-        "html": "【版1】That <u><b>pian</b></u>(o) deal? <u><b>Ea</b></u>(se) the price at <u><b>the en</b></u>(d)!\n【版2】(Chea)<u><b>p yen</b></u>—<u><b>ea</b></u>(ch) (ingre)<u><b>dien</b></u>(t) is on sale!",
-        "plain": "【版1】That piano deal? Ease the price at the end!\n【版2】Cheap yen—each ingredient is on sale!"
+        "html": "That <u><b>pian</b></u>(o) deal? <u><b>Ea</b></u>(se) the price at <u><b>the en</b></u>(d)!",
+        "plain": "That piano deal? Ease the price at the end!"
       },
       "strict": {
-        "html": "【版1】That <u><b>pian</b></u>(o) deal? <u><b>Ea</b></u>(se) the price at <u><b>the en</b></u>(d)!\n【版2】(Chea)<u><b>p yen</b></u>—<u><b>ea</b></u>(ch) (ingre)<u><b>dien</b></u>(t) is on sale!",
-        "plain": "【版1】That piano deal? Ease the price at the end!\n【版2】Cheap yen—each ingredient is on sale!"
+        "html": "That <u><b>pian</b></u>(o) deal? <u><b>Ea</b></u>(se) the price at <u><b>the en</b></u>(d)!",
+        "plain": "That piano deal? Ease the price at the end!"
       },
       "chapter_title": "Shopping, Payments & Fashion",
       "slug": "pian-yi-dian-a-bit-cheaper",
@@ -9890,7 +10543,24 @@
       "hanzi_trad": "便宜點",
       "trad": "便宜點",
       "daily365_day": 83,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "(Chea)<u><b>p yen</b></u>—<u><b>ea</b></u>(ch) (ingre)<u><b>dien</b></u>(t) is on sale!",
+          "plain": "Cheap yen—each ingredient is on sale!"
+        },
+        {
+          "label": "Classic",
+          "html": "Ask for a bit cheaper—(chea)<u><b>p yen</b></u>, <u><b>ea</b></u>(sy) <u><b>de</b>(al)<b>, an</b></u>(d) done!",
+          "plain": "Ask for a bit cheaper—cheap yen, easy deal, and done!"
+        },
+        {
+          "label": "Classic",
+          "html": "Make this <u><b>pian</b></u>(o) a bit cheaper for an <u><b>ea</b></u>(sy), (ra)<u><b>dian</b></u>(t) deal!",
+          "plain": "Make this piano a bit cheaper for an easy, radiant deal!"
+        }
+      ]
     },
     {
       "id": "B12-V03",
@@ -10001,8 +10671,8 @@
         "plain": "Return it—turn away whole order boxes!"
       },
       "strict": {
-        "html": "【版1】<u><b>T</b>(urn)<b> </b>(a)<b>way</b></u> that <u><b>who</b>(le)<b> o</b></u>(rder)—return it!\n【版2】Returns—<u><b>two-way</b></u> <u><b>who</b>(le)<b> o</b></u>(rder) refunds!",
-        "plain": "【版1】Turn away that whole order—return it!\n【版2】Returns—two-way whole order refunds!"
+        "html": "<u><b>T</b>(urn)<b> </b>(a)<b>way</b></u> that <u><b>who</b>(le)<b> o</b></u>(rder)—return it!",
+        "plain": "Turn away that whole order—return it!"
       },
       "chapter_title": "Shopping, Payments & Fashion",
       "slug": "tui-huo-return-goods",
@@ -10010,7 +10680,24 @@
       "hanzi_trad": "退貨",
       "trad": "退貨",
       "daily365_day": 93,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Returns—<u><b>two-way</b></u> <u><b>who</b>(le)<b> o</b></u>(rder) refunds!",
+          "plain": "Returns—two-way whole order refunds!"
+        },
+        {
+          "label": "Easy",
+          "html": "Return it—<u><b>t</b>(urn)<b> </b>(a)<b>way</b></u> <u><b>who</b>(le)<b> o</b></u>(rder) boxes!",
+          "plain": "Return it—turn away whole order boxes!"
+        },
+        {
+          "label": "Classic",
+          "html": "Return goods—<u><b>t</b>(urn)<b> </b>(a)<b>way</b></u> the <u><b>who</b>(le)<b> o</b></u>(rder)!",
+          "plain": "Return goods—turn away the whole order!"
+        }
+      ]
     },
     {
       "id": "B12-V11",
@@ -11307,7 +11994,24 @@
       "hanzi_trad": "散步",
       "trad": "散步",
       "daily365_day": 330,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Take a walk with <u><b>sun</b></u> on your face in comfy <u><b>boo</b></u>(ts)!",
+          "plain": "Take a walk with sun on your face in comfy boots!"
+        },
+        {
+          "label": "Classic",
+          "html": "Take a walk in <u><b>sun</b></u> wearing comfy <u><b>boo</b></u>(ts)!",
+          "plain": "Take a walk in sun wearing comfy boots!"
+        },
+        {
+          "label": "Classic",
+          "html": "Take an evening park stroll—<u><b>sun</b></u> sets, <u><b>boo</b></u>(ts) calm!",
+          "plain": "Take an evening park stroll—sun sets, boots calm!"
+        }
+      ]
     },
     {
       "id": "B42-V01",
@@ -11940,7 +12644,14 @@
       "hanzi_trad": "厲害",
       "trad": "厲害",
       "daily365_day": 138,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Bruce <u><b>Lee</b></u>(&#x27;s) <u><b>hi</b></u>(gh) kick is truly awesome!",
+          "plain": "Bruce Lee&#x27;s high kick is truly awesome!"
+        }
+      ]
     },
     {
       "id": "B10-V15",
@@ -11963,7 +12674,14 @@
       "hanzi_trad": "真棒",
       "trad": "真棒",
       "daily365_day": 182,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Gen</b></u>(uinely) <u><b>bang</b></u>(ing) skill—truly awesome!",
+          "plain": "Genuinely banging skill—truly awesome!"
+        }
+      ]
     },
     {
       "id": "B10-V16",
@@ -12031,7 +12749,24 @@
       "hanzi_trad": "好久不見",
       "trad": "好久不見",
       "daily365_day": 206,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>How, Joe? Boo, Jen!</b></u>” jumping out to surprise old friends—long time no see!",
+          "plain": "“How, Joe? Boo, Jen!” jumping out to surprise old friends—long time no see!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>How</b></u> long, <u><b>Joe</b></u>! <u><b>Boo</b></u> to distance—<u><b>gee, an</b></u> old friend, long time no see!",
+          "plain": "How long, Joe! Boo to distance—gee, an old friend, long time no see!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>How</b></u> long, <u><b>gee, oh</b></u>!&quot; <u><b>Boo</b></u> distance—<u><b>gee, en</b></u>(ter), long time no see!",
+          "plain": "&quot;How long, gee, oh!&quot; Boo distance—gee, enter, long time no see!"
+        }
+      ]
     },
     {
       "id": "B10-V20",
@@ -12054,7 +12789,14 @@
       "hanzi_trad": "慢走",
       "trad": "慢走",
       "daily365_day": 152,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Walk slowly, <u><b>mon</b></u>(itor) your steps—(frien)<u><b>ds</b> <b>o</b></u>(pen) the door!",
+          "plain": "Walk slowly, monitor your steps—friends open the door!"
+        }
+      ]
     },
     {
       "id": "B10-V21",
@@ -12064,20 +12806,37 @@
       "tones": "*, 5, *",
       "english": "Thanks for your hard work",
       "easy": {
-        "html": "【版1】I've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—sink into that (p)<u><b>lu</b></u>(sh) chair!\n【版2】We've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—<u><b>lo</b></u>(ve) your hard work!",
-        "plain": "【版1】I've seen your cool grit—sink into that plush chair!\n【版2】We've seen your cool grit—love your hard work!"
+        "html": "I've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—sink into that (p)<u><b>lu</b></u>(sh) chair!",
+        "plain": "I've seen your cool grit—sink into that plush chair!"
       },
       "chapter_title": "Family, Relationships & Parenting",
       "slug": "xin-ku-le-thanks-for-your-hard-wor",
       "strict": {
-        "html": "【版1】I've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—sink into that (p)<u><b>lu</b></u>(sh) chair!\n【版2】We've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—<u><b>lo</b></u>(ve) your hard work!",
-        "plain": "【版1】I've seen your cool grit—sink into that plush chair!\n【版2】We've seen your cool grit—love your hard work!"
+        "html": "I've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—sink into that (p)<u><b>lu</b></u>(sh) chair!",
+        "plain": "I've seen your cool grit—sink into that plush chair!"
       },
       "same_as_strict": true,
       "hanzi_trad": "辛苦了",
       "trad": "辛苦了",
       "daily365_day": 20,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "We've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—<u><b>lo</b></u>(ve) your hard work!",
+          "plain": "We've seen your cool grit—love your hard work!"
+        },
+        {
+          "label": "Classic",
+          "html": "“<u><b>Seen coo</b></u>(l) <u><b>lu</b></u>(ck)?” Handing a cool drink after hours of effort—thanks for your hard work!",
+          "plain": "“Seen cool luck?” Handing a cool drink after hours of effort—thanks for your hard work!"
+        },
+        {
+          "label": "Classic",
+          "html": "Thanks for your hard work—<u><b>seen</b></u> your <u><b>coo</b></u>(l) effort, <u><b>lo</b></u>(ve)!",
+          "plain": "Thanks for your hard work—seen your cool effort, love!"
+        }
+      ]
     },
     {
       "id": "B31-V01",
@@ -13710,7 +14469,24 @@
       "hanzi_trad": "救命！",
       "trad": "救命！",
       "daily365_day": 120,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Joe</b></u>, (co)<u><b>ming</b></u> to save me? Help!",
+          "plain": "Joe, coming to save me? Help!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>Gee, oh</b></u>!&quot; (screa)<u><b>ming</b></u> loudly, &quot;Save me!&quot;",
+          "plain": "&quot;Gee, oh!&quot; screaming loudly, &quot;Save me!&quot;"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>Gee oh</b></u>!&quot; I yelled, &quot;Help is (co)<u><b>ming</b></u>—save me!&quot;",
+          "plain": "&quot;Gee oh!&quot; I yelled, &quot;Help is coming—save me!&quot;"
+        }
+      ]
     },
     {
       "id": "B07-V02",
@@ -13746,7 +14522,14 @@
       "hanzi_trad": "警察",
       "trad": "警察",
       "daily365_day": 114,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Police <u><b>jing</b></u>(le) cuffs and <u><b>cha</b></u>(rge) in!",
+          "plain": "Police jingle cuffs and charge in!"
+        }
+      ]
     },
     {
       "id": "B07-V04",
@@ -13840,7 +14623,19 @@
       "hanzi_trad": "小心",
       "trad": "小心",
       "daily365_day": 122,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Be careful—<u><b>see aw</b></u>(ful) danger <u><b>seen</b></u> ahead!",
+          "plain": "Be careful—see awful danger seen ahead!"
+        },
+        {
+          "label": "Classic",
+          "html": "Be careful—<u><b>see ou</b></u>(t) ahead, danger <u><b>seen</b></u>!",
+          "plain": "Be careful—see out ahead, danger seen!"
+        }
+      ]
     },
     {
       "id": "B07-V10",
@@ -13908,7 +14703,19 @@
       "hanzi_trad": "醫院",
       "trad": "醫院",
       "daily365_day": 111,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Ea</b></u>(ch) patient has a (O-lips) <u><b>yen</b></u> to heal at the hospital!",
+          "plain": "Each patient has a O-lips yen to heal at the hospital!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Ea</b></u>(ch) patient&#x27;s (O-lips) <u><b>yen</b></u>: heal at the hospital!",
+          "plain": "Each patient&#x27;s O-lips yen: heal at the hospital!"
+        }
+      ]
     },
     {
       "id": "B07-V14",
@@ -13944,7 +14751,24 @@
       "hanzi_trad": "藥店",
       "trad": "藥店",
       "daily365_day": 112,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "This pharmacy is <u><b>your</b></u> (guar)<u><b>dian</b></u> of health!",
+          "plain": "This pharmacy is your guardian of health!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Your</b></u> pharmacy is at <u><b>the en</b></u>(d) of the street!",
+          "plain": "Your pharmacy is at the end of the street!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>Yow</b></u>!&quot; Get the right (ingre)<u><b>dien</b></u>(t) at the pharmacy!",
+          "plain": "&quot;Yow!&quot; Get the right ingredient at the pharmacy!"
+        }
+      ]
     },
     {
       "id": "B07-V16",
@@ -14106,7 +14930,19 @@
       "hanzi_trad": "頭疼",
       "trad": "頭疼",
       "daily365_day": 190,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Head to <u><b>toe</b></u>, even my <u><b>tongue</b></u> throbs with a headache!",
+          "plain": "Head to toe, even my tongue throbs with a headache!"
+        },
+        {
+          "label": "Classic",
+          "html": "Head to <u><b>toe</b></u>, my <u><b>tongue</b></u> throbs—headache!",
+          "plain": "Head to toe, my tongue throbs—headache!"
+        }
+      ]
     },
     {
       "id": "B07-V27",
@@ -14950,20 +15786,32 @@
       "tones": "5, *",
       "english": "Take a taxi",
       "easy": {
-        "html": "【版1】Watch that <u><b>do</b></u>(t) <u><b>chu</b></u>(g) closer—our cab's here!\n【版2】Take a taxi—<u><b>do</b></u>(llar) <u><b>chu</b></u>(nks) add up on the meter!",
-        "plain": "【版1】Watch that dot chug closer—our cab's here!\n【版2】Take a taxi—dollar chunks add up on the meter!"
+        "html": "Watch that <u><b>do</b></u>(t) <u><b>chu</b></u>(g) closer—our cab's here!",
+        "plain": "Watch that dot chug closer—our cab's here!"
       },
       "chapter_title": "Getting Around, Flights & Road Trips",
       "slug": "da-che-take-a-taxi",
       "strict": {
-        "html": "【版1】Watch that <u><b>do</b></u>(t) <u><b>chu</b></u>(g) closer—our cab's here!\n【版2】Take a taxi—<u><b>do</b></u>(llar) <u><b>chu</b></u>(nks) add up on the meter!",
-        "plain": "【版1】Watch that dot chug closer—our cab's here!\n【版2】Take a taxi—dollar chunks add up on the meter!"
+        "html": "Watch that <u><b>do</b></u>(t) <u><b>chu</b></u>(g) closer—our cab's here!",
+        "plain": "Watch that dot chug closer—our cab's here!"
       },
       "same_as_strict": true,
       "hanzi_trad": "打車",
       "trad": "打車",
       "daily365_day": 73,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Take a taxi—<u><b>do</b></u>(llar) <u><b>chu</b></u>(nks) add up on the meter!",
+          "plain": "Take a taxi—dollar chunks add up on the meter!"
+        },
+        {
+          "label": "Classic",
+          "html": "Pay a <u><b>do</b></u>(llar) for the (tea)<u><b>cher</b></u>(&#x27;s) taxi!",
+          "plain": "Pay a dollar for the teacher&#x27;s taxi!"
+        }
+      ]
     },
     {
       "id": "B02-V04",
@@ -14986,7 +15834,19 @@
       "hanzi_trad": "上車",
       "trad": "上車",
       "daily365_day": 285,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Sh</b>(uffle)<b> </b>(al)<b>ong</b></u> to get on the (tea)<u><b>cher</b></u>(&#x27;s) bus!",
+          "plain": "Shuffle along to get on the teacher&#x27;s bus!"
+        },
+        {
+          "label": "Classic",
+          "html": "Sing a <u><b>song</b></u>, get on—hear it <u><b>chu</b></u>(g)!",
+          "plain": "Sing a song, get on—hear it chug!"
+        }
+      ]
     },
     {
       "id": "B02-V05",
@@ -15009,7 +15869,19 @@
       "hanzi_trad": "下車",
       "trad": "下車",
       "daily365_day": 346,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "I <u><b>see a</b></u> stop—get off the (tea)<u><b>cher</b></u>(&#x27;s) bus!",
+          "plain": "I see a stop—get off the teacher&#x27;s bus!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>See ya</b></u>,&quot; <u><b>chu</b></u>(m)—getting off the bus!",
+          "plain": "&quot;See ya,&quot; chum—getting off the bus!"
+        }
+      ]
     },
     {
       "id": "B02-V06",
@@ -15071,7 +15943,24 @@
       "hanzi_trad": "地鐵",
       "trad": "地鐵",
       "daily365_day": 70,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "The subway runs on a <u><b>dee</b></u>(p) <u><b>tier</b></u> underground.",
+          "plain": "The subway runs on a deep tier underground."
+        },
+        {
+          "label": "Classic",
+          "html": "Fast underground city metro: <u><b>dee</b></u>(p) tunnel, top <u><b>tie</b></u>(r) rail!",
+          "plain": "Fast underground city metro: deep tunnel, top tier rail!"
+        },
+        {
+          "label": "Classic",
+          "html": "Fast underground city train subway—<u><b>dee</b></u>(p) line, top <u><b>tie</b></u>(r)!",
+          "plain": "Fast underground city train subway—deep line, top tier!"
+        }
+      ]
     },
     {
       "id": "B02-V10",
@@ -15120,7 +16009,19 @@
       "hanzi_trad": "機場",
       "trad": "機場",
       "daily365_day": 72,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Gee</b></u>, flyers <u><b>ch</b>(eer)<b> </b>(al)<b>ong</b></u> the busy airport runway!",
+          "plain": "Gee, flyers cheer along the busy airport runway!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Gee</b></u>, travelers (mar)<u><b>ch</b> (al)<b>ong</b></u> the busy airport terminal!",
+          "plain": "Gee, travelers march along the busy airport terminal!"
+        }
+      ]
     },
     {
       "id": "B02-V13",
@@ -15159,7 +16060,19 @@
       "hanzi_trad": "買票",
       "trad": "買票",
       "daily365_day": 348,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Buy <u><b>my</b></u> ticket—watch it <u><b>pee</b>(k) <b>ou</b></u>(t) of the machine!",
+          "plain": "Buy my ticket—watch it peek out of the machine!"
+        },
+        {
+          "label": "Classic",
+          "html": "Buy <u><b>my</b></u> ticket—pops like a <u><b>pea</b> <b>ou</b></u>(t)!",
+          "plain": "Buy my ticket—pops like a pea out!"
+        }
+      ]
     },
     {
       "id": "B02-V15",
@@ -15366,7 +16279,14 @@
       "hanzi_trad": "直走",
       "trad": "直走",
       "daily365_day": 283,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Walk straight (forwa)<u><b>rds</b></u>, <u><b>Zo</b></u>(e)!",
+          "plain": "Walk straight forwards, Zoe!"
+        }
+      ]
     },
     {
       "id": "B02-V29",
@@ -15428,7 +16348,24 @@
       "hanzi_trad": "出口",
       "trad": "出口",
       "daily365_day": 75,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Head for the exit—<u><b>choo</b></u>(se) your <u><b>co</b></u>(at) first!",
+          "plain": "Head for the exit—choose your coat first!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Choo</b></u>(se) the <u><b>co</b></u>(ne) exit!",
+          "plain": "Choose the cone exit!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Choo</b></u>(se) <u><b>co</b></u>(conuts) ready for export!",
+          "plain": "Choose coconuts ready for export!"
+        }
+      ]
     },
     {
       "id": "B02-V33",
@@ -15451,7 +16388,24 @@
       "hanzi_trad": "入口",
       "trad": "入口",
       "daily365_day": 76,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A <u><b>rou</b></u>(te) <u><b>co</b></u>(de) opens the entrance.",
+          "plain": "A route code opens the entrance."
+        },
+        {
+          "label": "Classic",
+          "html": "Main museum entry door: <u><b>roo</b></u>(m) ahead, <u><b>co</b></u>(ve) gate!",
+          "plain": "Main museum entry door: room ahead, cove gate!"
+        },
+        {
+          "label": "Classic",
+          "html": "Step through the sci-fi portal—<u><b>roo</b></u>(m) warp, <u><b>co</b></u>(ve) gate!",
+          "plain": "Step through the sci-fi portal—room warp, cove gate!"
+        }
+      ]
     },
     {
       "id": "B02-V34",
@@ -15500,7 +16454,14 @@
       "hanzi_trad": "出發",
       "trad": "出發",
       "daily365_day": 284,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Choo</b></u>(se) <u><b>fa</b></u>(r) lands and set off!",
+          "plain": "Choose far lands and set off!"
+        }
+      ]
     },
     {
       "id": "B02-V37",
@@ -15549,7 +16510,14 @@
       "hanzi_trad": "地圖",
       "trad": "地圖",
       "daily365_day": 78,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A <u><b>dee</b></u>(p) dive—bring a map <u><b>too</b></u>!",
+          "plain": "A deep dive—bring a map too!"
+        }
+      ]
     },
     {
       "id": "B02-V40",
@@ -15871,7 +16839,14 @@
       "hanzi_trad": "加油",
       "trad": "加油",
       "daily365_day": 121,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Fill the gas <u><b>ja</b></u>(r)—<u><b>you</b></u> got this, come on!",
+          "plain": "Fill the gas jar—you got this, come on!"
+        }
+      ]
     },
     {
       "id": "B11-V20",
@@ -15971,7 +16946,14 @@
       "hanzi_trad": "左轉",
       "trad": "左轉",
       "daily365_day": 67,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Zoo</b>(m)<b>er</b></u>, I <u><b>j</b>(ust)<b> wan</b></u>(t) to turn left!",
+          "plain": "Zoomer, I just want to turn left!"
+        }
+      ]
     },
     {
       "id": "B11-V26",
@@ -15994,7 +16976,19 @@
       "hanzi_trad": "右轉",
       "trad": "右轉",
       "daily365_day": 68,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>You</b></u>, <u><b>j</b>(ust)<b> one</b></u> sharp turn right!",
+          "plain": "You, just one sharp turn right!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>Yo</b></u>!&quot; I <u><b>j</b>(ust) <b>wan</b></u>(t) to turn right!",
+          "plain": "&quot;Yo!&quot; I just want to turn right!"
+        }
+      ]
     },
     {
       "id": "B11-V27",
@@ -16715,7 +17709,19 @@
       "hanzi_trad": "酒店",
       "trad": "酒店",
       "daily365_day": 105,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Joe</b></u> booked a (ra)<u><b>dian</b></u>(t) five-star hotel!",
+          "plain": "Joe booked a radiant five-star hotel!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Joe</b></u> books a (ra)<u><b>dian</b></u>(t) hotel!",
+          "plain": "Joe books a radiant hotel!"
+        }
+      ]
     },
     {
       "id": "B04-V02",
@@ -16738,7 +17744,19 @@
       "hanzi_trad": "房卡",
       "trad": "房卡",
       "daily365_day": 107,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Open the <u><b>f</b>(lat)<b> </b>(al)<b>ong</b></u> the hall with your room key <u><b>ca</b></u>(rd)!",
+          "plain": "Open the flat along the hall with your room key card!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Fon</b></u>(d) of tapping room keycards for your <u><b>co</b></u>(t)!",
+          "plain": "Fond of tapping room keycards for your cot!"
+        }
+      ]
     },
     {
       "id": "B04-V03",
@@ -16777,7 +17795,24 @@
       "hanzi_trad": "電梯",
       "trad": "電梯",
       "daily365_day": 108,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Take the elevator—(ra)<u><b>dian</b></u>(t) lobby lifts our whole <u><b>tea</b></u>(m)!",
+          "plain": "Take the elevator—radiant lobby lifts our whole team!"
+        },
+        {
+          "label": "Classic",
+          "html": "Ride the elevator to <u><b>the en</b></u>(d) for hot <u><b>tea</b></u>!",
+          "plain": "Ride the elevator to the end for hot tea!"
+        },
+        {
+          "label": "Classic",
+          "html": "Ride the (ra)<u><b>dian</b></u>(t) elevator up for hot <u><b>tea</b></u>!",
+          "plain": "Ride the radiant elevator up for hot tea!"
+        }
+      ]
     },
     {
       "id": "B04-V05",
@@ -16880,7 +17915,24 @@
       "hanzi_trad": "退房",
       "trad": "退房",
       "daily365_day": 106,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "No time <u><b>to wai</b></u>(t)—<u><b>Fang</b></u> Hotel, check out!",
+          "plain": "No time to wait—Fang Hotel, check out!"
+        },
+        {
+          "label": "Classic",
+          "html": "Check out—walk <u><b>t</b>(he)<b> way</b></u> from your <u><b>f</b>(lat)<b> </b>(al)<b>ong</b></u> the hall!",
+          "plain": "Check out—walk the way from your flat along the hall!"
+        },
+        {
+          "label": "Classic",
+          "html": "Check out: <u><b>two-way</b></u> bus, hotel you&#x27;re <u><b>fon</b></u>(d) of!",
+          "plain": "Check out: two-way bus, hotel you&#x27;re fond of!"
+        }
+      ]
     },
     {
       "id": "B04-V11",
@@ -16916,7 +17968,24 @@
       "hanzi_trad": "行李",
       "trad": "行李",
       "daily365_day": 115,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Pack a <u><b>sing</b></u>(le) <u><b>lea</b></u>(n) suitcase—light luggage!",
+          "plain": "Pack a single lean suitcase—light luggage!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Sing</b></u> (glad)<u><b>ly</b></u> as you roll your luggage!",
+          "plain": "Sing gladly as you roll your luggage!"
+        },
+        {
+          "label": "Classic",
+          "html": "Pack heavy travel luggage: <u><b>sing</b></u> happily, roll (easi)<u><b>ly</b></u>!",
+          "plain": "Pack heavy travel luggage: sing happily, roll easily!"
+        }
+      ]
     },
     {
       "id": "B04-V13",
@@ -16965,7 +18034,14 @@
       "hanzi_trad": "開燈",
       "trad": "開燈",
       "daily365_day": 322,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Be <u><b>ki</b></u>(nd) and turn on the lamp—<u><b>dun</b></u>(k) darkness away!",
+          "plain": "Be kind and turn on the lamp—dunk darkness away!"
+        }
+      ]
     },
     {
       "id": "B04-V16",
@@ -17001,7 +18077,24 @@
       "hanzi_trad": "熱水",
       "trad": "熱水",
       "daily365_day": 119,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Hot water—(pou)<u><b>r the</b></u> <u><b>sway</b></u>(ing) kettle carefully!",
+          "plain": "Hot water—pour the swaying kettle carefully!"
+        },
+        {
+          "label": "Classic",
+          "html": "(Pou)<u><b>r the</b></u> hot water as steam <u><b>sway</b></u>(s)!",
+          "plain": "Pour the hot water as steam sways!"
+        },
+        {
+          "label": "Classic",
+          "html": "Hot water <u><b>ru</b></u>(sh)—watch the steam <u><b>sway</b></u>!",
+          "plain": "Hot water rush—watch the steam sway!"
+        }
+      ]
     },
     {
       "id": "B04-V18",
@@ -17037,7 +18130,19 @@
       "hanzi_trad": "洗澡",
       "trad": "洗澡",
       "daily365_day": 307,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>See</b></u> steam rise—(han)<u><b>ds</b> <b>ou</b></u>(t) for soap in the shower!",
+          "plain": "See steam rise—hands out for soap in the shower!"
+        },
+        {
+          "label": "Classic",
+          "html": "Warm bubble bath: <u><b>see</b></u> soap suds wash away <u><b>jow</b></u>(l) dirt!",
+          "plain": "Warm bubble bath: see soap suds wash away jowl dirt!"
+        }
+      ]
     },
     {
       "id": "B04-V20",
@@ -17164,20 +18269,32 @@
       "tones": "5, *",
       "english": "Good night",
       "easy": {
-        "html": "【版1】<u><b>Wan</b></u>(der) off to sleep—dim lights <u><b>on</b></u>, good night!\n【版2】Leave <u><b>one</b></u> <u><b>on</b></u>—good night!",
-        "plain": "【版1】Wander off to sleep—dim lights on, good night!\n【版2】Leave one on—good night!"
+        "html": "<u><b>Wan</b></u>(der) off to sleep—dim lights <u><b>on</b></u>, good night!",
+        "plain": "Wander off to sleep—dim lights on, good night!"
       },
       "chapter_title": "Hotels, Customs & Public Services",
       "slug": "wan-an-good-night",
       "strict": {
-        "html": "【版1】<u><b>Wan</b></u>(der) off to sleep—dim lights <u><b>on</b></u>, good night!\n【版2】Leave <u><b>one</b></u> <u><b>on</b></u>—good night!",
-        "plain": "【版1】Wander off to sleep—dim lights on, good night!\n【版2】Leave one on—good night!"
+        "html": "<u><b>Wan</b></u>(der) off to sleep—dim lights <u><b>on</b></u>, good night!",
+        "plain": "Wander off to sleep—dim lights on, good night!"
       },
       "same_as_strict": true,
       "hanzi_trad": "晚安",
       "trad": "晚安",
       "daily365_day": 10,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Leave <u><b>one</b></u> <u><b>on</b></u>—good night!",
+          "plain": "Leave one on—good night!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>One</b></u> peaceful rest—<u><b>an</b></u> easy good night!",
+          "plain": "One peaceful rest—an easy good night!"
+        }
+      ]
     },
     {
       "id": "B04-V30",
@@ -17242,7 +18359,19 @@
       "hanzi_trad": "請",
       "trad": "請",
       "daily365_day": 8,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "(Le)<u><b>t&#x27;s sing</b></u>, please!",
+          "plain": "Let&#x27;s sing, please!"
+        },
+        {
+          "label": "Classic",
+          "html": "(Cha-)<u><b>ching</b></u>—saying &quot;please&quot; works like magic!",
+          "plain": "Cha-ching—saying &quot;please&quot; works like magic!"
+        }
+      ]
     },
     {
       "id": "B04-V34",
@@ -17339,7 +18468,14 @@
       "hanzi_trad": "鑰匙",
       "trad": "鑰匙",
       "daily365_day": 116,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Your</b></u> <u><b>shi</b></u>(rt) pocket holds the key!",
+          "plain": "Your shirt pocket holds the key!"
+        }
+      ]
     },
     {
       "id": "B04-V40",
@@ -17362,7 +18498,24 @@
       "hanzi_trad": "空調",
       "trad": "空調",
       "daily365_day": 109,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "AC <u><b>c</b>(ool)<b> won'</b></u>(t) quit—<u><b>tea ou</b></u>(t) here turns icy!",
+          "plain": "AC cool won't quit—tea out here turns icy!"
+        },
+        {
+          "label": "Classic",
+          "html": "King <u><b>Kong</b></u> drinks <u><b>tea all</b></u> day under the AC!",
+          "plain": "King Kong drinks tea all day under the AC!"
+        },
+        {
+          "label": "Classic",
+          "html": "(O-lips) <u><b>Kong</b></u> sips <u><b>tea ou</b></u>(t) under air conditioning!",
+          "plain": "O-lips Kong sips tea out under air conditioning!"
+        }
+      ]
     },
     {
       "id": "B04-V41",
@@ -17411,7 +18564,19 @@
       "hanzi_trad": "毛巾",
       "trad": "毛巾",
       "daily365_day": 118,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A fluffy <u><b>mou</b></u>(se)-print towel dries your <u><b>jean</b></u>(s)!",
+          "plain": "A fluffy mouse-print towel dries your jeans!"
+        },
+        {
+          "label": "Classic",
+          "html": "Wipe your <u><b>mou</b></u>(th) and wet <u><b>jean</b></u>(s) with a bath towel!",
+          "plain": "Wipe your mouth and wet jeans with a bath towel!"
+        }
+      ]
     },
     {
       "id": "B04-V44",
@@ -18075,7 +19240,14 @@
       "hanzi_trad": "打卡",
       "trad": "打卡",
       "daily365_day": 356,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Check in—<u><b>do</b></u>(t) the map and punch your <u><b>ca</b></u>(rd)!",
+          "plain": "Check in—dot the map and punch your card!"
+        }
+      ]
     },
     {
       "id": "B13-V14",
@@ -18185,7 +19357,19 @@
       "hanzi_trad": "關門",
       "trad": "關門",
       "daily365_day": 321,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "The <u><b>g</b>(uard)<b> wan</b></u>(ts) the <u><b>men</b></u> to close the gate!",
+          "plain": "The guard wants the men to close the gate!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>G</b>(o)<b> on</b></u> home—the shop is closed on <u><b>Mon</b></u>(day)!",
+          "plain": "Go on home—the shop is closed on Monday!"
+        }
+      ]
     },
     {
       "id": "B13-V21",
@@ -18911,8 +20095,8 @@
         "plain": "Charge long—radiant power at 100%!"
       },
       "strict": {
-        "html": "【版1】My (wat)<u><b>ch won'</b></u>(t) last till <u><b>the en</b></u>(d)—charge it!\n【版2】Need a charger—my (wat)<u><b>ch won'</b></u>(t) reach <u><b>the en</b></u>(d)!",
-        "plain": "【版1】My watch won't last till the end—charge it!\n【版2】Need a charger—my watch won't reach the end!"
+        "html": "My (wat)<u><b>ch won'</b></u>(t) last till <u><b>the en</b></u>(d)—charge it!",
+        "plain": "My watch won't last till the end—charge it!"
       },
       "chapter_title": "Phones, Tech, AI & Content Creation",
       "slug": "chong-dian-charge-battery",
@@ -18920,7 +20104,24 @@
       "hanzi_trad": "充電",
       "trad": "充電",
       "daily365_day": 97,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Need a charger—my (wat)<u><b>ch won'</b></u>(t) reach <u><b>the en</b></u>(d)!",
+          "plain": "Need a charger—my watch won't reach the end!"
+        },
+        {
+          "label": "Easy",
+          "html": "<u><b>Ch</b>(arge)<b> </b>(l)<b>ong</b></u>—(ra)<u><b>dian</b></u>(t) power at 100%!",
+          "plain": "Charge long—radiant power at 100%!"
+        },
+        {
+          "label": "Classic",
+          "html": "(Wat)<u><b>ch won&#x27;</b></u>(t) stay (ra)<u><b>dian</b></u>(t)? Charge it!",
+          "plain": "Watch won&#x27;t stay radiant? Charge it!"
+        }
+      ]
     },
     {
       "id": "B09-V05",
@@ -19027,7 +20228,14 @@
       "hanzi_trad": "掃碼",
       "trad": "掃碼",
       "daily365_day": 270,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Beep <u><b>sou</b></u>(nd)—<u><b>Ma</b></u> scans the QR code!",
+          "plain": "Beep sound—Ma scans the QR code!"
+        }
+      ]
     },
     {
       "id": "B09-V12",
@@ -19260,7 +20468,14 @@
       "hanzi_trad": "寄快遞",
       "trad": "寄快遞",
       "daily365_day": 349,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Gee</b></u>, send a package in <u><b>qui</b></u>(te) a <u><b>dee</b></u>(p) box!",
+          "plain": "Gee, send a package in quite a deep box!"
+        }
+      ]
     },
     {
       "id": "B09-V28",
@@ -19296,7 +20511,14 @@
       "hanzi_trad": "點外賣",
       "trad": "點外賣",
       "daily365_day": 308,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Pick (ingre)<u><b>dien</b></u>(ts) online—<u><b>why</b></u> cook? Order <u><b>my</b></u> takeout!",
+          "plain": "Pick ingredients online—why cook? Order my takeout!"
+        }
+      ]
     },
     {
       "id": "B09-V30",
@@ -22943,7 +24165,19 @@
       "hanzi_trad": "健身",
       "trad": "健身",
       "daily365_day": 345,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Gee, an</b></u> intense workout (ses)<u><b>sion</b></u>!",
+          "plain": "Gee, an intense workout session!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>Gee, en</b></u>(ter) the gym!&quot; Never <u><b>shun</b></u> fitness!",
+          "plain": "&quot;Gee, enter the gym!&quot; Never shun fitness!"
+        }
+      ]
     },
     {
       "id": "B08-V27",
@@ -22966,7 +24200,19 @@
       "hanzi_trad": "做飯",
       "trad": "做飯",
       "daily365_day": 309,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "The <u><b>zoo</b>(m)<b>er</b></u> is <u><b>fon</b></u>(d) of cooking dinner!",
+          "plain": "The zoomer is fond of cooking dinner!"
+        },
+        {
+          "label": "Classic",
+          "html": "Wash (han)<u><b>ds</b>, <b>wa</b></u>(rm) the pan—I'm <u><b>fon</b></u>(d) of how you cook!",
+          "plain": "Wash hands, warm the pan—I'm fond of how you cook!"
+        }
+      ]
     },
     {
       "id": "B08-V28",
@@ -23192,20 +24438,32 @@
       "tones": "*, *",
       "english": "Cheers!",
       "easy": {
-        "html": "【版1】Worries <u><b>gone</b></u>—by the <u><b>bay</b></u>, raise your glasses!\n【版2】Cheers—drinks <u><b>gone</b></u> by the <u><b>bay</b></u>!",
-        "plain": "【版1】Worries gone—by the bay, raise your glasses!\n【版2】Cheers—drinks gone by the bay!"
+        "html": "Worries <u><b>gone</b></u>—by the <u><b>bay</b></u>, raise your glasses!",
+        "plain": "Worries gone—by the bay, raise your glasses!"
       },
       "chapter_title": "Campus, Study & Career Planning",
       "slug": "gan-bei-cheers",
       "strict": {
-        "html": "【版1】Worries <u><b>gone</b></u>—by the <u><b>bay</b></u>, raise your glasses!\n【版2】Cheers—drinks <u><b>gone</b></u> by the <u><b>bay</b></u>!",
-        "plain": "【版1】Worries gone—by the bay, raise your glasses!\n【版2】Cheers—drinks gone by the bay!"
+        "html": "Worries <u><b>gone</b></u>—by the <u><b>bay</b></u>, raise your glasses!",
+        "plain": "Worries gone—by the bay, raise your glasses!"
       },
       "same_as_strict": true,
       "hanzi_trad": "乾杯",
       "trad": "乾杯",
       "daily365_day": 60,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Cheers—drinks <u><b>gone</b></u> by the <u><b>bay</b></u>!",
+          "plain": "Cheers—drinks gone by the bay!"
+        },
+        {
+          "label": "Classic",
+          "html": "Cheers—glasses <u><b>gone</b></u> dry by the <u><b>bay</b></u>!",
+          "plain": "Cheers—glasses gone dry by the bay!"
+        }
+      ]
     },
     {
       "id": "B08-V44",
@@ -24622,7 +25880,24 @@
       "hanzi_trad": "同意",
       "trad": "同意",
       "daily365_day": 226,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A warm <u><b>tone</b></u>—<u><b>ea</b></u>(sy) to agree!",
+          "plain": "A warm tone—easy to agree!"
+        },
+        {
+          "label": "Classic",
+          "html": "Our <u><b>tone</b></u> <u><b>ea</b></u>(sily) matches—we agree!",
+          "plain": "Our tone easily matches—we agree!"
+        },
+        {
+          "label": "Classic",
+          "html": "Signed consent form: <u><b>tone</b></u> agrees, <u><b>ea</b></u>(sy) approval!",
+          "plain": "Signed consent form: tone agrees, easy approval!"
+        }
+      ]
     },
     {
       "id": "B15-V24",
@@ -27516,7 +28791,14 @@
       "hanzi_trad": "無所謂",
       "trad": "無所謂",
       "daily365_day": 219,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Don&#x27;t care—<u><b>woo</b></u>! Any pick is <u><b>sure</b></u> fine either <u><b>way</b></u>!",
+          "plain": "Don&#x27;t care—woo! Any pick is sure fine either way!"
+        }
+      ]
     },
     {
       "id": "B29-V05",
@@ -27539,7 +28821,14 @@
       "hanzi_trad": "沒門",
       "trad": "沒門",
       "daily365_day": 148,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "No way—<u><b>may</b></u> ask twice, but <u><b>men</b></u> say no!",
+          "plain": "No way—may ask twice, but men say no!"
+        }
+      ]
     },
     {
       "id": "B29-V06",
@@ -27652,7 +28941,19 @@
       "hanzi_trad": "難怪",
       "trad": "難怪",
       "daily365_day": 36,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "No wonder <u><b>none</b></u> came—a <u><b>goo</b>(d)<b> eye</b></u> spots storm clouds!",
+          "plain": "No wonder none came—a good eye spots storm clouds!"
+        },
+        {
+          "label": "Classic",
+          "html": "No wonder <u><b>naan</b></u> vanished—<u><b>goo</b>(d)<b> eye</b></u> spotted him!",
+          "plain": "No wonder naan vanished—good eye spotted him!"
+        }
+      ]
     },
     {
       "id": "B29-V13",
@@ -27723,7 +29024,19 @@
       "hanzi_trad": "開玩笑",
       "trad": "開玩笑",
       "daily365_day": 311,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Just kidding—<u><b>ki</b></u>(nd) tease, <u><b>one</b></u> joke, <u><b>see awe</b></u>(some) laughs!",
+          "plain": "Just kidding—kind tease, one joke, see awesome laughs!"
+        },
+        {
+          "label": "Classic",
+          "html": "Just kidding—<u><b>ki</b></u>(nd) prank, <u><b>one</b></u> joke to <u><b>see ou</b></u>(t) laughs!",
+          "plain": "Just kidding—kind prank, one joke to see out laughs!"
+        }
+      ]
     },
     {
       "id": "B29-V17",
@@ -27746,7 +29059,19 @@
       "hanzi_trad": "有意思",
       "trad": "有意思",
       "daily365_day": 142,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Yo, ea</b></u>(sy) <u><b>s</b></u>(tory)!” Listening to a gripping tale—how interesting!",
+          "plain": "“Yo, easy story!” Listening to a gripping tale—how interesting!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>You</b></u> smile—<u><b>ea</b></u>(sy), (ye)<u><b>s</b></u>, so interesting!",
+          "plain": "You smile—easy, yes, so interesting!"
+        }
+      ]
     },
     {
       "id": "B29-V18",
@@ -28264,7 +29589,19 @@
       "hanzi_trad": "說得對",
       "trad": "說得對",
       "daily365_day": 220,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Well said—<u><b>sure</b></u>, right (or)<u><b>der</b></u>, you <u><b>do way</b></u> better!",
+          "plain": "Well said—sure, right order, you do way better!"
+        },
+        {
+          "label": "Classic",
+          "html": "Well said—<u><b>sure</b></u>, <u><b>duh</b></u>, you <u><b>do way</b></u> better, you're right!",
+          "plain": "Well said—sure, duh, you do way better, you're right!"
+        }
+      ]
     },
     {
       "id": "B47-V02",
@@ -28316,7 +29653,19 @@
       "hanzi_trad": "真巧",
       "trad": "真巧",
       "daily365_day": 32,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "What a coincidence—<u><b>gen</b></u>(uine) shock, (le)<u><b>t&#x27;s see awe</b></u>(some) luck!",
+          "plain": "What a coincidence—genuine shock, let&#x27;s see awesome luck!"
+        },
+        {
+          "label": "Classic",
+          "html": "What a coincidence: <u><b>zen</b></u>, (le)<u><b>t&#x27;s see ou</b></u>(t)side!",
+          "plain": "What a coincidence: zen, let&#x27;s see outside!"
+        }
+      ]
     },
     {
       "id": "B47-V05",
@@ -28358,20 +29707,32 @@
       "tones": "4, *, *",
       "english": "Forget it / Never mind",
       "easy": {
-        "html": "【版1】No <u><b>swan</b></u> song—bad <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther) trying anymore!\n【版2】Forget it—the <u><b>swan</b></u>('s) gone, tough <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther)!",
-        "plain": "【版1】No swan song—bad luck, don't bother trying anymore!\n【版2】Forget it—the swan's gone, tough luck, don't bother!"
+        "html": "No <u><b>swan</b></u> song—bad <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther) trying anymore!",
+        "plain": "No swan song—bad luck, don't bother trying anymore!"
       },
       "chapter_title": "Native Slang, Buzzwords & Comebacks",
       "slug": "suan-le-ba-forget-it",
       "strict": {
-        "html": "【版1】No <u><b>swan</b></u> song—bad <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther) trying anymore!\n【版2】Forget it—the <u><b>swan</b></u>('s) gone, tough <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther)!",
-        "plain": "【版1】No swan song—bad luck, don't bother trying anymore!\n【版2】Forget it—the swan's gone, tough luck, don't bother!"
+        "html": "No <u><b>swan</b></u> song—bad <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther) trying anymore!",
+        "plain": "No swan song—bad luck, don't bother trying anymore!"
       },
       "same_as_strict": true,
       "hanzi_trad": "算了吧",
       "trad": "算了吧",
       "daily365_day": 34,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Forget it—the <u><b>swan</b></u>('s) gone, tough <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther)!",
+          "plain": "Forget it—the swan's gone, tough luck, don't bother!"
+        },
+        {
+          "label": "Classic",
+          "html": "Forget it—be a <u><b>swan</b></u>, <u><b>lo</b></u>(ve), leave the <u><b>ba</b></u>(r)!",
+          "plain": "Forget it—be a swan, love, leave the bar!"
+        }
+      ]
     },
     {
       "id": "B47-V08",
@@ -28426,7 +29787,19 @@
       "hanzi_trad": "看情況",
       "trad": "看情況",
       "daily365_day": 243,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "It depends—we <u><b>can</b></u> decide later: (le)<u><b>t&#x27;s sing</b></u> if sunny, or stay <u><b>qu</b>(iet)<b> </b>(al)<b>ong</b></u> home if it rains!",
+          "plain": "It depends—we can decide later: let&#x27;s sing if sunny, or stay quiet along home if it rains!"
+        },
+        {
+          "label": "Classic",
+          "html": "It depends: weigh <u><b>con</b></u>(s)—(le)<u><b>t&#x27;s sing</b></u>, or check rain <u><b>quan</b></u>(tity)!",
+          "plain": "It depends: weigh cons—let&#x27;s sing, or check rain quantity!"
+        }
+      ]
     },
     {
       "id": "B47-V11",
@@ -28449,7 +29822,19 @@
       "hanzi_trad": "不一定",
       "trad": "不一定",
       "daily365_day": 227,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Not necessarily—say <u><b>boo</b></u> to guessing; not <u><b>ea</b></u>(sy) to hear a final <u><b>ding</b></u> before the facts are in!",
+          "plain": "Not necessarily—say boo to guessing; not easy to hear a final ding before the facts are in!"
+        },
+        {
+          "label": "Classic",
+          "html": "Not necessarily: <u><b>boo</b></u> guessing—not <u><b>ea</b></u>(sy) calling a final <u><b>ding</b></u>!",
+          "plain": "Not necessarily: boo guessing—not easy calling a final ding!"
+        }
+      ]
     },
     {
       "id": "B47-V12",
@@ -28581,7 +29966,24 @@
       "hanzi_trad": "別客氣",
       "trad": "別客氣",
       "daily365_day": 179,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“Go ahead, <u><b>bake a chee</b></u>(se) pie in my kitchen—make yourself at home!”",
+          "plain": "“Go ahead, bake a cheese pie in my kitchen—make yourself at home!”"
+        },
+        {
+          "label": "Classic",
+          "html": "You&#x27;re welcome—have a <u><b>beer</b></u>, grab a <u><b>cu</b></u>(p), (le)<u><b>t&#x27;s see</b></u>!",
+          "plain": "You&#x27;re welcome—have a beer, grab a cup, let&#x27;s see!"
+        },
+        {
+          "label": "Classic",
+          "html": "You&#x27;re welcome: warm (am)<u><b>bie</b></u>(nt) vibe, a <u><b>cu</b></u>(p), and <u><b>chee</b></u>(se)!",
+          "plain": "You&#x27;re welcome: warm ambient vibe, a cup, and cheese!"
+        }
+      ]
     },
     {
       "id": "B47-V20",
@@ -28604,7 +30006,19 @@
       "hanzi_trad": "請進",
       "trad": "請進",
       "daily365_day": 151,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Please come in—(le)<u><b>t&#x27;s sing</b></u>, step inside in comfy <u><b>jean</b></u>(s)!",
+          "plain": "Please come in—let&#x27;s sing, step inside in comfy jeans!"
+        },
+        {
+          "label": "Classic",
+          "html": "Please come in: (le)<u><b>t&#x27;s sing</b></u> welcome, <u><b>Jean</b></u>!",
+          "plain": "Please come in: let&#x27;s sing welcome, Jean!"
+        }
+      ]
     },
     {
       "id": "B47-V21",
@@ -28627,7 +30041,19 @@
       "hanzi_trad": "請坐",
       "trad": "請坐",
       "daily365_day": 150,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Please have a seat—(le)<u><b>t&#x27;s sing</b></u> and chat, <u><b>zoo</b>(m)<b>er</b></u>, take the sofa!",
+          "plain": "Please have a seat—let&#x27;s sing and chat, zoomer, take the sofa!"
+        },
+        {
+          "label": "Classic",
+          "html": "Please sit: (le)<u><b>t&#x27;s sing</b></u> and relax, <u><b>zoo</b>(m)<b>er</b></u>!",
+          "plain": "Please sit: let&#x27;s sing and relax, zoomer!"
+        }
+      ]
     },
     {
       "id": "B47-V22",
@@ -28695,7 +30121,14 @@
       "hanzi_trad": "說好了",
       "trad": "說好了",
       "daily365_day": 30,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "We&#x27;re agreed—<u><b>sure</b></u>, <u><b>how</b></u> <u><b>lo</b></u>(vely)!",
+          "plain": "We&#x27;re agreed—sure, how lovely!"
+        }
+      ]
     },
     {
       "id": "B47-V26",
@@ -28734,7 +30167,19 @@
       "hanzi_trad": "放心吧",
       "trad": "放心吧",
       "daily365_day": 29,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Don&#x27;t worry—<u><b>f</b>(olks)<b> </b>(al)<b>ong</b></u> the hall are <u><b>seen</b></u> safe at the <u><b>ba</b></u>(r)!",
+          "plain": "Don&#x27;t worry—folks along the hall are seen safe at the bar!"
+        },
+        {
+          "label": "Classic",
+          "html": "Don&#x27;t worry: <u><b>fon</b></u>(d) friends are <u><b>seen</b></u> safe at the <u><b>ba</b></u>(r)!",
+          "plain": "Don&#x27;t worry: fond friends are seen safe at the bar!"
+        }
+      ]
     },
     {
       "id": "B47-V28",
@@ -28757,7 +30202,14 @@
       "hanzi_trad": "別介意",
       "trad": "別介意",
       "daily365_day": 332,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Sip <u><b>beer</b></u>, no <u><b>jeer</b></u>—<u><b>ea</b></u>(sy) laugh, no offense!",
+          "plain": "Sip beer, no jeer—easy laugh, no offense!"
+        }
+      ]
     },
     {
       "id": "B47-V29",
@@ -28780,7 +30232,19 @@
       "hanzi_trad": "慢用",
       "trad": "慢用",
       "daily365_day": 144,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Enjoy your meal—<u><b>man</b></u>, <u><b>y</b>(ou)<b> won&#x27;</b></u>(t) rush dinner!",
+          "plain": "Enjoy your meal—man, you won&#x27;t rush dinner!"
+        },
+        {
+          "label": "Classic",
+          "html": "Enjoy your meal: <u><b>mon</b></u>(arch) feast, <u><b>y</b>(ou)<b> won&#x27;</b></u>(t) rush!",
+          "plain": "Enjoy your meal: monarch feast, you won&#x27;t rush!"
+        }
+      ]
     },
     {
       "id": "B47-V30",
@@ -29574,7 +31038,14 @@
       "hanzi_trad": "禮物",
       "trad": "禮物",
       "daily365_day": 95,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "(Fami)<u><b>ly</b></u> <u><b>woo</b></u>(s) you with a wrapped gift!",
+          "plain": "Family woos you with a wrapped gift!"
+        }
+      ]
     },
     {
       "id": "B17-V12",
@@ -30824,7 +32295,14 @@
       "hanzi_trad": "平安喜樂",
       "trad": "平安喜樂",
       "daily365_day": 364,
-      "daily365_cat": "wishes"
+      "daily365_cat": "wishes",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Peace and joy—calm <u><b>ping</b></u> <u><b>on</b></u> arrival, <u><b>see</b></u> pure <u><b>lo</b></u>(ve)!",
+          "plain": "Peace and joy—calm ping on arrival, see pure love!"
+        }
+      ]
     },
     {
       "id": "B28-V64",
@@ -37771,7 +39249,24 @@
       "hanzi_trad": "同意",
       "trad": "同意",
       "daily365_day": 226,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A warm <u><b>tone</b></u>—<u><b>ea</b></u>(sy) to agree!",
+          "plain": "A warm tone—easy to agree!"
+        },
+        {
+          "label": "Classic",
+          "html": "Our <u><b>tone</b></u> <u><b>ea</b></u>(sily) matches—we agree!",
+          "plain": "Our tone easily matches—we agree!"
+        },
+        {
+          "label": "Classic",
+          "html": "Signed consent form: <u><b>tone</b></u> agrees, <u><b>ea</b></u>(sy) approval!",
+          "plain": "Signed consent form: tone agrees, easy approval!"
+        }
+      ]
     },
     {
       "id": "E006",
@@ -46883,7 +48378,24 @@
       "same_as_strict": false,
       "trad": "當然",
       "daily365_day": 31,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Of course—that <u><b>don</b></u>(key) (mo)<u><b>r</b>(e)<b> than</b></u> earned it!",
+          "plain": "Of course—that donkey more than earned it!"
+        },
+        {
+          "label": "Classic",
+          "html": "Of course—all <u><b>d</b>(ay)<b> </b>(al)<b>ong</b></u>, (mo)<u><b>r</b>(e)<b> than</b></u> sure!",
+          "plain": "Of course—all day along, more than sure!"
+        },
+        {
+          "label": "Classic",
+          "html": "Of course it chimes &#x27;<u><b>dong</b></u>&#x27;—never <u><b>wrong</b></u>!",
+          "plain": "Of course it chimes &#x27;dong&#x27;—never wrong!"
+        }
+      ]
     },
     {
       "id": "E656",
@@ -47648,7 +49160,24 @@
       "same_as_strict": true,
       "trad": "隨便",
       "daily365_day": 39,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Sway</b></u> any way—<u><b>be an</b></u> easygoing guest, whatever you like!",
+          "plain": "Sway any way—be an easygoing guest, whatever you like!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Sway</b></u> casually like an (amphi)<u><b>bian</b></u>—whatever you like!",
+          "plain": "Sway casually like an amphibian—whatever you like!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Sway</b></u>, <u><b>be an</b></u> easy guest—dress casually!",
+          "plain": "Sway, be an easy guest—dress casually!"
+        }
+      ]
     },
     {
       "id": "E710",
@@ -48569,7 +50098,24 @@
       "hanzi_trad": "糟糕",
       "trad": "糟糕",
       "daily365_day": 232,
-      "daily365_cat": "help"
+      "daily365_cat": "help",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "(Ki)<u><b>ds ou</b></u>(t) in <u><b>gow</b></u>(ns)? That ended poorly!",
+          "plain": "Kids out in gowns? That ended poorly!"
+        },
+        {
+          "label": "Classic",
+          "html": "What an awful mess—my <u><b>jow</b></u>(l) drops at this torn <u><b>gow</b></u>(n)!",
+          "plain": "What an awful mess—my jowl drops at this torn gown!"
+        },
+        {
+          "label": "Classic",
+          "html": "What terrible rainy storm weather—<u><b>jow</b></u>(l) frowns, wet <u><b>gow</b></u>(n)!",
+          "plain": "What terrible rainy storm weather—jowl frowns, wet gown!"
+        }
+      ]
     },
     {
       "id": "E776",
@@ -49142,7 +50688,24 @@
       "hanzi_trad": "出口",
       "trad": "出口",
       "daily365_day": 75,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Head for the exit—<u><b>choo</b></u>(se) your <u><b>co</b></u>(at) first!",
+          "plain": "Head for the exit—choose your coat first!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Choo</b></u>(se) the <u><b>co</b></u>(ne) exit!",
+          "plain": "Choose the cone exit!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Choo</b></u>(se) <u><b>co</b></u>(conuts) ready for export!",
+          "plain": "Choose coconuts ready for export!"
+        }
+      ]
     },
     {
       "id": "E817",
@@ -49318,7 +50881,24 @@
       "same_as_strict": true,
       "trad": "發票",
       "daily365_day": 90,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "No matter how <u><b>fa</b></u>(r) you travel, keep the <u><b>peel</b></u>-off invoice!",
+          "plain": "No matter how far you travel, keep the peel-off invoice!"
+        },
+        {
+          "label": "Classic",
+          "html": "Travel <u><b>fa</b></u>(r), but keep your <u><b>peel</b></u>-off invoice!",
+          "plain": "Travel far, but keep your peel-off invoice!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Fa</b></u>(r) side—<u><b>pea</b>(s) <b>ou</b></u>(t) of stock, check the invoice!",
+          "plain": "Far side—peas out of stock, check the invoice!"
+        }
+      ]
     },
     {
       "id": "E829",
@@ -49942,7 +51522,24 @@
       "same_as_strict": true,
       "trad": "現金",
       "daily365_day": 88,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>See an</b></u> old <u><b>jean</b></u> jacket hiding forgotten cash.",
+          "plain": "See an old jean jacket hiding forgotten cash."
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>See an</b></u> old <u><b>jean</b></u> jacket hiding forgotten cash!",
+          "plain": "See an old jean jacket hiding forgotten cash!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>See an</b></u> ATM—grab <u><b>jean</b></u>(s) and cash!",
+          "plain": "See an ATM—grab jeans and cash!"
+        }
+      ]
     },
     {
       "id": "E873",
@@ -52112,7 +53709,19 @@
       "same_as_strict": true,
       "trad": "密碼",
       "daily365_day": 103,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Only <u><b>me</b></u> and <u><b>Ma</b></u> know the password!",
+          "plain": "Only me and Ma know the password!"
+        },
+        {
+          "label": "Classic",
+          "html": "Trust <u><b>me</b></u>, <u><b>ma</b></u>(rk) down your password safely!",
+          "plain": "Trust me, mark down your password safely!"
+        }
+      ]
     },
     {
       "id": "E1024",
@@ -52763,7 +54372,19 @@
       "same_as_strict": true,
       "trad": "菜單",
       "daily365_day": 50,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "(I)<u><b>t&#x27;s I</b></u>, <u><b>Don</b></u>—click the drop-down menu!",
+          "plain": "It&#x27;s I, Don—click the drop-down menu!"
+        },
+        {
+          "label": "Classic",
+          "html": "Read the dinner menu: <u><b>chai</b></u> drinks, <u><b>done</b></u> ordering!",
+          "plain": "Read the dinner menu: chai drinks, done ordering!"
+        }
+      ]
     },
     {
       "id": "E1070",
@@ -54125,13 +55746,30 @@
       "chapter_title": "High-Frequency Tech, Internet & Modern Media Vocabulary",
       "slug": "charger-chong-dian",
       "strict": {
-        "html": "【版1】My (wat)<u><b>ch won'</b></u>(t) last till <u><b>the en</b></u>(d)—charge it!\n【版2】Need a charger—my (wat)<u><b>ch won'</b></u>(t) reach <u><b>the en</b></u>(d)!",
-        "plain": "【版1】My watch won't last till the end—charge it!\n【版2】Need a charger—my watch won't reach the end!"
+        "html": "My (wat)<u><b>ch won'</b></u>(t) last till <u><b>the en</b></u>(d)—charge it!",
+        "plain": "My watch won't last till the end—charge it!"
       },
       "same_as_strict": false,
       "trad": "充電",
       "daily365_day": 97,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Need a charger—my (wat)<u><b>ch won'</b></u>(t) reach <u><b>the en</b></u>(d)!",
+          "plain": "Need a charger—my watch won't reach the end!"
+        },
+        {
+          "label": "Easy",
+          "html": "<u><b>Ch</b>(arge)<b> </b>(l)<b>ong</b></u>—(ra)<u><b>dian</b></u>(t) power at 100%!",
+          "plain": "Charge long—radiant power at 100%!"
+        },
+        {
+          "label": "Classic",
+          "html": "(Wat)<u><b>ch won&#x27;</b></u>(t) stay (ra)<u><b>dian</b></u>(t)? Charge it!",
+          "plain": "Watch won&#x27;t stay radiant? Charge it!"
+        }
+      ]
     },
     {
       "id": "E1167",
@@ -57957,7 +59595,24 @@
       "hanzi_trad": "糟糕",
       "trad": "糟糕",
       "daily365_day": 232,
-      "daily365_cat": "help"
+      "daily365_cat": "help",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "(Ki)<u><b>ds ou</b></u>(t) in <u><b>gow</b></u>(ns)? That ended poorly!",
+          "plain": "Kids out in gowns? That ended poorly!"
+        },
+        {
+          "label": "Classic",
+          "html": "What an awful mess—my <u><b>jow</b></u>(l) drops at this torn <u><b>gow</b></u>(n)!",
+          "plain": "What an awful mess—my jowl drops at this torn gown!"
+        },
+        {
+          "label": "Classic",
+          "html": "What terrible rainy storm weather—<u><b>jow</b></u>(l) frowns, wet <u><b>gow</b></u>(n)!",
+          "plain": "What terrible rainy storm weather—jowl frowns, wet gown!"
+        }
+      ]
     },
     {
       "id": "OX1-043",
@@ -58007,7 +59662,19 @@
       "hanzi_trad": "洗澡",
       "trad": "洗澡",
       "daily365_day": 307,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>See</b></u> steam rise—(han)<u><b>ds</b> <b>ou</b></u>(t) for soap in the shower!",
+          "plain": "See steam rise—hands out for soap in the shower!"
+        },
+        {
+          "label": "Classic",
+          "html": "Warm bubble bath: <u><b>see</b></u> soap suds wash away <u><b>jow</b></u>(l) dirt!",
+          "plain": "Warm bubble bath: see soap suds wash away jowl dirt!"
+        }
+      ]
     },
     {
       "id": "OX1-046",
@@ -59317,7 +60984,24 @@
       "hanzi_trad": "同意",
       "trad": "同意",
       "daily365_day": 226,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A warm <u><b>tone</b></u>—<u><b>ea</b></u>(sy) to agree!",
+          "plain": "A warm tone—easy to agree!"
+        },
+        {
+          "label": "Classic",
+          "html": "Our <u><b>tone</b></u> <u><b>ea</b></u>(sily) matches—we agree!",
+          "plain": "Our tone easily matches—we agree!"
+        },
+        {
+          "label": "Classic",
+          "html": "Signed consent form: <u><b>tone</b></u> agrees, <u><b>ea</b></u>(sy) approval!",
+          "plain": "Signed consent form: tone agrees, easy approval!"
+        }
+      ]
     },
     {
       "id": "OX2-042",
@@ -59354,7 +61038,19 @@
       "same_as_strict": true,
       "trad": "做飯",
       "daily365_day": 309,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "The <u><b>zoo</b>(m)<b>er</b></u> is <u><b>fon</b></u>(d) of cooking dinner!",
+          "plain": "The zoomer is fond of cooking dinner!"
+        },
+        {
+          "label": "Classic",
+          "html": "Wash (han)<u><b>ds</b>, <b>wa</b></u>(rm) the pan—I'm <u><b>fon</b></u>(d) of how you cook!",
+          "plain": "Wash hands, warm the pan—I'm fond of how you cook!"
+        }
+      ]
     },
     {
       "id": "OX2-044",
@@ -60283,7 +61979,24 @@
       "same_as_strict": false,
       "trad": "電梯",
       "daily365_day": 108,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Take the elevator—(ra)<u><b>dian</b></u>(t) lobby lifts our whole <u><b>tea</b></u>(m)!",
+          "plain": "Take the elevator—radiant lobby lifts our whole team!"
+        },
+        {
+          "label": "Classic",
+          "html": "Ride the elevator to <u><b>the en</b></u>(d) for hot <u><b>tea</b></u>!",
+          "plain": "Ride the elevator to the end for hot tea!"
+        },
+        {
+          "label": "Classic",
+          "html": "Ride the (ra)<u><b>dian</b></u>(t) elevator up for hot <u><b>tea</b></u>!",
+          "plain": "Ride the radiant elevator up for hot tea!"
+        }
+      ]
     },
     {
       "id": "OX3-012",
@@ -62641,7 +64354,24 @@
       "hanzi_trad": "行李",
       "trad": "行李",
       "daily365_day": 115,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Pack a <u><b>sing</b></u>(le) <u><b>lea</b></u>(n) suitcase—light luggage!",
+          "plain": "Pack a single lean suitcase—light luggage!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Sing</b></u> (glad)<u><b>ly</b></u> as you roll your luggage!",
+          "plain": "Sing gladly as you roll your luggage!"
+        },
+        {
+          "label": "Classic",
+          "html": "Pack heavy travel luggage: <u><b>sing</b></u> happily, roll (easi)<u><b>ly</b></u>!",
+          "plain": "Pack heavy travel luggage: sing happily, roll easily!"
+        }
+      ]
     },
     {
       "id": "OX4-085",
@@ -62852,7 +64582,19 @@
       "same_as_strict": true,
       "trad": "菜單",
       "daily365_day": 50,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "(I)<u><b>t&#x27;s I</b></u>, <u><b>Don</b></u>—click the drop-down menu!",
+          "plain": "It&#x27;s I, Don—click the drop-down menu!"
+        },
+        {
+          "label": "Classic",
+          "html": "Read the dinner menu: <u><b>chai</b></u> drinks, <u><b>done</b></u> ordering!",
+          "plain": "Read the dinner menu: chai drinks, done ordering!"
+        }
+      ]
     },
     {
       "id": "OX4-100",
@@ -63144,7 +64886,24 @@
       "same_as_strict": true,
       "trad": "麵條",
       "daily365_day": 57,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Bring <u><b>me an</b></u>(d) Dad <u><b>tea, awe</b></u>(some) noodles!",
+          "plain": "Bring me and Dad tea, awesome noodles!"
+        },
+        {
+          "label": "Classic",
+          "html": "Give <u><b>me an</b></u>(d) Dad noodles—pour <u><b>tea ou</b></u>(t)!",
+          "plain": "Give me and Dad noodles—pour tea out!"
+        },
+        {
+          "label": "Classic",
+          "html": "Slurp hot noodle soup: <u><b>me an</b></u>(d) broth, <u><b>tea ou</b></u>(t) chopsticks!",
+          "plain": "Slurp hot noodle soup: me and broth, tea out chopsticks!"
+        }
+      ]
     },
     {
       "id": "OX5-021",
@@ -63440,7 +65199,19 @@
       "same_as_strict": false,
       "trad": "護照",
       "daily365_day": 79,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Passport photo—<u><b>who</b></u> has a <u><b>jaw</b></u> that sharp?",
+          "plain": "Passport photo—who has a jaw that sharp?"
+        },
+        {
+          "label": "Classic",
+          "html": "Show your travel passport—<u><b>who</b></u> checks <u><b>jow</b></u>(l) photo IDs?",
+          "plain": "Show your travel passport—who checks jowl photo IDs?"
+        }
+      ]
     },
     {
       "id": "OX5-042",
@@ -65496,7 +67267,19 @@
       "hanzi_trad": "毛巾",
       "trad": "毛巾",
       "daily365_day": 118,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A fluffy <u><b>mou</b></u>(se)-print towel dries your <u><b>jean</b></u>(s)!",
+          "plain": "A fluffy mouse-print towel dries your jeans!"
+        },
+        {
+          "label": "Classic",
+          "html": "Wipe your <u><b>mou</b></u>(th) and wet <u><b>jean</b></u>(s) with a bath towel!",
+          "plain": "Wipe your mouth and wet jeans with a bath towel!"
+        }
+      ]
     },
     {
       "id": "OX6-094",
@@ -66067,7 +67850,24 @@
       "hanzi_trad": "入口",
       "trad": "入口",
       "daily365_day": 76,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A <u><b>rou</b></u>(te) <u><b>co</b></u>(de) opens the entrance.",
+          "plain": "A route code opens the entrance."
+        },
+        {
+          "label": "Classic",
+          "html": "Main museum entry door: <u><b>roo</b></u>(m) ahead, <u><b>co</b></u>(ve) gate!",
+          "plain": "Main museum entry door: room ahead, cove gate!"
+        },
+        {
+          "label": "Classic",
+          "html": "Step through the sci-fi portal—<u><b>roo</b></u>(m) warp, <u><b>co</b></u>(ve) gate!",
+          "plain": "Step through the sci-fi portal—room warp, cove gate!"
+        }
+      ]
     },
     {
       "id": "OX7-035",
@@ -69161,7 +70961,24 @@
       "same_as_strict": true,
       "trad": "地鐵",
       "daily365_day": 70,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "The subway runs on a <u><b>dee</b></u>(p) <u><b>tier</b></u> underground.",
+          "plain": "The subway runs on a deep tier underground."
+        },
+        {
+          "label": "Classic",
+          "html": "Fast underground city metro: <u><b>dee</b></u>(p) tunnel, top <u><b>tie</b></u>(r) rail!",
+          "plain": "Fast underground city metro: deep tunnel, top tier rail!"
+        },
+        {
+          "label": "Classic",
+          "html": "Fast underground city train subway—<u><b>dee</b></u>(p) line, top <u><b>tie</b></u>(r)!",
+          "plain": "Fast underground city train subway—deep line, top tier!"
+        }
+      ]
     },
     {
       "id": "OX9-062",
@@ -69405,7 +71222,14 @@
       "hanzi_trad": "附近",
       "trad": "附近",
       "daily365_day": 71,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Coffee shop right nearby—<u><b>foo</b></u>(t) walk in <u><b>jean</b></u>(s)!",
+          "plain": "Coffee shop right nearby—foot walk in jeans!"
+        }
+      ]
     },
     {
       "id": "OX9-079",
@@ -69665,14 +71489,31 @@
       "chapter_title": "Oxford 3000 / NGSL High-Frequency English (Batch 9)",
       "slug": "da-bao-pack",
       "strict": {
-        "html": "【版1】<u><b>Da</b></u>(d's) <u><b>bou</b></u>(nd) to pack these leftovers to go!\n【版2】To go—pack that (so)<u><b>da</b></u>, <u><b>bou</b></u>(nd) for home!",
-        "plain": "【版1】Dad's bound to pack these leftovers to go!\n【版2】To go—pack that soda, bound for home!"
+        "html": "<u><b>Da</b></u>(d's) <u><b>bou</b></u>(nd) to pack these leftovers to go!",
+        "plain": "Dad's bound to pack these leftovers to go!"
       },
       "same_as_strict": false,
       "hanzi_trad": "打包",
       "trad": "打包",
       "daily365_day": 46,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "To go—pack that (so)<u><b>da</b></u>, <u><b>bou</b></u>(nd) for home!",
+          "plain": "To go—pack that soda, bound for home!"
+        },
+        {
+          "label": "Easy",
+          "html": "To go—pack that (so)<u><b>da</b></u> and rice <u><b>ball</b></u>!",
+          "plain": "To go—pack that soda and rice ball!"
+        },
+        {
+          "label": "Classic",
+          "html": "Pack to go—wrap the <u><b>do</b></u>(ggie) bag with a <u><b>bow</b></u>!",
+          "plain": "Pack to go—wrap the doggie bag with a bow!"
+        }
+      ]
     },
     {
       "id": "OX9-098",
@@ -69824,13 +71665,30 @@
       "chapter_title": "Oxford 3000 / NGSL High-Frequency English (Batch 10)",
       "slug": "pai-dui-queue",
       "strict": {
-        "html": "【版1】Long line for <u><b>pie</b></u>—<u><b>do way</b></u> more waiting than eating!\n【版2】Line up—wait for <u><b>pie</b></u>, <u><b>do way</b></u> better than cutting!",
-        "plain": "【版1】Long line for pie—do way more waiting than eating!\n【版2】Line up—wait for pie, do way better than cutting!"
+        "html": "Long line for <u><b>pie</b></u>—<u><b>do way</b></u> more waiting than eating!",
+        "plain": "Long line for pie—do way more waiting than eating!"
       },
       "same_as_strict": false,
       "trad": "排隊",
       "daily365_day": 74,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Line up—wait for <u><b>pie</b></u>, <u><b>do way</b></u> better than cutting!",
+          "plain": "Line up—wait for pie, do way better than cutting!"
+        },
+        {
+          "label": "Easy",
+          "html": "Line up—<u><b>pie</b></u> lovers, <u><b>Dway</b></u>(ne) waits in line!",
+          "plain": "Line up—pie lovers, Dwayne waits in line!"
+        },
+        {
+          "label": "Classic",
+          "html": "Wait patiently in the queue—<u><b>pie</b></u> shop <u><b>do way</b></u> long!",
+          "plain": "Wait patiently in the queue—pie shop do way long!"
+        }
+      ]
     },
     {
       "id": "OX10-009",
@@ -70712,7 +72570,19 @@
       "same_as_strict": true,
       "trad": "米飯",
       "daily365_day": 56,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Me</b></u>? I'm <u><b>fon</b></u>(d) of hot cooked rice!",
+          "plain": "Me? I'm fond of hot cooked rice!"
+        },
+        {
+          "label": "Classic",
+          "html": "Pass <u><b>me</b></u> steaming rice—I'm <u><b>fon</b></u>(d) of every bowl!",
+          "plain": "Pass me steaming rice—I'm fond of every bowl!"
+        }
+      ]
     },
     {
       "id": "OX10-073",
@@ -72528,7 +74398,14 @@
       "hanzi_trad": "咖啡",
       "trad": "咖啡",
       "daily365_day": 53,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Brew hot morning black coffee—<u><b>ca</b></u>(lm) sip, (ca)<u><b>fe</b></u> aroma!",
+          "plain": "Brew hot morning black coffee—calm sip, cafe aroma!"
+        }
+      ]
     },
     {
       "id": "OX12-006",
@@ -73880,7 +75757,19 @@
       "same_as_strict": false,
       "trad": "再見",
       "daily365_day": 7,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "(Frien)<u><b>ds, I</b></u> wave—<u><b>gee, an</b></u> early goodbye!",
+          "plain": "Friends, I wave—gee, an early goodbye!"
+        },
+        {
+          "label": "Classic",
+          "html": "Wave goodbye at the gate—(han)<u><b>ds I</b></u>, <u><b>gee, an</b></u> hug!",
+          "plain": "Wave goodbye at the gate—hands I, gee, an hug!"
+        }
+      ]
     },
     {
       "id": "OX13-005",
@@ -74078,7 +75967,14 @@
       "hanzi_trad": "你好",
       "trad": "你好",
       "daily365_day": 1,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Say hello with a smile—<u><b>knee</b></u> bow, <u><b>how</b></u> nice!",
+          "plain": "Say hello with a smile—knee bow, how nice!"
+        }
+      ]
     },
     {
       "id": "OX13-019",
@@ -74292,7 +76188,14 @@
       "hanzi_trad": "不可能",
       "trad": "不可能",
       "daily365_day": 334,
-      "daily365_cat": "feelings"
+      "daily365_cat": "feelings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Nothing is truly impossible—<u><b>boo</b></u>, <u><b>cu</b></u>(p), <u><b>nun</b></u> quits!",
+          "plain": "Nothing is truly impossible—boo, cup, nun quits!"
+        }
+      ]
     },
     {
       "id": "OX13-034",
@@ -75962,7 +77865,24 @@
       "same_as_strict": false,
       "trad": "藥店",
       "daily365_day": 112,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "This pharmacy is <u><b>your</b></u> (guar)<u><b>dian</b></u> of health!",
+          "plain": "This pharmacy is your guardian of health!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Your</b></u> pharmacy is at <u><b>the en</b></u>(d) of the street!",
+          "plain": "Your pharmacy is at the end of the street!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>Yow</b></u>!&quot; Get the right (ingre)<u><b>dien</b></u>(t) at the pharmacy!",
+          "plain": "&quot;Yow!&quot; Get the right ingredient at the pharmacy!"
+        }
+      ]
     },
     {
       "id": "OX14-056",
@@ -78156,7 +80076,24 @@
       "hanzi_trad": "糟糕",
       "trad": "糟糕",
       "daily365_day": 232,
-      "daily365_cat": "help"
+      "daily365_cat": "help",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "(Ki)<u><b>ds ou</b></u>(t) in <u><b>gow</b></u>(ns)? That ended poorly!",
+          "plain": "Kids out in gowns? That ended poorly!"
+        },
+        {
+          "label": "Classic",
+          "html": "What an awful mess—my <u><b>jow</b></u>(l) drops at this torn <u><b>gow</b></u>(n)!",
+          "plain": "What an awful mess—my jowl drops at this torn gown!"
+        },
+        {
+          "label": "Classic",
+          "html": "What terrible rainy storm weather—<u><b>jow</b></u>(l) frowns, wet <u><b>gow</b></u>(n)!",
+          "plain": "What terrible rainy storm weather—jowl frowns, wet gown!"
+        }
+      ]
     },
     {
       "id": "OX16-017",
@@ -84791,7 +86728,14 @@
       "hanzi_trad": "不知道",
       "trad": "不知道",
       "daily365_day": 37,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Walked past unaware of the sign—<u><b>boo</b></u>, (bi)<u><b>rds</b></u>, <u><b>dow</b></u>(n)!",
+          "plain": "Walked past unaware of the sign—boo, birds, down!"
+        }
+      ]
     },
     {
       "id": "OX21-002",
@@ -84814,7 +86758,19 @@
       "hanzi_trad": "不舒服",
       "trad": "不舒服",
       "daily365_day": 113,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Boo</b></u>—<u><b>shoe</b></u> <u><b>fu</b></u>(ll) of sand, so uncomfortable!",
+          "plain": "Boo—shoe full of sand, so uncomfortable!"
+        },
+        {
+          "label": "Classic",
+          "html": "Tight new shoes feel uncomfortable—<u><b>boo</b></u>, <u><b>shoe</b></u> <u><b>foo</b></u>(t) ache!",
+          "plain": "Tight new shoes feel uncomfortable—boo, shoe foot ache!"
+        }
+      ]
     },
     {
       "id": "OX21-003",
@@ -86453,7 +88409,19 @@
       "same_as_strict": false,
       "trad": "歡迎",
       "daily365_day": 14,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Juan</b></u> is (sa)<u><b>ying</b></u> a warm welcome!",
+          "plain": "Juan is saying a warm welcome!"
+        },
+        {
+          "label": "Classic",
+          "html": "Warm welcome mat at doors—<u><b>who on</b></u> porch? (Fl)<u><b>ying</b></u> hugs!",
+          "plain": "Warm welcome mat at doors—who on porch? Flying hugs!"
+        }
+      ]
     },
     {
       "id": "OX22-023",
@@ -88612,7 +90580,24 @@
       "hanzi_trad": "散步",
       "trad": "散步",
       "daily365_day": 330,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Take a walk with <u><b>sun</b></u> on your face in comfy <u><b>boo</b></u>(ts)!",
+          "plain": "Take a walk with sun on your face in comfy boots!"
+        },
+        {
+          "label": "Classic",
+          "html": "Take a walk in <u><b>sun</b></u> wearing comfy <u><b>boo</b></u>(ts)!",
+          "plain": "Take a walk in sun wearing comfy boots!"
+        },
+        {
+          "label": "Classic",
+          "html": "Take an evening park stroll—<u><b>sun</b></u> sets, <u><b>boo</b></u>(ts) calm!",
+          "plain": "Take an evening park stroll—sun sets, boots calm!"
+        }
+      ]
     },
     {
       "id": "OX23-081",
@@ -89045,7 +91030,19 @@
       "same_as_strict": false,
       "trad": "電話",
       "daily365_day": 98,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Phone's (ra)<u><b>dian</b></u>(t)—<u><b>who a</b></u>(re) you calling?",
+          "plain": "Phone's radiant—who are you calling?"
+        },
+        {
+          "label": "Classic",
+          "html": "Answer the ringing desk phone—<u><b>dee an</b></u>(d) hello, <u><b>who a</b></u>(re) calling?",
+          "plain": "Answer the ringing desk phone—dee and hello, who are calling?"
+        }
+      ]
     },
     {
       "id": "OX24-012",
@@ -89377,7 +91374,24 @@
       "hanzi_trad": "入口",
       "trad": "入口",
       "daily365_day": 76,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A <u><b>rou</b></u>(te) <u><b>co</b></u>(de) opens the entrance.",
+          "plain": "A route code opens the entrance."
+        },
+        {
+          "label": "Classic",
+          "html": "Main museum entry door: <u><b>roo</b></u>(m) ahead, <u><b>co</b></u>(ve) gate!",
+          "plain": "Main museum entry door: room ahead, cove gate!"
+        },
+        {
+          "label": "Classic",
+          "html": "Step through the sci-fi portal—<u><b>roo</b></u>(m) warp, <u><b>co</b></u>(ve) gate!",
+          "plain": "Step through the sci-fi portal—room warp, cove gate!"
+        }
+      ]
     },
     {
       "id": "OX24-036",
@@ -92077,7 +94091,24 @@
       "same_as_strict": true,
       "trad": "地鐵",
       "daily365_day": 70,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "The subway runs on a <u><b>dee</b></u>(p) <u><b>tier</b></u> underground.",
+          "plain": "The subway runs on a deep tier underground."
+        },
+        {
+          "label": "Classic",
+          "html": "Fast underground city metro: <u><b>dee</b></u>(p) tunnel, top <u><b>tie</b></u>(r) rail!",
+          "plain": "Fast underground city metro: deep tunnel, top tier rail!"
+        },
+        {
+          "label": "Classic",
+          "html": "Fast underground city train subway—<u><b>dee</b></u>(p) line, top <u><b>tie</b></u>(r)!",
+          "plain": "Fast underground city train subway—deep line, top tier!"
+        }
+      ]
     },
     {
       "id": "OX26-034",
@@ -96328,7 +98359,14 @@
       "same_as_strict": true,
       "trad": "去冰",
       "daily365_day": 263,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "(O-lips) <u><b>Chee</b></u>(se) warms up—I want my drink with no <u><b>bing</b></u> ice!",
+          "plain": "O-lips Cheese warms up—I want my drink with no bing ice!"
+        }
+      ]
     },
     {
       "id": "TW29-064",
@@ -96351,7 +98389,14 @@
       "same_as_strict": true,
       "trad": "少冰",
       "daily365_day": 301,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Shou</b></u>(t) out &#x27;less ice&#x27; so fewer <u><b>bing</b></u> cubes clink!",
+          "plain": "Shout out &#x27;less ice&#x27; so fewer bing cubes clink!"
+        }
+      ]
     },
     {
       "id": "TW29-065",
@@ -98272,7 +100317,19 @@
       "same_as_strict": false,
       "trad": "謝謝",
       "daily365_day": 3,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "\"<u><b>See ya</b></u>, <u><b>see ya</b></u>—thanks!\"",
+          "plain": "\"See ya, see ya—thanks!\""
+        },
+        {
+          "label": "Classic",
+          "html": "Thank you for our <u><b>sie</b>(sta)</u> in the <u><b>Sie</b>(rra)</u> hills!",
+          "plain": "Thank you for our siesta in the Sierra hills!"
+        }
+      ]
     },
     {
       "id": "CORE31-005",
@@ -98295,7 +100352,14 @@
       "same_as_strict": true,
       "trad": "請問",
       "daily365_day": 9,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Excuse me—(cha-)<u><b>ching</b></u>, <u><b>when</b></u> does the train leave?",
+          "plain": "Excuse me—cha-ching, when does the train leave?"
+        }
+      ]
     },
     {
       "id": "CORE31-006",
@@ -98318,7 +100382,14 @@
       "hanzi_trad": "早上好",
       "trad": "早上好",
       "daily365_day": 2,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Good morning—<u><b>jou</b>(st)</u>ers sing a <u><b>song</b></u>, <u><b>how</b></u> bright!",
+          "plain": "Good morning—jousters sing a song, how bright!"
+        }
+      ]
     },
     {
       "id": "CORE31-007",
@@ -98341,7 +100412,14 @@
       "hanzi_trad": "晚上好",
       "trad": "晚上好",
       "daily365_day": 13,
-      "daily365_cat": "greetings"
+      "daily365_cat": "greetings",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Good evening—<u><b>one</b></u> calm <u><b>song</b></u>, <u><b>how</b></u> peaceful!",
+          "plain": "Good evening—one calm song, how peaceful!"
+        }
+      ]
     },
     {
       "id": "CORE31-008",
@@ -98522,7 +100600,14 @@
       "hanzi_trad": "一杯",
       "trad": "一杯",
       "daily365_day": 48,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Order one cup at <u><b>E</b>(ve)</u>'s <u><b>bay</b></u> cafe!",
+          "plain": "Order one cup at Eve's bay cafe!"
+        }
+      ]
     },
     {
       "id": "CORE31-021",
@@ -98558,7 +100643,14 @@
       "same_as_strict": true,
       "trad": "多少錢？",
       "daily365_day": 42,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "How much? The <u><b>duo</b></u> <u><b>shou</b>(t)</u> prices in <u><b>chi</b> <b>yen</b></u>!",
+          "plain": "How much? The duo shout prices in chi yen!"
+        }
+      ]
     },
     {
       "id": "CORE31-023",
@@ -98855,7 +100947,19 @@
       "hanzi_trad": "朋友",
       "trad": "朋友",
       "daily365_day": 100,
-      "daily365_cat": "shopping"
+      "daily365_cat": "shopping",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Good friend—<u><b>peng</b></u>(uin), <u><b>you</b></u> always stick together!",
+          "plain": "Good friend—penguin, you always stick together!"
+        },
+        {
+          "label": "Classic",
+          "html": "My loyal <u><b>pun</b>(k)</u> friend yells <u><b>yo</b></u> happily!",
+          "plain": "My loyal punk friend yells yo happily!"
+        }
+      ]
     },
     {
       "id": "CORE31-044",
@@ -99159,7 +101263,14 @@
       "same_as_strict": true,
       "trad": "洗手間",
       "daily365_day": 62,
-      "daily365_cat": "travel"
+      "daily365_cat": "travel",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Restroom sink—<u><b>see</b></u> soap, <u><b>show</b></u> <u><b>gee</b> <b>an</b></u> towel!",
+          "plain": "Restroom sink—see soap, show gee an towel!"
+        }
+      ]
     },
     {
       "id": "CORE31-066",
@@ -99248,7 +101359,14 @@
       "same_as_strict": true,
       "trad": "餃子",
       "daily365_day": 58,
-      "daily365_cat": "dining"
+      "daily365_cat": "dining",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Hot dumplings—<u><b>gee</b> <b>ow</b></u>, warming my (han)<u><b>ds</b></u>!",
+          "plain": "Hot dumplings—gee ow, warming my hands!"
+        }
+      ]
     },
     {
       "id": "CORE31-072",
@@ -99420,7 +101538,14 @@
       "same_as_strict": true,
       "trad": "為什麼？",
       "daily365_day": 163,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Why ask? No <u><b>way</b></u> to <u><b>shun</b></u> this <u><b>mu</b>(g)</u>!",
+          "plain": "Why ask? No way to shun this mug!"
+        }
+      ]
     },
     {
       "id": "CORE31-084",
@@ -99471,7 +101596,14 @@
       "same_as_strict": true,
       "trad": "什麼時候？",
       "daily365_day": 162,
-      "daily365_cat": "daily"
+      "daily365_cat": "daily",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "When? <u><b>Shun</b></u> the <u><b>mu</b>(g)</u>, (fi)<u><b>sh</b></u> <u><b>ho</b>(ld)</u> clocks!",
+          "plain": "When? Shun the mug, fish hold clocks!"
+        }
+      ]
     },
     {
       "id": "CORE31-087",
@@ -101814,7 +103946,14 @@
         "plain": "See a wolf—how terrible an afternoon!"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 打招呼与礼貌回应"
+      "chapter_title": "365 Daily Phrases · 打招呼与礼貌回应",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>See a</b></u> <u><b>wo</b></u>(lf)—<u><b>how</b></u> terrible an afternoon!",
+          "plain": "See a wolf—how terrible an afternoon!"
+        }
+      ]
     },
     {
       "id": "DAILY365-015",
@@ -101875,15 +104014,22 @@
       "daily365_day": 17,
       "daily365_cat": "wishes",
       "strict": {
-        "html": "【版1】A (fre)<u><b>sh </b>(y)<b>oung</b></u> year feels (wo)<u><b>rth</b></u>(y)—<u><b>qui</b></u>(te) a <u><b>lu</b></u>(cky) birthday!\n【版2】Birthday songs <u><b>sung</b></u> (fa)<u><b>rth</b></u>(er)—<u><b>qui</b></u>(te) <u><b>lo</b></u>(vely) day!",
-        "plain": "【版1】A fresh young year feels worthy—quite a lucky birthday!\n【版2】Birthday songs sung farther—quite lovely day!"
+        "html": "A (fre)<u><b>sh </b>(y)<b>oung</b></u> year feels (wo)<u><b>rth</b></u>(y)—<u><b>qui</b></u>(te) a <u><b>lu</b></u>(cky) birthday!",
+        "plain": "A fresh young year feels worthy—quite a lucky birthday!"
       },
       "easy": {
-        "html": "【版1】A (fre)<u><b>sh </b>(y)<b>oung</b></u> year feels (wo)<u><b>rth</b></u>(y)—<u><b>qui</b></u>(te) a <u><b>lu</b></u>(cky) birthday!\n【版2】Birthday songs <u><b>sung</b></u> (fa)<u><b>rth</b></u>(er)—<u><b>qui</b></u>(te) <u><b>lo</b></u>(vely) day!",
-        "plain": "【版1】A fresh young year feels worthy—quite a lucky birthday!\n【版2】Birthday songs sung farther—quite lovely day!"
+        "html": "A (fre)<u><b>sh </b>(y)<b>oung</b></u> year feels (wo)<u><b>rth</b></u>(y)—<u><b>qui</b></u>(te) a <u><b>lu</b></u>(cky) birthday!",
+        "plain": "A fresh young year feels worthy—quite a lucky birthday!"
       },
       "same_as_strict": true,
-      "chapter_title": "365 Daily Phrases · 打招呼与礼貌回应"
+      "chapter_title": "365 Daily Phrases · 打招呼与礼貌回应",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Birthday songs <u><b>sung</b></u> (fa)<u><b>rth</b></u>(er)—<u><b>qui</b></u>(te) <u><b>lo</b></u>(vely) day!",
+          "plain": "Birthday songs sung farther—quite lovely day!"
+        }
+      ]
     },
     {
       "id": "DAILY365-018",
@@ -101944,15 +104090,22 @@
       "daily365_day": 22,
       "daily365_cat": "daily",
       "strict": {
-        "html": "【版1】Love this (fa)<u><b>sh</b></u>(ion)—<u><b>ea</b></u>(sy) to <u><b>see a</b></u> perfect fit once it's on!\n【版2】Try this (di)<u><b>sh</b></u>—<u><b>ea</b></u>(t), <u><b>see a</b></u> difference!",
-        "plain": "【版1】Love this fashion—easy to see a perfect fit once it's on!\n【版2】Try this dish—eat, see a difference!"
+        "html": "Love this (fa)<u><b>sh</b></u>(ion)—<u><b>ea</b></u>(sy) to <u><b>see a</b></u> perfect fit once it's on!",
+        "plain": "Love this fashion—easy to see a perfect fit once it's on!"
       },
       "easy": {
-        "html": "【版1】Love this (fa)<u><b>sh</b></u>(ion)—<u><b>ea</b></u>(sy) to <u><b>see a</b></u> perfect fit once it's on!\n【版2】Try this (di)<u><b>sh</b></u>—<u><b>ea</b></u>(t), <u><b>see a</b></u> difference!",
-        "plain": "【版1】Love this fashion—easy to see a perfect fit once it's on!\n【版2】Try this dish—eat, see a difference!"
+        "html": "Love this (fa)<u><b>sh</b></u>(ion)—<u><b>ea</b></u>(sy) to <u><b>see a</b></u> perfect fit once it's on!",
+        "plain": "Love this fashion—easy to see a perfect fit once it's on!"
       },
       "same_as_strict": true,
-      "chapter_title": "365 Daily Phrases · 万能口头禅与接话"
+      "chapter_title": "365 Daily Phrases · 万能口头禅与接话",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Try this (di)<u><b>sh</b></u>—<u><b>ea</b></u>(t), <u><b>see a</b></u> difference!",
+          "plain": "Try this dish—eat, see a difference!"
+        }
+      ]
     },
     {
       "id": "DAILY365-024",
@@ -101967,15 +104120,22 @@
       "daily365_day": 24,
       "daily365_cat": "daily",
       "strict": {
-        "html": "【版1】<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>—really, <u><b>Mo</b></u>(m)?\n【版2】<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>, <u><b>Ma</b></u>—is it really true?",
-        "plain": "【版1】Genuine wonder—really, Mom?\n【版2】Genuine wonder, Ma—is it really true?"
+        "html": "<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>—really, <u><b>Mo</b></u>(m)?",
+        "plain": "Genuine wonder—really, Mom?"
       },
       "easy": {
-        "html": "【版1】<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>—really, <u><b>Mo</b></u>(m)?\n【版2】<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>, <u><b>Ma</b></u>—is it really true?",
-        "plain": "【版1】Genuine wonder—really, Mom?\n【版2】Genuine wonder, Ma—is it really true?"
+        "html": "<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>—really, <u><b>Mo</b></u>(m)?",
+        "plain": "Genuine wonder—really, Mom?"
       },
       "same_as_strict": true,
-      "chapter_title": "365 Daily Phrases · 万能口头禅与接话"
+      "chapter_title": "365 Daily Phrases · 万能口头禅与接话",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>, <u><b>Ma</b></u>—is it really true?",
+          "plain": "Genuine wonder, Ma—is it really true?"
+        }
+      ]
     },
     {
       "id": "DAILY365-026",
@@ -102090,7 +104250,14 @@
         "plain": "What's wrong? Pure confusion—a mermaid loves spicy food!"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 万能口头禅与接话"
+      "chapter_title": "365 Daily Phrases · 万能口头禅与接话",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "What's wrong? Pure (confu)<u><b>sion</b></u>—a <u><b>me</b></u>(rmaid) <u><b>lo</b></u>(ves) spicy food!",
+          "plain": "What's wrong? Pure confusion—a mermaid loves spicy food!"
+        }
+      ]
     },
     {
       "id": "DAILY365-038",
@@ -102113,7 +104280,14 @@
         "plain": "Take it easy—grab a beer, gee, relax!"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 万能口头禅与接话"
+      "chapter_title": "365 Daily Phrases · 万能口头禅与接话",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Take it easy—grab a <u><b>beer</b></u>, <u><b>gee</b></u>, relax!",
+          "plain": "Take it easy—grab a beer, gee, relax!"
+        }
+      ]
     },
     {
       "id": "DAILY365-041",
@@ -102174,15 +104348,22 @@
       "daily365_day": 45,
       "daily365_cat": "dining",
       "strict": {
-        "html": "【版1】<u><b>My</b></u> dinner's <u><b>done</b></u>—ready for the check!\n【版2】<u><b>My</b></u> <u><b>done</b></u> plate says: check, please!",
-        "plain": "【版1】My dinner's done—ready for the check!\n【版2】My done plate says: check, please!"
+        "html": "<u><b>My</b></u> dinner's <u><b>done</b></u>—ready for the check!",
+        "plain": "My dinner's done—ready for the check!"
       },
       "easy": {
-        "html": "【版1】<u><b>My</b></u> dinner's <u><b>done</b></u>—ready for the check!\n【版2】<u><b>My</b></u> <u><b>done</b></u> plate says: check, please!",
-        "plain": "【版1】My dinner's done—ready for the check!\n【版2】My done plate says: check, please!"
+        "html": "<u><b>My</b></u> dinner's <u><b>done</b></u>—ready for the check!",
+        "plain": "My dinner's done—ready for the check!"
       },
       "same_as_strict": true,
-      "chapter_title": "365 Daily Phrases · 点餐、饮品与买单"
+      "chapter_title": "365 Daily Phrases · 点餐、饮品与买单",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "<u><b>My</b></u> <u><b>done</b></u> plate says: check, please!",
+          "plain": "My done plate says: check, please!"
+        }
+      ]
     },
     {
       "id": "DAILY365-047",
@@ -102228,7 +104409,14 @@
         "plain": "Less sugar—shout for the lightest tea in town!"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 点餐、饮品与买单"
+      "chapter_title": "365 Daily Phrases · 点餐、饮品与买单",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Less sugar—<u><b>shou</b></u>(t) for the lightest tea in <u><b>town</b></u>!",
+          "plain": "Less sugar—shout for the lightest tea in town!"
+        }
+      ]
     },
     {
       "id": "DAILY365-051",
@@ -102289,15 +104477,27 @@
       "daily365_day": 59,
       "daily365_cat": "dining",
       "strict": {
-        "html": "【版1】Great (lun)<u><b>ch</b></u>—<u><b>bou</b></u>(nd) to feel (p)<u><b>lu</b></u>(mp) and full!\n【版2】All full—after (lun)<u><b>ch</b></u>, <u><b>bow</b></u> to the <u><b>lo</b></u>(vely) chef!",
-        "plain": "【版1】Great lunch—bound to feel plump and full!\n【版2】All full—after lunch, bow to the lovely chef!"
+        "html": "Great (lun)<u><b>ch</b></u>—<u><b>bou</b></u>(nd) to feel (p)<u><b>lu</b></u>(mp) and full!",
+        "plain": "Great lunch—bound to feel plump and full!"
       },
       "easy": {
         "html": "All full—(lun)<u><b>ch</b></u> belly's a <u><b>ball</b></u>, <u><b>lo</b></u>(vely) feast!",
         "plain": "All full—lunch belly's a ball, lovely feast!"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 点餐、饮品与买单"
+      "chapter_title": "365 Daily Phrases · 点餐、饮品与买单",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "All full—after (lun)<u><b>ch</b></u>, <u><b>bow</b></u> to the <u><b>lo</b></u>(vely) chef!",
+          "plain": "All full—after lunch, bow to the lovely chef!"
+        },
+        {
+          "label": "Easy",
+          "html": "All full—(lun)<u><b>ch</b></u> belly's a <u><b>ball</b></u>, <u><b>lo</b></u>(vely) feast!",
+          "plain": "All full—lunch belly's a ball, lovely feast!"
+        }
+      ]
     },
     {
       "id": "DAILY365-061",
@@ -102404,15 +104604,22 @@
       "daily365_day": 69,
       "daily365_cat": "travel",
       "strict": {
-        "html": "【版1】Slowing <u><b>dow</b></u>(n)—<u><b>lu</b></u>(ggage) ready, <u><b>Mo</b></u>(m)? Are we there yet?\n【版2】Are we there yet? Slow <u><b>dow</b></u>(n), <u><b>lo</b></u>(ve)—<u><b>Ma</b></u> is waiting!",
-        "plain": "【版1】Slowing down—luggage ready, Mom? Are we there yet?\n【版2】Are we there yet? Slow down, love—Ma is waiting!"
+        "html": "Slowing <u><b>dow</b></u>(n)—<u><b>lu</b></u>(ggage) ready, <u><b>Mo</b></u>(m)? Are we there yet?",
+        "plain": "Slowing down—luggage ready, Mom? Are we there yet?"
       },
       "easy": {
-        "html": "【版1】Slowing <u><b>dow</b></u>(n)—<u><b>lu</b></u>(ggage) ready, <u><b>Mo</b></u>(m)? Are we there yet?\n【版2】Are we there yet? Slow <u><b>dow</b></u>(n), <u><b>lo</b></u>(ve)—<u><b>Ma</b></u> is waiting!",
-        "plain": "【版1】Slowing down—luggage ready, Mom? Are we there yet?\n【版2】Are we there yet? Slow down, love—Ma is waiting!"
+        "html": "Slowing <u><b>dow</b></u>(n)—<u><b>lu</b></u>(ggage) ready, <u><b>Mo</b></u>(m)? Are we there yet?",
+        "plain": "Slowing down—luggage ready, Mom? Are we there yet?"
       },
       "same_as_strict": true,
-      "chapter_title": "365 Daily Phrases · 问路、交通与出行"
+      "chapter_title": "365 Daily Phrases · 问路、交通与出行",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Are we there yet? Slow <u><b>dow</b></u>(n), <u><b>lo</b></u>(ve)—<u><b>Ma</b></u> is waiting!",
+          "plain": "Are we there yet? Slow down, love—Ma is waiting!"
+        }
+      ]
     },
     {
       "id": "DAILY365-077",
@@ -102427,15 +104634,22 @@
       "daily365_day": 77,
       "daily365_cat": "travel",
       "strict": {
-        "html": "【版1】By the <u><b>pi</b></u>(ne) <u><b>j</b>(ust)<b> ou</b></u>(tside)—smile for the group photo!\n【版2】Take a <u><b>pie</b></u> <u><b>jow</b></u>(l) selfie right now!",
-        "plain": "【版1】By the pine just outside—smile for the group photo!\n【版2】Take a pie jowl selfie right now!"
+        "html": "By the <u><b>pi</b></u>(ne) <u><b>j</b>(ust)<b> ou</b></u>(tside)—smile for the group photo!",
+        "plain": "By the pine just outside—smile for the group photo!"
       },
       "easy": {
-        "html": "【版1】By the <u><b>pi</b></u>(ne) <u><b>j</b>(ust)<b> ou</b></u>(tside)—smile for the group photo!\n【版2】Take a <u><b>pie</b></u> <u><b>jow</b></u>(l) selfie right now!",
-        "plain": "【版1】By the pine just outside—smile for the group photo!\n【版2】Take a pie jowl selfie right now!"
+        "html": "By the <u><b>pi</b></u>(ne) <u><b>j</b>(ust)<b> ou</b></u>(tside)—smile for the group photo!",
+        "plain": "By the pine just outside—smile for the group photo!"
       },
       "same_as_strict": true,
-      "chapter_title": "365 Daily Phrases · 问路、交通与出行"
+      "chapter_title": "365 Daily Phrases · 问路、交通与出行",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Take a <u><b>pie</b></u> <u><b>jow</b></u>(l) selfie right now!",
+          "plain": "Take a pie jowl selfie right now!"
+        }
+      ]
     },
     {
       "id": "DAILY365-080",
@@ -102458,7 +104672,14 @@
         "plain": "Right here—assign the lead spot!"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 问路、交通与出行"
+      "chapter_title": "365 Daily Phrases · 问路、交通与出行",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Right here—(as)<u><b>si</b></u>(gn) <u><b>the</b></u> <u><b>lea</b></u>(d) spot!",
+          "plain": "Right here—assign the lead spot!"
+        }
+      ]
     },
     {
       "id": "DAILY365-081",
@@ -102481,7 +104702,14 @@
         "plain": "Did they bring you mayo?"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 购物与日常沟通"
+      "chapter_title": "365 Daily Phrases · 购物与日常沟通",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Did they bring <u><b>you</b></u> <u><b>mayo</b></u>?",
+          "plain": "Did they bring you mayo?"
+        }
+      ]
     },
     {
       "id": "DAILY365-082",
@@ -102496,15 +104724,22 @@
       "daily365_day": 82,
       "daily365_cat": "shopping",
       "strict": {
-        "html": "【版1】Budget's <u><b>ti</b></u>(ght)—<u><b>g</b>(o)<b> </b>(a)<b>way</b></u>, that <u><b>lu</b></u>(xury) tag is outrageous!\n【版2】Pricey <u><b>tie</b></u>—<u><b>g</b>(ood)<b> way</b></u> (sel)<u><b>ler</b></u>(s) lose buyers!",
-        "plain": "【版1】Budget's tight—go away, that luxury tag is outrageous!\n【版2】Pricey tie—good way sellers lose buyers!"
+        "html": "Budget's <u><b>ti</b></u>(ght)—<u><b>g</b>(o)<b> </b>(a)<b>way</b></u>, that <u><b>lu</b></u>(xury) tag is outrageous!",
+        "plain": "Budget's tight—go away, that luxury tag is outrageous!"
       },
       "easy": {
-        "html": "【版1】Budget's <u><b>ti</b></u>(ght)—<u><b>g</b>(o)<b> </b>(a)<b>way</b></u>, that <u><b>lu</b></u>(xury) tag is outrageous!\n【版2】Pricey <u><b>tie</b></u>—<u><b>g</b>(ood)<b> way</b></u> (sel)<u><b>ler</b></u>(s) lose buyers!",
-        "plain": "【版1】Budget's tight—go away, that luxury tag is outrageous!\n【版2】Pricey tie—good way sellers lose buyers!"
+        "html": "Budget's <u><b>ti</b></u>(ght)—<u><b>g</b>(o)<b> </b>(a)<b>way</b></u>, that <u><b>lu</b></u>(xury) tag is outrageous!",
+        "plain": "Budget's tight—go away, that luxury tag is outrageous!"
       },
       "same_as_strict": true,
-      "chapter_title": "365 Daily Phrases · 购物与日常沟通"
+      "chapter_title": "365 Daily Phrases · 购物与日常沟通",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Pricey <u><b>tie</b></u>—<u><b>g</b>(ood)<b> way</b></u> (sel)<u><b>ler</b></u>(s) lose buyers!",
+          "plain": "Pricey tie—good way sellers lose buyers!"
+        }
+      ]
     },
     {
       "id": "DAILY365-084",
@@ -102527,7 +104762,14 @@
         "plain": "Can I try on this kawaii shirt, Ma?"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 购物与日常沟通"
+      "chapter_title": "365 Daily Phrases · 购物与日常沟通",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Can I try on this <u><b>ka</b>(wa)<b>ii</b></u> <u><b>shi</b></u>(rt), <u><b>Ma</b></u>?",
+          "plain": "Can I try on this kawaii shirt, Ma?"
+        }
+      ]
     },
     {
       "id": "DAILY365-085",
@@ -102550,7 +104792,14 @@
         "plain": "Take cards? Skip the cash wallet—tap my card, Ma!"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 购物与日常沟通"
+      "chapter_title": "365 Daily Phrases · 购物与日常沟通",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Take cards? Skip the (ca)<u><b>sh wa</b></u>(llet)—tap my <u><b>ca</b></u>(rd), <u><b>Ma</b></u>!",
+          "plain": "Take cards? Skip the cash wallet—tap my card, Ma!"
+        }
+      ]
     },
     {
       "id": "DAILY365-086",
@@ -102573,7 +104822,14 @@
         "plain": "Pay you? Wait—seen money land on WeChat?"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 购物与日常沟通"
+      "chapter_title": "365 Daily Phrases · 购物与日常沟通",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Pay <u><b>you</b></u>? <u><b>Wai</b></u>(t)—<u><b>seen</b></u> <u><b>mo</b></u>(ney) land on WeChat?",
+          "plain": "Pay you? Wait—seen money land on WeChat?"
+        }
+      ]
     },
     {
       "id": "DAILY365-087",
@@ -102642,7 +104898,14 @@
         "plain": "Exchange it—Juan is eager to swap!"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 购物与日常沟通"
+      "chapter_title": "365 Daily Phrases · 购物与日常沟通",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Exchange it—<u><b>Juan</b></u> is <u><b>eager</b></u> to swap!",
+          "plain": "Exchange it—Juan is eager to swap!"
+        }
+      ]
     },
     {
       "id": "DAILY365-099",
@@ -102665,7 +104928,14 @@
         "plain": "Ask his name—sign Yao Ming's jersey!"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 购物与日常沟通"
+      "chapter_title": "365 Daily Phrases · 购物与日常沟通",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Ask his name—sign Yao <u><b>Ming's</b></u> jersey!",
+          "plain": "Ask his name—sign Yao Ming's jersey!"
+        }
+      ]
     },
     {
       "id": "DAILY365-104",
@@ -102688,7 +104958,14 @@
         "plain": "Do you want Ma's Wi-Fi?"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 酒店、网络与求助"
+      "chapter_title": "365 Daily Phrases · 酒店、网络与求助",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Do <u><b>you</b></u> <u><b>wan</b></u>(t) <u><b>Ma</b></u>('s) Wi-Fi?",
+          "plain": "Do you want Ma's Wi-Fi?"
+        }
+      ]
     },
     {
       "id": "DAILY365-110",
@@ -102711,7 +104988,14 @@
         "plain": "Bong! Word sent—gee, out chugs your cab!"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 酒店、网络与求助"
+      "chapter_title": "365 Daily Phrases · 酒店、网络与求助",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Bong</b></u>! <u><b>Wor</b></u>(d) sent—<u><b>gee, ou</b></u>(t) <u><b>chu</b></u>(gs) your cab!",
+          "plain": "Bong! Word sent—gee, out chugs your cab!"
+        }
+      ]
     },
     {
       "id": "DAILY365-117",
@@ -102734,7 +105018,14 @@
         "plain": "Breakfast—open jaw, oats on the spoon!"
       },
       "same_as_strict": false,
-      "chapter_title": "365 Daily Phrases · 酒店、网络与求助"
+      "chapter_title": "365 Daily Phrases · 酒店、网络与求助",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Breakfast—open <u><b>jaw</b></u>, (oa)<u><b>ts on</b></u> the spoon!",
+          "plain": "Breakfast—open jaw, oats on the spoon!"
+        }
+      ]
     },
     {
       "id": "DAILY365-123",

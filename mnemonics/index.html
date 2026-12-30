@@ -1195,7 +1195,26 @@
       let queryText = '';
       let visibleLimit = PAGE_SIZE;
       let todayDay = 1;
-      const editionState = new Map(); // id -> 'strict' | 'easy'
+      const hintIdxState = new Map(); // id -> 0, 1, 2...
+
+      function getHintsForItem(it) {
+        const list = [];
+        const seen = new Set();
+        const push = (label, html) => {
+          const h = String(html || '').trim();
+          if (!h) return;
+          const k = h.replace(/<[^>]+>/g, '').trim().toLowerCase();
+          if (!k || seen.has(k)) return;
+          seen.add(k);
+          list.push({ label, html: h });
+        };
+        if (it.strict && it.strict.html) push('Main', it.strict.html);
+        if (it.easy && it.easy.html) push('Easy', it.easy.html);
+        if (Array.isArray(it.alts)) {
+          it.alts.forEach((a) => push(a.label || 'Alt', a.html || ''));
+        }
+        return list;
+      }
 
       function loadLearned() {
         try {
@@ -1302,15 +1321,14 @@
 
         grid.innerHTML = shown.map((it) => {
           const dispHz = mode === 'simp' ? it.hanzi : (it.hanzi_trad || it.hanzi);
-          const curEd = editionState.get(it.id) || 'strict';
-          const hintHtml = (curEd === 'easy' && it.easy && it.easy.html)
-            ? it.easy.html
-            : ((it.strict && it.strict.html) || (it.easy && it.easy.html) || '');
+          const hints = getHintsForItem(it);
+          const curIdx = (hintIdxState.get(it.id) || 0) % Math.max(1, hints.length);
+          const activeHint = hints[curIdx] || { label: 'Main', html: '' };
+          const hintHtml = activeHint.html;
           const isDone = learnedSet.has(it.id);
           const dayStr = String(it.day).padStart(3, '0');
-          const hasAltEd = !it.same_as_strict && it.easy && it.strict && it.easy.html !== it.strict.html;
-          const edBtnHtml = hasAltEd
-            ? `<button type="button" class="mn-hp-ed-btn" data-ed-id="${escHtml(it.id)}" title="Switch Strict / Easy memory hint">${curEd === 'strict' ? 'Strict ⇄' : 'Easy ⇄'}</button>`
+          const edBtnHtml = hints.length > 1
+            ? `<button type="button" class="mn-hp-ed-btn" data-ed-id="${escHtml(it.id)}" title="Switch between ${hints.length} memory hints">${curIdx + 1}/${hints.length} ⇄</button>`
             : '';
           return `<div class="mn-hp-card${isDone ? ' learned' : ''}" role="button" tabindex="0" data-zh="${escHtml(it.hanzi)}" data-id="${escHtml(it.id)}">
             <div class="mn-hp-card-top">
@@ -1400,8 +1418,12 @@
         if (edBtn) {
           ev.stopPropagation();
           const id = edBtn.dataset.edId;
-          editionState.set(id, (editionState.get(id) || 'strict') === 'strict' ? 'easy' : 'strict');
-          render();
+          const it = items.find(x => x.id === id);
+          const total = it ? getHintsForItem(it).length : 1;
+          if (total > 1) {
+            hintIdxState.set(id, ((hintIdxState.get(id) || 0) + 1) % total);
+            render();
+          }
           return;
         }
         const chkBtn = ev.target.closest('.mn-hp-check[data-check-id]');

@@ -57,7 +57,14 @@
         "plain": "On one knee, \"How are you?\""
       },
       "same_as_strict": true,
-      "zh_note": "单膝微屈打招呼：“你好吗？”"
+      "zh_note": "单膝微屈打招呼：“你好吗？”",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Say hello with a smile—<u><b>knee</b></u> bow, <u><b>how</b></u> nice!",
+          "plain": "Say hello with a smile—knee bow, how nice!"
+        }
+      ]
     },
     {
       "id": "DAILY365-002",
@@ -79,7 +86,14 @@
         "plain": "Yawning jaw sang—\"How bright!\""
       },
       "same_as_strict": true,
-      "zh_note": "早起打哈欠张嘴唱：“今早真亮堂！”"
+      "zh_note": "早起打哈欠张嘴唱：“今早真亮堂！”",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Good morning—<u><b>jou</b>(st)</u>ers sing a <u><b>song</b></u>, <u><b>how</b></u> bright!",
+          "plain": "Good morning—jousters sing a song, how bright!"
+        }
+      ]
     },
     {
       "id": "DAILY365-003",
@@ -101,7 +115,19 @@
         "plain": "\"See ya, see ya—thanks!\""
       },
       "same_as_strict": false,
-      "zh_note": "Strict：“对呀对呀，太谢谢啦！” / Easy：“回头见，谢谢你！”"
+      "zh_note": "Strict：“对呀对呀，太谢谢啦！” / Easy：“回头见，谢谢你！”",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "\"<u><b>See ya</b></u>, <u><b>see ya</b></u>—thanks!\"",
+          "plain": "\"See ya, see ya—thanks!\""
+        },
+        {
+          "label": "Classic",
+          "html": "Thank you for our <u><b>sie</b>(sta)</u> in the <u><b>Sie</b>(rra)</u> hills!",
+          "plain": "Thank you for our siesta in the Sierra hills!"
+        }
+      ]
     },
     {
       "id": "DAILY365-004",
@@ -123,7 +149,19 @@
         "plain": "Boo curtsy—no need for thanks!"
       },
       "same_as_strict": true,
-      "zh_note": "嘘，别行屈膝礼啦——不客气！"
+      "zh_note": "嘘，别行屈膝礼啦——不客气！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Book a chee</b></u>(se) plate on me—you're welcome!” says the generous host.",
+          "plain": "“Book a cheese plate on me—you're welcome!” says the generous host."
+        },
+        {
+          "label": "Classic",
+          "html": "You're welcome—this <u><b>boo</b></u> <u><b>cu</b>(p)</u> of <u><b>chee</b>(se)</u> is free!",
+          "plain": "You're welcome—this boo cup of cheese is free!"
+        }
+      ]
     },
     {
       "id": "DAILY365-005",
@@ -145,7 +183,24 @@
         "plain": "Sorry, Dwayne, I booked a cheap room."
       },
       "same_as_strict": false,
-      "zh_note": "Strict：对不起，下次我一定做得更好！别嘘我啦，笑一个吧！ / Easy：抱歉 Dwayne，我订了个便宜房间。"
+      "zh_note": "Strict：对不起，下次我一定做得更好！别嘘我啦，笑一个吧！ / Easy：抱歉 Dwayne，我订了个便宜房间。",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Sorry, <u><b>Dway</b></u>(ne), I <u><b>boo</b></u>(ked) a <u><b>chea</b></u>(p) room.",
+          "plain": "Sorry, Dwayne, I booked a cheap room."
+        },
+        {
+          "label": "Classic",
+          "html": "“<u><b>Dway</b></u>(ne), <u><b>boo—chee</b></u>(r) up!” Bumping into Dwayne and apologizing—I'm so sorry!",
+          "plain": "“Dwayne, boo—cheer up!” Bumping into Dwayne and apologizing—I'm so sorry!"
+        },
+        {
+          "label": "Classic",
+          "html": "Sorry I stepped on <u><b>Dway</b>(ne)</u>'s <u><b>boo</b>(t)</u> and <u><b>chee</b>(se)</u>!",
+          "plain": "Sorry I stepped on Dwayne's boot and cheese!"
+        }
+      ]
     },
     {
       "id": "DAILY365-006",
@@ -167,7 +222,24 @@
         "plain": "\"Sorry!\" — \"You may go on, see? It's okay!\""
       },
       "same_as_strict": false,
-      "zh_note": "Strict：别担心——你下次再去看鬣蜥吧！ / Easy：“对不起！”——“你可以继续呀，看，没关系！”"
+      "zh_note": "Strict：别担心——你下次再去看鬣蜥吧！ / Easy：“对不起！”——“你可以继续呀，看，没关系！”",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "\"Sorry!\" — \"You <u><b>may</b></u> <u><b>go on</b></u>, <u><b>see</b></u>? It's okay!\"",
+          "plain": "\"Sorry!\" — \"You may go on, see? It's okay!\""
+        },
+        {
+          "label": "Classic",
+          "html": "“You <u><b>may go on, see</b></u>—I'm not mad, it's totally okay!”",
+          "plain": "“You may go on, see—I'm not mad, it's totally okay!”"
+        },
+        {
+          "label": "Classic",
+          "html": "No problem—<u><b>May</b></u>'s (i)<u><b>guan</b></u>(a) can <u><b>see</b></u> fine!",
+          "plain": "No problem—May's iguana can see fine!"
+        }
+      ]
     },
     {
       "id": "DAILY365-007",
@@ -189,7 +261,19 @@
         "plain": "Friends, I wave—gee, an early goodbye!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：敲起木琴依依惜别，再见！ / Easy：朋友们，我先挥手告别啦！"
+      "zh_note": "Strict：敲起木琴依依惜别，再见！ / Easy：朋友们，我先挥手告别啦！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "(Frien)<u><b>ds, I</b></u> wave—<u><b>gee, an</b></u> early goodbye!",
+          "plain": "Friends, I wave—gee, an early goodbye!"
+        },
+        {
+          "label": "Classic",
+          "html": "Wave goodbye at the gate—(han)<u><b>ds I</b></u>, <u><b>gee, an</b></u> hug!",
+          "plain": "Wave goodbye at the gate—hands I, gee, an hug!"
+        }
+      ]
     },
     {
       "id": "DAILY365-008",
@@ -211,7 +295,19 @@
         "plain": "\"Let's sing—please go ahead!\""
       },
       "same_as_strict": true,
-      "zh_note": "“咱们唱起来吧——您先请！”"
+      "zh_note": "“咱们唱起来吧——您先请！”",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "(Le)<u><b>t&#x27;s sing</b></u>, please!",
+          "plain": "Let&#x27;s sing, please!"
+        },
+        {
+          "label": "Classic",
+          "html": "(Cha-)<u><b>ching</b></u>—saying &quot;please&quot; works like magic!",
+          "plain": "Cha-ching—saying &quot;please&quot; works like magic!"
+        }
+      ]
     },
     {
       "id": "DAILY365-009",
@@ -233,7 +329,14 @@
         "plain": "\"Let's sing when you're ready—may I ask?\""
       },
       "same_as_strict": true,
-      "zh_note": "“请问一下，什么时候可以开始唱？”"
+      "zh_note": "“请问一下，什么时候可以开始唱？”",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Excuse me—(cha-)<u><b>ching</b></u>, <u><b>when</b></u> does the train leave?",
+          "plain": "Excuse me—cha-ching, when does the train leave?"
+        }
+      ]
     },
     {
       "id": "DAILY365-010",
@@ -247,15 +350,27 @@
       "tones": "5, *",
       "trees_pinyin": "wan3 an",
       "strict": {
-        "html": "【版1】<u><b>Wan</b></u>(der) off to sleep—dim lights <u><b>on</b></u>, good night!\n【版2】Leave <u><b>one</b></u> <u><b>on</b></u>—good night!",
-        "plain": "【版1】Wander off to sleep—dim lights on, good night!\n【版2】Leave one on—good night!"
+        "html": "<u><b>Wan</b></u>(der) off to sleep—dim lights <u><b>on</b></u>, good night!",
+        "plain": "Wander off to sleep—dim lights on, good night!"
       },
       "easy": {
-        "html": "【版1】<u><b>Wan</b></u>(der) off to sleep—dim lights <u><b>on</b></u>, good night!\n【版2】Leave <u><b>one</b></u> <u><b>on</b></u>—good night!",
-        "plain": "【版1】Wander off to sleep—dim lights on, good night!\n【版2】Leave one on—good night!"
+        "html": "<u><b>Wan</b></u>(der) off to sleep—dim lights <u><b>on</b></u>, good night!",
+        "plain": "Wander off to sleep—dim lights on, good night!"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】慢慢进入梦乡——昏黄灯光亮着，晚安！\n【版2】睡前留一盏夜灯开着，晚安！"
+      "zh_note": "【版1】慢慢进入梦乡——昏黄灯光亮着，晚安！\n【版2】睡前留一盏夜灯开着，晚安！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Leave <u><b>one</b></u> <u><b>on</b></u>—good night!",
+          "plain": "Leave one on—good night!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>One</b></u> peaceful rest—<u><b>an</b></u> easy good night!",
+          "plain": "One peaceful rest—an easy good night!"
+        }
+      ]
     },
     {
       "id": "DAILY365-011",
@@ -299,7 +414,14 @@
         "plain": "See a wolf—how terrible an afternoon!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：“看这晴朗的天——哇，今天下午真暖和！” / Easy：撞见一头狼——多糟糕的一个下午！"
+      "zh_note": "Strict：“看这晴朗的天——哇，今天下午真暖和！” / Easy：撞见一头狼——多糟糕的一个下午！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>See a</b></u> <u><b>wo</b></u>(lf)—<u><b>how</b></u> terrible an afternoon!",
+          "plain": "See a wolf—how terrible an afternoon!"
+        }
+      ]
     },
     {
       "id": "DAILY365-013",
@@ -321,7 +443,14 @@
         "plain": "One evening star—she sang, \"How peaceful!\""
       },
       "same_as_strict": true,
-      "zh_note": "一颗晚星升起，她轻声唱：“今晚真宁静！”"
+      "zh_note": "一颗晚星升起，她轻声唱：“今晚真宁静！”",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Good evening—<u><b>one</b></u> calm <u><b>song</b></u>, <u><b>how</b></u> peaceful!",
+          "plain": "Good evening—one calm song, how peaceful!"
+        }
+      ]
     },
     {
       "id": "DAILY365-014",
@@ -343,7 +472,19 @@
         "plain": "Juan is saying a warm welcome!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：谁在门廊上说着欢迎呀？ / Easy：胡安正热情地说着欢迎！"
+      "zh_note": "Strict：谁在门廊上说着欢迎呀？ / Easy：胡安正热情地说着欢迎！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Juan</b></u> is (sa)<u><b>ying</b></u> a warm welcome!",
+          "plain": "Juan is saying a warm welcome!"
+        },
+        {
+          "label": "Classic",
+          "html": "Warm welcome mat at doors—<u><b>who on</b></u> porch? (Fl)<u><b>ying</b></u> hugs!",
+          "plain": "Warm welcome mat at doors—who on porch? Flying hugs!"
+        }
+      ]
     },
     {
       "id": "DAILY365-015",
@@ -401,15 +542,22 @@
       "tones": "*, 4, 4, 4",
       "trees_pinyin": "(r)ser-ng (r)th4 kooie4 Ler4",
       "strict": {
-        "html": "【版1】A (fre)<u><b>sh </b>(y)<b>oung</b></u> year feels (wo)<u><b>rth</b></u>(y)—<u><b>qui</b></u>(te) a <u><b>lu</b></u>(cky) birthday!\n【版2】Birthday songs <u><b>sung</b></u> (fa)<u><b>rth</b></u>(er)—<u><b>qui</b></u>(te) <u><b>lo</b></u>(vely) day!",
-        "plain": "【版1】A fresh young year feels worthy—quite a lucky birthday!\n【版2】Birthday songs sung farther—quite lovely day!"
+        "html": "A (fre)<u><b>sh </b>(y)<b>oung</b></u> year feels (wo)<u><b>rth</b></u>(y)—<u><b>qui</b></u>(te) a <u><b>lu</b></u>(cky) birthday!",
+        "plain": "A fresh young year feels worthy—quite a lucky birthday!"
       },
       "easy": {
-        "html": "【版1】A (fre)<u><b>sh </b>(y)<b>oung</b></u> year feels (wo)<u><b>rth</b></u>(y)—<u><b>qui</b></u>(te) a <u><b>lu</b></u>(cky) birthday!\n【版2】Birthday songs <u><b>sung</b></u> (fa)<u><b>rth</b></u>(er)—<u><b>qui</b></u>(te) <u><b>lo</b></u>(vely) day!",
-        "plain": "【版1】A fresh young year feels worthy—quite a lucky birthday!\n【版2】Birthday songs sung farther—quite lovely day!"
+        "html": "A (fre)<u><b>sh </b>(y)<b>oung</b></u> year feels (wo)<u><b>rth</b></u>(y)—<u><b>qui</b></u>(te) a <u><b>lu</b></u>(cky) birthday!",
+        "plain": "A fresh young year feels worthy—quite a lucky birthday!"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】崭新年轻的一岁值得珍藏——格外幸运的生日（生日快乐）！\n【版2】生日歌传向远方——多么美好的一天！"
+      "zh_note": "【版1】崭新年轻的一岁值得珍藏——格外幸运的生日（生日快乐）！\n【版2】生日歌传向远方——多么美好的一天！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Birthday songs <u><b>sung</b></u> (fa)<u><b>rth</b></u>(er)—<u><b>qui</b></u>(te) <u><b>lo</b></u>(vely) day!",
+          "plain": "Birthday songs sung farther—quite lovely day!"
+        }
+      ]
     },
     {
       "id": "DAILY365-018",
@@ -453,7 +601,19 @@
         "plain": "Boo, you won't owe me—see ya soon!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：嘘，你不用客气——对呀，不用谢！ / Easy：嘘，你不用客气——回头见！"
+      "zh_note": "Strict：嘘，你不用客气——对呀，不用谢！ / Easy：嘘，你不用客气——回头见！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Boo</b></u>, <u><b>yo</b>(u)<b> won'</b></u>(t) owe me—<u><b>see ya</b></u> soon!",
+          "plain": "Boo, you won't owe me—see ya soon!"
+        },
+        {
+          "label": "Classic",
+          "html": "“<u><b>Boo, young shea</b></u>(r)er!” laughs the sheep—no need to thank me for the wool!",
+          "plain": "“Boo, young shearer!” laughs the sheep—no need to thank me for the wool!"
+        }
+      ]
     },
     {
       "id": "DAILY365-020",
@@ -467,15 +627,32 @@
       "tones": "*, 5, *",
       "trees_pinyin": "seen koo3 Ler",
       "strict": {
-        "html": "【版1】I've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—sink into that (p)<u><b>lu</b></u>(sh) chair!\n【版2】We've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—<u><b>lo</b></u>(ve) your hard work!",
-        "plain": "【版1】I've seen your cool grit—sink into that plush chair!\n【版2】We've seen your cool grit—love your hard work!"
+        "html": "I've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—sink into that (p)<u><b>lu</b></u>(sh) chair!",
+        "plain": "I've seen your cool grit—sink into that plush chair!"
       },
       "easy": {
-        "html": "【版1】I've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—sink into that (p)<u><b>lu</b></u>(sh) chair!\n【版2】We've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—<u><b>lo</b></u>(ve) your hard work!",
-        "plain": "【版1】I've seen your cool grit—sink into that plush chair!\n【版2】We've seen your cool grit—love your hard work!"
+        "html": "I've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—sink into that (p)<u><b>lu</b></u>(sh) chair!",
+        "plain": "I've seen your cool grit—sink into that plush chair!"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】我看到了你沉着拼搏的劲头——快瘫进那张软椅子里歇会儿（辛苦了）！\n【版2】我们都看见了你的沉着努力——辛苦了！"
+      "zh_note": "【版1】我看到了你沉着拼搏的劲头——快瘫进那张软椅子里歇会儿（辛苦了）！\n【版2】我们都看见了你的沉着努力——辛苦了！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "We've <u><b>seen</b></u> your <u><b>coo</b></u>(l) grit—<u><b>lo</b></u>(ve) your hard work!",
+          "plain": "We've seen your cool grit—love your hard work!"
+        },
+        {
+          "label": "Classic",
+          "html": "“<u><b>Seen coo</b></u>(l) <u><b>lu</b></u>(ck)?” Handing a cool drink after hours of effort—thanks for your hard work!",
+          "plain": "“Seen cool luck?” Handing a cool drink after hours of effort—thanks for your hard work!"
+        },
+        {
+          "label": "Classic",
+          "html": "Thanks for your hard work—<u><b>seen</b></u> your <u><b>coo</b></u>(l) effort, <u><b>lo</b></u>(ve)!",
+          "plain": "Thanks for your hard work—seen your cool effort, love!"
+        }
+      ]
     },
     {
       "id": "DAILY365-021",
@@ -511,15 +688,22 @@
       "tones": "4, 10, 4",
       "trees_pinyin": "(r)s4 yee2 seeah4",
       "strict": {
-        "html": "【版1】Love this (fa)<u><b>sh</b></u>(ion)—<u><b>ea</b></u>(sy) to <u><b>see a</b></u> perfect fit once it's on!\n【版2】Try this (di)<u><b>sh</b></u>—<u><b>ea</b></u>(t), <u><b>see a</b></u> difference!",
-        "plain": "【版1】Love this fashion—easy to see a perfect fit once it's on!\n【版2】Try this dish—eat, see a difference!"
+        "html": "Love this (fa)<u><b>sh</b></u>(ion)—<u><b>ea</b></u>(sy) to <u><b>see a</b></u> perfect fit once it's on!",
+        "plain": "Love this fashion—easy to see a perfect fit once it's on!"
       },
       "easy": {
-        "html": "【版1】Love this (fa)<u><b>sh</b></u>(ion)—<u><b>ea</b></u>(sy) to <u><b>see a</b></u> perfect fit once it's on!\n【版2】Try this (di)<u><b>sh</b></u>—<u><b>ea</b></u>(t), <u><b>see a</b></u> difference!",
-        "plain": "【版1】Love this fashion—easy to see a perfect fit once it's on!\n【版2】Try this dish—eat, see a difference!"
+        "html": "Love this (fa)<u><b>sh</b></u>(ion)—<u><b>ea</b></u>(sy) to <u><b>see a</b></u> perfect fit once it's on!",
+        "plain": "Love this fashion—easy to see a perfect fit once it's on!"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】喜欢这件新款——穿上一看就合身（试一下）！\n【版2】试一下这道菜——尝一口，看看有什么不同！"
+      "zh_note": "【版1】喜欢这件新款——穿上一看就合身（试一下）！\n【版2】试一下这道菜——尝一口，看看有什么不同！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Try this (di)<u><b>sh</b></u>—<u><b>ea</b></u>(t), <u><b>see a</b></u> difference!",
+          "plain": "Try this dish—eat, see a difference!"
+        }
+      ]
     },
     {
       "id": "DAILY365-023",
@@ -533,15 +717,32 @@
       "tones": "10, 4, 10",
       "trees_pinyin": "may2 wer-n4 tee2",
       "strict": {
-        "html": "【版1】Ask as you <u><b>may</b></u>—<u><b>when</b></u> our <u><b>tea</b></u>(m) steps in, it's handled!\n【版2】No problem—visit in <u><b>May</b></u> <u><b>when</b></u> <u><b>tea</b></u> is fresh!",
-        "plain": "【版1】Ask as you may—when our team steps in, it's handled!\n【版2】No problem—visit in May when tea is fresh!"
+        "html": "Ask as you <u><b>may</b></u>—<u><b>when</b></u> our <u><b>tea</b></u>(m) steps in, it's handled!",
+        "plain": "Ask as you may—when our team steps in, it's handled!"
       },
       "easy": {
-        "html": "【版1】Ask as you <u><b>may</b></u>—<u><b>when</b></u> our <u><b>tea</b></u>(m) steps in, it's handled!\n【版2】No problem—visit in <u><b>May</b></u> <u><b>when</b></u> <u><b>tea</b></u> is fresh!",
-        "plain": "【版1】Ask as you may—when our team steps in, it's handled!\n【版2】No problem—visit in May when tea is fresh!"
+        "html": "Ask as you <u><b>may</b></u>—<u><b>when</b></u> our <u><b>tea</b></u>(m) steps in, it's handled!",
+        "plain": "Ask as you may—when our team steps in, it's handled!"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】尽管开口——只要咱们团队出马，全都搞定（没问题）！\n【版2】没问题——五月新茶上市时来玩吧！"
+      "zh_note": "【版1】尽管开口——只要咱们团队出马，全都搞定（没问题）！\n【版2】没问题——五月新茶上市时来玩吧！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "No problem—visit in <u><b>May</b></u> <u><b>when</b></u> <u><b>tea</b></u> is fresh!",
+          "plain": "No problem—visit in May when tea is fresh!"
+        },
+        {
+          "label": "Classic",
+          "html": "In <u><b>May, when tea</b></u> season starts, getting fresh leaves is no problem!",
+          "plain": "In May, when tea season starts, getting fresh leaves is no problem!"
+        },
+        {
+          "label": "Classic",
+          "html": "No problem—<u><b>may</b></u> I help <u><b>when</b></u>(ever) over <u><b>tea</b></u>?",
+          "plain": "No problem—may I help whenever over tea?"
+        }
+      ]
     },
     {
       "id": "DAILY365-024",
@@ -555,15 +756,22 @@
       "tones": "*, *, *",
       "trees_pinyin": "(r)dser-n der mah",
       "strict": {
-        "html": "【版1】<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>—really, <u><b>Mo</b></u>(m)?\n【版2】<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>, <u><b>Ma</b></u>—is it really true?",
-        "plain": "【版1】Genuine wonder—really, Mom?\n【版2】Genuine wonder, Ma—is it really true?"
+        "html": "<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>—really, <u><b>Mo</b></u>(m)?",
+        "plain": "Genuine wonder—really, Mom?"
       },
       "easy": {
-        "html": "【版1】<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>—really, <u><b>Mo</b></u>(m)?\n【版2】<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>, <u><b>Ma</b></u>—is it really true?",
-        "plain": "【版1】Genuine wonder—really, Mom?\n【版2】Genuine wonder, Ma—is it really true?"
+        "html": "<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>—really, <u><b>Mo</b></u>(m)?",
+        "plain": "Genuine wonder—really, Mom?"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】货真价实的奇事——妈，真的吗？\n【版2】妈妈，真让人惊讶——这是真的吗？"
+      "zh_note": "【版1】货真价实的奇事——妈，真的吗？\n【版2】妈妈，真让人惊讶——这是真的吗？",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "<u><b>Gen</b></u>(uine) (won)<u><b>der</b></u>, <u><b>Ma</b></u>—is it really true?",
+          "plain": "Genuine wonder, Ma—is it really true?"
+        }
+      ]
     },
     {
       "id": "DAILY365-025",
@@ -585,7 +793,19 @@
         "plain": "What a tie—how lovely, that's great!"
       },
       "same_as_strict": true,
-      "zh_note": "这条领带多好看——太好了！"
+      "zh_note": "这条领带多好看——太好了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“A <u><b>tie? How lu</b></u>(cky)!” Winning the exact tie you wanted—that's awesome!",
+          "plain": "“A tie? How lucky!” Winning the exact tie you wanted—that's awesome!"
+        },
+        {
+          "label": "Classic",
+          "html": "What a <u><b>tie</b></u>—<u><b>how</b></u> <u><b>lo</b></u>(vely), that&#x27;s great!",
+          "plain": "What a tie—how lovely, that&#x27;s great!"
+        }
+      ]
     },
     {
       "id": "DAILY365-026",
@@ -673,7 +893,19 @@
         "plain": "Rest assured—we're far along, seen boss nod."
       },
       "same_as_strict": true,
-      "zh_note": "放心吧——我们进展顺利，老板都点头了。"
+      "zh_note": "放心吧——我们进展顺利，老板都点头了。",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Don&#x27;t worry—<u><b>f</b>(olks)<b> </b>(al)<b>ong</b></u> the hall are <u><b>seen</b></u> safe at the <u><b>ba</b></u>(r)!",
+          "plain": "Don&#x27;t worry—folks along the hall are seen safe at the bar!"
+        },
+        {
+          "label": "Classic",
+          "html": "Don&#x27;t worry: <u><b>fon</b></u>(d) friends are <u><b>seen</b></u> safe at the <u><b>ba</b></u>(r)!",
+          "plain": "Don&#x27;t worry: fond friends are seen safe at the bar!"
+        }
+      ]
     },
     {
       "id": "DAILY365-030",
@@ -695,7 +927,14 @@
         "plain": "It's a deal—sure, how lovely!"
       },
       "same_as_strict": true,
-      "zh_note": "说好了——当然行，太棒了！"
+      "zh_note": "说好了——当然行，太棒了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "We&#x27;re agreed—<u><b>sure</b></u>, <u><b>how</b></u> <u><b>lo</b></u>(vely)!",
+          "plain": "We&#x27;re agreed—sure, how lovely!"
+        }
+      ]
     },
     {
       "id": "DAILY365-031",
@@ -717,7 +956,24 @@
         "plain": "Of course—that donkey more than earned it!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：当然——一整天都乐意帮忙！ / Easy：当然——那头驴绝对配得上这份奖赏！"
+      "zh_note": "Strict：当然——一整天都乐意帮忙！ / Easy：当然——那头驴绝对配得上这份奖赏！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Of course—that <u><b>don</b></u>(key) (mo)<u><b>r</b>(e)<b> than</b></u> earned it!",
+          "plain": "Of course—that donkey more than earned it!"
+        },
+        {
+          "label": "Classic",
+          "html": "Of course—all <u><b>d</b>(ay)<b> </b>(al)<b>ong</b></u>, (mo)<u><b>r</b>(e)<b> than</b></u> sure!",
+          "plain": "Of course—all day along, more than sure!"
+        },
+        {
+          "label": "Classic",
+          "html": "Of course it chimes &#x27;<u><b>dong</b></u>&#x27;—never <u><b>wrong</b></u>!",
+          "plain": "Of course it chimes &#x27;dong&#x27;—never wrong!"
+        }
+      ]
     },
     {
       "id": "DAILY365-032",
@@ -739,7 +995,19 @@
         "plain": "What a coincidence—genuine! Let's see awesome timing!"
       },
       "same_as_strict": true,
-      "zh_note": "真巧——太不可思议了，看看这绝佳时机！"
+      "zh_note": "真巧——太不可思议了，看看这绝佳时机！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "What a coincidence—<u><b>gen</b></u>(uine) shock, (le)<u><b>t&#x27;s see awe</b></u>(some) luck!",
+          "plain": "What a coincidence—genuine shock, let&#x27;s see awesome luck!"
+        },
+        {
+          "label": "Classic",
+          "html": "What a coincidence: <u><b>zen</b></u>, (le)<u><b>t&#x27;s see ou</b></u>(t)side!",
+          "plain": "What a coincidence: zen, let&#x27;s see outside!"
+        }
+      ]
     },
     {
       "id": "DAILY365-033",
@@ -775,15 +1043,27 @@
       "tones": "4, *, *",
       "trees_pinyin": "sooan4 Ler bah",
       "strict": {
-        "html": "【版1】No <u><b>swan</b></u> song—bad <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther) trying anymore!\n【版2】Forget it—the <u><b>swan</b></u>('s) gone, tough <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther)!",
-        "plain": "【版1】No swan song—bad luck, don't bother trying anymore!\n【版2】Forget it—the swan's gone, tough luck, don't bother!"
+        "html": "No <u><b>swan</b></u> song—bad <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther) trying anymore!",
+        "plain": "No swan song—bad luck, don't bother trying anymore!"
       },
       "easy": {
-        "html": "【版1】No <u><b>swan</b></u> song—bad <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther) trying anymore!\n【版2】Forget it—the <u><b>swan</b></u>('s) gone, tough <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther)!",
-        "plain": "【版1】No swan song—bad luck, don't bother trying anymore!\n【版2】Forget it—the swan's gone, tough luck, don't bother!"
+        "html": "No <u><b>swan</b></u> song—bad <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther) trying anymore!",
+        "plain": "No swan song—bad luck, don't bother trying anymore!"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】别指望绝地翻盘了——运气不好，别费劲了（算了吧）！\n【版2】算了吧——天鹅都飞走了，算你倒霉，别折腾了！"
+      "zh_note": "【版1】别指望绝地翻盘了——运气不好，别费劲了（算了吧）！\n【版2】算了吧——天鹅都飞走了，算你倒霉，别折腾了！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Forget it—the <u><b>swan</b></u>('s) gone, tough <u><b>lu</b></u>(ck), don't <u><b>bo</b></u>(ther)!",
+          "plain": "Forget it—the swan's gone, tough luck, don't bother!"
+        },
+        {
+          "label": "Classic",
+          "html": "Forget it—be a <u><b>swan</b></u>, <u><b>lo</b></u>(ve), leave the <u><b>ba</b></u>(r)!",
+          "plain": "Forget it—be a swan, love, leave the bar!"
+        }
+      ]
     },
     {
       "id": "DAILY365-035",
@@ -805,7 +1085,14 @@
         "plain": "What's wrong? Pure confusion—a mermaid loves spicy food!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：怎么了，亲爱的——怎么一脸困惑地嘀咕着？ / Easy：怎么了？真叫人摸不着头脑——美人鱼居然爱吃辣！"
+      "zh_note": "Strict：怎么了，亲爱的——怎么一脸困惑地嘀咕着？ / Easy：怎么了？真叫人摸不着头脑——美人鱼居然爱吃辣！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "What's wrong? Pure (confu)<u><b>sion</b></u>—a <u><b>me</b></u>(rmaid) <u><b>lo</b></u>(ves) spicy food!",
+          "plain": "What's wrong? Pure confusion—a mermaid loves spicy food!"
+        }
+      ]
     },
     {
       "id": "DAILY365-036",
@@ -827,7 +1114,19 @@
         "plain": "No wonder—nonstop gossip is why he left!"
       },
       "same_as_strict": true,
-      "zh_note": "难怪——没完没了的八卦就是他离开的原因！"
+      "zh_note": "难怪——没完没了的八卦就是他离开的原因！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "No wonder <u><b>none</b></u> came—a <u><b>goo</b>(d)<b> eye</b></u> spots storm clouds!",
+          "plain": "No wonder none came—a good eye spots storm clouds!"
+        },
+        {
+          "label": "Classic",
+          "html": "No wonder <u><b>naan</b></u> vanished—<u><b>goo</b>(d)<b> eye</b></u> spotted him!",
+          "plain": "No wonder naan vanished—good eye spotted him!"
+        }
+      ]
     },
     {
       "id": "DAILY365-037",
@@ -849,7 +1148,14 @@
         "plain": "I don't know—even book nerds doubt it!"
       },
       "same_as_strict": true,
-      "zh_note": "我不知道——连书呆子都怀疑这事！"
+      "zh_note": "我不知道——连书呆子都怀疑这事！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Walked past unaware of the sign—<u><b>boo</b></u>, (bi)<u><b>rds</b></u>, <u><b>dow</b></u>(n)!",
+          "plain": "Walked past unaware of the sign—boo, birds, down!"
+        }
+      ]
     },
     {
       "id": "DAILY365-038",
@@ -871,7 +1177,14 @@
         "plain": "Take it easy—grab a beer, gee, relax!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：别急——别大喊大叫了，天哪，深呼吸！ / Easy：别急——拿瓶啤酒，天哪，放松点！"
+      "zh_note": "Strict：别急——别大喊大叫了，天哪，深呼吸！ / Easy：别急——拿瓶啤酒，天哪，放松点！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Take it easy—grab a <u><b>beer</b></u>, <u><b>gee</b></u>, relax!",
+          "plain": "Take it easy—grab a beer, gee, relax!"
+        }
+      ]
     },
     {
       "id": "DAILY365-039",
@@ -893,7 +1206,24 @@
         "plain": "Whatever—I'll sway, be an easy guest!"
       },
       "same_as_strict": true,
-      "zh_note": "随便——我都行，我很好说话的！"
+      "zh_note": "随便——我都行，我很好说话的！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Sway</b></u> any way—<u><b>be an</b></u> easygoing guest, whatever you like!",
+          "plain": "Sway any way—be an easygoing guest, whatever you like!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Sway</b></u> casually like an (amphi)<u><b>bian</b></u>—whatever you like!",
+          "plain": "Sway casually like an amphibian—whatever you like!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Sway</b></u>, <u><b>be an</b></u> easy guest—dress casually!",
+          "plain": "Sway, be an easy guest—dress casually!"
+        }
+      ]
     },
     {
       "id": "DAILY365-040",
@@ -915,7 +1245,14 @@
         "plain": "No choice—they may ban far travel!"
       },
       "same_as_strict": true,
-      "zh_note": "没办法——他们可能会禁止远途旅行！"
+      "zh_note": "没办法——他们可能会禁止远途旅行！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "The city <u><b>may ban fa</b></u>(r) parking—there's nothing I can do about it!",
+          "plain": "The city may ban far parking—there's nothing I can do about it!"
+        }
+      ]
     },
     {
       "id": "DAILY365-041",
@@ -959,7 +1296,14 @@
         "plain": "True doers shout, \"Let's see an estimate!\""
       },
       "same_as_strict": true,
-      "zh_note": "真正的实干派会大喊：“先让我看看报价！”"
+      "zh_note": "真正的实干派会大喊：“先让我看看报价！”",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "How much? The <u><b>duo</b></u> <u><b>shou</b>(t)</u> prices in <u><b>chi</b> <b>yen</b></u>!",
+          "plain": "How much? The duo shout prices in chi yen!"
+        }
+      ]
     },
     {
       "id": "DAILY365-043",
@@ -981,7 +1325,14 @@
         "plain": "Not spicy—I'll boo your lobster if it's hot!"
       },
       "same_as_strict": true,
-      "zh_note": "不要辣——要是辣的话，我可要给你的龙虾喝倒彩啦！"
+      "zh_note": "不要辣——要是辣的话，我可要给你的龙虾喝倒彩啦！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Boo! Yow! La</b></u>(va)!” Pushing away lava-hot chili—no spicy food, please!",
+          "plain": "“Boo! Yow! Lava!” Pushing away lava-hot chili—no spicy food, please!"
+        }
+      ]
     },
     {
       "id": "DAILY365-044",
@@ -1017,15 +1368,22 @@
       "tones": "5, *",
       "trees_pinyin": "mie3 dan",
       "strict": {
-        "html": "【版1】<u><b>My</b></u> dinner's <u><b>done</b></u>—ready for the check!\n【版2】<u><b>My</b></u> <u><b>done</b></u> plate says: check, please!",
-        "plain": "【版1】My dinner's done—ready for the check!\n【版2】My done plate says: check, please!"
+        "html": "<u><b>My</b></u> dinner's <u><b>done</b></u>—ready for the check!",
+        "plain": "My dinner's done—ready for the check!"
       },
       "easy": {
-        "html": "【版1】<u><b>My</b></u> dinner's <u><b>done</b></u>—ready for the check!\n【版2】<u><b>My</b></u> <u><b>done</b></u> plate says: check, please!",
-        "plain": "【版1】My dinner's done—ready for the check!\n【版2】My done plate says: check, please!"
+        "html": "<u><b>My</b></u> dinner's <u><b>done</b></u>—ready for the check!",
+        "plain": "My dinner's done—ready for the check!"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】我的晚饭吃完了——准备买单！\n【版2】我光盘啦——服务员，买单！"
+      "zh_note": "【版1】我的晚饭吃完了——准备买单！\n【版2】我光盘啦——服务员，买单！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "<u><b>My</b></u> <u><b>done</b></u> plate says: check, please!",
+          "plain": "My done plate says: check, please!"
+        }
+      ]
     },
     {
       "id": "DAILY365-046",
@@ -1039,15 +1397,32 @@
       "tones": "5, *",
       "trees_pinyin": "dah3 baw",
       "strict": {
-        "html": "【版1】<u><b>Da</b></u>(d's) <u><b>bou</b></u>(nd) to pack these leftovers to go!\n【版2】To go—pack that (so)<u><b>da</b></u>, <u><b>bou</b></u>(nd) for home!",
-        "plain": "【版1】Dad's bound to pack these leftovers to go!\n【版2】To go—pack that soda, bound for home!"
+        "html": "<u><b>Da</b></u>(d's) <u><b>bou</b></u>(nd) to pack these leftovers to go!",
+        "plain": "Dad's bound to pack these leftovers to go!"
       },
       "easy": {
         "html": "To go—pack that (so)<u><b>da</b></u> and rice <u><b>ball</b></u>!",
         "plain": "To go—pack that soda and rice ball!"
       },
       "same_as_strict": false,
-      "zh_note": "【版1】老爸肯定要把这些剩菜打包带走！\n【版2】Strict：打包——把那杯汽水装好带回家！ / Easy：打包——把汽水和饭团都打包带走！"
+      "zh_note": "【版1】老爸肯定要把这些剩菜打包带走！\n【版2】Strict：打包——把那杯汽水装好带回家！ / Easy：打包——把汽水和饭团都打包带走！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "To go—pack that (so)<u><b>da</b></u>, <u><b>bou</b></u>(nd) for home!",
+          "plain": "To go—pack that soda, bound for home!"
+        },
+        {
+          "label": "Easy",
+          "html": "To go—pack that (so)<u><b>da</b></u> and rice <u><b>ball</b></u>!",
+          "plain": "To go—pack that soda and rice ball!"
+        },
+        {
+          "label": "Classic",
+          "html": "Pack to go—wrap the <u><b>do</b></u>(ggie) bag with a <u><b>bow</b></u>!",
+          "plain": "Pack to go—wrap the doggie bag with a bow!"
+        }
+      ]
     },
     {
       "id": "DAILY365-047",
@@ -1091,7 +1466,14 @@
         "plain": "Try a cup of tea that I bought on eBay."
       },
       "same_as_strict": true,
-      "zh_note": "尝尝我从 eBay 买来的一杯茶。"
+      "zh_note": "尝尝我从 eBay 买来的一杯茶。",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Order one cup at <u><b>E</b>(ve)</u>'s <u><b>bay</b></u> cafe!",
+          "plain": "Order one cup at Eve's bay cafe!"
+        }
+      ]
     },
     {
       "id": "DAILY365-049",
@@ -1113,7 +1495,14 @@
         "plain": "Less sugar—shout for the lightest tea in town!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：少糖——趁糖夹还没把方糖丢进去，快喊一声！ / Easy：少糖——点一杯全城最清淡的茶！"
+      "zh_note": "Strict：少糖——趁糖夹还没把方糖丢进去，快喊一声！ / Easy：少糖——点一杯全城最清淡的茶！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Less sugar—<u><b>shou</b></u>(t) for the lightest tea in <u><b>town</b></u>!",
+          "plain": "Less sugar—shout for the lightest tea in town!"
+        }
+      ]
     },
     {
       "id": "DAILY365-050",
@@ -1135,7 +1524,19 @@
         "plain": "Menu—let's eye Don's specials!"
       },
       "same_as_strict": true,
-      "zh_note": "菜单——咱们来瞧瞧唐家的招牌菜！"
+      "zh_note": "菜单——咱们来瞧瞧唐家的招牌菜！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "(I)<u><b>t&#x27;s I</b></u>, <u><b>Don</b></u>—click the drop-down menu!",
+          "plain": "It&#x27;s I, Don—click the drop-down menu!"
+        },
+        {
+          "label": "Classic",
+          "html": "Read the dinner menu: <u><b>chai</b></u> drinks, <u><b>done</b></u> ordering!",
+          "plain": "Read the dinner menu: chai drinks, done ordering!"
+        }
+      ]
     },
     {
       "id": "DAILY365-051",
@@ -1179,7 +1580,19 @@
         "plain": "Ice water—bingo, ice cubes sway!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：冰水——太棒了，多摇点冰块进去！ / Easy：冰水——太棒了，冰块在杯里晃荡！"
+      "zh_note": "Strict：冰水——太棒了，多摇点冰块进去！ / Easy：冰水——太棒了，冰块在杯里晃荡！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Ice water—<u><b>bing</b></u>(o), ice cubes <u><b>sway</b></u>!",
+          "plain": "Ice water—bingo, ice cubes sway!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Bing</b></u>! Ice cubes <u><b>sway</b></u> in cold ice water!",
+          "plain": "Bing! Ice cubes sway in cold ice water!"
+        }
+      ]
     },
     {
       "id": "DAILY365-053",
@@ -1201,7 +1614,14 @@
         "plain": "Order coffee—tap card, favorite brew!"
       },
       "same_as_strict": true,
-      "zh_note": "点杯咖啡——刷卡买下最爱的现煮咖啡！"
+      "zh_note": "点杯咖啡——刷卡买下最爱的现煮咖啡！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Brew hot morning black coffee—<u><b>ca</b></u>(lm) sip, (ca)<u><b>fe</b></u> aroma!",
+          "plain": "Brew hot morning black coffee—calm sip, cafe aroma!"
+        }
+      ]
     },
     {
       "id": "DAILY365-054",
@@ -1223,7 +1643,14 @@
         "plain": "Milk tea gives a nice charge!"
       },
       "same_as_strict": true,
-      "zh_note": "一杯奶茶让人精神焕发！"
+      "zh_note": "一杯奶茶让人精神焕发！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Creamy milk tea in a <u><b>ni</b></u>(ce) (mat)<u><b>cha</b></u> latte!",
+          "plain": "Creamy milk tea in a nice matcha latte!"
+        }
+      ]
     },
     {
       "id": "DAILY365-055",
@@ -1267,7 +1694,19 @@
         "plain": "Steamed rice? Count me a fan!"
       },
       "same_as_strict": true,
-      "zh_note": "吃米饭？算我一个铁粉！"
+      "zh_note": "吃米饭？算我一个铁粉！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Me</b></u>? I'm <u><b>fon</b></u>(d) of hot cooked rice!",
+          "plain": "Me? I'm fond of hot cooked rice!"
+        },
+        {
+          "label": "Classic",
+          "html": "Pass <u><b>me</b></u> steaming rice—I'm <u><b>fon</b></u>(d) of every bowl!",
+          "plain": "Pass me steaming rice—I'm fond of every bowl!"
+        }
+      ]
     },
     {
       "id": "DAILY365-057",
@@ -1289,7 +1728,24 @@
         "plain": "Noodles for me and tea, awesome pairing!"
       },
       "same_as_strict": true,
-      "zh_note": "给我来碗面再配杯茶，绝妙搭配！"
+      "zh_note": "给我来碗面再配杯茶，绝妙搭配！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Bring <u><b>me an</b></u>(d) Dad <u><b>tea, awe</b></u>(some) noodles!",
+          "plain": "Bring me and Dad tea, awesome noodles!"
+        },
+        {
+          "label": "Classic",
+          "html": "Give <u><b>me an</b></u>(d) Dad noodles—pour <u><b>tea ou</b></u>(t)!",
+          "plain": "Give me and Dad noodles—pour tea out!"
+        },
+        {
+          "label": "Classic",
+          "html": "Slurp hot noodle soup: <u><b>me an</b></u>(d) broth, <u><b>tea ou</b></u>(t) chopsticks!",
+          "plain": "Slurp hot noodle soup: me and broth, tea out chopsticks!"
+        }
+      ]
     },
     {
       "id": "DAILY365-058",
@@ -1311,7 +1767,14 @@
         "plain": "Dumplings—gee, awesome foods!"
       },
       "same_as_strict": true,
-      "zh_note": "饺子——天哪，太美味的食物了！"
+      "zh_note": "饺子——天哪，太美味的食物了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Hot dumplings—<u><b>gee</b> <b>ow</b></u>, warming my (han)<u><b>ds</b></u>!",
+          "plain": "Hot dumplings—gee ow, warming my hands!"
+        }
+      ]
     },
     {
       "id": "DAILY365-059",
@@ -1325,15 +1788,27 @@
       "tones": "*, 5, *",
       "trees_pinyin": "(r)ts baw3 Ler",
       "strict": {
-        "html": "【版1】Great (lun)<u><b>ch</b></u>—<u><b>bou</b></u>(nd) to feel (p)<u><b>lu</b></u>(mp) and full!\n【版2】All full—after (lun)<u><b>ch</b></u>, <u><b>bow</b></u> to the <u><b>lo</b></u>(vely) chef!",
-        "plain": "【版1】Great lunch—bound to feel plump and full!\n【版2】All full—after lunch, bow to the lovely chef!"
+        "html": "Great (lun)<u><b>ch</b></u>—<u><b>bou</b></u>(nd) to feel (p)<u><b>lu</b></u>(mp) and full!",
+        "plain": "Great lunch—bound to feel plump and full!"
       },
       "easy": {
         "html": "All full—(lun)<u><b>ch</b></u> belly's a <u><b>ball</b></u>, <u><b>lo</b></u>(vely) feast!",
         "plain": "All full—lunch belly's a ball, lovely feast!"
       },
       "same_as_strict": false,
-      "zh_note": "【版1】这顿午饭真棒——吃得圆滚滚的（吃饱了）！\n【版2】Strict：吃饱了——午饭后向贴心的大厨鞠躬致谢！ / Easy：吃饱了——午饭吃得肚子圆滚滚，丰盛的一餐！"
+      "zh_note": "【版1】这顿午饭真棒——吃得圆滚滚的（吃饱了）！\n【版2】Strict：吃饱了——午饭后向贴心的大厨鞠躬致谢！ / Easy：吃饱了——午饭吃得肚子圆滚滚，丰盛的一餐！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "All full—after (lun)<u><b>ch</b></u>, <u><b>bow</b></u> to the <u><b>lo</b></u>(vely) chef!",
+          "plain": "All full—after lunch, bow to the lovely chef!"
+        },
+        {
+          "label": "Easy",
+          "html": "All full—(lun)<u><b>ch</b></u> belly's a <u><b>ball</b></u>, <u><b>lo</b></u>(vely) feast!",
+          "plain": "All full—lunch belly's a ball, lovely feast!"
+        }
+      ]
     },
     {
       "id": "DAILY365-060",
@@ -1347,15 +1822,27 @@
       "tones": "*, *",
       "trees_pinyin": "gan bay",
       "strict": {
-        "html": "【版1】Worries <u><b>gone</b></u>—by the <u><b>bay</b></u>, raise your glasses!\n【版2】Cheers—drinks <u><b>gone</b></u> by the <u><b>bay</b></u>!",
-        "plain": "【版1】Worries gone—by the bay, raise your glasses!\n【版2】Cheers—drinks gone by the bay!"
+        "html": "Worries <u><b>gone</b></u>—by the <u><b>bay</b></u>, raise your glasses!",
+        "plain": "Worries gone—by the bay, raise your glasses!"
       },
       "easy": {
-        "html": "【版1】Worries <u><b>gone</b></u>—by the <u><b>bay</b></u>, raise your glasses!\n【版2】Cheers—drinks <u><b>gone</b></u> by the <u><b>bay</b></u>!",
-        "plain": "【版1】Worries gone—by the bay, raise your glasses!\n【版2】Cheers—drinks gone by the bay!"
+        "html": "Worries <u><b>gone</b></u>—by the <u><b>bay</b></u>, raise your glasses!",
+        "plain": "Worries gone—by the bay, raise your glasses!"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】烦恼全消——在海湾边举起酒杯（干杯）！\n【版2】干杯——在海湾边一饮而尽！"
+      "zh_note": "【版1】烦恼全消——在海湾边举起酒杯（干杯）！\n【版2】干杯——在海湾边一饮而尽！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Cheers—drinks <u><b>gone</b></u> by the <u><b>bay</b></u>!",
+          "plain": "Cheers—drinks gone by the bay!"
+        },
+        {
+          "label": "Classic",
+          "html": "Cheers—glasses <u><b>gone</b></u> dry by the <u><b>bay</b></u>!",
+          "plain": "Cheers—glasses gone dry by the bay!"
+        }
+      ]
     },
     {
       "id": "DAILY365-061",
@@ -1399,7 +1886,14 @@
         "plain": "Restroom—see, show janitors the leak!"
       },
       "same_as_strict": true,
-      "zh_note": "洗手间——看，指给保洁员看漏水的地方！"
+      "zh_note": "洗手间——看，指给保洁员看漏水的地方！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Restroom sink—<u><b>see</b></u> soap, <u><b>show</b></u> <u><b>gee</b> <b>an</b></u> towel!",
+          "plain": "Restroom sink—see soap, show gee an towel!"
+        }
+      ]
     },
     {
       "id": "DAILY365-063",
@@ -1443,7 +1937,14 @@
         "plain": "Stop here—halting, easy, see a parking spot!"
       },
       "same_as_strict": true,
-      "zh_note": "停一下——稳稳停住，看那儿有个车位！"
+      "zh_note": "停一下——稳稳停住，看那儿有个车位！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Bell goes “<u><b>ting—ea</b></u>(sy), <u><b>Sha</b></u>(h)!” Pressing the bus stop button—stop for a second!",
+          "plain": "Bell goes “ting—easy, Shah!” Pressing the bus stop button—stop for a second!"
+        }
+      ]
     },
     {
       "id": "DAILY365-065",
@@ -1509,7 +2010,14 @@
         "plain": "Turn left—zoo ahead, just wander in!"
       },
       "same_as_strict": true,
-      "zh_note": "左转——前面就是动物园，直接逛进去吧！"
+      "zh_note": "左转——前面就是动物园，直接逛进去吧！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Zoo</b>(m)<b>er</b></u>, I <u><b>j</b>(ust)<b> wan</b></u>(t) to turn left!",
+          "plain": "Zoomer, I just want to turn left!"
+        }
+      ]
     },
     {
       "id": "DAILY365-068",
@@ -1531,7 +2039,19 @@
         "plain": "Take the right path—you just wander in!"
       },
       "same_as_strict": true,
-      "zh_note": "走右边那条路——直接逛进去就行！"
+      "zh_note": "走右边那条路——直接逛进去就行！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>You</b></u>, <u><b>j</b>(ust)<b> one</b></u> sharp turn right!",
+          "plain": "You, just one sharp turn right!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>Yo</b></u>!&quot; I <u><b>j</b>(ust) <b>wan</b></u>(t) to turn right!",
+          "plain": "&quot;Yo!&quot; I just want to turn right!"
+        }
+      ]
     },
     {
       "id": "DAILY365-069",
@@ -1545,15 +2065,22 @@
       "tones": "4, *, *",
       "trees_pinyin": "daw4 Ler mah",
       "strict": {
-        "html": "【版1】Slowing <u><b>dow</b></u>(n)—<u><b>lu</b></u>(ggage) ready, <u><b>Mo</b></u>(m)? Are we there yet?\n【版2】Are we there yet? Slow <u><b>dow</b></u>(n), <u><b>lo</b></u>(ve)—<u><b>Ma</b></u> is waiting!",
-        "plain": "【版1】Slowing down—luggage ready, Mom? Are we there yet?\n【版2】Are we there yet? Slow down, love—Ma is waiting!"
+        "html": "Slowing <u><b>dow</b></u>(n)—<u><b>lu</b></u>(ggage) ready, <u><b>Mo</b></u>(m)? Are we there yet?",
+        "plain": "Slowing down—luggage ready, Mom? Are we there yet?"
       },
       "easy": {
-        "html": "【版1】Slowing <u><b>dow</b></u>(n)—<u><b>lu</b></u>(ggage) ready, <u><b>Mo</b></u>(m)? Are we there yet?\n【版2】Are we there yet? Slow <u><b>dow</b></u>(n), <u><b>lo</b></u>(ve)—<u><b>Ma</b></u> is waiting!",
-        "plain": "【版1】Slowing down—luggage ready, Mom? Are we there yet?\n【版2】Are we there yet? Slow down, love—Ma is waiting!"
+        "html": "Slowing <u><b>dow</b></u>(n)—<u><b>lu</b></u>(ggage) ready, <u><b>Mo</b></u>(m)? Are we there yet?",
+        "plain": "Slowing down—luggage ready, Mom? Are we there yet?"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】车减速了——妈，行李准备好了吗？我们到了吗？\n【版2】到了吗？慢点开，亲爱的——妈妈正等着呢！"
+      "zh_note": "【版1】车减速了——妈，行李准备好了吗？我们到了吗？\n【版2】到了吗？慢点开，亲爱的——妈妈正等着呢！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Are we there yet? Slow <u><b>dow</b></u>(n), <u><b>lo</b></u>(ve)—<u><b>Ma</b></u> is waiting!",
+          "plain": "Are we there yet? Slow down, love—Ma is waiting!"
+        }
+      ]
     },
     {
       "id": "DAILY365-070",
@@ -1575,7 +2102,24 @@
         "plain": "Take the subway—ride the deep tier underground!"
       },
       "same_as_strict": true,
-      "zh_note": "坐地铁——乘地下深层轨道！"
+      "zh_note": "坐地铁——乘地下深层轨道！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "The subway runs on a <u><b>dee</b></u>(p) <u><b>tier</b></u> underground.",
+          "plain": "The subway runs on a deep tier underground."
+        },
+        {
+          "label": "Classic",
+          "html": "Fast underground city metro: <u><b>dee</b></u>(p) tunnel, top <u><b>tie</b></u>(r) rail!",
+          "plain": "Fast underground city metro: deep tunnel, top tier rail!"
+        },
+        {
+          "label": "Classic",
+          "html": "Fast underground city train subway—<u><b>dee</b></u>(p) line, top <u><b>tie</b></u>(r)!",
+          "plain": "Fast underground city train subway—deep line, top tier!"
+        }
+      ]
     },
     {
       "id": "DAILY365-071",
@@ -1597,7 +2141,14 @@
         "plain": "Nearby—on foot, jeans shops are right there!"
       },
       "same_as_strict": true,
-      "zh_note": "就在附近——走着过去，牛仔裤店就在那儿！"
+      "zh_note": "就在附近——走着过去，牛仔裤店就在那儿！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Coffee shop right nearby—<u><b>foo</b></u>(t) walk in <u><b>jean</b></u>(s)!",
+          "plain": "Coffee shop right nearby—foot walk in jeans!"
+        }
+      ]
     },
     {
       "id": "DAILY365-072",
@@ -1619,7 +2170,19 @@
         "plain": "At the airport—gee, chanting fans greet the star!"
       },
       "same_as_strict": true,
-      "zh_note": "机场——天哪，齐声欢呼的粉丝在迎接明星！"
+      "zh_note": "机场——天哪，齐声欢呼的粉丝在迎接明星！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Gee</b></u>, flyers <u><b>ch</b>(eer)<b> </b>(al)<b>ong</b></u> the busy airport runway!",
+          "plain": "Gee, flyers cheer along the busy airport runway!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Gee</b></u>, travelers (mar)<u><b>ch</b> (al)<b>ong</b></u> the busy airport terminal!",
+          "plain": "Gee, travelers march along the busy airport terminal!"
+        }
+      ]
     },
     {
       "id": "DAILY365-073",
@@ -1633,15 +2196,27 @@
       "tones": "5, *",
       "trees_pinyin": "dah3 (r)tser",
       "strict": {
-        "html": "【版1】Watch that <u><b>do</b></u>(t) <u><b>chu</b></u>(g) closer—our cab's here!\n【版2】Take a taxi—<u><b>do</b></u>(llar) <u><b>chu</b></u>(nks) add up on the meter!",
-        "plain": "【版1】Watch that dot chug closer—our cab's here!\n【版2】Take a taxi—dollar chunks add up on the meter!"
+        "html": "Watch that <u><b>do</b></u>(t) <u><b>chu</b></u>(g) closer—our cab's here!",
+        "plain": "Watch that dot chug closer—our cab's here!"
       },
       "easy": {
-        "html": "【版1】Watch that <u><b>do</b></u>(t) <u><b>chu</b></u>(g) closer—our cab's here!\n【版2】Take a taxi—<u><b>do</b></u>(llar) <u><b>chu</b></u>(nks) add up on the meter!",
-        "plain": "【版1】Watch that dot chug closer—our cab's here!\n【版2】Take a taxi—dollar chunks add up on the meter!"
+        "html": "Watch that <u><b>do</b></u>(t) <u><b>chu</b></u>(g) closer—our cab's here!",
+        "plain": "Watch that dot chug closer—our cab's here!"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】看地图上那个小车标突突开近了——咱打的车到了（打车）！\n【版2】打车——计价器上的车费一块块往上跳！"
+      "zh_note": "【版1】看地图上那个小车标突突开近了——咱打的车到了（打车）！\n【版2】打车——计价器上的车费一块块往上跳！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Take a taxi—<u><b>do</b></u>(llar) <u><b>chu</b></u>(nks) add up on the meter!",
+          "plain": "Take a taxi—dollar chunks add up on the meter!"
+        },
+        {
+          "label": "Classic",
+          "html": "Pay a <u><b>do</b></u>(llar) for the (tea)<u><b>cher</b></u>(&#x27;s) taxi!",
+          "plain": "Pay a dollar for the teacher&#x27;s taxi!"
+        }
+      ]
     },
     {
       "id": "DAILY365-074",
@@ -1655,15 +2230,32 @@
       "tones": "10, 4",
       "trees_pinyin": "pie2 dooay4",
       "strict": {
-        "html": "【版1】Long line for <u><b>pie</b></u>—<u><b>do way</b></u> more waiting than eating!\n【版2】Line up—wait for <u><b>pie</b></u>, <u><b>do way</b></u> better than cutting!",
-        "plain": "【版1】Long line for pie—do way more waiting than eating!\n【版2】Line up—wait for pie, do way better than cutting!"
+        "html": "Long line for <u><b>pie</b></u>—<u><b>do way</b></u> more waiting than eating!",
+        "plain": "Long line for pie—do way more waiting than eating!"
       },
       "easy": {
         "html": "Line up—<u><b>pie</b></u> lovers, <u><b>Dway</b></u>(ne) waits in line!",
         "plain": "Line up—pie lovers, Dwayne waits in line!"
       },
       "same_as_strict": false,
-      "zh_note": "【版1】买派的队排得好长——等的时间比吃的还久（排队）！\n【版2】Strict：排队——耐心排着买派，可别插队！ / Easy：排队——爱吃派的德韦恩正乖乖排队呢！"
+      "zh_note": "【版1】买派的队排得好长——等的时间比吃的还久（排队）！\n【版2】Strict：排队——耐心排着买派，可别插队！ / Easy：排队——爱吃派的德韦恩正乖乖排队呢！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Line up—wait for <u><b>pie</b></u>, <u><b>do way</b></u> better than cutting!",
+          "plain": "Line up—wait for pie, do way better than cutting!"
+        },
+        {
+          "label": "Easy",
+          "html": "Line up—<u><b>pie</b></u> lovers, <u><b>Dway</b></u>(ne) waits in line!",
+          "plain": "Line up—pie lovers, Dwayne waits in line!"
+        },
+        {
+          "label": "Classic",
+          "html": "Wait patiently in the queue—<u><b>pie</b></u> shop <u><b>do way</b></u> long!",
+          "plain": "Wait patiently in the queue—pie shop do way long!"
+        }
+      ]
     },
     {
       "id": "DAILY365-075",
@@ -1685,7 +2277,24 @@
         "plain": "Head for the exit—choose your coat first!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：找出口——选那扇带密码锁的出口门！ / Easy：往出口走——先选好你的外套！"
+      "zh_note": "Strict：找出口——选那扇带密码锁的出口门！ / Easy：往出口走——先选好你的外套！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Head for the exit—<u><b>choo</b></u>(se) your <u><b>co</b></u>(at) first!",
+          "plain": "Head for the exit—choose your coat first!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Choo</b></u>(se) the <u><b>co</b></u>(ne) exit!",
+          "plain": "Choose the cone exit!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Choo</b></u>(se) <u><b>co</b></u>(conuts) ready for export!",
+          "plain": "Choose coconuts ready for export!"
+        }
+      ]
     },
     {
       "id": "DAILY365-076",
@@ -1707,7 +2316,24 @@
         "plain": "At the entrance—routine code scan required!"
       },
       "same_as_strict": true,
-      "zh_note": "入口——例行扫一下入场码！"
+      "zh_note": "入口——例行扫一下入场码！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A <u><b>rou</b></u>(te) <u><b>co</b></u>(de) opens the entrance.",
+          "plain": "A route code opens the entrance."
+        },
+        {
+          "label": "Classic",
+          "html": "Main museum entry door: <u><b>roo</b></u>(m) ahead, <u><b>co</b></u>(ve) gate!",
+          "plain": "Main museum entry door: room ahead, cove gate!"
+        },
+        {
+          "label": "Classic",
+          "html": "Step through the sci-fi portal—<u><b>roo</b></u>(m) warp, <u><b>co</b></u>(ve) gate!",
+          "plain": "Step through the sci-fi portal—room warp, cove gate!"
+        }
+      ]
     },
     {
       "id": "DAILY365-077",
@@ -1721,15 +2347,22 @@
       "tones": "*, 4",
       "trees_pinyin": "pie (r)dsaw4",
       "strict": {
-        "html": "【版1】By the <u><b>pi</b></u>(ne) <u><b>j</b>(ust)<b> ou</b></u>(tside)—smile for the group photo!\n【版2】Take a <u><b>pie</b></u> <u><b>jow</b></u>(l) selfie right now!",
-        "plain": "【版1】By the pine just outside—smile for the group photo!\n【版2】Take a pie jowl selfie right now!"
+        "html": "By the <u><b>pi</b></u>(ne) <u><b>j</b>(ust)<b> ou</b></u>(tside)—smile for the group photo!",
+        "plain": "By the pine just outside—smile for the group photo!"
       },
       "easy": {
-        "html": "【版1】By the <u><b>pi</b></u>(ne) <u><b>j</b>(ust)<b> ou</b></u>(tside)—smile for the group photo!\n【版2】Take a <u><b>pie</b></u> <u><b>jow</b></u>(l) selfie right now!",
-        "plain": "【版1】By the pine just outside—smile for the group photo!\n【版2】Take a pie jowl selfie right now!"
+        "html": "By the <u><b>pi</b></u>(ne) <u><b>j</b>(ust)<b> ou</b></u>(tside)—smile for the group photo!",
+        "plain": "By the pine just outside—smile for the group photo!"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】就在门外松树旁——笑一个拍合照（拍照）！\n【版2】趁现在端着派鼓腮拍张自拍！"
+      "zh_note": "【版1】就在门外松树旁——笑一个拍合照（拍照）！\n【版2】趁现在端着派鼓腮拍张自拍！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Take a <u><b>pie</b></u> <u><b>jow</b></u>(l) selfie right now!",
+          "plain": "Take a pie jowl selfie right now!"
+        }
+      ]
     },
     {
       "id": "DAILY365-078",
@@ -1751,7 +2384,14 @@
         "plain": "Map—check it to avoid a detour!"
       },
       "same_as_strict": true,
-      "zh_note": "地图——看一眼地图，免得绕远路！"
+      "zh_note": "地图——看一眼地图，免得绕远路！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A <u><b>dee</b></u>(p) dive—bring a map <u><b>too</b></u>!",
+          "plain": "A deep dive—bring a map too!"
+        }
+      ]
     },
     {
       "id": "DAILY365-079",
@@ -1773,7 +2413,19 @@
         "plain": "Passport photo—who has a jaw that sharp?"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：查护照——这证件照上的脸颊是谁呀？ / Easy：护照照片——谁的下颌线这么锋利？"
+      "zh_note": "Strict：查护照——这证件照上的脸颊是谁呀？ / Easy：护照照片——谁的下颌线这么锋利？",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Passport photo—<u><b>who</b></u> has a <u><b>jaw</b></u> that sharp?",
+          "plain": "Passport photo—who has a jaw that sharp?"
+        },
+        {
+          "label": "Classic",
+          "html": "Show your travel passport—<u><b>who</b></u> checks <u><b>jow</b></u>(l) photo IDs?",
+          "plain": "Show your travel passport—who checks jowl photo IDs?"
+        }
+      ]
     },
     {
       "id": "DAILY365-080",
@@ -1795,7 +2447,14 @@
         "plain": "Right here—assign the lead spot!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：就在这里——这个设计摆得刚刚好！ / Easy：就在这里——安排最前面的位置！"
+      "zh_note": "Strict：就在这里——这个设计摆得刚刚好！ / Easy：就在这里——安排最前面的位置！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Right here—(as)<u><b>si</b></u>(gn) <u><b>the</b></u> <u><b>lea</b></u>(d) spot!",
+          "plain": "Right here—assign the lead spot!"
+        }
+      ]
     },
     {
       "id": "DAILY365-081",
@@ -1817,7 +2476,14 @@
         "plain": "Did they bring you mayo?"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：有货吗？嘿，你能去后面查查吗？ / Easy：他们给你拿蛋黄酱了吗？（有没有？）"
+      "zh_note": "Strict：有货吗？嘿，你能去后面查查吗？ / Easy：他们给你拿蛋黄酱了吗？（有没有？）",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Did they bring <u><b>you</b></u> <u><b>mayo</b></u>?",
+          "plain": "Did they bring you mayo?"
+        }
+      ]
     },
     {
       "id": "DAILY365-082",
@@ -1831,15 +2497,22 @@
       "tones": "4, 4, *",
       "trees_pinyin": "tie4 gooay4 Ler",
       "strict": {
-        "html": "【版1】Budget's <u><b>ti</b></u>(ght)—<u><b>g</b>(o)<b> </b>(a)<b>way</b></u>, that <u><b>lu</b></u>(xury) tag is outrageous!\n【版2】Pricey <u><b>tie</b></u>—<u><b>g</b>(ood)<b> way</b></u> (sel)<u><b>ler</b></u>(s) lose buyers!",
-        "plain": "【版1】Budget's tight—go away, that luxury tag is outrageous!\n【版2】Pricey tie—good way sellers lose buyers!"
+        "html": "Budget's <u><b>ti</b></u>(ght)—<u><b>g</b>(o)<b> </b>(a)<b>way</b></u>, that <u><b>lu</b></u>(xury) tag is outrageous!",
+        "plain": "Budget's tight—go away, that luxury tag is outrageous!"
       },
       "easy": {
-        "html": "【版1】Budget's <u><b>ti</b></u>(ght)—<u><b>g</b>(o)<b> </b>(a)<b>way</b></u>, that <u><b>lu</b></u>(xury) tag is outrageous!\n【版2】Pricey <u><b>tie</b></u>—<u><b>g</b>(ood)<b> way</b></u> (sel)<u><b>ler</b></u>(s) lose buyers!",
-        "plain": "【版1】Budget's tight—go away, that luxury tag is outrageous!\n【版2】Pricey tie—good way sellers lose buyers!"
+        "html": "Budget's <u><b>ti</b></u>(ght)—<u><b>g</b>(o)<b> </b>(a)<b>way</b></u>, that <u><b>lu</b></u>(xury) tag is outrageous!",
+        "plain": "Budget's tight—go away, that luxury tag is outrageous!"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】预算太紧了——走开吧，这奢侈品标价太离谱（太贵了）！\n【版2】领带太贵了——卖家这样可是会吓跑买家的！"
+      "zh_note": "【版1】预算太紧了——走开吧，这奢侈品标价太离谱（太贵了）！\n【版2】领带太贵了——卖家这样可是会吓跑买家的！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Pricey <u><b>tie</b></u>—<u><b>g</b>(ood)<b> way</b></u> (sel)<u><b>ler</b></u>(s) lose buyers!",
+          "plain": "Pricey tie—good way sellers lose buyers!"
+        }
+      ]
     },
     {
       "id": "DAILY365-083",
@@ -1853,15 +2526,32 @@
       "tones": "10, *, 5",
       "trees_pinyin": "peean2 yee deean3",
       "strict": {
-        "html": "【版1】That <u><b>pian</b></u>(o) deal? <u><b>Ea</b></u>(se) the price at <u><b>the en</b></u>(d)!\n【版2】(Chea)<u><b>p yen</b></u>—<u><b>ea</b></u>(ch) (ingre)<u><b>dien</b></u>(t) is on sale!",
-        "plain": "【版1】That piano deal? Ease the price at the end!\n【版2】Cheap yen—each ingredient is on sale!"
+        "html": "That <u><b>pian</b></u>(o) deal? <u><b>Ea</b></u>(se) the price at <u><b>the en</b></u>(d)!",
+        "plain": "That piano deal? Ease the price at the end!"
       },
       "easy": {
-        "html": "【版1】That <u><b>pian</b></u>(o) deal? <u><b>Ea</b></u>(se) the price at <u><b>the en</b></u>(d)!\n【版2】(Chea)<u><b>p yen</b></u>—<u><b>ea</b></u>(ch) (ingre)<u><b>dien</b></u>(t) is on sale!",
-        "plain": "【版1】That piano deal? Ease the price at the end!\n【版2】Cheap yen—each ingredient is on sale!"
+        "html": "That <u><b>pian</b></u>(o) deal? <u><b>Ea</b></u>(se) the price at <u><b>the en</b></u>(d)!",
+        "plain": "That piano deal? Ease the price at the end!"
       },
       "same_as_strict": true,
-      "zh_note": "【版1】那台钢琴的价钱？最后再松点口（便宜点）！\n【版2】便宜点——每样食材都在打折呢！"
+      "zh_note": "【版1】那台钢琴的价钱？最后再松点口（便宜点）！\n【版2】便宜点——每样食材都在打折呢！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "(Chea)<u><b>p yen</b></u>—<u><b>ea</b></u>(ch) (ingre)<u><b>dien</b></u>(t) is on sale!",
+          "plain": "Cheap yen—each ingredient is on sale!"
+        },
+        {
+          "label": "Classic",
+          "html": "Ask for a bit cheaper—(chea)<u><b>p yen</b></u>, <u><b>ea</b></u>(sy) <u><b>de</b>(al)<b>, an</b></u>(d) done!",
+          "plain": "Ask for a bit cheaper—cheap yen, easy deal, and done!"
+        },
+        {
+          "label": "Classic",
+          "html": "Make this <u><b>pian</b></u>(o) a bit cheaper for an <u><b>ea</b></u>(sy), (ra)<u><b>dian</b></u>(t) deal!",
+          "plain": "Make this piano a bit cheaper for an easy, radiant deal!"
+        }
+      ]
     },
     {
       "id": "DAILY365-084",
@@ -1883,7 +2573,14 @@
         "plain": "Can I try on this kawaii shirt, Ma?"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：能试穿吗？剪掉吊牌——好穿的衬衫，妈！ / Easy：妈妈，我能试穿这件可爱的衬衫吗？"
+      "zh_note": "Strict：能试穿吗？剪掉吊牌——好穿的衬衫，妈！ / Easy：妈妈，我能试穿这件可爱的衬衫吗？",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Can I try on this <u><b>ka</b>(wa)<b>ii</b></u> <u><b>shi</b></u>(rt), <u><b>Ma</b></u>?",
+          "plain": "Can I try on this kawaii shirt, Ma?"
+        }
+      ]
     },
     {
       "id": "DAILY365-085",
@@ -1905,7 +2602,14 @@
         "plain": "Take cards? Skip the cash wallet—tap my card, Ma!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：没带现金，看着带逗号的大额账单——直接刷卡！ / Easy：能刷卡吗？不用现金钱包了——刷我的卡，妈！"
+      "zh_note": "Strict：没带现金，看着带逗号的大额账单——直接刷卡！ / Easy：能刷卡吗？不用现金钱包了——刷我的卡，妈！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Take cards? Skip the (ca)<u><b>sh wa</b></u>(llet)—tap my <u><b>ca</b></u>(rd), <u><b>Ma</b></u>!",
+          "plain": "Take cards? Skip the cash wallet—tap my card, Ma!"
+        }
+      ]
     },
     {
       "id": "DAILY365-086",
@@ -1927,7 +2631,14 @@
         "plain": "Pay you? Wait—seen money land on WeChat?"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：发消息给你——微信上更常见的方式！ / Easy：付钱给你？等等——微信收到转账了吗？"
+      "zh_note": "Strict：发消息给你——微信上更常见的方式！ / Easy：付钱给你？等等——微信收到转账了吗？",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Pay <u><b>you</b></u>? <u><b>Wai</b></u>(t)—<u><b>seen</b></u> <u><b>mo</b></u>(ney) land on WeChat?",
+          "plain": "Pay you? Wait—seen money land on WeChat?"
+        }
+      ]
     },
     {
       "id": "DAILY365-087",
@@ -1971,7 +2682,24 @@
         "plain": "I see yen in my jeans."
       },
       "same_as_strict": true,
-      "zh_note": "我在牛仔裤口袋里看见了日元现金。"
+      "zh_note": "我在牛仔裤口袋里看见了日元现金。",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>See an</b></u> old <u><b>jean</b></u> jacket hiding forgotten cash.",
+          "plain": "See an old jean jacket hiding forgotten cash."
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>See an</b></u> old <u><b>jean</b></u> jacket hiding forgotten cash!",
+          "plain": "See an old jean jacket hiding forgotten cash!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>See an</b></u> ATM—grab <u><b>jean</b></u>(s) and cash!",
+          "plain": "See an ATM—grab jeans and cash!"
+        }
+      ]
     },
     {
       "id": "DAILY365-089",
@@ -1993,7 +2721,19 @@
         "plain": "Buy a dozen for a discount!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：打折——价格刚降了一美元！ / Easy：买一打就给打折！"
+      "zh_note": "Strict：打折——价格刚降了一美元！ / Easy：买一打就给打折！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Buy a <u><b>doze</b></u>(n) for a discount!",
+          "plain": "Buy a dozen for a discount!"
+        },
+        {
+          "label": "Classic",
+          "html": "Get a discount—<u><b>do</b></u>(llar) prices <u><b>ju</b></u>(st) dropped!",
+          "plain": "Get a discount—dollar prices just dropped!"
+        }
+      ]
     },
     {
       "id": "DAILY365-090",
@@ -2015,7 +2755,24 @@
         "plain": "Father peels off the receipt right away!"
       },
       "same_as_strict": true,
-      "zh_note": "爸爸立刻撕下了发票！"
+      "zh_note": "爸爸立刻撕下了发票！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "No matter how <u><b>fa</b></u>(r) you travel, keep the <u><b>peel</b></u>-off invoice!",
+          "plain": "No matter how far you travel, keep the peel-off invoice!"
+        },
+        {
+          "label": "Classic",
+          "html": "Travel <u><b>fa</b></u>(r), but keep your <u><b>peel</b></u>-off invoice!",
+          "plain": "Travel far, but keep your peel-off invoice!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Fa</b></u>(r) side—<u><b>pea</b>(s) <b>ou</b></u>(t) of stock, check the invoice!",
+          "plain": "Far side—peas out of stock, check the invoice!"
+        }
+      ]
     },
     {
       "id": "DAILY365-091",
@@ -2059,7 +2816,14 @@
         "plain": "Exchange it—Juan is eager to swap!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：换一个——谁正急着想换货？ / Easy：换一个——胡安正急着想换一个！"
+      "zh_note": "Strict：换一个——谁正急着想换货？ / Easy：换一个——胡安正急着想换一个！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Exchange it—<u><b>Juan</b></u> is <u><b>eager</b></u> to swap!",
+          "plain": "Exchange it—Juan is eager to swap!"
+        }
+      ]
     },
     {
       "id": "DAILY365-093",
@@ -2073,15 +2837,32 @@
       "tones": "4, 4",
       "trees_pinyin": "tooay4 hooer4",
       "strict": {
-        "html": "【版1】<u><b>T</b>(urn)<b> </b>(a)<b>way</b></u> that <u><b>who</b>(le)<b> o</b></u>(rder)—return it!\n【版2】Returns—<u><b>two-way</b></u> <u><b>who</b>(le)<b> o</b></u>(rder) refunds!",
-        "plain": "【版1】Turn away that whole order—return it!\n【版2】Returns—two-way whole order refunds!"
+        "html": "<u><b>T</b>(urn)<b> </b>(a)<b>way</b></u> that <u><b>who</b>(le)<b> o</b></u>(rder)—return it!",
+        "plain": "Turn away that whole order—return it!"
       },
       "easy": {
         "html": "Return it—<u><b>t</b>(urn)<b> </b>(a)<b>way</b></u> <u><b>who</b>(le)<b> o</b></u>(rder) boxes!",
         "plain": "Return it—turn away whole order boxes!"
       },
       "same_as_strict": false,
-      "zh_note": "【版1】把整批货退回去——退货！\n【版2】Strict：退货——整笔订单支持往返退换！ / Easy：退货——把整笔订单的箱子原路退回！"
+      "zh_note": "【版1】把整批货退回去——退货！\n【版2】Strict：退货——整笔订单支持往返退换！ / Easy：退货——把整笔订单的箱子原路退回！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Returns—<u><b>two-way</b></u> <u><b>who</b>(le)<b> o</b></u>(rder) refunds!",
+          "plain": "Returns—two-way whole order refunds!"
+        },
+        {
+          "label": "Easy",
+          "html": "Return it—<u><b>t</b>(urn)<b> </b>(a)<b>way</b></u> <u><b>who</b>(le)<b> o</b></u>(rder) boxes!",
+          "plain": "Return it—turn away whole order boxes!"
+        },
+        {
+          "label": "Classic",
+          "html": "Return goods—<u><b>t</b>(urn)<b> </b>(a)<b>way</b></u> the <u><b>who</b>(le)<b> o</b></u>(rder)!",
+          "plain": "Return goods—turn away the whole order!"
+        }
+      ]
     },
     {
       "id": "DAILY365-094",
@@ -2103,7 +2884,19 @@
         "plain": "Double-bag those dyes so nothing leaks!"
       },
       "same_as_strict": true,
-      "zh_note": "把那些染料套双层袋子，免得漏出来！"
+      "zh_note": "把那些染料套双层袋子，免得漏出来！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Carry colorful <u><b>dyes</b></u> in a canvas bag!",
+          "plain": "Carry colorful dyes in a canvas bag!"
+        },
+        {
+          "label": "Classic",
+          "html": "A <u><b>dye</b></u>(d) shopping bag for your (goo)<u><b>ds</b></u>!",
+          "plain": "A dyed shopping bag for your goods!"
+        }
+      ]
     },
     {
       "id": "DAILY365-095",
@@ -2125,7 +2918,14 @@
         "plain": "Leave wool scarves as cozy gifts!"
       },
       "same_as_strict": true,
-      "zh_note": "留下羊毛围巾当暖心的礼物！"
+      "zh_note": "留下羊毛围巾当暖心的礼物！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "(Fami)<u><b>ly</b></u> <u><b>woo</b></u>(s) you with a wrapped gift!",
+          "plain": "Family woos you with a wrapped gift!"
+        }
+      ]
     },
     {
       "id": "DAILY365-096",
@@ -2147,7 +2947,19 @@
         "plain": "My phone can show GPS maps!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：我的手机——给科技迷们展示最新款！ / Easy：我的手机能显示 GPS 地图！"
+      "zh_note": "Strict：我的手机——给科技迷们展示最新款！ / Easy：我的手机能显示 GPS 地图！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "My phone can <u><b>show</b></u> <u><b>G</b></u>(PS) maps!",
+          "plain": "My phone can show GPS maps!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Show</b></u> me your 5<u><b>G</b></u> mobile phone!",
+          "plain": "Show me your 5G mobile phone!"
+        }
+      ]
     },
     {
       "id": "DAILY365-097",
@@ -2161,15 +2973,32 @@
       "tones": "*, 4",
       "trees_pinyin": "(r)tser-oong deean4",
       "strict": {
-        "html": "【版1】My (wat)<u><b>ch won'</b></u>(t) last till <u><b>the en</b></u>(d)—charge it!\n【版2】Need a charger—my (wat)<u><b>ch won'</b></u>(t) reach <u><b>the en</b></u>(d)!",
-        "plain": "【版1】My watch won't last till the end—charge it!\n【版2】Need a charger—my watch won't reach the end!"
+        "html": "My (wat)<u><b>ch won'</b></u>(t) last till <u><b>the en</b></u>(d)—charge it!",
+        "plain": "My watch won't last till the end—charge it!"
       },
       "easy": {
         "html": "<u><b>Ch</b>(arge)<b> </b>(l)<b>ong</b></u>—(ra)<u><b>dian</b></u>(t) power at 100%!",
         "plain": "Charge long—radiant power at 100%!"
       },
       "same_as_strict": false,
-      "zh_note": "【版1】我的手表撑不到结束了——快充电！\n【版2】Strict：得充电了——我的手表撑不到一天结束！ / Easy：充久一点——满格 100% 焕发光彩！"
+      "zh_note": "【版1】我的手表撑不到结束了——快充电！\n【版2】Strict：得充电了——我的手表撑不到一天结束！ / Easy：充久一点——满格 100% 焕发光彩！",
+      "alts": [
+        {
+          "label": "Alt 2",
+          "html": "Need a charger—my (wat)<u><b>ch won'</b></u>(t) reach <u><b>the en</b></u>(d)!",
+          "plain": "Need a charger—my watch won't reach the end!"
+        },
+        {
+          "label": "Easy",
+          "html": "<u><b>Ch</b>(arge)<b> </b>(l)<b>ong</b></u>—(ra)<u><b>dian</b></u>(t) power at 100%!",
+          "plain": "Charge long—radiant power at 100%!"
+        },
+        {
+          "label": "Classic",
+          "html": "(Wat)<u><b>ch won&#x27;</b></u>(t) stay (ra)<u><b>dian</b></u>(t)? Charge it!",
+          "plain": "Watch won&#x27;t stay radiant? Charge it!"
+        }
+      ]
     },
     {
       "id": "DAILY365-098",
@@ -2191,7 +3020,19 @@
         "plain": "Phone's radiant—who are you calling?"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：打电话告诉我——到头来你到底要见谁？ / Easy：手机屏幕亮了——你正给谁打电话呢？"
+      "zh_note": "Strict：打电话告诉我——到头来你到底要见谁？ / Easy：手机屏幕亮了——你正给谁打电话呢？",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Phone's (ra)<u><b>dian</b></u>(t)—<u><b>who a</b></u>(re) you calling?",
+          "plain": "Phone's radiant—who are you calling?"
+        },
+        {
+          "label": "Classic",
+          "html": "Answer the ringing desk phone—<u><b>dee an</b></u>(d) hello, <u><b>who a</b></u>(re) calling?",
+          "plain": "Answer the ringing desk phone—dee and hello, who are calling?"
+        }
+      ]
     },
     {
       "id": "DAILY365-099",
@@ -2213,7 +3054,14 @@
         "plain": "Ask his name—sign Yao Ming's jersey!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：给孩子起名字是件大事！ / Easy：问问他名字——在姚明球衣上签个名！"
+      "zh_note": "Strict：给孩子起名字是件大事！ / Easy：问问他名字——在姚明球衣上签个名！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Ask his name—sign Yao <u><b>Ming's</b></u> jersey!",
+          "plain": "Ask his name—sign Yao Ming's jersey!"
+        }
+      ]
     },
     {
       "id": "DAILY365-100",
@@ -2235,7 +3083,19 @@
         "plain": "Good friend—penguin, you always stick together!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：真朋友——连你信任的叛逆哥们都会挺你！ / Easy：好朋友——小企鹅，你们总是形影不离！"
+      "zh_note": "Strict：真朋友——连你信任的叛逆哥们都会挺你！ / Easy：好朋友——小企鹅，你们总是形影不离！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Good friend—<u><b>peng</b></u>(uin), <u><b>you</b></u> always stick together!",
+          "plain": "Good friend—penguin, you always stick together!"
+        },
+        {
+          "label": "Classic",
+          "html": "My loyal <u><b>pun</b>(k)</u> friend yells <u><b>yo</b></u> happily!",
+          "plain": "My loyal punk friend yells yo happily!"
+        }
+      ]
     },
     {
       "id": "DAILY365-101",
@@ -2257,7 +3117,14 @@
         "plain": "Bonk, bonk—watch out, help me!"
       },
       "same_as_strict": true,
-      "zh_note": "咚、咚——小心啊，快帮帮我！"
+      "zh_note": "咚、咚——小心啊，快帮帮我！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Bong, bong—whoa</b></u>!” Ringing the emergency alarm bell to shout “Help me!”",
+          "plain": "“Bong, bong—whoa!” Ringing the emergency alarm bell to shout “Help me!”"
+        }
+      ]
     },
     {
       "id": "DAILY365-102",
@@ -2279,7 +3146,19 @@
         "plain": "Watch me loop—luck ran out, I'm lost!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：我迷路了——更糟的是，我一直在原地兜圈子，真倒霉！ / Easy：看我一直在绕圈——运气用光了，我迷路了！"
+      "zh_note": "Strict：我迷路了——更糟的是，我一直在原地兜圈子，真倒霉！ / Easy：看我一直在绕圈——运气用光了，我迷路了！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Wa</b></u>(tch) <u><b>me</b></u> <u><b>loo</b></u>(p)—<u><b>lu</b></u>(ck) ran out, I'm lost!",
+          "plain": "Watch me loop—luck ran out, I'm lost!"
+        },
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, me, Lou—lu</b></u>(ck) ran out on this map, I'm totally lost!”",
+          "plain": "“Whoa, me, Lou—luck ran out on this map, I'm totally lost!”"
+        }
+      ]
     },
     {
       "id": "DAILY365-103",
@@ -2301,7 +3180,19 @@
         "plain": "Text me, Ma—I forgot the password!"
       },
       "same_as_strict": true,
-      "zh_note": "妈，发消息给我——我忘了密码了！"
+      "zh_note": "妈，发消息给我——我忘了密码了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Only <u><b>me</b></u> and <u><b>Ma</b></u> know the password!",
+          "plain": "Only me and Ma know the password!"
+        },
+        {
+          "label": "Classic",
+          "html": "Trust <u><b>me</b></u>, <u><b>ma</b></u>(rk) down your password safely!",
+          "plain": "Trust me, mark down your password safely!"
+        }
+      ]
     },
     {
       "id": "DAILY365-104",
@@ -2323,7 +3214,14 @@
         "plain": "Do you want Ma's Wi-Fi?"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：你在商场这一带能连上 Wi-Fi 吗？ / Easy：你要连妈妈的 Wi-Fi 吗？"
+      "zh_note": "Strict：你在商场这一带能连上 Wi-Fi 吗？ / Easy：你要连妈妈的 Wi-Fi 吗？",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Do <u><b>you</b></u> <u><b>wan</b></u>(t) <u><b>Ma</b></u>('s) Wi-Fi?",
+          "plain": "Do you want Ma's Wi-Fi?"
+        }
+      ]
     },
     {
       "id": "DAILY365-105",
@@ -2345,7 +3243,19 @@
         "plain": "Joe booked a radiant five-star hotel!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：办理入住——天哪，这家酒店真气派！ / Easy：乔订了一家光彩夺目的五星级酒店！"
+      "zh_note": "Strict：办理入住——天哪，这家酒店真气派！ / Easy：乔订了一家光彩夺目的五星级酒店！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Joe</b></u> booked a (ra)<u><b>dian</b></u>(t) five-star hotel!",
+          "plain": "Joe booked a radiant five-star hotel!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Joe</b></u> books a (ra)<u><b>dian</b></u>(t) hotel!",
+          "plain": "Joe books a radiant hotel!"
+        }
+      ]
     },
     {
       "id": "DAILY365-106",
@@ -2367,7 +3277,24 @@
         "plain": "No time to wait—Fang Hotel, check out!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：住了四晚，现在退房离开啦！ / Easy：没时间等了——方氏酒店，办退房！"
+      "zh_note": "Strict：住了四晚，现在退房离开啦！ / Easy：没时间等了——方氏酒店，办退房！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "No time <u><b>to wai</b></u>(t)—<u><b>Fang</b></u> Hotel, check out!",
+          "plain": "No time to wait—Fang Hotel, check out!"
+        },
+        {
+          "label": "Classic",
+          "html": "Check out—walk <u><b>t</b>(he)<b> way</b></u> from your <u><b>f</b>(lat)<b> </b>(al)<b>ong</b></u> the hall!",
+          "plain": "Check out—walk the way from your flat along the hall!"
+        },
+        {
+          "label": "Classic",
+          "html": "Check out: <u><b>two-way</b></u> bus, hotel you&#x27;re <u><b>fon</b></u>(d) of!",
+          "plain": "Check out: two-way bus, hotel you&#x27;re fond of!"
+        }
+      ]
     },
     {
       "id": "DAILY365-107",
@@ -2389,7 +3316,19 @@
         "plain": "Swipe your room key—fast along the card slot!"
       },
       "same_as_strict": true,
-      "zh_note": "刷一下房卡——顺着卡槽快速一刷！"
+      "zh_note": "刷一下房卡——顺着卡槽快速一刷！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Open the <u><b>f</b>(lat)<b> </b>(al)<b>ong</b></u> the hall with your room key <u><b>ca</b></u>(rd)!",
+          "plain": "Open the flat along the hall with your room key card!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Fon</b></u>(d) of tapping room keycards for your <u><b>co</b></u>(t)!",
+          "plain": "Fond of tapping room keycards for your cot!"
+        }
+      ]
     },
     {
       "id": "DAILY365-108",
@@ -2411,7 +3350,24 @@
         "plain": "Take the elevator—radiant lobby lifts our whole team!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：电梯卡住了——救援守护小队正赶来处理！ / Easy：坐电梯——明亮的大堂把我们整个团队送上楼！"
+      "zh_note": "Strict：电梯卡住了——救援守护小队正赶来处理！ / Easy：坐电梯——明亮的大堂把我们整个团队送上楼！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Take the elevator—(ra)<u><b>dian</b></u>(t) lobby lifts our whole <u><b>tea</b></u>(m)!",
+          "plain": "Take the elevator—radiant lobby lifts our whole team!"
+        },
+        {
+          "label": "Classic",
+          "html": "Ride the elevator to <u><b>the en</b></u>(d) for hot <u><b>tea</b></u>!",
+          "plain": "Ride the elevator to the end for hot tea!"
+        },
+        {
+          "label": "Classic",
+          "html": "Ride the (ra)<u><b>dian</b></u>(t) elevator up for hot <u><b>tea</b></u>!",
+          "plain": "Ride the radiant elevator up for hot tea!"
+        }
+      ]
     },
     {
       "id": "DAILY365-109",
@@ -2433,7 +3389,24 @@
         "plain": "AC cool won't quit—tea out here turns icy!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：空调坏了——不出冷风，T恤全湿透了！ / Easy：空调冷风停不下来——这儿的茶都要结冰了！"
+      "zh_note": "Strict：空调坏了——不出冷风，T恤全湿透了！ / Easy：空调冷风停不下来——这儿的茶都要结冰了！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "AC <u><b>c</b>(ool)<b> won'</b></u>(t) quit—<u><b>tea ou</b></u>(t) here turns icy!",
+          "plain": "AC cool won't quit—tea out here turns icy!"
+        },
+        {
+          "label": "Classic",
+          "html": "King <u><b>Kong</b></u> drinks <u><b>tea all</b></u> day under the AC!",
+          "plain": "King Kong drinks tea all day under the AC!"
+        },
+        {
+          "label": "Classic",
+          "html": "(O-lips) <u><b>Kong</b></u> sips <u><b>tea ou</b></u>(t) under air conditioning!",
+          "plain": "O-lips Kong sips tea out under air conditioning!"
+        }
+      ]
     },
     {
       "id": "DAILY365-110",
@@ -2455,7 +3428,14 @@
         "plain": "Bong! Word sent—gee, out chugs your cab!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：帮我叫辆车——正好赶上班点，快看门口车已经轰鸣着到了！ / Easy：叮咚！消息已发出——快看，你的出租车已经轰鸣着开出来了！"
+      "zh_note": "Strict：帮我叫辆车——正好赶上班点，快看门口车已经轰鸣着到了！ / Easy：叮咚！消息已发出——快看，你的出租车已经轰鸣着开出来了！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Bong</b></u>! <u><b>Wor</b></u>(d) sent—<u><b>gee, ou</b></u>(t) <u><b>chu</b></u>(gs) your cab!",
+          "plain": "Bong! Word sent—gee, out chugs your cab!"
+        }
+      ]
     },
     {
       "id": "DAILY365-111",
@@ -2477,7 +3457,19 @@
         "plain": "Pay the ER O-lips yen hospital bill!"
       },
       "same_as_strict": true,
-      "zh_note": "付一下急诊室的医院账单！"
+      "zh_note": "付一下急诊室的医院账单！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Ea</b></u>(ch) patient has a (O-lips) <u><b>yen</b></u> to heal at the hospital!",
+          "plain": "Each patient has a O-lips yen to heal at the hospital!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Ea</b></u>(ch) patient&#x27;s (O-lips) <u><b>yen</b></u>: heal at the hospital!",
+          "plain": "Each patient&#x27;s O-lips yen: heal at the hospital!"
+        }
+      ]
     },
     {
       "id": "DAILY365-112",
@@ -2499,7 +3491,24 @@
         "plain": "This pharmacy is your guardian of health!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：药店的药让你重新容光焕发！ / Easy：这家药店是你健康的守护者！"
+      "zh_note": "Strict：药店的药让你重新容光焕发！ / Easy：这家药店是你健康的守护者！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "This pharmacy is <u><b>your</b></u> (guar)<u><b>dian</b></u> of health!",
+          "plain": "This pharmacy is your guardian of health!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Your</b></u> pharmacy is at <u><b>the en</b></u>(d) of the street!",
+          "plain": "Your pharmacy is at the end of the street!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>Yow</b></u>!&quot; Get the right (ingre)<u><b>dien</b></u>(t) at the pharmacy!",
+          "plain": "&quot;Yow!&quot; Get the right ingredient at the pharmacy!"
+        }
+      ]
     },
     {
       "id": "DAILY365-113",
@@ -2521,7 +3530,19 @@
         "plain": "Boo—shoe full of sand, so uncomfortable!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：人不舒服——哎呀，快把食物端走吧！ / Easy：哎呀——鞋里全是沙子，太不舒服了！"
+      "zh_note": "Strict：人不舒服——哎呀，快把食物端走吧！ / Easy：哎呀——鞋里全是沙子，太不舒服了！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Boo</b></u>—<u><b>shoe</b></u> <u><b>fu</b></u>(ll) of sand, so uncomfortable!",
+          "plain": "Boo—shoe full of sand, so uncomfortable!"
+        },
+        {
+          "label": "Classic",
+          "html": "Tight new shoes feel uncomfortable—<u><b>boo</b></u>, <u><b>shoe</b></u> <u><b>foo</b></u>(t) ache!",
+          "plain": "Tight new shoes feel uncomfortable—boo, shoe foot ache!"
+        }
+      ]
     },
     {
       "id": "DAILY365-114",
@@ -2543,7 +3564,14 @@
         "plain": "Cuffs jingle—charge him, officer!"
       },
       "same_as_strict": true,
-      "zh_note": "手铐叮当响——警官，起诉他！"
+      "zh_note": "手铐叮当响——警官，起诉他！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Police <u><b>jing</b></u>(le) cuffs and <u><b>cha</b></u>(rge) in!",
+          "plain": "Police jingle cuffs and charge in!"
+        }
+      ]
     },
     {
       "id": "DAILY365-115",
@@ -2565,7 +3593,24 @@
         "plain": "Pack a single lean suitcase—light luggage!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：行李丢了——赶紧留下一份索赔单！ / Easy：只打包一个精简行李箱——轻装出行！"
+      "zh_note": "Strict：行李丢了——赶紧留下一份索赔单！ / Easy：只打包一个精简行李箱——轻装出行！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Pack a <u><b>sing</b></u>(le) <u><b>lea</b></u>(n) suitcase—light luggage!",
+          "plain": "Pack a single lean suitcase—light luggage!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>Sing</b></u> (glad)<u><b>ly</b></u> as you roll your luggage!",
+          "plain": "Sing gladly as you roll your luggage!"
+        },
+        {
+          "label": "Classic",
+          "html": "Pack heavy travel luggage: <u><b>sing</b></u> happily, roll (easi)<u><b>ly</b></u>!",
+          "plain": "Pack heavy travel luggage: sing happily, roll easily!"
+        }
+      ]
     },
     {
       "id": "DAILY365-116",
@@ -2587,7 +3632,14 @@
         "plain": "Is this key yours?"
       },
       "same_as_strict": true,
-      "zh_note": "这把钥匙是你的吗？"
+      "zh_note": "这把钥匙是你的吗？",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Your</b></u> <u><b>shi</b></u>(rt) pocket holds the key!",
+          "plain": "Your shirt pocket holds the key!"
+        }
+      ]
     },
     {
       "id": "DAILY365-117",
@@ -2609,7 +3661,14 @@
         "plain": "Breakfast—open jaw, oats on the spoon!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：吃早餐——伸出手，燕麦装盘啦！ / Easy：吃早餐——张开嘴，燕麦舀上勺！"
+      "zh_note": "Strict：吃早餐——伸出手，燕麦装盘啦！ / Easy：吃早餐——张开嘴，燕麦舀上勺！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Breakfast—open <u><b>jaw</b></u>, (oa)<u><b>ts on</b></u> the spoon!",
+          "plain": "Breakfast—open jaw, oats on the spoon!"
+        }
+      ]
     },
     {
       "id": "DAILY365-118",
@@ -2631,7 +3690,19 @@
         "plain": "Towel for your mouth—hygiene comes first!"
       },
       "same_as_strict": true,
-      "zh_note": "擦嘴的毛巾——卫生排第一位！"
+      "zh_note": "擦嘴的毛巾——卫生排第一位！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A fluffy <u><b>mou</b></u>(se)-print towel dries your <u><b>jean</b></u>(s)!",
+          "plain": "A fluffy mouse-print towel dries your jeans!"
+        },
+        {
+          "label": "Classic",
+          "html": "Wipe your <u><b>mou</b></u>(th) and wet <u><b>jean</b></u>(s) with a bath towel!",
+          "plain": "Wipe your mouth and wet jeans with a bath towel!"
+        }
+      ]
     },
     {
       "id": "DAILY365-119",
@@ -2653,7 +3724,24 @@
         "plain": "Hot water—pour the swaying kettle carefully!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：热水——往淋浴这边倒点热水暖暖身！ / Easy：热水——小心倒出晃荡着的水壶里的热水！"
+      "zh_note": "Strict：热水——往淋浴这边倒点热水暖暖身！ / Easy：热水——小心倒出晃荡着的水壶里的热水！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "Hot water—(pou)<u><b>r the</b></u> <u><b>sway</b></u>(ing) kettle carefully!",
+          "plain": "Hot water—pour the swaying kettle carefully!"
+        },
+        {
+          "label": "Classic",
+          "html": "(Pou)<u><b>r the</b></u> hot water as steam <u><b>sway</b></u>(s)!",
+          "plain": "Pour the hot water as steam sways!"
+        },
+        {
+          "label": "Classic",
+          "html": "Hot water <u><b>ru</b></u>(sh)—watch the steam <u><b>sway</b></u>!",
+          "plain": "Hot water rush—watch the steam sway!"
+        }
+      ]
     },
     {
       "id": "DAILY365-120",
@@ -2675,7 +3763,24 @@
         "plain": "Joe, coming to save me? Help!"
       },
       "same_as_strict": false,
-      "zh_note": "Strict：天哪——大喊救命，快来救我！ / Easy：乔，你是来救我的吗？救命啊！"
+      "zh_note": "Strict：天哪——大喊救命，快来救我！ / Easy：乔，你是来救我的吗？救命啊！",
+      "alts": [
+        {
+          "label": "Easy",
+          "html": "<u><b>Joe</b></u>, (co)<u><b>ming</b></u> to save me? Help!",
+          "plain": "Joe, coming to save me? Help!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>Gee, oh</b></u>!&quot; (screa)<u><b>ming</b></u> loudly, &quot;Save me!&quot;",
+          "plain": "&quot;Gee, oh!&quot; screaming loudly, &quot;Save me!&quot;"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>Gee oh</b></u>!&quot; I yelled, &quot;Help is (co)<u><b>ming</b></u>—save me!&quot;",
+          "plain": "&quot;Gee oh!&quot; I yelled, &quot;Help is coming—save me!&quot;"
+        }
+      ]
     },
     {
       "id": "DAILY365-121",
@@ -2697,7 +3802,14 @@
         "plain": "Twist that jar—you got this!"
       },
       "same_as_strict": true,
-      "zh_note": "用力拧开那个罐子——加油，你能行！"
+      "zh_note": "用力拧开那个罐子——加油，你能行！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Fill the gas <u><b>ja</b></u>(r)—<u><b>you</b></u> got this, come on!",
+          "plain": "Fill the gas jar—you got this, come on!"
+        }
+      ]
     },
     {
       "id": "DAILY365-122",
@@ -2719,7 +3831,19 @@
         "plain": "See awesome scenery—watch your step!"
       },
       "same_as_strict": true,
-      "zh_note": "看绝美风景时——小心脚下！"
+      "zh_note": "看绝美风景时——小心脚下！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Be careful—<u><b>see aw</b></u>(ful) danger <u><b>seen</b></u> ahead!",
+          "plain": "Be careful—see awful danger seen ahead!"
+        },
+        {
+          "label": "Classic",
+          "html": "Be careful—<u><b>see ou</b></u>(t) ahead, danger <u><b>seen</b></u>!",
+          "plain": "Be careful—see out ahead, danger seen!"
+        }
+      ]
     },
     {
       "id": "DAILY365-123",
@@ -2807,7 +3931,14 @@
         "plain": "No boost, you won't lug it—I'm good!"
       },
       "same_as_strict": true,
-      "zh_note": "不用帮忙，不用你拎这个——我自己行！"
+      "zh_note": "不用帮忙，不用你拎这个——我自己行！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“No <u><b>boo, young lu</b></u>(v)—no need to pay, I'm all good!”",
+          "plain": "“No boo, young luv—no need to pay, I'm all good!”"
+        }
+      ]
     },
     {
       "id": "DAILY365-127",
@@ -2873,7 +4004,14 @@
         "plain": "At work, her lunch makes me hungry!"
       },
       "same_as_strict": true,
-      "zh_note": "上班时，她的午饭把我馋饿了！"
+      "zh_note": "上班时，她的午饭把我馋饿了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, uh—lu</b></u>(nch)time yet?” Stomach growling because I'm so hungry!",
+          "plain": "“Whoa, uh—lunchtime yet?” Stomach growling because I'm so hungry!"
+        }
+      ]
     },
     {
       "id": "DAILY365-130",
@@ -2917,7 +4055,14 @@
         "plain": "So cold—zip tight, lungs love warmth!"
       },
       "same_as_strict": true,
-      "zh_note": "太冷了——拉紧拉链，肺就需要暖和！"
+      "zh_note": "太冷了——拉紧拉链，肺就需要暖和！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Shivering in a <u><b>tie, lung lu</b></u>(ngs) freezing—it's way too cold out here!",
+          "plain": "Shivering in a tie, lung lungs freezing—it's way too cold out here!"
+        }
+      ]
     },
     {
       "id": "DAILY365-132",
@@ -2983,7 +4128,14 @@
         "plain": "Dry work cup—glug down cold water!"
       },
       "same_as_strict": true,
-      "zh_note": "上班的杯子见底了——咕咚咕咚大口喝冷水，我渴了！"
+      "zh_note": "上班的杯子见底了——咕咚咕咚大口喝冷水，我渴了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, cu</b></u>(p), <u><b>lu</b></u>(v)!” Reaching for a water cup because I'm so thirsty!",
+          "plain": "“Whoa, cup, luv!” Reaching for a water cup because I'm so thirsty!"
+        }
+      ]
     },
     {
       "id": "DAILY365-135",
@@ -3049,7 +4201,14 @@
         "plain": "Looking tight—cool luxury style!"
       },
       "same_as_strict": true,
-      "zh_note": "太有型了——超酷的轻奢范儿，太酷了！"
+      "zh_note": "太有型了——超酷的轻奢范儿，太酷了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A neon <u><b>tie—coo</b></u>(l), <u><b>lu</b></u>(v)! Wearing shades at night, that's so cool!",
+          "plain": "A neon tie—cool, luv! Wearing shades at night, that's so cool!"
+        }
+      ]
     },
     {
       "id": "DAILY365-138",
@@ -3071,7 +4230,14 @@
         "plain": "She's leading high above every rival!"
       },
       "same_as_strict": true,
-      "zh_note": "她遥遥领先所有对手——真厉害！"
+      "zh_note": "她遥遥领先所有对手——真厉害！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Bruce <u><b>Lee</b></u>(&#x27;s) <u><b>hi</b></u>(gh) kick is truly awesome!",
+          "plain": "Bruce Lee&#x27;s high kick is truly awesome!"
+        }
+      ]
     },
     {
       "id": "DAILY365-139",
@@ -3159,7 +4325,19 @@
         "plain": "Fun puzzle—you piece the clues together!"
       },
       "same_as_strict": true,
-      "zh_note": "好玩的谜题——把线索一块块拼起来，真有意思！"
+      "zh_note": "好玩的谜题——把线索一块块拼起来，真有意思！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Yo, ea</b></u>(sy) <u><b>s</b></u>(tory)!” Listening to a gripping tale—how interesting!",
+          "plain": "“Yo, easy story!” Listening to a gripping tale—how interesting!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>You</b></u> smile—<u><b>ea</b></u>(sy), (ye)<u><b>s</b></u>, so interesting!",
+          "plain": "You smile—easy, yes, so interesting!"
+        }
+      ]
     },
     {
       "id": "DAILY365-143",
@@ -3181,7 +4359,14 @@
         "plain": "Quiet down, travelers—our stop is next!"
       },
       "same_as_strict": true,
-      "zh_note": "旅客们安静点——下一站就是我们，快到了！"
+      "zh_note": "旅客们安静点——下一站就是我们，快到了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Qui</b></u>(te) <u><b>dow</b></u>(n) the hill, <u><b>lu</b></u>(v)—the station is right ahead, we're almost there!”",
+          "plain": "“Quite down the hill, luv—the station is right ahead, we're almost there!”"
+        }
+      ]
     },
     {
       "id": "DAILY365-144",
@@ -3203,7 +4388,19 @@
         "plain": "Man, you won't rush this meal!"
       },
       "same_as_strict": true,
-      "zh_note": "伙计，这顿饭你可别急着吃——慢用！"
+      "zh_note": "伙计，这顿饭你可别急着吃——慢用！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Enjoy your meal—<u><b>man</b></u>, <u><b>y</b>(ou)<b> won&#x27;</b></u>(t) rush dinner!",
+          "plain": "Enjoy your meal—man, you won&#x27;t rush dinner!"
+        },
+        {
+          "label": "Classic",
+          "html": "Enjoy your meal: <u><b>mon</b></u>(arch) feast, <u><b>y</b>(ou)<b> won&#x27;</b></u>(t) rush!",
+          "plain": "Enjoy your meal: monarch feast, you won&#x27;t rush!"
+        }
+      ]
     },
     {
       "id": "DAILY365-145",
@@ -3291,7 +4488,14 @@
         "plain": "You may mention it—not happening!"
       },
       "same_as_strict": true,
-      "zh_note": "你提了也没用——没门！"
+      "zh_note": "你提了也没用——没门！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "No way—<u><b>may</b></u> ask twice, but <u><b>men</b></u> say no!",
+          "plain": "No way—may ask twice, but men say no!"
+        }
+      ]
     },
     {
       "id": "DAILY365-149",
@@ -3335,7 +4539,19 @@
         "plain": "Rest in those chairs—let's sing, friends worked hard!"
       },
       "same_as_strict": true,
-      "zh_note": "坐椅子上歇歇吧——咱们唱起来，朋友们辛苦了！"
+      "zh_note": "坐椅子上歇歇吧——咱们唱起来，朋友们辛苦了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Please have a seat—(le)<u><b>t&#x27;s sing</b></u> and chat, <u><b>zoo</b>(m)<b>er</b></u>, take the sofa!",
+          "plain": "Please have a seat—let&#x27;s sing and chat, zoomer, take the sofa!"
+        },
+        {
+          "label": "Classic",
+          "html": "Please sit: (le)<u><b>t&#x27;s sing</b></u> and relax, <u><b>zoo</b>(m)<b>er</b></u>!",
+          "plain": "Please sit: let&#x27;s sing and relax, zoomer!"
+        }
+      ]
     },
     {
       "id": "DAILY365-151",
@@ -3357,7 +4573,19 @@
         "plain": "Door's open—let's sing, jeans and all!"
       },
       "same_as_strict": true,
-      "zh_note": "门开着呢——不用换衣服，直接进来一起唱吧！"
+      "zh_note": "门开着呢——不用换衣服，直接进来一起唱吧！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Please come in—(le)<u><b>t&#x27;s sing</b></u>, step inside in comfy <u><b>jean</b></u>(s)!",
+          "plain": "Please come in—let&#x27;s sing, step inside in comfy jeans!"
+        },
+        {
+          "label": "Classic",
+          "html": "Please come in: (le)<u><b>t&#x27;s sing</b></u> welcome, <u><b>Jean</b></u>!",
+          "plain": "Please come in: let&#x27;s sing welcome, Jean!"
+        }
+      ]
     },
     {
       "id": "DAILY365-152",
@@ -3379,7 +4607,14 @@
         "plain": "Goodnight, man—roads open all the way home!"
       },
       "same_as_strict": true,
-      "zh_note": "晚安伙计——一路顺畅慢走回家！"
+      "zh_note": "晚安伙计——一路顺畅慢走回家！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Walk slowly, <u><b>mon</b></u>(itor) your steps—(frien)<u><b>ds</b> <b>o</b></u>(pen) the door!",
+          "plain": "Walk slowly, monitor your steps—friends open the door!"
+        }
+      ]
     },
     {
       "id": "DAILY365-153",
@@ -3423,7 +4658,14 @@
         "plain": "Out of time—man, sluggish traffic crawls!"
       },
       "same_as_strict": true,
-      "zh_note": "没时间了——伙计，龟速车流磨磨蹭蹭，太慢了！"
+      "zh_note": "没时间了——伙计，龟速车流磨磨蹭蹭，太慢了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“Put on your <u><b>tie, man—lu</b></u>(ck)ily we left early, you're moving way too slow!”",
+          "plain": "“Put on your tie, man—luckily we left early, you're moving way too slow!”"
+        }
+      ]
     },
     {
       "id": "DAILY365-155",
@@ -3599,7 +4841,14 @@
         "plain": "When's our session? Must dash home first!"
       },
       "same_as_strict": true,
-      "zh_note": "咱们的课/会议什么时候？我得先赶回家一趟！"
+      "zh_note": "咱们的课/会议什么时候？我得先赶回家一趟！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "When? <u><b>Shun</b></u> the <u><b>mu</b>(g)</u>, (fi)<u><b>sh</b></u> <u><b>ho</b>(ld)</u> clocks!",
+          "plain": "When? Shun the mug, fish hold clocks!"
+        }
+      ]
     },
     {
       "id": "DAILY365-163",
@@ -3621,7 +4870,14 @@
         "plain": "Why this way? Action multiplies the risk!"
       },
       "same_as_strict": true,
-      "zh_note": "干嘛要这样？这么干风险成倍增加——为什么？"
+      "zh_note": "干嘛要这样？这么干风险成倍增加——为什么？",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Why ask? No <u><b>way</b></u> to <u><b>shun</b></u> this <u><b>mu</b>(g)</u>!",
+          "plain": "Why ask? No way to shun this mug!"
+        }
+      ]
     },
     {
       "id": "DAILY365-164",
@@ -3709,7 +4965,14 @@
         "plain": "Good word framing—I buy your idea!"
       },
       "same_as_strict": true,
-      "zh_note": "这话说得透彻——你的想法我买账，我明白！"
+      "zh_note": "这话说得透彻——你的想法我买账，我明白！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, ming</b></u>(le) <u><b>buy</b></u>!” Now I understand why everyone mingles at the sale!",
+          "plain": "“Whoa, mingle buy!” Now I understand why everyone mingles at the sale!"
+        }
+      ]
     },
     {
       "id": "DAILY365-168",
@@ -3797,7 +5060,14 @@
         "plain": "Easy, man—manage life at your own pace!"
       },
       "same_as_strict": true,
-      "zh_note": "放松点伙计，按自己的节奏慢慢过日子——慢慢来！"
+      "zh_note": "放松点伙计，按自己的节奏慢慢过日子——慢慢来！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Man, man, lie</b></u> back in the hammock and take your time!”",
+          "plain": "“Man, man, lie back in the hammock and take your time!”"
+        }
+      ]
     },
     {
       "id": "DAILY365-172",
@@ -3841,7 +5111,14 @@
         "plain": "I'm tired—nonstop blunders on this brutal test!"
       },
       "same_as_strict": true,
-      "zh_note": "累麻了——这魔鬼考试接连出错，太难了！"
+      "zh_note": "累麻了——这魔鬼考试接连出错，太难了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“This <u><b>tie—non-lu</b></u>(cky) knot!” Struggling to tie a necktie because it's way too hard!",
+          "plain": "“This tie—non-lucky knot!” Struggling to tie a necktie because it's way too hard!"
+        }
+      ]
     },
     {
       "id": "DAILY365-174",
@@ -3907,7 +5184,14 @@
         "plain": "Missed the tight cut—see our glum faces!"
       },
       "same_as_strict": true,
-      "zh_note": "差一点点没过入围线——看大家一脸沮丧，太可惜了！"
+      "zh_note": "差一点点没过入围线——看大家一脸沮丧，太可惜了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Coffee spilling on your best <u><b>tie—cu</b></u>(p) <u><b>see</b></u>(ms) <u><b>lu</b></u>(ck)less! What a pity!",
+          "plain": "Coffee spilling on your best tie—cup seems luckless! What a pity!"
+        }
+      ]
     },
     {
       "id": "DAILY365-177",
@@ -3973,7 +5257,24 @@
         "plain": "Grab a beer, no curtsy needed among friends!"
       },
       "same_as_strict": true,
-      "zh_note": "自己拿瓶啤酒，朋友之间别客气！"
+      "zh_note": "自己拿瓶啤酒，朋友之间别客气！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“Go ahead, <u><b>bake a chee</b></u>(se) pie in my kitchen—make yourself at home!”",
+          "plain": "“Go ahead, bake a cheese pie in my kitchen—make yourself at home!”"
+        },
+        {
+          "label": "Classic",
+          "html": "You&#x27;re welcome—have a <u><b>beer</b></u>, grab a <u><b>cu</b></u>(p), (le)<u><b>t&#x27;s see</b></u>!",
+          "plain": "You&#x27;re welcome—have a beer, grab a cup, let&#x27;s see!"
+        },
+        {
+          "label": "Classic",
+          "html": "You&#x27;re welcome: warm (am)<u><b>bie</b></u>(nt) vibe, a <u><b>cu</b></u>(p), and <u><b>chee</b></u>(se)!",
+          "plain": "You&#x27;re welcome: warm ambient vibe, a cup, and cheese!"
+        }
+      ]
     },
     {
       "id": "DAILY365-180",
@@ -4017,7 +5318,14 @@
         "plain": "This dull movie may easily pass as a nap!"
       },
       "same_as_strict": true,
-      "zh_note": "这部无聊电影轻轻松松就能当催眠片——没意思！"
+      "zh_note": "这部无聊电影轻轻松松就能当催眠片——没意思！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "In <u><b>May, ea</b></u>(sy) <u><b>s</b></u>(leep) hits during a dull lecture—it's so boring!",
+          "plain": "In May, easy sleep hits during a dull lecture—it's so boring!"
+        }
+      ]
     },
     {
       "id": "DAILY365-182",
@@ -4039,7 +5347,14 @@
         "plain": "Genuine fireworks—what a bang of a win!"
       },
       "same_as_strict": true,
-      "zh_note": "真正的烟花庆典——多漂亮的一场大胜，真棒！"
+      "zh_note": "真正的烟花庆典——多漂亮的一场大胜，真棒！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Gen</b></u>(uinely) <u><b>bang</b></u>(ing) skill—truly awesome!",
+          "plain": "Genuinely banging skill—truly awesome!"
+        }
+      ]
     },
     {
       "id": "DAILY365-183",
@@ -4083,7 +5398,19 @@
         "plain": "Warm bow—safe journey won't wear you out!"
       },
       "same_as_strict": true,
-      "zh_note": "温暖致意——祝一路平安不累着，多保重！"
+      "zh_note": "温暖致意——祝一路平安不累着，多保重！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Take care—a parting <u><b>bow</b></u>, a caring <u><b>drone</b></u> checks you&#x27;re well!",
+          "plain": "Take care—a parting bow, a caring drone checks you&#x27;re well!"
+        },
+        {
+          "label": "Classic",
+          "html": "Take care—a parting <u><b>bow</b></u>, a caring <u><b>drone</b></u> watches!",
+          "plain": "Take care—a parting bow, a caring drone watches!"
+        }
+      ]
     },
     {
       "id": "DAILY365-185",
@@ -4171,7 +5498,14 @@
         "plain": "My world feels a hundred percent—how wonderful!"
       },
       "same_as_strict": true,
-      "zh_note": "我的世界百分百顺心——我很好！"
+      "zh_note": "我的世界百分百顺心——我很好！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, hen, how</b></u>” happy the prize hen clucks—I'm feeling very good!",
+          "plain": "“Whoa, hen, how” happy the prize hen clucks—I'm feeling very good!"
+        }
+      ]
     },
     {
       "id": "DAILY365-189",
@@ -4215,7 +5549,19 @@
         "plain": "Total migraine—even my tongue aches!"
       },
       "same_as_strict": true,
-      "zh_note": "剧烈偏头痛，连舌头都跟着发酸——头疼！"
+      "zh_note": "剧烈偏头痛，连舌头都跟着发酸——头疼！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Head to <u><b>toe</b></u>, even my <u><b>tongue</b></u> throbs with a headache!",
+          "plain": "Head to toe, even my tongue throbs with a headache!"
+        },
+        {
+          "label": "Classic",
+          "html": "Head to <u><b>toe</b></u>, my <u><b>tongue</b></u> throbs—headache!",
+          "plain": "Head to toe, my tongue throbs—headache!"
+        }
+      ]
     },
     {
       "id": "DAILY365-191",
@@ -4325,7 +5671,14 @@
         "plain": "Left work keys—walk along, blush in total embarrassment!"
       },
       "same_as_strict": true,
-      "zh_note": "忘带办公室钥匙了——一路走着尴尬到脸红，我忘了！"
+      "zh_note": "忘带办公室钥匙了——一路走着尴尬到脸红，我忘了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, wan</b></u>(t) <u><b>lu</b></u>(nch)? Oops, I totally forgot my wallet!”",
+          "plain": "“Whoa, want lunch? Oops, I totally forgot my wallet!”"
+        }
+      ]
     },
     {
       "id": "DAILY365-196",
@@ -4391,7 +5744,14 @@
         "plain": "Too ideal—a bang-up show, plus standing ovation!"
       },
       "same_as_strict": true,
-      "zh_note": "太理想了——炸裂演出外加全场起立鼓掌，太棒了！"
+      "zh_note": "太理想了——炸裂演出外加全场起立鼓掌，太棒了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Tie, bong, lu</b></u>(v)—striking the victory gong in a bow tie, that's amazing!",
+          "plain": "Tie, bong, luv—striking the victory gong in a bow tie, that's amazing!"
+        }
+      ]
     },
     {
       "id": "DAILY365-199",
@@ -4523,7 +5883,14 @@
         "plain": "Don't be yelling—done! Seen worse, we're fine!"
       },
       "same_as_strict": true,
-      "zh_note": "别急得乱叫——搞定了！更糟的都见过，没事的（别担心）！"
+      "zh_note": "别急得乱叫——搞定了！更糟的都见过，没事的（别担心）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“By the <u><b>bay, Don—seen</b></u> calmer seas? The storm passed, don't worry!”",
+          "plain": "“By the bay, Don—seen calmer seas? The storm passed, don't worry!”"
+        }
+      ]
     },
     {
       "id": "DAILY365-205",
@@ -4567,7 +5934,24 @@
         "plain": "How long, Joe? Boom—not since January!"
       },
       "same_as_strict": true,
-      "zh_note": "老兄 Joe，多久没见了？一晃眼——从一月到现在都没见！"
+      "zh_note": "老兄 Joe，多久没见了？一晃眼——从一月到现在都没见！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>How, Joe? Boo, Jen!</b></u>” jumping out to surprise old friends—long time no see!",
+          "plain": "“How, Joe? Boo, Jen!” jumping out to surprise old friends—long time no see!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>How</b></u> long, <u><b>Joe</b></u>! <u><b>Boo</b></u> to distance—<u><b>gee, an</b></u> old friend, long time no see!",
+          "plain": "How long, Joe! Boo to distance—gee, an old friend, long time no see!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>How</b></u> long, <u><b>gee, oh</b></u>!&quot; <u><b>Boo</b></u> distance—<u><b>gee, en</b></u>(ter), long time no see!",
+          "plain": "&quot;How long, gee, oh!&quot; Boo distance—gee, enter, long time no see!"
+        }
+      ]
     },
     {
       "id": "DAILY365-207",
@@ -4633,7 +6017,14 @@
         "plain": "Leaving the hallway, I told the janitor, \"See you later!\""
       },
       "same_as_strict": true,
-      "zh_note": "离开走廊时，我对门卫说：“回头见！”"
+      "zh_note": "离开走廊时，我对门卫说：“回头见！”",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Turning back “<u><b>way, toe—Jen</b></u>!” waving over your shoulder—see you later!",
+          "plain": "Turning back “way, toe—Jen!” waving over your shoulder—see you later!"
+        }
+      ]
     },
     {
       "id": "DAILY365-210",
@@ -4853,7 +6244,14 @@
         "plain": "Don't woo me—less worry either way!"
       },
       "same_as_strict": true,
-      "zh_note": "别费心讨好我——无论怎样都少点烦恼，无所谓！"
+      "zh_note": "别费心讨好我——无论怎样都少点烦恼，无所谓！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Don&#x27;t care—<u><b>woo</b></u>! Any pick is <u><b>sure</b></u> fine either <u><b>way</b></u>!",
+          "plain": "Don&#x27;t care—woo! Any pick is sure fine either way!"
+        }
+      ]
     },
     {
       "id": "DAILY365-220",
@@ -4875,7 +6273,19 @@
         "plain": "Sure, leader—you do way better summing that up!"
       },
       "same_as_strict": true,
-      "zh_note": "没错，领导——你总结得比我好多了（说得对）！"
+      "zh_note": "没错，领导——你总结得比我好多了（说得对）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Well said—<u><b>sure</b></u>, right (or)<u><b>der</b></u>, you <u><b>do way</b></u> better!",
+          "plain": "Well said—sure, right order, you do way better!"
+        },
+        {
+          "label": "Classic",
+          "html": "Well said—<u><b>sure</b></u>, <u><b>duh</b></u>, you <u><b>do way</b></u> better, you're right!",
+          "plain": "Well said—sure, duh, you do way better, you're right!"
+        }
+      ]
     },
     {
       "id": "DAILY365-221",
@@ -5007,7 +6417,24 @@
         "plain": "Right tone, easy choice—I'm totally on board!"
       },
       "same_as_strict": true,
-      "zh_note": "语气投机、毫不犹豫——我完全同意！"
+      "zh_note": "语气投机、毫不犹豫——我完全同意！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "A warm <u><b>tone</b></u>—<u><b>ea</b></u>(sy) to agree!",
+          "plain": "A warm tone—easy to agree!"
+        },
+        {
+          "label": "Classic",
+          "html": "Our <u><b>tone</b></u> <u><b>ea</b></u>(sily) matches—we agree!",
+          "plain": "Our tone easily matches—we agree!"
+        },
+        {
+          "label": "Classic",
+          "html": "Signed consent form: <u><b>tone</b></u> agrees, <u><b>ea</b></u>(sy) approval!",
+          "plain": "Signed consent form: tone agrees, easy approval!"
+        }
+      ]
     },
     {
       "id": "DAILY365-227",
@@ -5029,7 +6456,19 @@
         "plain": "Hold your boos—each ding might flip the game!"
       },
       "same_as_strict": true,
-      "zh_note": "先别急着嘘——每次叮声都可能逆转局势，不一定呢！"
+      "zh_note": "先别急着嘘——每次叮声都可能逆转局势，不一定呢！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Not necessarily—say <u><b>boo</b></u> to guessing; not <u><b>ea</b></u>(sy) to hear a final <u><b>ding</b></u> before the facts are in!",
+          "plain": "Not necessarily—say boo to guessing; not easy to hear a final ding before the facts are in!"
+        },
+        {
+          "label": "Classic",
+          "html": "Not necessarily: <u><b>boo</b></u> guessing—not <u><b>ea</b></u>(sy) calling a final <u><b>ding</b></u>!",
+          "plain": "Not necessarily: boo guessing—not easy calling a final ding!"
+        }
+      ]
     },
     {
       "id": "DAILY365-228",
@@ -5073,7 +6512,14 @@
         "plain": "Charge ahead, boost speed—a doer is nearly done!"
       },
       "same_as_strict": true,
-      "zh_note": "冲在前面提提速——实干派差不多干完了！"
+      "zh_note": "冲在前面提提速——实干派差不多干完了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Skip the <u><b>cha</b></u>(rge)—no <u><b>boo</b></u>(s), every <u><b>doer</b></u> agrees it&#x27;s about the same!",
+          "plain": "Skip the charge—no boos, every doer agrees it&#x27;s about the same!"
+        }
+      ]
     },
     {
       "id": "DAILY365-230",
@@ -5139,7 +6585,24 @@
         "plain": "Burnt hands, ow—my gown is ruined!"
       },
       "same_as_strict": true,
-      "zh_note": "烫到手了哎哟——礼服全毁了，糟糕！"
+      "zh_note": "烫到手了哎哟——礼服全毁了，糟糕！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "(Ki)<u><b>ds ou</b></u>(t) in <u><b>gow</b></u>(ns)? That ended poorly!",
+          "plain": "Kids out in gowns? That ended poorly!"
+        },
+        {
+          "label": "Classic",
+          "html": "What an awful mess—my <u><b>jow</b></u>(l) drops at this torn <u><b>gow</b></u>(n)!",
+          "plain": "What an awful mess—my jowl drops at this torn gown!"
+        },
+        {
+          "label": "Classic",
+          "html": "What terrible rainy storm weather—<u><b>jow</b></u>(l) frowns, wet <u><b>gow</b></u>(n)!",
+          "plain": "What terrible rainy storm weather—jowl frowns, wet gown!"
+        }
+      ]
     },
     {
       "id": "DAILY365-233",
@@ -5271,7 +6734,14 @@
         "plain": "Too ideal—in May, lush roses bloom!"
       },
       "same_as_strict": true,
-      "zh_note": "太完美了——五月繁茂的玫瑰盛开（太美了）！"
+      "zh_note": "太完美了——五月繁茂的玫瑰盛开（太美了）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Tie, May, lu</b></u>(v)—spring blossoms in May look so beautiful!",
+          "plain": "Tie, May, luv—spring blossoms in May look so beautiful!"
+        }
+      ]
     },
     {
       "id": "DAILY365-239",
@@ -5293,7 +6763,14 @@
         "plain": "You're my world—I need you forever!"
       },
       "same_as_strict": true,
-      "zh_note": "你就是我的全世界——我永远需要你（我爱你）！"
+      "zh_note": "你就是我的全世界——我永远需要你（我爱你）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, I nee</b></u>(d) you forever—I love you!”",
+          "plain": "“Whoa, I need you forever—I love you!”"
+        }
+      ]
     },
     {
       "id": "DAILY365-240",
@@ -5359,7 +6836,14 @@
         "plain": "Pure confusion—we must bond and find a way!"
       },
       "same_as_strict": true,
-      "zh_note": "彻底懵了——我们必须齐心协力想出办法（怎么办）！"
+      "zh_note": "彻底懵了——我们必须齐心协力想出办法（怎么办）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“Stay <u><b>Zen, ma—ban</b></u> panic!” calming down while figuring out what to do.",
+          "plain": "“Stay Zen, ma—ban panic!” calming down while figuring out what to do."
+        }
+      ]
     },
     {
       "id": "DAILY365-243",
@@ -5381,7 +6865,19 @@
         "plain": "Depends on context—let's sing or stay cool along the way!"
       },
       "same_as_strict": true,
-      "zh_note": "得看具体场合——咱们一路上是放声唱还是保持淡定（看情况）！"
+      "zh_note": "得看具体场合——咱们一路上是放声唱还是保持淡定（看情况）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "It depends—we <u><b>can</b></u> decide later: (le)<u><b>t&#x27;s sing</b></u> if sunny, or stay <u><b>qu</b>(iet)<b> </b>(al)<b>ong</b></u> home if it rains!",
+          "plain": "It depends—we can decide later: let&#x27;s sing if sunny, or stay quiet along home if it rains!"
+        },
+        {
+          "label": "Classic",
+          "html": "It depends: weigh <u><b>con</b></u>(s)—(le)<u><b>t&#x27;s sing</b></u>, or check rain <u><b>quan</b></u>(tity)!",
+          "plain": "It depends: weigh cons—let&#x27;s sing, or check rain quantity!"
+        }
+      ]
     },
     {
       "id": "DAILY365-244",
@@ -5711,7 +7207,14 @@
         "plain": "Easy blue skies—ping me on arrival!"
       },
       "same_as_strict": true,
-      "zh_note": "一路晴空万里——落地发个消息报平安（一路平安）！"
+      "zh_note": "一路晴空万里——落地发个消息报平安（一路平安）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>E-Lou, ping on</b></u> arrival!” Text me when you land—wishing you safe travels!",
+          "plain": "“E-Lou, ping on arrival!” Text me when you land—wishing you safe travels!"
+        }
+      ]
     },
     {
       "id": "DAILY365-259",
@@ -5777,7 +7280,19 @@
         "plain": "Check the ingredients—let's eye the menu and order!"
       },
       "same_as_strict": true,
-      "zh_note": "看看食材配料——咱们一起挑挑菜单点菜吧！"
+      "zh_note": "看看食材配料——咱们一起挑挑菜单点菜吧！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "At <u><b>the en</b></u>(d), (i)<u><b>t&#x27;s I</b></u> who order dishes!",
+          "plain": "At the end, it&#x27;s I who order dishes!"
+        },
+        {
+          "label": "Classic",
+          "html": "Order dishes by (ingre)<u><b>dien</b></u>(t), plus hot <u><b>chai</b></u>!",
+          "plain": "Order dishes by ingredient, plus hot chai!"
+        }
+      ]
     },
     {
       "id": "DAILY365-262",
@@ -5821,7 +7336,14 @@
         "plain": "O-lips It's easy—no ice bobbing in my tea!"
       },
       "same_as_strict": true,
-      "zh_note": "很简单——我这杯茶里不要浮着冰块（去冰）！"
+      "zh_note": "很简单——我这杯茶里不要浮着冰块（去冰）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "(O-lips) <u><b>Chee</b></u>(se) warms up—I want my drink with no <u><b>bing</b></u> ice!",
+          "plain": "O-lips Cheese warms up—I want my drink with no bing ice!"
+        }
+      ]
     },
     {
       "id": "DAILY365-264",
@@ -5865,7 +7387,14 @@
         "plain": "How her fresh tea hits the spot!"
       },
       "same_as_strict": true,
-      "zh_note": "她泡的新鲜热茶喝着太爽口了（好喝）！"
+      "zh_note": "她泡的新鲜热茶喝着太爽口了（好喝）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>How</b></u> delicious <u><b>her</b></u> drink tastes!",
+          "plain": "How delicious her drink tastes!"
+        }
+      ]
     },
     {
       "id": "DAILY365-266",
@@ -5975,7 +7504,14 @@
         "plain": "Hear that sound? Scan the mark to pay!"
       },
       "same_as_strict": true,
-      "zh_note": "听到那声提示音了吗？扫一下这个码付款（扫码）！"
+      "zh_note": "听到那声提示音了吗？扫一下这个码付款（扫码）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Beep <u><b>sou</b></u>(nd)—<u><b>Ma</b></u> scans the QR code!",
+          "plain": "Beep sound—Ma scans the QR code!"
+        }
+      ]
     },
     {
       "id": "DAILY365-271",
@@ -6261,7 +7797,14 @@
         "plain": "Pass those billboards—roads open up straight ahead!"
       },
       "same_as_strict": true,
-      "zh_note": "开过那些广告牌——前方大路笔直敞开（直走）！"
+      "zh_note": "开过那些广告牌——前方大路笔直敞开（直走）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Walk straight (forwa)<u><b>rds</b></u>, <u><b>Zo</b></u>(e)!",
+          "plain": "Walk straight forwards, Zoe!"
+        }
+      ]
     },
     {
       "id": "DAILY365-284",
@@ -6283,7 +7826,14 @@
         "plain": "Let's choose faraway spots and hit the road!"
       },
       "same_as_strict": true,
-      "zh_note": "挑些远方的好去处，咱们上路吧（出发）！"
+      "zh_note": "挑些远方的好去处，咱们上路吧（出发）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Choo</b></u>(se) <u><b>fa</b></u>(r) lands and set off!",
+          "plain": "Choose far lands and set off!"
+        }
+      ]
     },
     {
       "id": "DAILY365-285",
@@ -6305,7 +7855,19 @@
         "plain": "Rush along, chuck your bags in—hop in!"
       },
       "same_as_strict": true,
-      "zh_note": "快点过来，把包甩进来——上车！"
+      "zh_note": "快点过来，把包甩进来——上车！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Sh</b>(uffle)<b> </b>(al)<b>ong</b></u> to get on the (tea)<u><b>cher</b></u>(&#x27;s) bus!",
+          "plain": "Shuffle along to get on the teacher&#x27;s bus!"
+        },
+        {
+          "label": "Classic",
+          "html": "Sing a <u><b>song</b></u>, get on—hear it <u><b>chu</b></u>(g)!",
+          "plain": "Sing a song, get on—hear it chug!"
+        }
+      ]
     },
     {
       "id": "DAILY365-286",
@@ -6657,7 +8219,14 @@
         "plain": "Baristas shout, grabbing light-ice cups!"
       },
       "same_as_strict": true,
-      "zh_note": "咖啡师喊单，手脚麻利地抓起少冰饮品！"
+      "zh_note": "咖啡师喊单，手脚麻利地抓起少冰饮品！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Shou</b></u>(t) out &#x27;less ice&#x27; so fewer <u><b>bing</b></u> cubes clink!",
+          "plain": "Shout out &#x27;less ice&#x27; so fewer bing cubes clink!"
+        }
+      ]
     },
     {
       "id": "DAILY365-302",
@@ -6679,7 +8248,14 @@
         "plain": "Spice level's too high—lobster flushes my cheeks!"
       },
       "same_as_strict": true,
-      "zh_note": "辣度太高了——这份辣龙虾吃得我满脸通红（太辣了）！"
+      "zh_note": "辣度太高了——这份辣龙虾吃得我满脸通红（太辣了）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Loosening my <u><b>tie—la-la</b></u>! My tongue is singing from chili that's way too spicy!",
+          "plain": "Loosening my tie—la-la! My tongue is singing from chili that's way too spicy!"
+        }
+      ]
     },
     {
       "id": "DAILY365-303",
@@ -6767,7 +8343,14 @@
         "plain": "Kind doormen swing the front door wide open!"
       },
       "same_as_strict": true,
-      "zh_note": "热心的门卫把大门敞开（开门）！"
+      "zh_note": "热心的门卫把大门敞开（开门）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Open the door—a <u><b>ki</b></u>(nd) host welcomes <u><b>men</b></u>!",
+          "plain": "Open the door—a kind host welcomes men!"
+        }
+      ]
     },
     {
       "id": "DAILY365-307",
@@ -6789,7 +8372,19 @@
         "plain": "In the shower, I see suds, ow! Soap's in my eyes!"
       },
       "same_as_strict": true,
-      "zh_note": "洗澡时满眼肥皂泡，哎哟！进眼睛里了（洗澡）！"
+      "zh_note": "洗澡时满眼肥皂泡，哎哟！进眼睛里了（洗澡）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>See</b></u> steam rise—(han)<u><b>ds</b> <b>ou</b></u>(t) for soap in the shower!",
+          "plain": "See steam rise—hands out for soap in the shower!"
+        },
+        {
+          "label": "Classic",
+          "html": "Warm bubble bath: <u><b>see</b></u> soap suds wash away <u><b>jow</b></u>(l) dirt!",
+          "plain": "Warm bubble bath: see soap suds wash away jowl dirt!"
+        }
+      ]
     },
     {
       "id": "DAILY365-308",
@@ -6811,7 +8406,14 @@
         "plain": "Zero ingredients—why cook? My takeout app is open!"
       },
       "same_as_strict": true,
-      "zh_note": "家里啥食材都没了——还做什么饭？我的外卖软件已经打开了（点外卖）！"
+      "zh_note": "家里啥食材都没了——还做什么饭？我的外卖软件已经打开了（点外卖）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Pick (ingre)<u><b>dien</b></u>(ts) online—<u><b>why</b></u> cook? Order <u><b>my</b></u> takeout!",
+          "plain": "Pick ingredients online—why cook? Order my takeout!"
+        }
+      ]
     },
     {
       "id": "DAILY365-309",
@@ -6833,7 +8435,19 @@
         "plain": "Busy hands work, fan humming, as I cook dinner!"
       },
       "same_as_strict": true,
-      "zh_note": "双手麻利翻炒，油烟机嗡嗡转着——正在做饭呢！"
+      "zh_note": "双手麻利翻炒，油烟机嗡嗡转着——正在做饭呢！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "The <u><b>zoo</b>(m)<b>er</b></u> is <u><b>fon</b></u>(d) of cooking dinner!",
+          "plain": "The zoomer is fond of cooking dinner!"
+        },
+        {
+          "label": "Classic",
+          "html": "Wash (han)<u><b>ds</b>, <b>wa</b></u>(rm) the pan—I'm <u><b>fon</b></u>(d) of how you cook!",
+          "plain": "Wash hands, warm the pan—I'm fond of how you cook!"
+        }
+      ]
     },
     {
       "id": "DAILY365-310",
@@ -6877,7 +8491,19 @@
         "plain": "My kind of one-liner—you'll see outrageous pranks make everyone laugh!"
       },
       "same_as_strict": true,
-      "zh_note": "正合我胃口的幽默段子——夸张恶作剧逗乐大伙儿（开玩笑）！"
+      "zh_note": "正合我胃口的幽默段子——夸张恶作剧逗乐大伙儿（开玩笑）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Just kidding—<u><b>ki</b></u>(nd) tease, <u><b>one</b></u> joke, <u><b>see awe</b></u>(some) laughs!",
+          "plain": "Just kidding—kind tease, one joke, see awesome laughs!"
+        },
+        {
+          "label": "Classic",
+          "html": "Just kidding—<u><b>ki</b></u>(nd) prank, <u><b>one</b></u> joke to <u><b>see ou</b></u>(t) laughs!",
+          "plain": "Just kidding—kind prank, one joke to see out laughs!"
+        }
+      ]
     },
     {
       "id": "DAILY365-312",
@@ -7097,7 +8723,19 @@
         "plain": "Guard one door, men—keep it shut!"
       },
       "same_as_strict": true,
-      "zh_note": "伙计们守好那扇门——把它关紧（关门）！"
+      "zh_note": "伙计们守好那扇门——把它关紧（关门）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "The <u><b>g</b>(uard)<b> wan</b></u>(ts) the <u><b>men</b></u> to close the gate!",
+          "plain": "The guard wants the men to close the gate!"
+        },
+        {
+          "label": "Classic",
+          "html": "<u><b>G</b>(o)<b> on</b></u> home—the shop is closed on <u><b>Mon</b></u>(day)!",
+          "plain": "Go on home—the shop is closed on Monday!"
+        }
+      ]
     },
     {
       "id": "DAILY365-322",
@@ -7119,7 +8757,14 @@
         "plain": "Be kind—I can't dunk in the dark! Lights on!"
       },
       "same_as_strict": true,
-      "zh_note": "行行好——摸黑我可扣不了篮！快开灯！"
+      "zh_note": "行行好——摸黑我可扣不了篮！快开灯！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Be <u><b>ki</b></u>(nd) and turn on the lamp—<u><b>dun</b></u>(k) darkness away!",
+          "plain": "Be kind and turn on the lamp—dunk darkness away!"
+        }
+      ]
     },
     {
       "id": "DAILY365-323",
@@ -7141,7 +8786,14 @@
         "plain": "See each food stain? Time to do the laundry!"
       },
       "same_as_strict": true,
-      "zh_note": "看到每处食物污渍了吗？该洗衣服了！"
+      "zh_note": "看到每处食物污渍了吗？该洗衣服了！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Do laundry—<u><b>see</b></u> suds give an <u><b>ea</b></u>(sy) rinse to <u><b>foo</b></u>(d) stains!",
+          "plain": "Do laundry—see suds give an easy rinse to food stains!"
+        }
+      ]
     },
     {
       "id": "DAILY365-324",
@@ -7163,7 +8815,14 @@
         "plain": "I see one last dirty bowl—wash it!"
       },
       "same_as_strict": true,
-      "zh_note": "我看到最后一个脏碗——把它洗了（洗碗）！"
+      "zh_note": "我看到最后一个脏碗——把它洗了（洗碗）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Wash dishes—<u><b>see</b></u> greasy plates and scrub every <u><b>one</b></u>!",
+          "plain": "Wash dishes—see greasy plates and scrub every one!"
+        }
+      ]
     },
     {
       "id": "DAILY365-325",
@@ -7185,7 +8844,14 @@
         "plain": "Enter the password, men—lock the front door!"
       },
       "same_as_strict": true,
-      "zh_note": "伙计们输好密码——把大门锁上（锁门）！"
+      "zh_note": "伙计们输好密码——把大门锁上（锁门）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Lock the door—bolt it <u><b>sure</b></u> to keep <u><b>men</b></u> out!",
+          "plain": "Lock the door—bolt it sure to keep men out!"
+        }
+      ]
     },
     {
       "id": "DAILY365-326",
@@ -7295,7 +8961,24 @@
         "plain": "Barefoot on sand—boots off for a sunset stroll!"
       },
       "same_as_strict": true,
-      "zh_note": "光脚踩在沙滩上——脱掉靴子来场日落散步！"
+      "zh_note": "光脚踩在沙滩上——脱掉靴子来场日落散步！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Take a walk with <u><b>sun</b></u> on your face in comfy <u><b>boo</b></u>(ts)!",
+          "plain": "Take a walk with sun on your face in comfy boots!"
+        },
+        {
+          "label": "Classic",
+          "html": "Take a walk in <u><b>sun</b></u> wearing comfy <u><b>boo</b></u>(ts)!",
+          "plain": "Take a walk in sun wearing comfy boots!"
+        },
+        {
+          "label": "Classic",
+          "html": "Take an evening park stroll—<u><b>sun</b></u> sets, <u><b>boo</b></u>(ts) calm!",
+          "plain": "Take an evening park stroll—sun sets, boots calm!"
+        }
+      ]
     },
     {
       "id": "DAILY365-331",
@@ -7339,7 +9022,14 @@
         "plain": "Over a beer, brush off that jeer—easy does it!"
       },
       "same_as_strict": true,
-      "zh_note": "喝杯啤酒，别把那句嘲讽放心里——放轻松（别介意）！"
+      "zh_note": "喝杯啤酒，别把那句嘲讽放心里——放轻松（别介意）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Sip <u><b>beer</b></u>, no <u><b>jeer</b></u>—<u><b>ea</b></u>(sy) laugh, no offense!",
+          "plain": "Sip beer, no jeer—easy laugh, no offense!"
+        }
+      ]
     },
     {
       "id": "DAILY365-333",
@@ -7383,7 +9073,14 @@
         "plain": "No boost will cut it—that next rung is impossible!"
       },
       "same_as_strict": true,
-      "zh_note": "再怎么助推也不够——那下一级台阶根本不可能够到！"
+      "zh_note": "再怎么助推也不够——那下一级台阶根本不可能够到！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Nothing is truly impossible—<u><b>boo</b></u>, <u><b>cu</b></u>(p), <u><b>nun</b></u> quits!",
+          "plain": "Nothing is truly impossible—boo, cup, nun quits!"
+        }
+      ]
     },
     {
       "id": "DAILY365-335",
@@ -7405,7 +9102,14 @@
         "plain": "The shift's begun—follow me to work the line!"
       },
       "same_as_strict": true,
-      "zh_note": "轮班开始了——跟我去流水线开工（跟我来）！"
+      "zh_note": "轮班开始了——跟我去流水线开工（跟我来）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "No starter <u><b>gun—whoa, lie</b></u>(s) aside, just follow me to the exit!",
+          "plain": "No starter gun—whoa, lies aside, just follow me to the exit!"
+        }
+      ]
     },
     {
       "id": "DAILY365-336",
@@ -7581,7 +9285,14 @@
         "plain": "Don't be shy—time for young friends to sunbathe!"
       },
       "same_as_strict": true,
-      "zh_note": "别害羞——是时候和年轻朋友们一起晒太阳啦！"
+      "zh_note": "别害羞——是时候和年轻朋友们一起晒太阳啦！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Sunbathe—stay <u><b>shy</b></u> of shade, no <u><b>tie</b></u>, enjoy the <u><b>young</b></u> sun!",
+          "plain": "Sunbathe—stay shy of shade, no tie, enjoy the young sun!"
+        }
+      ]
     },
     {
       "id": "DAILY365-344",
@@ -7625,7 +9336,19 @@
         "plain": "January gym session—time to work out!"
       },
       "same_as_strict": true,
-      "zh_note": "一月健身房打卡课——开工锻炼（健身）！"
+      "zh_note": "一月健身房打卡课——开工锻炼（健身）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Gee, an</b></u> intense workout (ses)<u><b>sion</b></u>!",
+          "plain": "Gee, an intense workout session!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>Gee, en</b></u>(ter) the gym!&quot; Never <u><b>shun</b></u> fitness!",
+          "plain": "&quot;Gee, enter the gym!&quot; Never shun fitness!"
+        }
+      ]
     },
     {
       "id": "DAILY365-346",
@@ -7647,7 +9370,19 @@
         "plain": "I see a church ahead—my stop, getting off!"
       },
       "same_as_strict": true,
-      "zh_note": "我看见前头那座教堂了——到站了，下车！"
+      "zh_note": "我看见前头那座教堂了——到站了，下车！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "I <u><b>see a</b></u> stop—get off the (tea)<u><b>cher</b></u>(&#x27;s) bus!",
+          "plain": "I see a stop—get off the teacher&#x27;s bus!"
+        },
+        {
+          "label": "Classic",
+          "html": "&quot;<u><b>See ya</b></u>,&quot; <u><b>chu</b></u>(m)—getting off the bus!",
+          "plain": "&quot;See ya,&quot; chum—getting off the bus!"
+        }
+      ]
     },
     {
       "id": "DAILY365-347",
@@ -7691,7 +9426,19 @@
         "plain": "My turn! People out front are buying tickets fast!"
       },
       "same_as_strict": true,
-      "zh_note": "轮到我了！前头大家买票手速飞快（买票）！"
+      "zh_note": "轮到我了！前头大家买票手速飞快（买票）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Buy <u><b>my</b></u> ticket—watch it <u><b>pee</b>(k) <b>ou</b></u>(t) of the machine!",
+          "plain": "Buy my ticket—watch it peek out of the machine!"
+        },
+        {
+          "label": "Classic",
+          "html": "Buy <u><b>my</b></u> ticket—pops like a <u><b>pea</b> <b>ou</b></u>(t)!",
+          "plain": "Buy my ticket—pops like a pea out!"
+        }
+      ]
     },
     {
       "id": "DAILY365-349",
@@ -7713,7 +9460,14 @@
         "plain": "Gee, quite a deal to ship this package overnight!"
       },
       "same_as_strict": true,
-      "zh_note": "天哪，连夜寄这个快递价钱真划算（寄快递）！"
+      "zh_note": "天哪，连夜寄这个快递价钱真划算（寄快递）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "<u><b>Gee</b></u>, send a package in <u><b>qui</b></u>(te) a <u><b>dee</b></u>(p) box!",
+          "plain": "Gee, send a package in quite a deep box!"
+        }
+      ]
     },
     {
       "id": "DAILY365-350",
@@ -7867,7 +9621,14 @@
         "plain": "On the dot, swipe your card to clock in!"
       },
       "same_as_strict": true,
-      "zh_note": "准点整，刷一下工牌打卡上班（打卡）！"
+      "zh_note": "准点整，刷一下工牌打卡上班（打卡）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Check in—<u><b>do</b></u>(t) the map and punch your <u><b>ca</b></u>(rd)!",
+          "plain": "Check in—dot the map and punch your card!"
+        }
+      ]
     },
     {
       "id": "DAILY365-357",
@@ -7933,7 +9694,14 @@
         "plain": "True to my word—I'm downstairs for lunch!"
       },
       "same_as_strict": true,
-      "zh_note": "说到做到——我已经到楼下吃午饭啦（我到了）！"
+      "zh_note": "说到做到——我已经到楼下吃午饭啦（我到了）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "“<u><b>Whoa, dow</b></u>(n) goes the <u><b>lu</b></u>(ggage)!” Dropping your suitcase at the hotel—I've arrived!",
+          "plain": "“Whoa, down goes the luggage!” Dropping your suitcase at the hotel—I've arrived!"
+        }
+      ]
     },
     {
       "id": "DAILY365-360",
@@ -8043,7 +9811,14 @@
         "plain": "A warm ping on holidays—may you see peace plus pure joy!"
       },
       "same_as_strict": true,
-      "zh_note": "佳节发条暖心问候——愿你收获平安与纯粹喜乐（平安喜乐）！"
+      "zh_note": "佳节发条暖心问候——愿你收获平安与纯粹喜乐（平安喜乐）！",
+      "alts": [
+        {
+          "label": "Classic",
+          "html": "Peace and joy—calm <u><b>ping</b></u> <u><b>on</b></u> arrival, <u><b>see</b></u> pure <u><b>lo</b></u>(ve)!",
+          "plain": "Peace and joy—calm ping on arrival, see pure love!"
+        }
+      ]
     },
     {
       "id": "DAILY365-365",

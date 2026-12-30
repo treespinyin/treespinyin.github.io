@@ -760,8 +760,42 @@
       elWmSenses.innerHTML = '';
     }
 
-    if (trickRaw) {
-      elWmTrick.innerHTML = formatMnemonicHtml(trickRaw);
+    // Build list of primary + alternate memory hints (if any)
+    const hintList = [];
+    const seenHintKeys = new Set();
+    const pushHint = (label, raw) => {
+      const s = String(raw || '').trim();
+      if (!s) return;
+      const k = s.replace(/<[^>]+>/g, '').trim().toLowerCase();
+      if (!k || seenHintKeys.has(k)) return;
+      seenHintKeys.add(k);
+      hintList.push({ label, raw: s });
+    };
+    if (trickRaw) pushHint('Main', trickRaw);
+    if (hit && hit.strict && hit.strict.html) pushHint('Strict', hit.strict.html);
+    if (hit && hit.easy && hit.easy.html) pushHint('Easy', hit.easy.html);
+    if (hit && Array.isArray(hit.alts)) {
+      hit.alts.forEach((a) => pushHint(a.label || 'Alt', a.html || a.plain || ''));
+    }
+
+    if (hintList.length > 0) {
+      let curHintIdx = 0;
+      const renderTrickBox = () => {
+        const cur = hintList[curHintIdx];
+        const switchHtml = hintList.length > 1
+          ? `<div style="margin-top:8px;display:flex;align-items:center;justify-content:flex-end;"><button type="button" class="wm-alt-hint-btn" style="border:1px solid #cbd5e1;background:#ffffff;color:#166534;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;cursor:pointer;">💡 Hint ${curHintIdx + 1}/${hintList.length} ⇄</button></div>`
+          : '';
+        elWmTrick.innerHTML = `${formatMnemonicHtml(cur.raw)}${switchHtml}`;
+        const swBtn = elWmTrick.querySelector('.wm-alt-hint-btn');
+        if (swBtn) {
+          swBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            curHintIdx = (curHintIdx + 1) % hintList.length;
+            renderTrickBox();
+          });
+        }
+      };
+      renderTrickBox();
       elWmTrick.style.display = 'none';
       if (elWmToggleTrickBtn) {
         elWmToggleTrickBtn.style.display = 'inline-flex';
@@ -769,7 +803,7 @@
         const mhLbl = (window.TreesSiteNav && typeof window.TreesSiteNav.getLang === 'function')
           ? (window.TreesSiteNav.getLang() === 'zh-CN' ? '参考记忆' : (window.TreesSiteNav.getLang() === 'zh-TW' ? '參考記憶' : 'Memory Hint'))
           : 'Memory Hint';
-        elWmToggleTrickBtn.textContent = `💡 ${mhLbl} ▾`;
+        elWmToggleTrickBtn.textContent = hintList.length > 1 ? `💡 ${mhLbl} (${hintList.length}) ▾` : `💡 ${mhLbl} ▾`;
       }
     } else {
       elWmTrick.innerHTML = '';
