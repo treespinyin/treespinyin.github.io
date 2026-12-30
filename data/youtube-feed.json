@@ -1,15 +1,21 @@
 {
   "channel_id": "UCP4hwf2HxtAgRvm_rhcglkw",
   "channel_title": "Trees Pinyin - Easy Mandarin",
-  "updated_at": "2026-12-26T02:13:25Z",
-  "count": 31,
+  "updated_at": "2026-12-29T16:22:32Z",
+  "count": 32,
   "categories": {
+    "Daily & Holidays": 6,
     "Start Here": 4,
-    "Daily & Holidays": 5,
     "Kids & Stories": 6,
     "Memory & Vocab": 16
   },
   "videos": [
+    {
+      "id": "r5VADC-Tp0A",
+      "title": "How to memorize 'hello' in Chinese?",
+      "published": "2026-12-28T23:09:51+00:00",
+      "category": "Daily & Holidays"
+    },
     {
       "id": "BFElYrIf1KE",
       "title": "Master Trees Pinyin in 60 Seconds",
