@@ -1102,12 +1102,19 @@
     }
     .dp-hint-body u { text-decoration-color: #16a34a; text-underline-offset: 2px; color: #14532d; }
 
-    /* Right Column: Unified Site-Wide Character Accordion (1st expanded, others collapsed) */
+    /* Right Column: Clean Visual Character Showcase (Direct Hint + Origin + Top-Right Pager) */
     .dp-right {
       display: flex;
       flex-direction: column;
       gap: 8px;
       min-width: 0;
+    }
+    .dp-right-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 0 2px;
     }
     .dp-right-title {
       font-size: 11.5px;
@@ -1115,59 +1122,46 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: #475569;
-      margin: 0 0 2px 2px;
+      margin: 0;
+    }
+    .dp-char-pager {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .dp-cp-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+    .dp-cp-btn:hover { background: #e8f5e9; border-color: #16a34a; color: #14532d; }
+    .dp-cp-info {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #166534;
+      min-width: 34px;
+      text-align: center;
     }
     .dp-char-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
-    /* Collapsed single-line character row */
-    .dp-char-collapsed {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: #f9fdf9;
-      border: 1px solid #d5e8d9;
-      border-radius: 12px;
-      padding: 8px 12px;
-      cursor: pointer;
-      text-align: left;
-      transition: background 0.12s, border-color 0.12s;
-    }
-    .dp-char-collapsed:hover { background: #effaf2; border-color: #22c55e; }
-    .dp-cc-left {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      flex-wrap: wrap;
-      min-width: 0;
-    }
-    .dp-cc-hz { font-size: 18px; font-weight: 800; color: #0f172a; }
-    .dp-cc-tp { font-size: 14.5px; font-weight: 900; font-style: italic; color: #15803d; }
-    .dp-cc-py { font-size: 12px; color: #64748b; }
-    .dp-cc-en { font-size: 12.5px; font-weight: 600; color: #334155; }
-    .dp-cc-right {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      color: #15803d;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    /* Expanded Unified Site-Wide Character Card (mirrors /dialogues/ & global popup) */
     .dp-uc-card {
       background: #ffffff;
-      border: 1.5px solid #86efac;
+      border: 1.5px solid #cde5d2;
       border-radius: 14px;
       padding: 13px 14px;
-      box-shadow: 0 3px 12px rgba(21, 128, 61, 0.07);
+      box-shadow: 0 3px 12px rgba(21, 128, 61, 0.06);
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
       min-width: 0;
     }
     .dp-uc-hdr {
@@ -1176,13 +1170,13 @@
       gap: 10px;
     }
     .dp-uc-spk-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       border: 1px solid #bbf7d0;
       background: #f0fdf4;
       color: #15803d;
-      font-size: 18px;
+      font-size: 17px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1195,24 +1189,15 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
     .dp-uc-row1 {
       display: flex;
-      align-items: center;
-      gap: 7px;
+      align-items: baseline;
+      gap: 8px;
       flex-wrap: wrap;
     }
-    .dp-uc-en { font-size: 16px; font-weight: 800; color: #0f172a; line-height: 1.25; }
-    .dp-uc-brand-pill {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #15803d;
-      background: #e8f7ec;
-      border: 1px solid #bbf7d0;
-      border-radius: 999px;
-      padding: 1px 8px;
-    }
+    .dp-uc-en { font-size: 15.5px; font-weight: 800; color: #0f172a; line-height: 1.25; }
     .dp-uc-row2 {
       display: flex;
       align-items: center;
@@ -1232,7 +1217,7 @@
       color: #1f3d28;
       border-radius: 999px;
       padding: 2px 8px;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -1242,58 +1227,20 @@
       color: #475569;
       font-weight: 600;
     }
-    .dp-uc-std strong { font-size: 15px; color: #0f172a; }
-    .dp-uc-mouth-tip {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 12px;
-      line-height: 1.45;
-      color: #166534;
-    }
-    .dp-uc-toggles {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .dp-uc-toggle-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border: 1px solid #bbf7d0;
-      background: #f8fcf9;
-      color: #166534;
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: background 0.12s, border-color 0.12s, color 0.12s;
-    }
-    .dp-uc-toggle-btn:hover { background: #dcfce7; border-color: #16a34a; }
-    .dp-uc-toggle-btn.open {
-      background: #166534;
-      border-color: #166534;
-      color: #ffffff;
-    }
-    .dp-uc-drawer {
-      display: none;
+    .dp-uc-std strong { font-size: 16px; color: #0f172a; }
+    .dp-uc-hint-box {
       background: #f9fdf9;
-      border: 1px solid #d5e8d9;
+      border: 1px dashed #86efac;
       border-radius: 10px;
-      padding: 9px 11px;
+      padding: 8px 11px;
       font-size: 13.5px;
-      line-height: 1.5;
+      line-height: 1.48;
       color: #1e293b;
     }
-    .dp-uc-drawer.open { display: block; }
-    .dp-uc-drawer u { text-decoration-color: #16a34a; text-underline-offset: 2px; color: #14532d; }
-    .dp-uc-origin-drawer {
-      display: none;
+    .dp-uc-hint-box u { text-decoration-color: #16a34a; text-underline-offset: 2px; color: #14532d; }
+    .dp-uc-origin-box {
+      display: block;
     }
-    .dp-uc-origin-drawer.open { display: block; }
 
     @media (max-width: 860px) {
       .dp-layout { grid-template-columns: 1fr; }
@@ -1643,7 +1590,14 @@
             <div style="color:#64748b;font-size:14px;">Loading today's phrase…</div>
           </div>
           <div class="dp-right">
-            <div class="dp-right-title">🧩 Character Breakdown · Tone Anchors &amp; Etymology</div>
+            <div class="dp-right-hdr">
+              <div class="dp-right-title">🧩 Character Breakdown</div>
+              <div class="dp-char-pager" id="dpCharPager">
+                <button type="button" class="dp-cp-btn" id="dpCharPrevBtn" title="Previous character">←</button>
+                <span class="dp-cp-info" id="dpCharPageInfo">1 / 1</span>
+                <button type="button" class="dp-cp-btn" id="dpCharNextBtn" title="Next character">→</button>
+              </div>
+            </div>
             <div class="dp-char-list" id="dpRightList"></div>
           </div>
         </div>
@@ -1978,6 +1932,9 @@
       const todayBtn = document.getElementById('dpTodayBtn');
       const nextBtn = document.getElementById('dpNextBtn');
       const randBtn = document.getElementById('dpRandBtn');
+      const charPrevBtn = document.getElementById('dpCharPrevBtn');
+      const charNextBtn = document.getElementById('dpCharNextBtn');
+      const charPageInfo = document.getElementById('dpCharPageInfo');
       if (!section || !leftEl || !rightEl) return;
 
       const HAS_ZH = /[\u4e00-\u9fff]/;
@@ -1988,11 +1945,10 @@
       let toneChains = null;
       let curDay = 1;
       let curHintIdx = 0;
-      let expandedCharIdx = 0; // Only 1st char expanded by default; others collapsed!
-      let openCharHint = false; // Collapsed until user clicks Memory Hint
-      let openCharOrigin = false; // Collapsed until user clicks Origin
-      let openCharTone = false; // Collapsed until user clicks Tone badge
+      let activeCharIdx = 0;
+      let openCharTone = false;
       let curCharHintIdx = 0;
+      let originRenderSeq = 0;
 
       function escHtml(s) {
         return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -2141,6 +2097,23 @@
         }
       }
 
+      function pickInitialOriginCharIdx(item) {
+        const simpChars = Array.from((item && item.hanzi) || '').filter((c) => HAS_ZH.test(c));
+        if (!simpChars.length) return Promise.resolve(0);
+        if (!window.TreesEtymology || typeof window.TreesEtymology.ensureIndex !== 'function') {
+          return Promise.resolve(0);
+        }
+        return window.TreesEtymology.ensureIndex().then((idxMap) => {
+          if (idxMap && typeof idxMap.has === 'function') {
+            for (let i = 0; i < simpChars.length; i++) {
+              const ch = simpChars[i];
+              if (idxMap.has(ch) || idxMap.has(toSimp(ch))) return i;
+            }
+          }
+          return 0;
+        }).catch(() => 0);
+      }
+
       function renderCurrent() {
         if (!dailyItems.length) return;
         const item = dailyItems.find((x) => x.day === curDay) || dailyItems[0];
@@ -2149,10 +2122,12 @@
         const mode = getScriptMode();
         const simpChars = Array.from(item.hanzi || '').filter((c) => HAS_ZH.test(c));
         const tradChars = Array.from(item.hanzi_trad || toTrad(item.hanzi || '')).filter((c) => HAS_ZH.test(c));
-        if (expandedCharIdx >= simpChars.length) expandedCharIdx = 0;
+        if (!simpChars.length) return;
+        if (activeCharIdx < 0 || activeCharIdx >= simpChars.length) activeCharIdx = 0;
 
         const dayStr = String(item.day).padStart(3, '0');
         if (dayPill) dayPill.textContent = `Day #${dayStr} / ${dailyItems.length}`;
+        if (charPageInfo) charPageInfo.textContent = `${activeCharIdx + 1} / ${simpChars.length}`;
 
         const hints = getHints(item);
         const safeIdx = curHintIdx % Math.max(1, hints.length);
@@ -2161,14 +2136,13 @@
           ? `<button type="button" class="dp-hint-switch" id="dpHintSwitchBtn">💡 ${safeIdx + 1}/${hints.length} ⇄</button>`
           : '';
 
-        // Interactive per-character Hanzi buttons on left (clicking focuses right accordion + speaks)
         let zhIdxCounter = 0;
         const rawDispStr = mode === 'simp' ? (item.hanzi || '') : (item.hanzi_trad || toTrad(item.hanzi || ''));
         const hzInteractiveHtml = Array.from(rawDispStr).map((ch) => {
           if (!HAS_ZH.test(ch)) return `<span>${escHtml(ch)}</span>`;
           const myIdx = zhIdxCounter++;
-          const isAct = myIdx === expandedCharIdx;
-          return `<button type="button" class="dp-hz-char-btn${isAct ? ' active' : ''}" data-focus-idx="${myIdx}" title="Click to inspect & hear ${escHtml(ch)}">${escHtml(ch)}</button>`;
+          const isAct = myIdx === activeCharIdx;
+          return `<button type="button" class="dp-hz-char-btn${isAct ? ' active' : ''}" data-focus-idx="${myIdx}" title="Click to view & hear ${escHtml(ch)}">${escHtml(ch)}</button>`;
         }).join('');
 
         leftEl.innerHTML = `
@@ -2198,7 +2172,6 @@
             </div>` : ''}
         `;
 
-        // Make English words/phrases on the left clickable via TreesWordLookup
         const dpEnEl = document.getElementById('dpEnLine');
         if (dpEnEl && window.TreesWordLookup && typeof window.TreesWordLookup.enhanceEnglishContainer === 'function') {
           window.TreesWordLookup.enhanceEnglishContainer(dpEnEl, true);
@@ -2224,10 +2197,8 @@
             const idx = Number(btn.dataset.focusIdx);
             const targetCh = simpChars[idx];
             if (targetCh) speakZh(targetCh, false);
-            if (expandedCharIdx !== idx) {
-              expandedCharIdx = idx;
-              openCharHint = false;
-              openCharOrigin = false;
+            if (activeCharIdx !== idx) {
+              activeCharIdx = idx;
               openCharTone = false;
               curCharHintIdx = 0;
               renderCurrent();
@@ -2235,82 +2206,57 @@
           });
         });
 
-        // Build right-column accordion: ONLY expandedCharIdx (default 0 = 1st char) is expanded!
+        // Right column: single clean character showcase with direct Memory Hint + direct Origin evolution
         const pyTokens = String(item.pinyin || '').trim().split(/\s+/).filter(Boolean);
         const tpTokens = String(item.trees_pinyin || '').trim().split(/\s+/).filter(Boolean);
         const toneTokens = String(item.tones || '').split(',').map((t) => t.trim()).filter(Boolean);
 
-        rightEl.innerHTML = simpChars.map((ch, idx) => {
-          const dispCh = mode === 'simp' ? ch : (tradChars[idx] || toTrad(ch));
-          const info = compileSingleChar(ch);
-          const charTp = tpTokens[idx] || info.tp || '';
-          const charPy = pyTokens[idx] || info.py || '';
-          const rawTone = toneTokens[idx];
-          const toneNum = (rawTone && TONE_NUM_MAP[rawTone]) ? TONE_NUM_MAP[rawTone] : info.toneNum;
+        const ch = simpChars[activeCharIdx];
+        const dispCh = mode === 'simp' ? ch : (tradChars[activeCharIdx] || toTrad(ch));
+        const info = compileSingleChar(ch);
+        const charTp = tpTokens[activeCharIdx] || info.tp || '';
+        const charPy = pyTokens[activeCharIdx] || info.py || '';
+        const rawTone = toneTokens[activeCharIdx];
+        const toneNum = (rawTone && TONE_NUM_MAP[rawTone]) ? TONE_NUM_MAP[rawTone] : info.toneNum;
 
-          if (idx !== expandedCharIdx) {
-            return `
-              <button type="button" class="dp-char-collapsed" data-expand-idx="${idx}" title="Click to expand ${escHtml(dispCh)}">
-                <span class="dp-cc-left">
-                  <span class="dp-cc-hz">${escHtml(dispCh)}</span>
-                  <span class="dp-cc-tp">${renderTpWithArrows(charTp)}</span>
-                  ${charPy ? `<span class="dp-cc-py">${escHtml(charPy)}</span>` : ''}
-                  ${info.en ? `<span class="dp-cc-en">· ${escHtml(info.en)}</span>` : ''}
-                </span>
-                <span class="dp-cc-right">🔊 ▸</span>
-              </button>`;
-          }
+        const charHints = info.hints;
+        const activeCharHint = charHints[curCharHintIdx % Math.max(1, charHints.length)] || '';
+        const hintSwitchBtn = charHints.length > 1
+          ? `<div style="margin-top:5px;display:flex;justify-content:flex-end;"><button type="button" class="dp-hint-switch" id="dpCharHintSwitchBtn">💡 ${(curCharHintIdx % charHints.length) + 1}/${charHints.length} ⇄</button></div>`
+          : '';
 
-          const mouthTipHtml = buildMouthTipHtml(charTp);
-          const charHints = info.hints;
-          const activeCharHint = charHints[curCharHintIdx % Math.max(1, charHints.length)] || '';
-          const hintSwitchBtn = charHints.length > 1
-            ? `<div style="margin-top:6px;display:flex;justify-content:flex-end;"><button type="button" class="dp-hint-switch" id="dpCharHintSwitchBtn">💡 ${(curCharHintIdx % charHints.length) + 1}/${charHints.length} ⇄</button></div>`
-            : '';
-
-          return `
-            <div class="dp-uc-card" data-dp-expanded-char="${escHtml(ch)}">
-              <div class="dp-uc-hdr">
-                <button type="button" class="dp-uc-spk-box" data-uc-act="speak" data-ch="${escHtml(ch)}" title="Listen in Taiwan Mandarin">🔊</button>
-                <div class="dp-uc-meta">
-                  <div class="dp-uc-row1">
-                    <span class="dp-uc-en">${escHtml(info.en || dispCh)}</span>
-                    <span class="dp-uc-brand-pill">🌳 Trees Pinyin™</span>
-                  </div>
-                  <div class="dp-uc-row2">
-                    <span class="dp-uc-tp">${renderTpWithArrows(charTp)}</span>
-                    <button type="button" class="dp-uc-slow" data-uc-act="slow" data-ch="${escHtml(ch)}">🐢 0.75x</button>
-                    <span class="dp-uc-std">(<strong>${escHtml(dispCh)}</strong>${charPy ? ` · Standard: ${escHtml(charPy)}` : ''})</span>
-                    <button type="button" class="dp-tones-badge" data-uc-act="tone" title="Click for Tone Anchor Story">🎵 ${escHtml(toneNum)}</button>
-                  </div>
+        rightEl.innerHTML = `
+          <div class="dp-uc-card" data-dp-active-char="${escHtml(ch)}">
+            <div class="dp-uc-hdr">
+              <button type="button" class="dp-uc-spk-box" data-uc-act="speak" data-ch="${escHtml(ch)}" title="Listen in Taiwan Mandarin">🔊</button>
+              <div class="dp-uc-meta">
+                <div class="dp-uc-row1">
+                  <span class="dp-uc-en">${escHtml(info.en || dispCh)}</span>
+                </div>
+                <div class="dp-uc-row2">
+                  <span class="dp-uc-tp">${renderTpWithArrows(charTp)}</span>
+                  <button type="button" class="dp-uc-slow" data-uc-act="slow" data-ch="${escHtml(ch)}">🐢 0.75x</button>
+                  <span class="dp-uc-std">(<strong>${escHtml(dispCh)}</strong>${charPy ? ` · ${escHtml(charPy)}` : ''})</span>
+                  <button type="button" class="dp-tones-badge" data-uc-act="tone" title="Click for Tone Anchor Story">🎵 ${escHtml(toneNum)}</button>
                 </div>
               </div>
-              <div class="dp-tone-story-box${openCharTone ? ' open' : ''}" id="dpCharToneStory">${openCharTone ? buildToneStoryHtml(toneNum) : ''}</div>
-              ${mouthTipHtml ? `<div class="dp-uc-mouth-tip">${mouthTipHtml}</div>` : ''}
-              <div class="dp-uc-toggles">
-                ${charHints.length ? `<button type="button" class="dp-uc-toggle-btn${openCharHint ? ' open' : ''}" data-uc-act="toggle-hint">💡 Memory Hint ${openCharHint ? '▴' : '▾'}</button>` : ''}
-                <button type="button" class="dp-uc-toggle-btn${openCharOrigin ? ' open' : ''}" data-uc-act="toggle-origin" data-ch="${escHtml(ch)}">🏛️ Origin ${openCharOrigin ? '▴' : '▾'}</button>
-              </div>
-              ${charHints.length ? `<div class="dp-uc-drawer${openCharHint ? ' open' : ''}" id="dpCharHintDrawer">${activeCharHint}${hintSwitchBtn}</div>` : ''}
-              <div class="dp-uc-origin-drawer${openCharOrigin ? ' open' : ''}" id="dpCharOriginDrawer"></div>
-            </div>`;
-        }).join('');
+            </div>
+            <div class="dp-tone-story-box${openCharTone ? ' open' : ''}" id="dpCharToneStory">${openCharTone ? buildToneStoryHtml(toneNum) : ''}</div>
+            ${activeCharHint ? `<div class="dp-uc-hint-box" id="dpCharHintBox">💡 ${activeCharHint}${hintSwitchBtn}</div>` : ''}
+            <div class="dp-uc-origin-box" id="dpCharOriginBox"></div>
+          </div>`;
 
-        // If Origin drawer is currently toggled open, hydrate full TreesEtymology.renderAdultPanel
-        if (openCharOrigin) {
-          const originEl = document.getElementById('dpCharOriginDrawer');
-          const activeCh = simpChars[expandedCharIdx];
-          if (originEl && activeCh && window.TreesEtymology && typeof window.TreesEtymology.renderAdultPanel === 'function') {
-            originEl.innerHTML = '<div style="font-size:12.5px;color:#64748b;padding:6px 2px;">Loading character origin…</div>';
-            window.TreesEtymology.renderAdultPanel(originEl, activeCh, {
-              displayCharFn: (c) => (getScriptMode() === 'simp' ? toSimp(c) : toTrad(c)),
-              onSelectChar: (targetCh) => openPopupForChar(targetCh)
-            }).then((hasData) => {
-              if (!hasData) {
-                originEl.innerHTML = '<div style="font-size:12.5px;color:#64748b;padding:6px 2px;">No ancient etymology entry available for this character yet.</div>';
-              }
-            }).catch(() => {});
-          }
+        // Directly render character evolution / etymology showcase
+        const originEl = document.getElementById('dpCharOriginBox');
+        const mySeq = ++originRenderSeq;
+        if (originEl && ch && window.TreesEtymology && typeof window.TreesEtymology.renderAdultPanel === 'function') {
+          window.TreesEtymology.renderAdultPanel(originEl, ch, {
+            displayCharFn: (c) => (getScriptMode() === 'simp' ? toSimp(c) : toTrad(c)),
+            onSelectChar: (targetCh) => openPopupForChar(targetCh)
+          }).then((hasData) => {
+            if (mySeq !== originRenderSeq) return;
+            if (!hasData) originEl.style.display = 'none';
+          }).catch(() => {});
         }
 
         const charHintSw = document.getElementById('dpCharHintSwitchBtn');
@@ -2324,20 +2270,6 @@
       }
 
       rightEl.addEventListener('click', (ev) => {
-        const expRow = ev.target.closest('.dp-char-collapsed[data-expand-idx]');
-        if (expRow) {
-          const idx = Number(expRow.dataset.expandIdx);
-          const item = dailyItems.find((x) => x.day === curDay) || dailyItems[0];
-          const chars = Array.from((item && item.hanzi) || '').filter((c) => HAS_ZH.test(c));
-          if (chars[idx]) speakZh(chars[idx], false);
-          expandedCharIdx = idx;
-          openCharHint = false;
-          openCharOrigin = false;
-          openCharTone = false;
-          curCharHintIdx = 0;
-          renderCurrent();
-          return;
-        }
         const actBtn = ev.target.closest('[data-uc-act]');
         if (!actBtn) return;
         const act = actBtn.dataset.ucAct;
@@ -2348,24 +2280,35 @@
         } else if (act === 'tone') {
           openCharTone = !openCharTone;
           renderCurrent();
-        } else if (act === 'toggle-hint') {
-          openCharHint = !openCharHint;
-          renderCurrent();
-        } else if (act === 'toggle-origin') {
-          openCharOrigin = !openCharOrigin;
-          renderCurrent();
         }
       });
+
+      function stepChar(delta) {
+        const item = dailyItems.find((x) => x.day === curDay) || dailyItems[0];
+        if (!item) return;
+        const chars = Array.from(item.hanzi || '').filter((c) => HAS_ZH.test(c));
+        if (chars.length <= 1) return;
+        activeCharIdx = (activeCharIdx + delta + chars.length) % chars.length;
+        openCharTone = false;
+        curCharHintIdx = 0;
+        renderCurrent();
+      }
+
+      if (charPrevBtn) charPrevBtn.addEventListener('click', () => stepChar(-1));
+      if (charNextBtn) charNextBtn.addEventListener('click', () => stepChar(1));
 
       function resetDayState(nextDay) {
         curDay = nextDay;
         curHintIdx = 0;
-        expandedCharIdx = 0;
-        openCharHint = false;
-        openCharOrigin = false;
+        activeCharIdx = 0;
         openCharTone = false;
         curCharHintIdx = 0;
-        renderCurrent();
+        const item = dailyItems.find((x) => x.day === curDay) || dailyItems[0];
+        pickInitialOriginCharIdx(item).then((bestIdx) => {
+          if (curDay !== nextDay) return;
+          activeCharIdx = bestIdx;
+          renderCurrent();
+        });
       }
 
       if (prevBtn) prevBtn.addEventListener('click', () => {
@@ -2403,8 +2346,7 @@
         }
         if (d365 && Array.isArray(d365.items) && d365.items.length) {
           dailyItems = d365.items;
-          curDay = getDayOfYear();
-          renderCurrent();
+          resetDayState(getDayOfYear());
         }
       });
 
