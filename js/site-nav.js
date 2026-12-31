@@ -221,8 +221,97 @@
     return dict[l] || dict.en || '';
   }
 
+  function setupDraggableModalCards() {
+    if (document.getElementById('tpModalDragStyle')) return;
+    const st = document.createElement('style');
+    st.id = 'tpModalDragStyle';
+    st.textContent = `
+      #wordModal .modal-card, #detailModal .modal-card { cursor: grab; }
+      #wordModal .modal-card.tp-dragging, #detailModal .modal-card.tp-dragging { cursor: grabbing; user-select: none; }
+      #wordModal .wm-trick, #detailModal .detail-trick-box, #wordModal .tp-etym-panel, #detailModal .tp-etym-panel { cursor: text; }
+    `;
+    document.head.appendChild(st);
+
+    document.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      const t = e.target;
+      if (!t || !t.closest) return;
+      const card = t.closest('#wordModal .modal-card, #detailModal .modal-card');
+      if (!card) return;
+      if (t.closest('button, a, input, textarea, select, summary, label, [role="button"], .wm-trick, .detail-trick-box, .wm-tone-story, .tp-etym-panel')) {
+        return;
+      }
+
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const baseX = Number(card._tpDragX) || 0;
+      const baseY = Number(card._tpDragY) || 0;
+      const rect = card.getBoundingClientRect();
+      const origLeft = rect.left - baseX;
+      const origTop = rect.top - baseY;
+      let moved = false;
+
+      const onMove = (ev) => {
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        if (!moved && Math.hypot(dx, dy) < 4) return;
+        if (!moved) {
+          moved = true;
+          card.style.animation = 'none';
+          card.classList.add('tp-dragging');
+        }
+        ev.preventDefault();
+        const curW = card.offsetWidth || rect.width;
+        const curH = card.offsetHeight || rect.height;
+        const minX = 6 - origLeft;
+        const maxX = Math.max(minX, window.innerWidth - curW - 6 - origLeft);
+        const minY = 6 - origTop;
+        const maxY = Math.max(minY, window.innerHeight - Math.min(curH, 80) - origTop);
+        const nx = Math.max(minX, Math.min(maxX, baseX + dx));
+        const ny = Math.max(minY, Math.min(maxY, baseY + dy));
+        card._tpDragX = nx;
+        card._tpDragY = ny;
+        card.style.transform = `translate3d(${nx}px, ${ny}px, 0)`;
+      };
+
+      const onUp = () => {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        card.classList.remove('tp-dragging');
+        if (moved) {
+          const swallowClick = (ce) => {
+            ce.stopPropagation();
+            ce.preventDefault();
+            window.removeEventListener('click', swallowClick, true);
+          };
+          window.addEventListener('click', swallowClick, true);
+          setTimeout(() => window.removeEventListener('click', swallowClick, true), 80);
+        }
+      };
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    });
+
+    // Reset position back to center whenever the modal closes
+    document.querySelectorAll('#wordModal, #detailModal').forEach((backdrop) => {
+      const obs = new MutationObserver(() => {
+        if (!backdrop.classList.contains('open')) {
+          const card = backdrop.querySelector('.modal-card');
+          if (card) {
+            card._tpDragX = 0;
+            card._tpDragY = 0;
+            card.style.transform = '';
+          }
+        }
+      });
+      obs.observe(backdrop, { attributes: true, attributeFilter: ['class'] });
+    });
+  }
+
   function init() {
     setupStreamlinedNav();
+    setupDraggableModalCards();
     const sel = document.getElementById('tpGlobalLangSelect');
     const curLang = getLang();
     if (sel) {

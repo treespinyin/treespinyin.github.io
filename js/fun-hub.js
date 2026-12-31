@@ -1177,8 +1177,10 @@
         background: #ffffff; border: 2px solid #2e7d32; border-radius: 16px;
         box-shadow: 0 10px 30px rgba(0,0,0,0.18);
         padding: 11px 16px; display: none; align-items: center; justify-content: space-between; gap: 12px;
-        animation: tpSlideUp 0.18s ease-out;
+        animation: tpSlideUp 0.18s ease-out; cursor: grab;
       }
+      .tp-char-mnemonic-bar.tp-dragging { cursor: grabbing; user-select: none; }
+      .tp-char-mnemonic-bar .tp-drawer-box { cursor: text; }
       body.tp-studio-open .tp-char-mnemonic-bar {
         bottom: 68px; width: min(92vw, 560px);
         box-shadow: 0 12px 34px rgba(0,0,0,0.45);
@@ -1357,12 +1359,74 @@
     box.innerHTML = parts.join('');
   }
 
+  function enableFixedCardDrag(bar) {
+    if (!bar || bar._tpDragBound) return;
+    bar._tpDragBound = true;
+
+    bar.addEventListener('mousedown', (e) => {
+      if (e.button !== 0) return;
+      const t = e.target;
+      if (t && t.closest && t.closest('button, a, input, textarea, select, summary, label, [role="button"], .tp-drawer-box, .tp-etym-panel')) {
+        return;
+      }
+      const rect = bar.getBoundingClientRect();
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const initLeft = rect.left;
+      const initTop = rect.top;
+      let moved = false;
+
+      const onMove = (ev) => {
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        if (!moved && Math.hypot(dx, dy) < 4) return;
+        if (!moved) {
+          moved = true;
+          bar.style.animation = 'none';
+          bar.style.transform = 'none';
+          bar.style.bottom = 'auto';
+          bar.style.right = 'auto';
+          bar.style.left = `${initLeft}px`;
+          bar.style.top = `${initTop}px`;
+          bar.classList.add('tp-dragging');
+        }
+        ev.preventDefault();
+        const curRect = bar.getBoundingClientRect();
+        const maxLeft = Math.max(6, window.innerWidth - curRect.width - 6);
+        const maxTop = Math.max(6, window.innerHeight - Math.min(curRect.height, 72));
+        const nextLeft = Math.max(6, Math.min(maxLeft, initLeft + dx));
+        const nextTop = Math.max(6, Math.min(maxTop, initTop + dy));
+        bar.style.left = `${nextLeft}px`;
+        bar.style.top = `${nextTop}px`;
+      };
+
+      const onUp = () => {
+        window.removeEventListener('mousemove', onMove);
+        window.removeEventListener('mouseup', onUp);
+        bar.classList.remove('tp-dragging');
+        if (moved) {
+          const swallowClick = (ce) => {
+            ce.stopPropagation();
+            ce.preventDefault();
+            window.removeEventListener('click', swallowClick, true);
+          };
+          window.addEventListener('click', swallowClick, true);
+          setTimeout(() => window.removeEventListener('click', swallowClick, true), 80);
+        }
+      };
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('mouseup', onUp);
+    });
+  }
+
   function ensureBottomBarAndSubmitModal() {
     if (!document.getElementById('tpCharMnemonicBar')) {
       const bar = document.createElement('div');
       bar.id = 'tpCharMnemonicBar';
       bar.className = 'tp-char-mnemonic-bar no-print';
       document.body.appendChild(bar);
+      enableFixedCardDrag(bar);
 
       // Click outside the floating memory bar (or press Esc) to auto-close cleanly
       document.addEventListener('mousedown', (e) => {
