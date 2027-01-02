@@ -68,36 +68,12 @@
     return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
-  // 安全富文字渲染：全網統一（連續底線=單個漢字；<b> 亮綠+深綠底線；雙詞中間靜音 (...) 淡字+淺綠底線相連；詞頭/詞尾 (...) 移出底線外）
+  // 安全富文字渲染：全網統一委派 TreesTextUtils.formatMnemonicHtml（粗體+純黑實線底線 / 中間靜音括號淺灰細虛線底線 / 詞首詞尾括號無底線）
   function renderSafeRich(str) {
-    const decoded = String(str || '')
-      .replace(/&amp;/g, '&')
-      .replace(/&#x27;|&#39;|&apos;/gi, "'")
-      .replace(/&quot;/gi, '"')
-      .replace(/\*{2,}([^*]+)\*{2,}/g, '<b>$1</b>')
-      .replace(/\*/g, '');
-    const html = esc(decoded)
-      .replace(/&lt;(\/?)(u|b|i)&gt;/gi, (_, slash, tag) => `<${slash}${tag.toLowerCase()}>`)
-      .replace(/<u>([\s\S]*?)<\/u>/gi, (_, inner) => {
-        let core = inner.trim();
-        let lead = '';
-        let trail = '';
-        const lm = core.match(/^(\([^)]+\))(?=\S)/);
-        if (lm) { lead = lm[1]; core = core.slice(lm[1].length); }
-        const tm = core.match(/(\([^)]+\))$/);
-        if (tm && core.length > tm[1].length) { trail = tm[1]; core = core.slice(0, -tm[1].length); }
-        if (!/<b>/i.test(core)) {
-          core = core.replace(/([^()]+)/g, (seg) => seg.trim() ? `<b>${seg}</b>` : seg);
-        }
-        const styled = core
-          .replace(/<b>([\s\S]*?)<\/b>/gi, '<b style="font-weight:800;color:#16a34a;border-bottom:2.5px solid #16a34a;padding-bottom:1px;">$1</b>')
-          .replace(/\(([^)]+)\)(\s*)/g, '<span style="font-weight:400;opacity:0.55;border-bottom:2.5px solid rgba(22,163,74,0.32);padding-bottom:1px;">($1)$2</span>')
-          .replace(/(<\/b>)(\s+)(<b\b)/gi, '$1<span style="border-bottom:2.5px solid rgba(22,163,74,0.38);padding-bottom:1px;">$2</span>$3');
-        const leadHtml = lead ? `<span style="font-weight:400;opacity:0.65;">${lead}</span>` : '';
-        const trailHtml = trail ? `<span style="font-weight:400;opacity:0.65;">${trail}</span>` : '';
-        return `${leadHtml}<span style="white-space:nowrap;">${styled}</span>${trailHtml}`;
-      });
-    return html.replace(/<b>/gi, '<b style="font-weight:800;color:#16a34a;">');
+    if (global.TreesTextUtils && typeof global.TreesTextUtils.formatMnemonicHtml === 'function') {
+      return global.TreesTextUtils.formatMnemonicHtml(str);
+    }
+    return esc(String(str || ''));
   }
 
   function stripRichTags(str) {

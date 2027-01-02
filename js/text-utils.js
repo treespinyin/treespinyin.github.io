@@ -1334,6 +1334,102 @@ Output ONLY the numbered English translations in the exact format "[1] English t
     } catch (e) {}
   }
 
+  /**
+   * 全網統一助記句排版引擎 (formatMnemonicHtml)
+   * 1. 發音部分（如 _t(oo) (h)igh_ 的 t 與 igh）：粗體 + 純黑實線底線
+   * 2. 夾在兩個發音部分中間的非讀音括號（如 (oo) (h)、(at)、(igh)）：不加粗、淺灰色 + 細虛線底線
+   * 3. 詞首/詞尾外側的靜音括號（如 (Frien)ds, I、Boo(ked)）：不加粗、淺灰色、無底線
+   */
+  function formatMnemonicHtml(rawStr) {
+    if (!rawStr) return '';
+    const str = String(rawStr);
+    if (str.includes('tp-mn-pron') || str.includes('tp-mn-beat')) return str;
+
+    const decoded = str
+      .replace(/&amp;/g, '&')
+      .replace(/&#x27;|&#39;|&apos;/gi, "'")
+      .replace(/&quot;/gi, '"')
+      .replace(/\*{2,}([^*]+)\*{2,}/g, '<b>$1</b>')
+      .replace(/\*/g, '');
+
+    const safe = escapeHtml(decoded)
+      .replace(/&lt;(\/?)(u|b|i|small)&gt;/gi, (_, sl, tag) => `<${sl}${tag.toLowerCase()}>`);
+
+    const PRON_STYLE = 'font-weight:800;color:#0f172a;border-bottom:2px solid #000000;padding-bottom:1px;text-decoration:none;';
+    const MID_STYLE = 'font-weight:400;color:#94a3b8;border-bottom:1.5px dashed #94a3b8;padding-bottom:1px;text-decoration:none;';
+    const EXT_STYLE = 'font-weight:400;color:#94a3b8;text-decoration:none;border-bottom:none;';
+    const OLIPS_STYLE = 'color:#0369a1;font-weight:700;font-size:0.92em;text-decoration:none;border-bottom:none;';
+
+    const wrapOuterParens = (seg) => seg
+      .replace(/\(O-lips\)/gi, `<span class="tp-olips" style="${OLIPS_STYLE}">(O-lips)</span>`)
+      .replace(/\(([^()]+)\)/g, (m, inner) => {
+        if (/^O-lips$/i.test(inner)) return m;
+        return `<span class="tp-mn-ext tp-silent" style="${EXT_STYLE}">(${inner})</span>`;
+      });
+
+    // Split into <u>...</u> beats vs outer text so we process each cleanly
+    const chunks = safe.split(/(<u>[\s\S]*?<\/u>)/gi);
+    return chunks.map((chunk) => {
+      if (!/^<u>[\s\S]*<\/u>$/i.test(chunk)) {
+        // Outside <u>: wrap outer silent parentheses + preserve bold
+        const subParts = chunk.split(/(<[^>]+>)/g);
+        return subParts.map((sp) => (sp.startsWith('<') ? sp : wrapOuterParens(sp))).join('');
+      }
+
+      const rawInner = chunk.slice(3, -4).replace(/<\/?(?:b|i|u)>/gi, '');
+      let core = rawInner;
+      let leadRaw = '';
+      let trailRaw = '';
+
+      const lm = core.match(/^(\s*(?:\((?!O-lips\))[^()]+\)\s*)+)/i);
+      if (lm && lm[1].length < core.length) {
+        leadRaw = lm[1];
+        core = core.slice(leadRaw.length);
+      }
+      const tm = core.match(/((?:\s*\((?!O-lips\))[^()]+\))+\s*)$/i);
+      if (tm && tm[1].length < core.length) {
+        trailRaw = tm[1];
+        core = core.slice(0, core.length - trailRaw.length);
+      }
+
+      if (!core.trim()) {
+        return wrapOuterParens(rawInner);
+      }
+
+      // Split core into alternating pronounced runs vs mid-beat silent parentheses clusters
+      const midRe = /([,\s]*\((?!O-lips\))[^()]*\)(?:[,\s]*\((?!O-lips\))[^()]*\))*[,\s]*)/gi;
+      const segs = core.split(midRe);
+      const renderedCore = segs.map((seg, idx) => {
+        if (!seg) return '';
+        if (idx % 2 === 1) {
+          return `<span class="tp-mn-mid" style="${MID_STYLE}">${seg}</span>`;
+        }
+        return `<b class="tp-mn-pron" style="${PRON_STYLE}">${seg}</b>`;
+      }).join('');
+
+      const leadHtml = leadRaw ? wrapOuterParens(leadRaw) : '';
+      const trailHtml = trailRaw ? wrapOuterParens(trailRaw) : '';
+      return `${leadHtml}<span class="tp-mn-beat" style="text-decoration:none;">${renderedCore}</span>${trailHtml}`;
+    }).join('');
+  }
+
+  // 自動升級靜態 SEO 詳情頁 (/mnemonics/<slug>.html) 的助記句排版
+  function upgradeStaticMnemonicNodes() {
+    if (typeof document === 'undefined') return;
+    document.querySelectorAll('.mnemonic-text, .mnemonic-strict').forEach((el) => {
+      if (el.dataset.tpMnUpgraded === '1') return;
+      el.dataset.tpMnUpgraded = '1';
+      el.innerHTML = formatMnemonicHtml(el.innerHTML);
+    });
+  }
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', upgradeStaticMnemonicNodes);
+    } else {
+      upgradeStaticMnemonicNodes();
+    }
+  }
+
   global.TreesTextUtils = {
     TRAD_TO_SIMP,
     SIMP_TO_TRAD,
@@ -1341,6 +1437,7 @@ Output ONLY the numbered English translations in the exact format "[1] English t
     toTraditional,
     convertScript,
     escapeHtml,
+    formatMnemonicHtml,
     toStandardToneMarks,
     yearToSpokenZh,
     numberToSpokenZh,

@@ -309,19 +309,10 @@
 
   function formatMnemonicHtml(rawHtml) {
     if (!rawHtml) return '';
-    let html = String(rawHtml);
-    if (html.includes('tp-silent') || html.includes('tp-olips')) return html;
-    const parts = html.split(/(<[^>]+>)/g);
-    for (let i = 0; i < parts.length; i++) {
-      if (parts[i].startsWith('<')) continue;
-      parts[i] = parts[i]
-        .replace(/\(O-lips\)/gi, '<span class="tp-olips">(O-lips)</span>')
-        .replace(/\(([^()]+)\)/g, (m, inner) => {
-          if (/^O-lips$/i.test(inner)) return m;
-          return `<span class="tp-silent">(${inner})</span>`;
-        });
+    if (window.TreesTextUtils && typeof window.TreesTextUtils.formatMnemonicHtml === 'function') {
+      return window.TreesTextUtils.formatMnemonicHtml(rawHtml);
     }
-    return parts.join('');
+    return String(rawHtml);
   }
 
   function resolveCardImageUrl(card) {

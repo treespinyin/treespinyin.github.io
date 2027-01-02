@@ -1903,14 +1903,14 @@
 
   <!-- defer：HTML 先渲染、腳本並行下載並依序執行，首屏更快 -->
   <script defer src="js/pinyin-pro.js"></script>
-  <script defer src="js/text-utils.js"></script>
+  <script defer src="js/text-utils.js?v=20270101a"></script>
   <script defer src="js/pdf-local.js"></script>
   <script defer src="js/dict.js"></script>
   <script defer src="js/segmenter.js"></script>
   <script defer src="js/compiler.js"></script>
   <script defer src="js/fun-data.js"></script>
   <script defer src="js/etymology-loader.js?v=20261219b"></script>
-  <script defer src="js/fun-hub.js?v=20261231a"></script>
+  <script defer src="js/fun-hub.js?v=20270101a"></script>
   <script defer src="js/studio-data.js"></script>
   <script defer src="js/studio-core.js?v=20261210c"></script>
   <script defer src="js/studio-pinyin.js"></script>
@@ -1950,8 +1950,10 @@
       let curCharHintIdx = 0;
       let originRenderSeq = 0;
 
-      function escHtml(s) {
-        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      function fmtMn(h) {
+        return (window.TreesTextUtils && typeof window.TreesTextUtils.formatMnemonicHtml === 'function')
+          ? window.TreesTextUtils.formatMnemonicHtml(h)
+          : String(h || '');
       }
 
       function getScriptMode() {
@@ -2125,6 +2127,9 @@
         }).catch(() => 0);
       }
 
+      function escHtml(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
       function renderCurrent() {
         if (!dailyItems.length) return;
         const item = dailyItems.find((x) => x.day === curDay) || dailyItems[0];
@@ -2179,7 +2184,7 @@
                 <span class="dp-hint-lbl">💡 Memory Hint</span>
                 ${switchBtn}
               </div>
-              <div class="dp-hint-body">${activeHint}</div>
+              <div class="dp-hint-body">${fmtMn(activeHint)}</div>
             </div>` : ''}
         `;
 
@@ -2253,7 +2258,7 @@
               </div>
             </div>
             <div class="dp-tone-story-box${openCharTone ? ' open' : ''}" id="dpCharToneStory">${openCharTone ? buildToneStoryHtml(toneNum) : ''}</div>
-            ${activeCharHint ? `<div class="dp-uc-hint-box" id="dpCharHintBox">💡 ${activeCharHint}${hintSwitchBtn}</div>` : ''}
+            ${activeCharHint ? `<div class="dp-uc-hint-box" id="dpCharHintBox">💡 ${fmtMn(activeCharHint)}${hintSwitchBtn}</div>` : ''}
             <div class="dp-uc-origin-box" id="dpCharOriginBox"></div>
           </div>`;
 
@@ -2362,6 +2367,9 @@
       });
 
       window.addEventListener('tp-lang-change', renderCurrent);
+      document.addEventListener('DOMContentLoaded', () => {
+        if (dailyItems.length) renderCurrent();
+      });
     })();
   </script>
   <script>

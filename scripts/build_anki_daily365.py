@@ -108,6 +108,74 @@ def esc(s):
     return html.escape(str(s or ""), quote=True)
 
 
+def format_mnemonic_html(raw_str):
+    if not raw_str:
+        return ""
+    s = str(raw_str)
+    if "tp-mn-pron" in s or "tp-mn-beat" in s:
+        return s
+
+    decoded = (
+        s.replace("&amp;", "&")
+        .replace("&#x27;", "'")
+        .replace("&#39;", "'")
+        .replace("&apos;", "'")
+        .replace("&quot;", '"')
+    )
+    safe = re.sub(r"&lt;(/?)(u|b|i)&gt;", lambda m: f"<{m.group(1)}{m.group(2).lower()}>", esc(decoded))
+
+    pron_st = "font-weight:800;color:#0f172a;border-bottom:2px solid #000000;padding-bottom:1px;text-decoration:none;"
+    mid_st = "font-weight:400;color:#94a3b8;border-bottom:1.5px dashed #94a3b8;padding-bottom:1px;text-decoration:none;"
+    ext_st = "font-weight:400;color:#94a3b8;text-decoration:none;border-bottom:none;"
+    olips_st = "color:#0369a1;font-weight:700;font-size:0.92em;text-decoration:none;border-bottom:none;"
+
+    def wrap_outer(seg):
+        seg = re.sub(r"\(O-lips\)", f'<span class="tp-olips" style="{olips_st}">(O-lips)</span>', seg, flags=re.I)
+        def _p(m):
+            if m.group(1).lower() == "o-lips":
+                return m.group(0)
+            return f'<span class="tp-mn-ext" style="{ext_st}">({m.group(1)})</span>'
+        return re.sub(r"\(([^()]+)\)", _p, seg)
+
+    chunks = re.split(r"(<u>[\s\S]*?</u>)", safe, flags=re.I)
+    out = []
+    for chunk in chunks:
+        if not re.match(r"^<u>[\s\S]*</u>$", chunk, flags=re.I):
+            sub = re.split(r"(<[^>]+>)", chunk)
+            out.append("".join(sp if sp.startswith("<") else wrap_outer(sp) for sp in sub))
+            continue
+        raw_inner = re.sub(r"</?(?:b|i|u)>", "", chunk[3:-4], flags=re.I)
+        core = raw_inner
+        lead_raw = ""
+        trail_raw = ""
+        lm = re.match(r"^(\s*(?:\((?!O-lips\))[^()]+\)\s*)+)", core, flags=re.I)
+        if lm and len(lm.group(1)) < len(core):
+            lead_raw = lm.group(1)
+            core = core[len(lead_raw):]
+        tm = re.search(r"((?:\s*\((?!O-lips\))[^()]+\))+\s*)$", core, flags=re.I)
+        if tm and len(tm.group(1)) < len(core):
+            trail_raw = tm.group(1)
+            core = core[:len(core) - len(trail_raw)]
+        if not core.strip():
+            out.append(wrap_outer(raw_inner))
+            continue
+        segs = re.split(r"([,\s]*\((?!O-lips\))[^()]*\)(?:[,\s]*\((?!O-lips\))[^()]*\))*[,\s]*)", core, flags=re.I)
+        rendered = []
+        for idx, seg in enumerate(segs):
+            if not seg:
+                continue
+            if idx % 2 == 1:
+                rendered.append(f'<span class="tp-mn-mid" style="{mid_st}">{seg}</span>')
+            else:
+                rendered.append(f'<b class="tp-mn-pron" style="{pron_st}">{seg}</b>')
+        out.append(
+            f'{wrap_outer(lead_raw) if lead_raw else ""}'
+            f'<span class="tp-mn-beat" style="text-decoration:none;">{"".join(rendered)}</span>'
+            f'{wrap_outer(trail_raw) if trail_raw else ""}'
+        )
+    return "".join(out)
+
+
 def render_tp_with_arrows(tp_str):
     out = []
     for syl in str(tp_str or "").strip().split():
@@ -333,7 +401,7 @@ def build_char_breakdown_html(item, single_char_map, idx_map):
             )
 
         simp_note = f' / 简: {esc(ce["simp"])}' if ce["simp"] != ce["trad"] else ""
-        hint_row = f'<div class="tp-chint">💡 {ce["hint"]}</div>' if ce["hint"] else ""
+        hint_row = f'<div class="tp-chint">💡 {format_mnemonic_html(ce["hint"])}</div>' if ce["hint"] else ""
 
         panels_html.append(
             f'<div class="tp-cpanel{" active" if is_best else ""}" data-panel="{uid}-{i}">'
@@ -721,7 +789,11 @@ details.tp-char-details[open] > summary::before {
   color: #e2e8f0;
 }
 .nightMode .tp-hint-txt, .nightMode .tp-hint-txt u, .nightMode .tp-chint u {
-  color: #bbf7d0;
+  color: #e2e8f0;
+}
+.nightMode .tp-mn-pron, .night_mode .tp-mn-pron {
+  color: #f8fafc !important;
+  border-bottom-color: #f8fafc !important;
 }
 .nightMode details.tp-char-details > summary { color: #86efac; }
 """
@@ -894,23 +966,24 @@ def build_apkg(limit=20):
         media_files.append((mp3_name, mp3_path))
 
         tp_html = render_tp_with_arrows(it.get("trees_pinyin") or "")
-        main_hint = ((it.get("strict") or {}).get("html")) or ((it.get("easy") or {}).get("html")) or ""
+        raw_main_hint = ((it.get("strict") or {}).get("html")) or ((it.get("easy") or {}).get("html")) or ""
+        main_hint = format_mnemonic_html(raw_main_hint)
 
         # Collect distinct alternate hints
         alts_list = []
-        seen_h = {re.sub(r"<[^>]+>", "", main_hint).strip().lower()}
+        seen_h = {re.sub(r"<[^>]+>", "", raw_main_hint).strip().lower()}
         easy_h = ((it.get("easy") or {}).get("html") or "").strip()
         if easy_h:
             ek = re.sub(r"<[^>]+>", "", easy_h).strip().lower()
             if ek and ek not in seen_h:
                 seen_h.add(ek)
-                alts_list.append(f'<div class="tp-alt-item">💡 {easy_h}</div>')
+                alts_list.append(f'<div class="tp-alt-item">💡 {format_mnemonic_html(easy_h)}</div>')
         for a in (it.get("alts") or []):
             ah = str(a.get("html") or "").strip()
             ak = re.sub(r"<[^>]+>", "", ah).strip().lower()
             if ak and ak not in seen_h:
                 seen_h.add(ak)
-                alts_list.append(f'<div class="tp-alt-item">💡 {ah}</div>')
+                alts_list.append(f'<div class="tp-alt-item">💡 {format_mnemonic_html(ah)}</div>')
         alts_html = "".join(alts_list)
 
         char_summary, char_html = build_char_breakdown_html(it, single_char_map, idx_map)

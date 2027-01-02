@@ -1175,8 +1175,8 @@
   </footer>
 
   <script src="../js/site-nav.js?v=20261231a"></script>
-  <script src="../js/text-utils.js?v=20261218a"></script>
-  <script src="./dictionary.js?v=20261219a"></script>
+  <script src="../js/text-utils.js?v=20270101a"></script>
+  <script src="./dictionary.js?v=20270101a"></script>
   <script>
     (function () {
       const grid = document.getElementById('mnHpGrid');
@@ -1229,6 +1229,11 @@
 
       function escHtml(s) {
         return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function fmtMn(h) {
+        return (window.TreesTextUtils && typeof window.TreesTextUtils.formatMnemonicHtml === 'function')
+          ? window.TreesTextUtils.formatMnemonicHtml(h)
+          : String(h || '');
       }
 
       function getMode() {
@@ -1291,7 +1296,7 @@
               <span class="mn-today-tp">${escHtml(item.trees_pinyin)}</span>
               <span class="mn-today-hz">${escHtml(dispHz)}</span>
             </div>
-            ${hintHtml ? `<div class="mn-today-hint">💡 ${hintHtml}</div>` : ''}
+            ${hintHtml ? `<div class="mn-today-hint">💡 ${fmtMn(hintHtml)}</div>` : ''}
           </div>
           <div class="mn-today-actions">
             <button type="button" class="mn-today-btn" data-today-act="speak" data-zh="${escHtml(item.hanzi)}">🔊 Listen</button>
@@ -1346,7 +1351,7 @@
               <span class="mn-hp-hz">${escHtml(dispHz)}</span>
               ${it.pinyin ? `<span class="mn-hp-py">${escHtml(it.pinyin)}</span>` : ''}
             </div>
-            ${hintHtml ? `<div class="mn-hp-hint-row"><div class="mn-hp-hint">💡 ${hintHtml}</div>${edBtnHtml}</div>` : ''}
+            ${hintHtml ? `<div class="mn-hp-hint-row"><div class="mn-hp-hint">💡 ${fmtMn(hintHtml)}</div>${edBtnHtml}</div>` : ''}
           </div>`;
         }).join('');
 
